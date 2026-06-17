@@ -1,0 +1,30 @@
+name: ad-creative-extractor
+
+on:
+  push:
+    paths:
+      - "engines/ad-creative-extractor/**"
+  pull_request:
+    paths:
+      - "engines/ad-creative-extractor/**"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: engines/ad-creative-extractor
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run check
+
+      - run: npm run build
