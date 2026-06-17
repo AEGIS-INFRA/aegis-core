@@ -1,0 +1,101 @@
+# PROGRESS.md — Ad Creative Extractor
+
+> **This is the single mutable file for project state.** Update it at the end of every ticket.
+> The static spec (decisions, contracts, principles, execution plan) lives in the master roadmap:
+> `docs/project-plan/Ad_Creative_Extractor_Roadmap.md`
+
+---
+
+## Current state
+
+- **Status:** In progress — Milestone A.
+- **Next ticket: `0.2 — Browser test harness (happy-dom)`**
+  Mount HTML and assert against a DOM. Deliver a happy-dom test environment + a sample query test.
+  *Acceptance:* runs in CI.
+
+- **After that:** `0.3` → `1.1` → `1.2` → `1.3` → `1.5` (closes Milestone A — walking skeleton).
+
+---
+
+## Open blockers / notes
+
+- _(none)_ — D1–D6 are locked. Record any new blocker or proposed deviation here *before* acting on it.
+
+---
+
+## Ticket checklist
+
+`[x]` done · `[~]` in progress · `[ ]` not started
+
+**Milestone A — Walking skeleton**
+- [x] 0.1 Toolchain & CI scaffold
+- [ ] 0.2 Browser test harness (happy-dom)  ← **next**
+- [ ] 0.3 Golden fixture (news-page.html + expected.json)
+- [ ] 1.1 Core type contracts
+- [ ] 1.2 Util: ids, clock, hashing
+- [ ] 1.3 Config schema & defaults
+- [ ] 1.5 Stub pipeline end-to-end
+
+**Milestone B — Scoring brain (pure, no DOM)**
+- [ ] 2.1 Signal registry
+- [ ] 2.2 Ad-likelihood scorer
+- [ ] 2.3 Explainable breakdown
+
+**Milestone C — Seeing the page (DOM)**
+- [ ] 3.1 Disclosure/label features
+- [ ] 3.2 Attribute & frame features
+- [ ] 3.3 CTA & promotional-language features
+- [ ] 3.4 Geometry features
+- [ ] 3.5 Feature aggregator
+- [ ] 4.1 PageObserver
+- [ ] 4.2 CandidateDetector
+- [ ] 4.3 Backpressure & debounce
+- [ ] 5.1 Boundary analysis & grouping
+- [ ] 5.2 Dedup & stability
+
+**Milestone D — Capturing the creative**
+- [ ] 6.1 AccessModeResolver
+- [ ] 7.1 Extractor scaffold + dispatch
+- [ ] 7.2 DOM-accessible extractor
+- [ ] 7.3 Cross-origin iframe extractor
+- [ ] 7.4 RegionCaptureService (privacy-gated)
+- [ ] 7.5 Remaining mode extractors
+- [ ] 7.6 extractionNotes audit trail
+
+**Milestone E — Trust & operability**
+- [ ] 8.1 Snapshot store + TTL
+- [ ] 8.2 Content-hash cache
+- [ ] 8.3 Privacy invariants
+- [ ] 9.1 Counters
+- [ ] 9.2 Detected/extracted events
+
+**Milestone F — Make it real**
+- [ ] 10.1 Full pipeline acceptance (golden fixture passes)
+- [ ] 10.2 Browser demo harness
+- [ ] 10.3 Performance budget tests
+
+**Milestone — Hardening (post-MVP)**
+- [ ] 11.1 Mobile extractor contract
+- [ ] 11.2 Config-exposed signal weights
+- [ ] 11.3 Reconciliation pass
+
+---
+
+## Golden acceptance target
+
+`test/fixtures/news-page.html` + `expected.json` — the layer is "done" when ticket 10.1 makes this pass:
+
+| Surface | Expected adLikelihood | Decision | Access mode | Snapshot type |
+|---|--:|---|---|---|
+| Sidebar iframe ad | ≈ 0.94 | extract | `cross_origin_iframe_metadata_only` | `iframe_region` |
+| Sponsored native card | ≈ 0.91 | extract | `dom_subtree_accessible` | `dom_text_and_image` |
+| Sticky bottom promo | ≈ 0.68 | extract (broad-recall only) | `dom_subtree_accessible` | `dom_text_and_image` |
+| Editorial recommendation | ≈ 0.22 | ignore | `dom_subtree_accessible` | — |
+
+Do **not** weaken the fixture to make code pass — fix the code.
+
+---
+
+## Session log (newest first)
+
+- **2026-06-17** — Ticket 0.1 shipped. Toolchain fully wired: TypeScript strict (`exactOptionalPropertyTypes`, `noUncheckedIndexedAccess`), tsup (ESM+CJS+`.d.ts`), Vitest, pre-commit hook, GitHub Actions CI. `clamp()` util + 5 tests green. Notable: `composite: true` removed from tsconfig — incompatible with tsup's DTS builder; not needed since we use tsup, not `tsc --build`.
