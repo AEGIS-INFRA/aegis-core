@@ -1,0 +1,14 @@
+{
+  "files": [],
+  "references": [
+    { "path": "packages/shared-types" },
+    { "path": "packages/safety-taxonomy" },
+    { "path": "packages/rules" },
+    { "path": "packages/text-signals" },
+    { "path": "packages/image-signals" },
+    { "path": "packages/domain-reputation" },
+    { "path": "packages/risk-scoring" },
+    { "path": "packages/policy-engine" },
+    { "path": "packages/explainability" }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": "src",
+    "composite": true,
+    "paths": {
+      "@aegis-core/shared-types": ["../shared-types/src"],
+      "@aegis-core/rules": ["../rules/src"]
+    }
+  },
+  "include": ["src"],
+  "references": [
+    { "path": "../shared-types" },
+    { "path": "../rules" }
+  ]
+}
