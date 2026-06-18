@@ -1,24 +1,8 @@
 import { describe, it, expect, beforeAll } from "vitest";
 import { readFileSync } from "fs";
 import { join } from "path";
-
-const VALID_ACCESS_MODES = [
-  "dom_subtree_accessible",
-  "cross_origin_iframe_metadata_only",
-  "shadow_host_only",
-  "canvas_region_only",
-  "video_container_only",
-  "metadata_and_bounds_only",
-] as const;
-
-const VALID_SNAPSHOT_TYPES = [
-  "dom_text_and_image",
-  "image_only",
-  "iframe_region",
-  "canvas_region",
-  "video_container",
-  "metadata_only",
-] as const;
+import { ACCESS_MODES, SNAPSHOT_TYPES } from "../../src/contracts";
+import type { AccessMode, SnapshotType } from "../../src/contracts";
 
 const VALID_DECISIONS = ["extract", "ignore"] as const;
 const VALID_LIKELIHOOD_BANDS = [
@@ -28,8 +12,6 @@ const VALID_LIKELIHOOD_BANDS = [
   "unlikely",
 ] as const;
 
-type AccessMode = (typeof VALID_ACCESS_MODES)[number];
-type SnapshotType = (typeof VALID_SNAPSHOT_TYPES)[number];
 type Decision = (typeof VALID_DECISIONS)[number];
 type LikelihoodBand = (typeof VALID_LIKELIHOOD_BANDS)[number];
 
@@ -72,14 +54,14 @@ describe("golden fixture — expected.json", () => {
 
   it("every surface has a valid accessMode", () => {
     for (const surface of surfaces) {
-      expect(VALID_ACCESS_MODES).toContain(surface.accessMode);
+      expect(ACCESS_MODES).toContain(surface.accessMode);
     }
   });
 
   it("every surface has a valid snapshotType or null", () => {
     for (const surface of surfaces) {
       if (surface.snapshotType !== null) {
-        expect(VALID_SNAPSHOT_TYPES).toContain(surface.snapshotType);
+        expect(SNAPSHOT_TYPES).toContain(surface.snapshotType);
       }
     }
   });
