@@ -9,11 +9,11 @@
 ## Current state
 
 - **Status:** In progress — Milestone A.
-- **Next ticket: `0.3 — Golden fixture (news-page.html + expected.json)`**
-  Create the 4-surface acceptance HTML page and the expected.json that defines the target outputs. A loader test validates them against the contracts.
-  *Acceptance:* loader test passes in CI.
+- **Next ticket: `1.2 — Util: ids, clock, hashing`**
+  Deliver `newEphemeralId`, `nowEpochMs`, and `contentHash`. IDs must be ephemeral and unique; hash must be stable for the same input.
+  *Acceptance:* pure functions, unit tested, no DOM dependency.
 
-- **After that:** `1.1` → `1.2` → `1.3` → `1.5` (closes Milestone A — walking skeleton).
+- **After that:** `1.3` → `1.5` (closes Milestone A — walking skeleton).
 
 ---
 
@@ -30,9 +30,9 @@
 **Milestone A — Walking skeleton**
 - [x] 0.1 Toolchain & CI scaffold
 - [x] 0.2 Browser test harness (happy-dom)
-- [ ] 0.3 Golden fixture (news-page.html + expected.json)  ← **next**
-- [ ] 1.1 Core type contracts
-- [ ] 1.2 Util: ids, clock, hashing
+- [x] 0.3 Golden fixture (news-page.html + expected.json)
+- [x] 1.1 Core type contracts
+- [ ] 1.2 Util: ids, clock, hashing  ← **next**
 - [ ] 1.3 Config schema & defaults
 - [ ] 1.5 Stub pipeline end-to-end
 
@@ -98,5 +98,7 @@ Do **not** weaken the fixture to make code pass — fix the code.
 
 ## Session log (newest first)
 
+- **2026-06-17** — Ticket 1.1 shipped. All 10 contract types locked in `src/contracts/`: `AccessMode`, `SnapshotType` (with runtime arrays `ACCESS_MODES`/`SNAPSHOT_TYPES`), `Bounds`, `CoordinateSpace`, `CandidateSignal`, `AdCandidate`, `SnapshotPrivacy`, `VisualCapture`, `CreativeSnapshot`, `CreativeSnapshotConsumer`. Fixture test updated to import from contracts instead of inline literals. 22/22 tests green.
+- **2026-06-17** — Ticket 0.3 shipped. Golden fixture committed: `news-page.html` (4 surfaces — sidebar iframe, sponsored card, sticky promo, editorial block) + `expected.json` (likelihood bands, decisions, access modes, snapshot types) + 13-assertion loader test. Notable: iframe src replaced with `about:blank` in DOM setup to prevent happy-dom from making real network requests; src validated against raw HTML string instead. 22/22 tests green.
 - **2026-06-17** — Ticket 0.2 shipped. Added `happy-dom` as the browser test environment. Vitest config updated to use it globally and to pick up both `src/**/*.test.ts` and `test/**/*.test.ts`. Sample DOM test verifies mounting HTML, querying elements, reading text, and detecting iframes. 9/9 tests green.
 - **2026-06-17** — Ticket 0.1 shipped. Toolchain fully wired: TypeScript strict (`exactOptionalPropertyTypes`, `noUncheckedIndexedAccess`), tsup (ESM+CJS+`.d.ts`), Vitest, pre-commit hook, GitHub Actions CI. `clamp()` util + 5 tests green. Notable: `composite: true` removed from tsconfig — incompatible with tsup's DTS builder; not needed since we use tsup, not `tsc --build`.
