@@ -8,10 +8,11 @@
 
 ## Current state
 
-- **Status:** Milestone C complete — tickets 3.1–3.5, 4.1–4.3, 5.1–5.2 all shipped.
-- **Next ticket: `6.1 — AccessModeResolver`** (Milestone D)
+- **Status:** Milestone D in progress — tickets 6.1 and 7.1 shipped; DOM-accessible extractor (7.2) next.
+- **Next ticket: `7.2 — DOM-accessible extractor`**
+  `dom_subtree_accessible` → `domText`, `linkUrls`, `imageRefs`, bounds, notes.
 
-- **After that:** 7.1 Extractor scaffold + dispatch.
+- **After that:** 7.3 Cross-origin iframe extractor.
 
 ---
 
@@ -52,9 +53,9 @@
 - [x] 5.2 Dedup & stability
 
 **Milestone D — Capturing the creative**
-- [ ] 6.1 AccessModeResolver
-- [ ] 7.1 Extractor scaffold + dispatch
-- [ ] 7.2 DOM-accessible extractor
+- [x] 6.1 AccessModeResolver
+- [x] 7.1 Extractor scaffold + dispatch
+- [ ] 7.2 DOM-accessible extractor  ← **next**
 - [ ] 7.3 Cross-origin iframe extractor
 - [ ] 7.4 RegionCaptureService (privacy-gated)
 - [ ] 7.5 Remaining mode extractors
@@ -96,6 +97,7 @@ Do **not** weaken the fixture to make code pass — fix the code.
 
 ## Session log (newest first)
 
+- **2026-06-23** — Tickets 6.1 and 7.1 shipped. `resolveAccessMode(candidate) → AccessMode`: 6-branch pure function (iframe+cross-origin, same-origin iframe, canvas, video, shadow-host, metadata fallback). `extract(candidate)`: switch-on-accessMode dispatcher wired into `CreativeDetectionPipeline`, replacing `extractStub`; all branches stub to `metadata_only` pending 7.2–7.5. 223/223 tests green.
 - **2026-06-23** — Ticket 5.2 shipped. **Milestone C complete.** Content-hash dedup: `elementFingerprint` (FNV-1a hash of `tagName|id|textContent[:200]`) tracked in `seenHashes` per detector instance, persisting across `stop()`/`start()` cycles. `reset()` clears both dedup store and emitted-count cap. Updated backpressure test to use distinct ad content per session (real-world replacement scenario). 205/205 tests green.
 - **2026-06-23** — Ticket 5.1 shipped. `groupCandidates(ScoredElement[]) → AdCandidate[]`: classifies candidates as anchor (attribute-based signals) vs text-only (textContent-derived), discards text-only false-positive ancestors, merges anchors sharing a DOM lineage (keeps highest scorer), integrated into CandidateDetector batch processing. Fixed bidirectional lineage check bug. 200/200 tests green.
 - **2026-06-23** — Tickets 4.1–4.3 shipped. PageObserver (initial scan + MutationObserver batching, debounce, maxBatchSize), CandidateDetector (extractFeatures → score → AdCandidate emission, threshold gate, dom_subtree_accessible vs cross_origin_iframe_metadata_only access mode), backpressure (maxCandidatesPerView hard cap, deferBelowScore deferral under load, 200-node flood test). Also fixed pre-existing network noise in browser-env.test.ts (about:blank pattern). 181/181 tests green.

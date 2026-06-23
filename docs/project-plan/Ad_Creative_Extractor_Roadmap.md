@@ -343,9 +343,9 @@ npm run build      # dist/ (ESM + CJS + d.ts)
 
 ### ▶ Current state
 
-- **Status:** Milestone A ✅ · Milestone B ✅ · Milestone C ✅ — all tickets 3.1–3.5, 4.1–4.3, 5.1–5.2 shipped.
-- **Next ticket: `6.1 — AccessModeResolver`** (Milestone D) — assign access mode before extraction.
-- **After that:** 7.1 Extractor scaffold + dispatch.
+- **Status:** Milestone A ✅ · Milestone B ✅ · Milestone C ✅ · Milestone D in progress — 6.1 and 7.1 shipped.
+- **Next ticket: `7.2 — DOM-accessible extractor`** — `domText`, `linkUrls`, `imageRefs`, bounds, notes.
+- **After that:** 7.3 Cross-origin iframe extractor.
 
 ### Open notes / blockers
 
@@ -382,9 +382,9 @@ npm run build      # dist/ (ESM + CJS + d.ts)
 - [x] 5.2 Dedup & stability
 
 **Milestone D — Capturing the creative**
-- [ ] 6.1 AccessModeResolver
-- [ ] 7.1 Extractor scaffold + dispatch
-- [ ] 7.2 DOM-accessible extractor
+- [x] 6.1 AccessModeResolver
+- [x] 7.1 Extractor scaffold + dispatch
+- [ ] 7.2 DOM-accessible extractor  ← **next**
 - [ ] 7.3 Cross-origin iframe extractor
 - [ ] 7.4 RegionCaptureService (privacy-gated; cross-origin = unavailable per D1)
 - [ ] 7.5 Remaining mode extractors
