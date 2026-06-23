@@ -8,11 +8,11 @@
 
 ## Current state
 
-- **Status:** Milestone B in progress — ticket 2.1 shipped.
-- **Next ticket: `2.2 — Ad-likelihood scorer`**
-  Pure `score(features: FeatureSet): number` — `clamp(Σpos − Σneg, 0, 1)` over the signal registry.
+- **Status:** Milestone B complete ✅ — ready to start Milestone C (DOM features).
+- **Next ticket: `3.1 — Disclosure/label features`**
+  `f(node) → { explicitDisclosure, accessibilityLabel, nearbyDisclosure }` — detect "Sponsored/Advertisement/Promoted", `aria-label`, and nearby disclosure text.
 
-- **After that:** `2.3` (closes Milestone B — scoring brain).
+- **After that:** `3.2` → `3.3` → `3.4` → `3.5` (feature aggregator checkpoint), then `4.1` (PageObserver).
 
 ---
 
@@ -37,11 +37,11 @@
 
 **Milestone B — Scoring brain (pure, no DOM)**
 - [x] 2.1 Signal registry
-- [ ] 2.2 Ad-likelihood scorer  ← **next**
-- [ ] 2.3 Explainable breakdown
+- [x] 2.2 Ad-likelihood scorer
+- [x] 2.3 Explainable breakdown
 
 **Milestone C — Seeing the page (DOM)**
-- [ ] 3.1 Disclosure/label features
+- [ ] 3.1 Disclosure/label features  ← **next**
 - [ ] 3.2 Attribute & frame features
 - [ ] 3.3 CTA & promotional-language features
 - [ ] 3.4 Geometry features
@@ -97,6 +97,7 @@ Do **not** weaken the fixture to make code pass — fix the code.
 
 ## Session log (newest first)
 
+- **2026-06-22** — Tickets 2.2 + 2.3 shipped. **Milestone B complete.** `score()` + `scoreWithBreakdown()` (returns `CandidateSignal[]` with signed contributions and human-readable explanations). 84/84 tests green.
 - **2026-06-22** — Ticket 2.1 shipped. `SignalDefinition`/`SignalKind` types + `SIGNAL_REGISTRY` (10 signals, 8 positive, 2 negative) with documented §6 weights. Snapshot-locked. 67/67 tests green.
 - **2026-06-22** — Ticket 1.5 shipped. **Milestone A complete.** `MetricsReporter` (named counters), `extractStub` (metadata_only snapshot with privacy defaults), `CreativeDetectionPipeline` (threshold gate → stub extractor → consumer → metrics). 63/63 tests green across 10 test files. Branch ready to merge to main.
 - **2026-06-18** — Ticket 1.3 shipped. Config schema in `src/config/`: `DetectionConfig` (`adLikelihoodThreshold: 0.40`), `CreativeExtractionConfig` (`captureScreenshot: false`), `DeepPartial<T>` helper. `resolveConfig` deep-merges partials over defaults and throws `RangeError`/`TypeError` on invalid values. 43/43 tests green.
