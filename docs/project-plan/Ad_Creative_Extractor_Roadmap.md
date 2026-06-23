@@ -343,9 +343,9 @@ npm run build      # dist/ (ESM + CJS + d.ts)
 
 ### ▶ Current state
 
-- **Status:** Milestone A ✅ · Milestone B ✅ · Milestone C in progress — tickets 3.1–3.5 shipped (feature extractors done); observer/detector layer (4.1–5.2) next.
-- **Next ticket: `4.1 — PageObserver`** — MutationObserver + initial document scan; emits candidate elements.
-- **After that:** `4.2` CandidateDetector, `4.3` backpressure & debounce.
+- **Status:** Milestone A ✅ · Milestone B ✅ · Milestone C in progress — tickets 3.1–3.5 and 4.1–4.3 shipped; grouping/dedup (5.1–5.2) next.
+- **Next ticket: `5.1 — Boundary analysis & grouping`** — collapse creative node clusters; DoD: fixture yields exactly 4 grouped candidates.
+- **After that:** `5.2` dedup & stability.
 
 ### Open notes / blockers
 
@@ -375,10 +375,10 @@ npm run build      # dist/ (ESM + CJS + d.ts)
 - [x] 3.3 CTA & promotional-language features
 - [x] 3.4 Geometry features
 - [x] 3.5 Feature aggregator (checkpoint: reproduce documented likelihoods)
-- [ ] 4.1 PageObserver  ← **next**
-- [ ] 4.2 CandidateDetector
-- [ ] 4.3 Backpressure & debounce
-- [ ] 5.1 Boundary analysis & grouping
+- [x] 4.1 PageObserver
+- [x] 4.2 CandidateDetector
+- [x] 4.3 Backpressure & debounce
+- [ ] 5.1 Boundary analysis & grouping  ← **next**
 - [ ] 5.2 Dedup & stability
 
 **Milestone D — Capturing the creative**
