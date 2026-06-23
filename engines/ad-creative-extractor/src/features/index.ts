@@ -1,2 +1,3 @@
 export type { DisclosureFeatures } from "./disclosure";
 export { extractDisclosureFeatures } from "./disclosure";
+export type { AttributeFeatures } from "./attributes";
