@@ -343,9 +343,9 @@ npm run build      # dist/ (ESM + CJS + d.ts)
 
 ### ▶ Current state
 
-- **Status:** Milestone A ✅ · Milestone B ✅ · Milestone C in progress — tickets 3.1 and 3.2 shipped.
-- **Next ticket: `3.3 — CTA & promotional-language features`** — `f(node) → { ctaDensity, recommendationLanguage }`.
-- **After that:** `3.4` → `3.5` feature aggregator (scoring checkpoint), then `4.1` PageObserver.
+- **Status:** Milestone A ✅ · Milestone B ✅ · Milestone C in progress — tickets 3.1, 3.2, 3.3 shipped.
+- **Next ticket: `3.4 — Geometry features`** — `f(node) → { bounds, standardAdSize, sticky, editorialMarker, navOrHeader }`.
+- **After that:** `3.5` feature aggregator (scoring checkpoint), then `4.1` PageObserver.
 
 ### Open notes / blockers
 
@@ -372,8 +372,8 @@ npm run build      # dist/ (ESM + CJS + d.ts)
 **Milestone C — Seeing the page (DOM)**
 - [x] 3.1 Disclosure/label features
 - [x] 3.2 Attribute & frame features
-- [ ] 3.3 CTA & promotional-language features  ← **next**
-- [ ] 3.4 Geometry features
+- [x] 3.3 CTA & promotional-language features
+- [ ] 3.4 Geometry features  ← **next**
 - [ ] 3.5 Feature aggregator (checkpoint: reproduce documented likelihoods)
 - [ ] 4.1 PageObserver
 - [ ] 4.2 CandidateDetector

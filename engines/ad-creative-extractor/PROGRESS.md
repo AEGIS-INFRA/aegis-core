@@ -8,11 +8,11 @@
 
 ## Current state
 
-- **Status:** Milestone C in progress — tickets 3.1 and 3.2 shipped.
-- **Next ticket: `3.3 — CTA & promotional-language features`**
-  `f(node) → { ctaDensity, recommendationLanguage }` — detect CTA phrases ("Buy now", "Install", "Shop") and recommendation-widget language ("Recommended for you").
+- **Status:** Milestone C in progress — tickets 3.1, 3.2, 3.3 shipped.
+- **Next ticket: `3.4 — Geometry features`**
+  `f(node) → { bounds, standardAdSize, sticky, editorialMarker, navOrHeader }` — element bounds, IAB ad dimensions, fixed/sticky placement, editorial penalty, nav/header penalty.
 
-- **After that:** `3.4` → `3.5` (feature aggregator checkpoint), then `4.1` (PageObserver).
+- **After that:** `3.5` (feature aggregator — scoring checkpoint), then `4.1` (PageObserver).
 
 ---
 
@@ -43,8 +43,8 @@
 **Milestone C — Seeing the page (DOM)**
 - [x] 3.1 Disclosure/label features
 - [x] 3.2 Attribute & frame features
-- [ ] 3.3 CTA & promotional-language features  ← **next**
-- [ ] 3.4 Geometry features
+- [x] 3.3 CTA & promotional-language features
+- [ ] 3.4 Geometry features  ← **next**
 - [ ] 3.5 Feature aggregator
 - [ ] 4.1 PageObserver
 - [ ] 4.2 CandidateDetector
@@ -97,6 +97,7 @@ Do **not** weaken the fixture to make code pass — fix the code.
 
 ## Session log (newest first)
 
+- **2026-06-22** — Ticket 3.3 shipped. `extractPromotionalFeatures` — CTA density (saturates at 1.0 on first match) + recommendation-widget language. 113/113 tests green.
 - **2026-06-22** — Tickets 3.1 + 3.2 shipped. `extractDisclosureFeatures` (explicit text, aria-label, nearby sibling/parent — with 80-char length guard to avoid false positives from large page sections). `extractAttributeFeatures` (ad-like class/data-attr tokens, isIframe, crossOriginHint). 104/104 tests green.
 - **2026-06-22** — Tickets 2.2 + 2.3 shipped. **Milestone B complete.** `score()` + `scoreWithBreakdown()` (returns `CandidateSignal[]` with signed contributions and human-readable explanations). 84/84 tests green.
 - **2026-06-22** — Ticket 2.1 shipped. `SignalDefinition`/`SignalKind` types + `SIGNAL_REGISTRY` (10 signals, 8 positive, 2 negative) with documented §6 weights. Snapshot-locked. 67/67 tests green.
