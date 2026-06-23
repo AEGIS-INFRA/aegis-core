@@ -67,10 +67,15 @@ export function groupCandidates(scoredElements: ScoredElement[]): AdCandidate[] 
   const representatives: ScoredElement[] = [];
 
   for (const se of pool) {
-    const coveredByAncestor = representatives.some((rep) =>
-      isAncestorOf(rep.element, se.element)
+    // Skip this element if it shares a DOM ancestry line with any already-selected
+    // representative — either the representative is an ancestor of this element,
+    // or this element is an ancestor of the representative (both cases mean same creative).
+    const inSameLineage = representatives.some(
+      (rep) =>
+        isAncestorOf(rep.element, se.element) ||
+        isAncestorOf(se.element, rep.element)
     );
-    if (!coveredByAncestor) {
+    if (!inSameLineage) {
       representatives.push(se);
     }
   }
