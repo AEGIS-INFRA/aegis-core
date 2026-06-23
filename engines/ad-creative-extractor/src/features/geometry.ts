@@ -26,6 +26,24 @@ const STANDARD_AD_SIZES: readonly [number, number][] = [
   [250, 250],  // Square
 ];
 
+export function isSticky(node: Element): boolean {
+  const style = (node as HTMLElement).style;
+  if (style !== undefined) {
+    const pos = style.position;
+    if (pos === "fixed" || pos === "sticky") return true;
+  }
+  // Also check computed style for elements styled via CSS classes
+  const computed =
+    typeof getComputedStyle !== "undefined"
+      ? getComputedStyle(node)
+      : undefined;
+  if (computed !== undefined) {
+    const pos = computed.position;
+    if (pos === "fixed" || pos === "sticky") return true;
+  }
+  return false;
+}
+
 export function getBounds(node: Element): Bounds {
   const r = node.getBoundingClientRect();
   return { x: r.left, y: r.top, width: r.width, height: r.height };
