@@ -343,7 +343,7 @@ npm run build      # dist/ (ESM + CJS + d.ts)
 
 ### ▶ Current state
 
-- **Status:** Milestone A ✅ · Milestone B ✅ · Milestone C ✅ — all tickets 3.1–3.5 shipped.
+- **Status:** Milestone A ✅ · Milestone B ✅ · Milestone C in progress — tickets 3.1–3.5 shipped (feature extractors done); observer/detector layer (4.1–5.2) next.
 - **Next ticket: `4.1 — PageObserver`** — MutationObserver + initial document scan; emits candidate elements.
 - **After that:** `4.2` CandidateDetector, `4.3` backpressure & debounce.
 
