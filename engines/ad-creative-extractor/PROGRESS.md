@@ -8,11 +8,11 @@
 
 ## Current state
 
-- **Status:** Milestone C in progress — tickets 3.1, 3.2, 3.3 shipped.
-- **Next ticket: `3.4 — Geometry features`**
-  `f(node) → { bounds, standardAdSize, sticky, editorialMarker, navOrHeader }` — element bounds, IAB ad dimensions, fixed/sticky placement, editorial penalty, nav/header penalty.
+- **Status:** Milestone C in progress — tickets 3.1, 3.2, 3.3, 3.4 shipped.
+- **Next ticket: `3.5 — Feature aggregator`**
+  `extractFeatures(node) → Features` composing 3.1–3.4. Scoring checkpoint: fixture surfaces through `extractFeatures → score` must reproduce ≈0.94 / 0.91 / 0.68 / 0.22 within tolerance.
 
-- **After that:** `3.5` (feature aggregator — scoring checkpoint), then `4.1` (PageObserver).
+- **After that:** `4.1` (PageObserver).
 
 ---
 
@@ -44,8 +44,8 @@
 - [x] 3.1 Disclosure/label features
 - [x] 3.2 Attribute & frame features
 - [x] 3.3 CTA & promotional-language features
-- [ ] 3.4 Geometry features  ← **next**
-- [ ] 3.5 Feature aggregator
+- [x] 3.4 Geometry features
+- [ ] 3.5 Feature aggregator  ← **next**
 - [ ] 4.1 PageObserver
 - [ ] 4.2 CandidateDetector
 - [ ] 4.3 Backpressure & debounce
@@ -97,6 +97,7 @@ Do **not** weaken the fixture to make code pass — fix the code.
 
 ## Session log (newest first)
 
+- **2026-06-22** — Ticket 3.4 shipped. `extractGeometryFeatures` — bounds (getBoundingClientRect + HTML attr fallback), standardAdSize (14 IAB sizes), sticky (inline + computed style), editorialMarker (data-editorial, class tokens, ancestor walk), navOrHeader (tag name, role, ancestor walk). 142/142 tests green.
 - **2026-06-22** — Ticket 3.3 shipped. `extractPromotionalFeatures` — CTA density (saturates at 1.0 on first match) + recommendation-widget language. 113/113 tests green.
 - **2026-06-22** — Tickets 3.1 + 3.2 shipped. `extractDisclosureFeatures` (explicit text, aria-label, nearby sibling/parent — with 80-char length guard to avoid false positives from large page sections). `extractAttributeFeatures` (ad-like class/data-attr tokens, isIframe, crossOriginHint). 104/104 tests green.
 - **2026-06-22** — Tickets 2.2 + 2.3 shipped. **Milestone B complete.** `score()` + `scoreWithBreakdown()` (returns `CandidateSignal[]` with signed contributions and human-readable explanations). 84/84 tests green.
