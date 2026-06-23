@@ -6,3 +6,4 @@ export * from "./extraction";
 export * from "./pipeline";
 export * from "./scoring";
 export * from "./features";
+export * from "./observer";
