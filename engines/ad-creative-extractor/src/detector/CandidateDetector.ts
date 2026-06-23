@@ -7,6 +7,8 @@ import { getBounds } from "../features/geometry";
 import { newEphemeralId, nowEpochMs } from "../util";
 import { PageObserver } from "../observer";
 import type { PageObserverConfig } from "../observer";
+import { groupCandidates } from "../grouper";
+import type { ScoredElement } from "../grouper";
 
 export type CandidateCallback = (candidate: AdCandidate) => void;
 
@@ -29,11 +31,7 @@ export class CandidateDetector {
   }
 
   start(): void {
-    this.observer.start((elements) => {
-      for (const el of elements) {
-        this.evaluate(el);
-      }
-    });
+    this.observer.start((elements) => this.evaluateBatch(elements));
   }
 
   stop(): void {
@@ -41,42 +39,56 @@ export class CandidateDetector {
     this.emittedCount = 0;
   }
 
-  private evaluate(node: Element): void {
+  private evaluateBatch(elements: Element[]): void {
     const { adLikelihoodThreshold, maxCandidatesPerView, deferBelowScore } =
       this.config.detection;
 
-    if (this.emittedCount >= maxCandidatesPerView) return;
+    const raw: ScoredElement[] = [];
 
-    const features = extractFeatures(node);
-    const { score, signals } = scoreWithBreakdown(features);
+    for (const node of elements) {
+      if (this.emittedCount + raw.length >= maxCandidatesPerView) break;
 
-    if (score < adLikelihoodThreshold) return;
+      const features = extractFeatures(node);
+      const { score, signals } = scoreWithBreakdown(features);
 
-    // Under load: skip low-confidence candidates to protect the cap for high-confidence ones.
-    const underLoad = this.emittedCount >= Math.floor(maxCandidatesPerView / 2);
-    if (underLoad && score < deferBelowScore) return;
+      if (score < adLikelihoodThreshold) continue;
 
-    const crossOrigin = (features["cross_origin_iframe"] ?? 0) > 0;
-    const isIframe = node.tagName === "IFRAME";
+      // Under load: skip low-confidence candidates to reserve cap for high-confidence ones.
+      const underLoad =
+        this.emittedCount + raw.length >= Math.floor(maxCandidatesPerView / 2);
+      if (underLoad && score < deferBelowScore) continue;
 
-    const accessMode: AccessMode = isIframe && crossOrigin
-      ? "cross_origin_iframe_metadata_only"
-      : "dom_subtree_accessible";
+      const crossOrigin = (features["cross_origin_iframe"] ?? 0) > 0;
+      const isIframe = node.tagName === "IFRAME";
 
-    const candidate: AdCandidate = {
-      candidateId: newEphemeralId(),
-      adLikelihood: score,
-      accessMode,
-      bounds: getBounds(node),
-      coordinateSpace: "viewport",
-      signals,
-      source: {
-        tagName: node.tagName.toLowerCase(),
-        discoveredAtEpochMs: nowEpochMs(),
-      },
-    };
+      const accessMode: AccessMode =
+        isIframe && crossOrigin
+          ? "cross_origin_iframe_metadata_only"
+          : "dom_subtree_accessible";
 
-    this.emittedCount++;
-    this.candidateCb?.(candidate);
+      raw.push({
+        element: node,
+        candidate: {
+          candidateId: newEphemeralId(),
+          adLikelihood: score,
+          accessMode,
+          bounds: getBounds(node),
+          coordinateSpace: "viewport",
+          signals,
+          source: {
+            tagName: node.tagName.toLowerCase(),
+            discoveredAtEpochMs: nowEpochMs(),
+          },
+        },
+      });
+    }
+
+    const grouped = groupCandidates(raw);
+
+    for (const candidate of grouped) {
+      if (this.emittedCount >= maxCandidatesPerView) break;
+      this.emittedCount++;
+      this.candidateCb?.(candidate);
+    }
   }
 }
