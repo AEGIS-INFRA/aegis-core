@@ -8,11 +8,11 @@
 
 ## Current state
 
-- **Status:** Milestone B complete ✅ — ready to start Milestone C (DOM features).
-- **Next ticket: `3.1 — Disclosure/label features`**
-  `f(node) → { explicitDisclosure, accessibilityLabel, nearbyDisclosure }` — detect "Sponsored/Advertisement/Promoted", `aria-label`, and nearby disclosure text.
+- **Status:** Milestone C in progress — tickets 3.1 and 3.2 shipped.
+- **Next ticket: `3.3 — CTA & promotional-language features`**
+  `f(node) → { ctaDensity, recommendationLanguage }` — detect CTA phrases ("Buy now", "Install", "Shop") and recommendation-widget language ("Recommended for you").
 
-- **After that:** `3.2` → `3.3` → `3.4` → `3.5` (feature aggregator checkpoint), then `4.1` (PageObserver).
+- **After that:** `3.4` → `3.5` (feature aggregator checkpoint), then `4.1` (PageObserver).
 
 ---
 
@@ -41,9 +41,9 @@
 - [x] 2.3 Explainable breakdown
 
 **Milestone C — Seeing the page (DOM)**
-- [ ] 3.1 Disclosure/label features  ← **next**
-- [ ] 3.2 Attribute & frame features
-- [ ] 3.3 CTA & promotional-language features
+- [x] 3.1 Disclosure/label features
+- [x] 3.2 Attribute & frame features
+- [ ] 3.3 CTA & promotional-language features  ← **next**
 - [ ] 3.4 Geometry features
 - [ ] 3.5 Feature aggregator
 - [ ] 4.1 PageObserver
@@ -97,6 +97,7 @@ Do **not** weaken the fixture to make code pass — fix the code.
 
 ## Session log (newest first)
 
+- **2026-06-22** — Tickets 3.1 + 3.2 shipped. `extractDisclosureFeatures` (explicit text, aria-label, nearby sibling/parent — with 80-char length guard to avoid false positives from large page sections). `extractAttributeFeatures` (ad-like class/data-attr tokens, isIframe, crossOriginHint). 104/104 tests green.
 - **2026-06-22** — Tickets 2.2 + 2.3 shipped. **Milestone B complete.** `score()` + `scoreWithBreakdown()` (returns `CandidateSignal[]` with signed contributions and human-readable explanations). 84/84 tests green.
 - **2026-06-22** — Ticket 2.1 shipped. `SignalDefinition`/`SignalKind` types + `SIGNAL_REGISTRY` (10 signals, 8 positive, 2 negative) with documented §6 weights. Snapshot-locked. 67/67 tests green.
 - **2026-06-22** — Ticket 1.5 shipped. **Milestone A complete.** `MetricsReporter` (named counters), `extractStub` (metadata_only snapshot with privacy defaults), `CreativeDetectionPipeline` (threshold gate → stub extractor → consumer → metrics). 63/63 tests green across 10 test files. Branch ready to merge to main.
