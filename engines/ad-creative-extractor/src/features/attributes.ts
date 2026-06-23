@@ -30,9 +30,21 @@ function hasAdDataAttr(node: Element): boolean {
   return false;
 }
 
-export function extractAttributeFeatures(node: Element): AttributeFeatures {
-  const adAttrTokens =
-    hasAdClassToken(node.className) || hasAdDataAttr(node);
+function isCrossOriginSrc(src: string | null): boolean {
+  if (!src || src === "about:blank") return false;
+  try {
+    return new URL(src).origin !== window.location.origin;
+  } catch {
+    return false;
+  }
+}
 
-  return { adAttrTokens, isIframe: false, crossOriginHint: false };
+export function extractAttributeFeatures(node: Element): AttributeFeatures {
+  const adAttrTokens = hasAdClassToken(node.className) || hasAdDataAttr(node);
+
+  const isIframe = node.tagName === "IFRAME";
+  const crossOriginHint =
+    isIframe && isCrossOriginSrc(node.getAttribute("src"));
+
+  return { adAttrTokens, isIframe, crossOriginHint };
 }
