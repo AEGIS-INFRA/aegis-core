@@ -98,9 +98,19 @@ export function isNavOrHeader(node: Element): boolean {
 
 export function extractGeometryFeatures(node: Element): GeometryFeatures {
   const bounds = getBounds(node);
+  // When layout isn't available (e.g. test env without a rendering engine),
+  // fall back to HTML width/height attributes so iframe sizes are detectable.
+  let sizeForCheck = bounds;
+  if (bounds.width === 0 && bounds.height === 0) {
+    const attrW = parseInt(node.getAttribute("width") ?? "0", 10);
+    const attrH = parseInt(node.getAttribute("height") ?? "0", 10);
+    if (attrW > 0 || attrH > 0) {
+      sizeForCheck = { ...bounds, width: attrW, height: attrH };
+    }
+  }
   return {
     bounds,
-    standardAdSize: isStandardAdSize(bounds),
+    standardAdSize: isStandardAdSize(sizeForCheck),
     sticky: isSticky(node),
     editorialMarker: hasEditorialMarker(node),
     navOrHeader: isNavOrHeader(node),
