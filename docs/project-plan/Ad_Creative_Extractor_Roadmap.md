@@ -343,9 +343,9 @@ npm run build      # dist/ (ESM + CJS + d.ts)
 
 ### ▶ Current state
 
-- **Status:** Milestone A ✅ · Milestone B ✅ · Milestone C in progress — tickets 3.1, 3.2, 3.3, 3.4 shipped.
-- **Next ticket: `3.5 — Feature aggregator`** — `extractFeatures(node) → Features`; scoring checkpoint against golden fixture.
-- **After that:** `4.1` PageObserver.
+- **Status:** Milestone A ✅ · Milestone B ✅ · Milestone C ✅ — all tickets 3.1–3.5 shipped.
+- **Next ticket: `4.1 — PageObserver`** — MutationObserver + initial document scan; emits candidate elements.
+- **After that:** `4.2` CandidateDetector, `4.3` backpressure & debounce.
 
 ### Open notes / blockers
 
@@ -374,8 +374,8 @@ npm run build      # dist/ (ESM + CJS + d.ts)
 - [x] 3.2 Attribute & frame features
 - [x] 3.3 CTA & promotional-language features
 - [x] 3.4 Geometry features
-- [ ] 3.5 Feature aggregator (checkpoint: reproduce documented likelihoods)  ← **next**
-- [ ] 4.1 PageObserver
+- [x] 3.5 Feature aggregator (checkpoint: reproduce documented likelihoods)
+- [ ] 4.1 PageObserver  ← **next**
 - [ ] 4.2 CandidateDetector
 - [ ] 4.3 Backpressure & debounce
 - [ ] 5.1 Boundary analysis & grouping
