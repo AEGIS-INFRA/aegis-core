@@ -343,9 +343,9 @@ npm run build      # dist/ (ESM + CJS + d.ts)
 
 ### ▶ Current state
 
-- **Status:** Milestone A ✅ · Milestone B ✅ · Milestone C in progress — tickets 3.1–3.5, 4.1–4.3, 5.1 shipped; dedup/stability (5.2) is last.
-- **Next ticket: `5.2 — Dedup & stability`** — content-hash dedup; re-running observers on unchanged page produces no new candidates.
-- **After that:** Milestone D (6.1 AccessModeResolver).
+- **Status:** Milestone A ✅ · Milestone B ✅ · Milestone C ✅ — all tickets 3.1–3.5, 4.1–4.3, 5.1–5.2 shipped.
+- **Next ticket: `6.1 — AccessModeResolver`** (Milestone D) — assign access mode before extraction.
+- **After that:** 7.1 Extractor scaffold + dispatch.
 
 ### Open notes / blockers
 
@@ -379,7 +379,7 @@ npm run build      # dist/ (ESM + CJS + d.ts)
 - [x] 4.2 CandidateDetector
 - [x] 4.3 Backpressure & debounce
 - [x] 5.1 Boundary analysis & grouping
-- [ ] 5.2 Dedup & stability  ← **next**
+- [x] 5.2 Dedup & stability
 
 **Milestone D — Capturing the creative**
 - [ ] 6.1 AccessModeResolver
