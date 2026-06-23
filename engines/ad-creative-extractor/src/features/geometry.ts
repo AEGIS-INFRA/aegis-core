@@ -54,3 +54,55 @@ export function isStandardAdSize(bounds: Bounds): boolean {
     ([w, h]) => bounds.width === w && bounds.height === h
   );
 }
+
+const EDITORIAL_ATTRS = ["data-editorial", "data-article", "data-content"];
+const EDITORIAL_CLASS_TOKENS = ["editorial", "article-body", "content-body", "byline", "author"];
+const NAV_TAGS = new Set(["NAV", "HEADER", "FOOTER"]);
+const NAV_ROLES = new Set(["navigation", "banner", "contentinfo"]);
+const NAV_CLASS_TOKENS = ["nav-", "header-", "site-header", "main-nav", "top-nav"];
+
+export function hasEditorialMarker(node: Element): boolean {
+  for (const attr of EDITORIAL_ATTRS) {
+    if (node.hasAttribute(attr)) return true;
+  }
+  const classes = node.className ?? "";
+  const classStr = typeof classes === "string" ? classes.toLowerCase() : "";
+  if (EDITORIAL_CLASS_TOKENS.some((t) => classStr.includes(t))) return true;
+  // Walk ancestors up to 3 levels
+  let ancestor = node.parentElement;
+  for (let i = 0; i < 3 && ancestor !== null; i++) {
+    for (const attr of EDITORIAL_ATTRS) {
+      if (ancestor.hasAttribute(attr)) return true;
+    }
+    ancestor = ancestor.parentElement;
+  }
+  return false;
+}
+
+export function isNavOrHeader(node: Element): boolean {
+  if (NAV_TAGS.has(node.tagName)) return true;
+  const role = node.getAttribute("role") ?? "";
+  if (NAV_ROLES.has(role)) return true;
+  const classStr = (node.className ?? "").toString().toLowerCase();
+  if (NAV_CLASS_TOKENS.some((t) => classStr.includes(t))) return true;
+  // Walk ancestors up to 3 levels
+  let ancestor = node.parentElement;
+  for (let i = 0; i < 3 && ancestor !== null; i++) {
+    if (NAV_TAGS.has(ancestor.tagName)) return true;
+    const aRole = ancestor.getAttribute("role") ?? "";
+    if (NAV_ROLES.has(aRole)) return true;
+    ancestor = ancestor.parentElement;
+  }
+  return false;
+}
+
+export function extractGeometryFeatures(node: Element): GeometryFeatures {
+  const bounds = getBounds(node);
+  return {
+    bounds,
+    standardAdSize: isStandardAdSize(bounds),
+    sticky: isSticky(node),
+    editorialMarker: hasEditorialMarker(node),
+    navOrHeader: isNavOrHeader(node),
+  };
+}

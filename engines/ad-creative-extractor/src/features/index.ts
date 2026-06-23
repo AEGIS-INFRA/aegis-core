@@ -5,3 +5,4 @@ export { extractAttributeFeatures } from "./attributes";
 export type { PromotionalFeatures } from "./promotional";
 export { extractPromotionalFeatures } from "./promotional";
 export type { GeometryFeatures } from "./geometry";
+export { extractGeometryFeatures } from "./geometry";
