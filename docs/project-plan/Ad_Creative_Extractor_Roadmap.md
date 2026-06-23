@@ -343,9 +343,9 @@ npm run build      # dist/ (ESM + CJS + d.ts)
 
 ### ▶ Current state
 
-- **Status:** Milestone A complete ✅ · Milestone B complete ✅ — ready to start Milestone C (DOM features).
-- **Next ticket: `3.1 — Disclosure/label features`** — `f(node) → { explicitDisclosure, accessibilityLabel, nearbyDisclosure }`.
-- **After that:** `3.2` → `3.3` → `3.4` → `3.5` feature aggregator (scoring checkpoint), then `4.1` PageObserver.
+- **Status:** Milestone A ✅ · Milestone B ✅ · Milestone C ✅ — all tickets 3.1–3.5 shipped.
+- **Next ticket: `4.1 — PageObserver`** — MutationObserver + initial document scan; emits candidate elements.
+- **After that:** `4.2` CandidateDetector, `4.3` backpressure & debounce.
 
 ### Open notes / blockers
 
@@ -370,12 +370,12 @@ npm run build      # dist/ (ESM + CJS + d.ts)
 - [x] 2.3 Explainable breakdown
 
 **Milestone C — Seeing the page (DOM)**
-- [ ] 3.1 Disclosure/label features  ← **next**
-- [ ] 3.2 Attribute & frame features
-- [ ] 3.3 CTA & promotional-language features
-- [ ] 3.4 Geometry features
-- [ ] 3.5 Feature aggregator (checkpoint: reproduce documented likelihoods)
-- [ ] 4.1 PageObserver
+- [x] 3.1 Disclosure/label features
+- [x] 3.2 Attribute & frame features
+- [x] 3.3 CTA & promotional-language features
+- [x] 3.4 Geometry features
+- [x] 3.5 Feature aggregator (checkpoint: reproduce documented likelihoods)
+- [ ] 4.1 PageObserver  ← **next**
 - [ ] 4.2 CandidateDetector
 - [ ] 4.3 Backpressure & debounce
 - [ ] 5.1 Boundary analysis & grouping
@@ -422,6 +422,7 @@ Do **not** weaken the fixture to make code pass; fix the code.
 
 ### Session log (newest first)
 
+- **2026-06-22** — Tickets 3.1 + 3.2 shipped. `extractDisclosureFeatures` + `extractAttributeFeatures` — first DOM feature modules. Notable: 80-char sibling length guard prevents large page sections from triggering nearby disclosure false positives. 104/104 tests green.
 - **2026-06-22** — Tickets 2.2 + 2.3 shipped. **Milestone B complete.** `score()` + `scoreWithBreakdown()` returning `CandidateSignal[]` with signed contributions and explanations. 84/84 tests green.
 - **2026-06-22** — Ticket 2.1 shipped. `SignalDefinition`/`SignalKind` types + `SIGNAL_REGISTRY` (10 signals: 8 positive, 2 negative) with documented weights. Snapshot-locked. 67/67 tests green. Branch: `feat/ad-creative-extractor-milestone-b`.
 - **2026-06-22** — Ticket 1.5 shipped. Milestone A complete. `MetricsReporter`, `extractStub`, `CreativeDetectionPipeline` wired end-to-end. 63/63 tests green.
