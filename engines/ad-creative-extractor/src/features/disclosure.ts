@@ -11,12 +11,21 @@ function matchesDisclosure(text: string): boolean {
   return DISCLOSURE_KEYWORDS.some((kw) => lower.includes(kw));
 }
 
+// Disclosure labels are short inline elements, not large page sections.
+const MAX_LABEL_TEXT_LENGTH = 80;
+
+function isLabelLike(text: string): boolean {
+  return text.trim().length <= MAX_LABEL_TEXT_LENGTH;
+}
+
 function checkNearbyDisclosure(node: Element): boolean {
   const prev = node.previousElementSibling;
-  if (prev !== null && matchesDisclosure(prev.textContent ?? "")) return true;
+  const prevText = prev?.textContent ?? "";
+  if (isLabelLike(prevText) && matchesDisclosure(prevText)) return true;
 
   const next = node.nextElementSibling;
-  if (next !== null && matchesDisclosure(next.textContent ?? "")) return true;
+  const nextText = next?.textContent ?? "";
+  if (isLabelLike(nextText) && matchesDisclosure(nextText)) return true;
 
   const parent = node.parentElement;
   if (parent !== null && matchesDisclosure(parent.getAttribute("aria-label") ?? "")) return true;
