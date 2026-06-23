@@ -3,3 +3,4 @@ export { extractDisclosureFeatures } from "./disclosure";
 export type { AttributeFeatures } from "./attributes";
 export { extractAttributeFeatures } from "./attributes";
 export type { PromotionalFeatures } from "./promotional";
+export { extractPromotionalFeatures } from "./promotional";
