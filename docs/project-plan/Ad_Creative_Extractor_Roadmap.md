@@ -343,9 +343,9 @@ npm run build      # dist/ (ESM + CJS + d.ts)
 
 ### ▶ Current state
 
-- **Status:** Milestone A ✅ · Milestone B ✅ · Milestone C in progress — tickets 3.1–3.5 and 4.1–4.3 shipped; grouping/dedup (5.1–5.2) next.
-- **Next ticket: `5.1 — Boundary analysis & grouping`** — collapse creative node clusters; DoD: fixture yields exactly 4 grouped candidates.
-- **After that:** `5.2` dedup & stability.
+- **Status:** Milestone A ✅ · Milestone B ✅ · Milestone C in progress — tickets 3.1–3.5, 4.1–4.3, 5.1 shipped; dedup/stability (5.2) is last.
+- **Next ticket: `5.2 — Dedup & stability`** — content-hash dedup; re-running observers on unchanged page produces no new candidates.
+- **After that:** Milestone D (6.1 AccessModeResolver).
 
 ### Open notes / blockers
 
@@ -378,8 +378,8 @@ npm run build      # dist/ (ESM + CJS + d.ts)
 - [x] 4.1 PageObserver
 - [x] 4.2 CandidateDetector
 - [x] 4.3 Backpressure & debounce
-- [ ] 5.1 Boundary analysis & grouping  ← **next**
-- [ ] 5.2 Dedup & stability
+- [x] 5.1 Boundary analysis & grouping
+- [ ] 5.2 Dedup & stability  ← **next**
 
 **Milestone D — Capturing the creative**
 - [ ] 6.1 AccessModeResolver
