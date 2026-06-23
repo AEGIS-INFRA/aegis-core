@@ -8,11 +8,10 @@
 
 ## Current state
 
-- **Status:** Milestone C in progress — tickets 3.1–3.5, 4.1–4.3, 5.1 shipped; dedup/stability (5.2) next.
-- **Next ticket: `5.2 — Dedup & stability`**
-  Content-hash dedup + stability check. DoD: re-running observers on an unchanged page produces no new candidates.
+- **Status:** Milestone C complete — tickets 3.1–3.5, 4.1–4.3, 5.1–5.2 all shipped.
+- **Next ticket: `6.1 — AccessModeResolver`** (Milestone D)
 
-- **After that:** Milestone D (6.1 AccessModeResolver).
+- **After that:** 7.1 Extractor scaffold + dispatch.
 
 ---
 
@@ -50,7 +49,7 @@
 - [x] 4.2 CandidateDetector
 - [x] 4.3 Backpressure & debounce
 - [x] 5.1 Boundary analysis & grouping
-- [ ] 5.2 Dedup & stability  ← **next**
+- [x] 5.2 Dedup & stability
 
 **Milestone D — Capturing the creative**
 - [ ] 6.1 AccessModeResolver
@@ -97,6 +96,7 @@ Do **not** weaken the fixture to make code pass — fix the code.
 
 ## Session log (newest first)
 
+- **2026-06-23** — Ticket 5.2 shipped. **Milestone C complete.** Content-hash dedup: `elementFingerprint` (FNV-1a hash of `tagName|id|textContent[:200]`) tracked in `seenHashes` per detector instance, persisting across `stop()`/`start()` cycles. `reset()` clears both dedup store and emitted-count cap. Updated backpressure test to use distinct ad content per session (real-world replacement scenario). 205/205 tests green.
 - **2026-06-23** — Ticket 5.1 shipped. `groupCandidates(ScoredElement[]) → AdCandidate[]`: classifies candidates as anchor (attribute-based signals) vs text-only (textContent-derived), discards text-only false-positive ancestors, merges anchors sharing a DOM lineage (keeps highest scorer), integrated into CandidateDetector batch processing. Fixed bidirectional lineage check bug. 200/200 tests green.
 - **2026-06-23** — Tickets 4.1–4.3 shipped. PageObserver (initial scan + MutationObserver batching, debounce, maxBatchSize), CandidateDetector (extractFeatures → score → AdCandidate emission, threshold gate, dom_subtree_accessible vs cross_origin_iframe_metadata_only access mode), backpressure (maxCandidatesPerView hard cap, deferBelowScore deferral under load, 200-node flood test). Also fixed pre-existing network noise in browser-env.test.ts (about:blank pattern). 181/181 tests green.
 - **2026-06-22** — Ticket 3.5 shipped. `extractFeatures(node) → FeatureSet` composing all four extractors. Scoring checkpoint: sticky-promo [0.40–0.69] ✓, editorial-recommendations [0.00–0.39] ✓, sidebar-iframe [0.90–1.0] ✓ (constructed cross-origin element), sponsored-card ≥0.75 ✓ (full 0.90+ range deferred to ticket 10.1 in real browser). 161/161 tests green.
