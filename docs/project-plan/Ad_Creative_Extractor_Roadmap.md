@@ -343,10 +343,9 @@ npm run build      # dist/ (ESM + CJS + d.ts)
 
 ### ▶ Current state
 
-- **Status:** **Not started.** The repository does not exist yet — begin from scratch at ticket 0.1. Nothing in §10 is built.
-- **Next ticket: `0.1 — Toolchain & CI scaffold`** (Milestone A, Phase 0). Initialize the repo: TypeScript (strict), Vitest, build, lint, a CI workflow, and the pre-commit hook. Add a `clamp()` util + test so the first commit is green. *Acceptance:* CI green on the first PR; `npm run build` emits ESM+CJS.
-- **After that:** `0.2 — Browser test harness` → `0.3 — Golden fixture` → `1.1 — Core type contracts` → `1.2` → `1.3` → `1.5 — Walking-skeleton pipeline` (closes Milestone A), then Milestone B.
-- **Method reminder:** build the walking skeleton (Phases 0, 1, 1.5) first so the pipeline runs end-to-end with stubs, then thicken each layer. One small commit per sub-step.
+- **Status:** Milestone A complete ✅ · Milestone B in progress — ticket 2.1 shipped.
+- **Next ticket: `2.2 — Ad-likelihood scorer`** — pure `score(features: FeatureSet): number` using `clamp(Σpos − Σneg, 0, 1)` over the signal registry.
+- **After that:** `2.3 — Explainable breakdown` (closes Milestone B), then Milestone C (DOM features).
 
 ### Open notes / blockers
 
@@ -356,18 +355,18 @@ npm run build      # dist/ (ESM + CJS + d.ts)
 
 `[x]` done · `[~]` in progress · `[ ]` not started.
 
-**Milestone A — Walking skeleton**
-- [ ] 0.1 Toolchain & CI scaffold  ← **next**
-- [ ] 0.2 Browser test harness (happy-dom)
-- [ ] 0.3 Golden fixture (news page + expected.json)
-- [ ] 1.1 Core type contracts
-- [ ] 1.2 Util: ids, clock, hashing
-- [ ] 1.3 Config schema & defaults
-- [ ] 1.5 Stub pipeline end-to-end
+**Milestone A — Walking skeleton** ✅
+- [x] 0.1 Toolchain & CI scaffold
+- [x] 0.2 Browser test harness (happy-dom)
+- [x] 0.3 Golden fixture (news page + expected.json)
+- [x] 1.1 Core type contracts
+- [x] 1.2 Util: ids, clock, hashing
+- [x] 1.3 Config schema & defaults
+- [x] 1.5 Stub pipeline end-to-end
 
 **Milestone B — Scoring brain (pure, no DOM)**
-- [ ] 2.1 Signal registry
-- [ ] 2.2 Ad-likelihood scorer
+- [x] 2.1 Signal registry
+- [ ] 2.2 Ad-likelihood scorer  ← **next**
 - [ ] 2.3 Explainable breakdown
 
 **Milestone C — Seeing the page (DOM)**
@@ -423,7 +422,10 @@ Do **not** weaken the fixture to make code pass; fix the code.
 
 ### Session log (newest first)
 
-- _(empty — project not started. The first entry will be added after ticket 0.1 ships.)_
+- **2026-06-22** — Ticket 2.1 shipped. `SignalDefinition`/`SignalKind` types + `SIGNAL_REGISTRY` (10 signals: 8 positive, 2 negative) with §6 weights. Snapshot-locked. 67/67 tests green. Branch: `feat/ad-creative-extractor-milestone-b`.
+- **2026-06-22** — Ticket 1.5 shipped. Milestone A complete. `MetricsReporter`, `extractStub`, `CreativeDetectionPipeline` wired end-to-end. 63/63 tests green.
+- **2026-06-18** — Ticket 1.3 shipped. `DetectionConfig`, `CreativeExtractionConfig`, `resolveConfig`. 43/43 tests green.
+- **2026-06-17** — Tickets 0.1–0.3, 1.1, 1.2 shipped. Toolchain, browser harness, golden fixture, contracts, utils. 34/34 tests green.
 
 ---
 
