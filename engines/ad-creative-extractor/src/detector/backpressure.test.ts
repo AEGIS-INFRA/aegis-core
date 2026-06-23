@@ -92,6 +92,10 @@ describe("backpressure — maxCandidatesPerView", () => {
       { observeMutations: false }
     );
 
+    // Each call uses a unique offset so the second batch has different content
+    // than the first (simulating a real page that replaces one set of ads with
+    // a fresh set). Without distinct content, dedup would block the second batch.
+    let adOffset = 0;
     const makeAds = (n: number) => {
       document.body.innerHTML = "";
       const fragment = document.createDocumentFragment();
@@ -99,9 +103,10 @@ describe("backpressure — maxCandidatesPerView", () => {
         const el = document.createElement("div");
         el.className = "native-ad";
         el.setAttribute("aria-label", "Sponsored");
-        el.innerHTML = `<span>Sponsored</span>`;
+        el.innerHTML = `<span>Ad creative ${adOffset + i}</span>`;
         fragment.appendChild(el);
       }
+      adOffset += n;
       document.body.appendChild(fragment);
     };
 
@@ -112,7 +117,7 @@ describe("backpressure — maxCandidatesPerView", () => {
     detector.start();
     detector.stop();
 
-    // Second session — cap resets
+    // Second session — cap resets; page has replaced ads with new distinct creatives
     makeAds(10);
     const second: unknown[] = [];
     detector.onCandidate((c) => second.push(c));
