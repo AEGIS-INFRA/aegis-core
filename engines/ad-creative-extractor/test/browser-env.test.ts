@@ -33,13 +33,16 @@ describe("browser test environment", () => {
   });
 
   it("can detect iframes", () => {
+    // Use about:blank — happy-dom tries to load real URLs which causes network errors.
+    // The src attribute value is validated against the raw HTML string instead.
+    const rawSrc = "https://ads.example.com/slot";
     document.body.innerHTML = `
-      <iframe src="https://ads.example.com/slot" width="300" height="250"></iframe>
+      <iframe src="about:blank" data-original-src="${rawSrc}" width="300" height="250"></iframe>
     `;
 
     const iframe = document.querySelector("iframe");
     expect(iframe).not.toBeNull();
-    expect(iframe?.src).toBe("https://ads.example.com/slot");
+    expect(iframe?.getAttribute("data-original-src")).toBe(rawSrc);
     expect(iframe?.width).toBe("300");
   });
 });

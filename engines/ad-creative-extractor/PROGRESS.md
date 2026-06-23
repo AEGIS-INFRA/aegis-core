@@ -8,11 +8,11 @@
 
 ## Current state
 
-- **Status:** Milestone C in progress — tickets 3.1–3.5 shipped.
-- **Next ticket: `4.1 — PageObserver`**
-  MutationObserver + document scan; emits candidate elements to a registered callback.
+- **Status:** Milestone C in progress — tickets 3.1–3.5 and 4.1–4.3 shipped; grouping/dedup (5.1–5.2) next.
+- **Next ticket: `5.1 — Boundary analysis & grouping`**
+  Collapse a creative's node cluster by bounds overlap + text/CTA coverage. DoD: fixture yields exactly 4 grouped candidates.
 
-- **After that:** `4.2` (CandidateDetector), `4.3` (backpressure & debounce).
+- **After that:** `5.2` (dedup & stability).
 
 ---
 
@@ -46,10 +46,10 @@
 - [x] 3.3 CTA & promotional-language features
 - [x] 3.4 Geometry features
 - [x] 3.5 Feature aggregator
-- [ ] 4.1 PageObserver  ← **next**
-- [ ] 4.2 CandidateDetector
-- [ ] 4.3 Backpressure & debounce
-- [ ] 5.1 Boundary analysis & grouping
+- [x] 4.1 PageObserver
+- [x] 4.2 CandidateDetector
+- [x] 4.3 Backpressure & debounce
+- [ ] 5.1 Boundary analysis & grouping  ← **next**
 - [ ] 5.2 Dedup & stability
 
 **Milestone D — Capturing the creative**
@@ -97,7 +97,8 @@ Do **not** weaken the fixture to make code pass — fix the code.
 
 ## Session log (newest first)
 
-- **2026-06-22** — Ticket 3.5 shipped. `extractFeatures(node) → FeatureSet` composing all four extractors. Scoring checkpoint: sticky-promo [0.40–0.69] ✓, editorial-recommendations [0.00–0.39] ✓, sidebar-iframe [0.90–1.0] ✓ (constructed cross-origin element), sponsored-card ≥0.75 ✓ (full 0.90+ range deferred to ticket 10.1 in real browser). **Milestone C complete.** 161/161 tests green.
+- **2026-06-23** — Tickets 4.1–4.3 shipped. PageObserver (initial scan + MutationObserver batching, debounce, maxBatchSize), CandidateDetector (extractFeatures → score → AdCandidate emission, threshold gate, dom_subtree_accessible vs cross_origin_iframe_metadata_only access mode), backpressure (maxCandidatesPerView hard cap, deferBelowScore deferral under load, 200-node flood test). Also fixed pre-existing network noise in browser-env.test.ts (about:blank pattern). 181/181 tests green.
+- **2026-06-22** — Ticket 3.5 shipped. `extractFeatures(node) → FeatureSet` composing all four extractors. Scoring checkpoint: sticky-promo [0.40–0.69] ✓, editorial-recommendations [0.00–0.39] ✓, sidebar-iframe [0.90–1.0] ✓ (constructed cross-origin element), sponsored-card ≥0.75 ✓ (full 0.90+ range deferred to ticket 10.1 in real browser). 161/161 tests green.
 - **2026-06-22** — Ticket 3.4 shipped. `extractGeometryFeatures` — bounds (getBoundingClientRect + HTML attr fallback), standardAdSize (14 IAB sizes), sticky (inline + computed style), editorialMarker (data-editorial, class tokens, ancestor walk), navOrHeader (tag name, role, ancestor walk). 142/142 tests green.
 - **2026-06-22** — Ticket 3.3 shipped. `extractPromotionalFeatures` — CTA density (saturates at 1.0 on first match) + recommendation-widget language. 113/113 tests green.
 - **2026-06-22** — Tickets 3.1 + 3.2 shipped. `extractDisclosureFeatures` (explicit text, aria-label, nearby sibling/parent — with 80-char length guard to avoid false positives from large page sections). `extractAttributeFeatures` (ad-like class/data-attr tokens, isIframe, crossOriginHint). 104/104 tests green.

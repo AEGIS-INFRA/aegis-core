@@ -1,5 +1,5 @@
 import type { AdCandidate, CreativeSnapshotConsumer } from "../contracts";
-import type { AegisExtractionConfig } from "../config";
+import type { AegisExtractionConfig, DeepPartial } from "../config";
 import { resolveConfig } from "../config";
 import { MetricsReporter } from "../metrics/MetricsReporter";
 import { extractStub } from "../extraction/stub-extractor";
@@ -10,7 +10,7 @@ export class CreativeDetectionPipeline {
 
   constructor(
     private readonly consumer: CreativeSnapshotConsumer,
-    config?: Partial<AegisExtractionConfig>,
+    config?: DeepPartial<AegisExtractionConfig>,
     metrics?: MetricsReporter
   ) {
     this.config = resolveConfig(config);

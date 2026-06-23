@@ -1,5 +1,12 @@
 export interface DetectionConfig {
   adLikelihoodThreshold: number;
+  /** Hard cap on candidates emitted per observer session. Default: 100. */
+  maxCandidatesPerView: number;
+  /**
+   * Under load (emitted >= half the cap), candidates below this score are
+   * deferred (skipped). Must be >= adLikelihoodThreshold. Default: 0.65.
+   */
+  deferBelowScore: number;
 }
 
 export interface CreativeExtractionConfig {
