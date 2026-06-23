@@ -8,12 +8,11 @@
 
 ## Current state
 
-- **Status:** In progress — Milestone A.
-- **Next ticket: `1.5 — Stub pipeline end-to-end`**
-  Wire `CreativeDetectionPipeline`: threshold gate → stub extractor → consumer → metrics. One hardcoded candidate driven fully through; snapshot + counts asserted.
-  *Acceptance:* one candidate in, one `CreativeSnapshot` out, metrics incremented. Closes Milestone A.
+- **Status:** Milestone A complete ✅ — ready to merge to main and start Milestone B.
+- **Next ticket: `2.1 — Signal registry`**
+  Encode the §6 signal table as data: each signal `{ name, weight, kind: positive|negative }` with the documented weights. Covered by a snapshot test so accidental edits are caught.
 
-- **After that:** Milestone B — scoring brain.
+- **After that:** `2.2` → `2.3` (closes Milestone B — scoring brain).
 
 ---
 
@@ -34,10 +33,10 @@
 - [x] 1.1 Core type contracts
 - [x] 1.2 Util: ids, clock, hashing
 - [x] 1.3 Config schema & defaults
-- [ ] 1.5 Stub pipeline end-to-end  ← **next**
+- [x] 1.5 Stub pipeline end-to-end
 
 **Milestone B — Scoring brain (pure, no DOM)**
-- [ ] 2.1 Signal registry
+- [ ] 2.1 Signal registry  ← **next**
 - [ ] 2.2 Ad-likelihood scorer
 - [ ] 2.3 Explainable breakdown
 
@@ -98,6 +97,7 @@ Do **not** weaken the fixture to make code pass — fix the code.
 
 ## Session log (newest first)
 
+- **2026-06-22** — Ticket 1.5 shipped. **Milestone A complete.** `MetricsReporter` (named counters), `extractStub` (metadata_only snapshot with privacy defaults), `CreativeDetectionPipeline` (threshold gate → stub extractor → consumer → metrics). 63/63 tests green across 10 test files. Branch ready to merge to main.
 - **2026-06-18** — Ticket 1.3 shipped. Config schema in `src/config/`: `DetectionConfig` (`adLikelihoodThreshold: 0.40`), `CreativeExtractionConfig` (`captureScreenshot: false`), `DeepPartial<T>` helper. `resolveConfig` deep-merges partials over defaults and throws `RangeError`/`TypeError` on invalid values. 43/43 tests green.
 - **2026-06-17** — Ticket 1.2 shipped. Three pure util functions: `newEphemeralId` (`eph_` + `crypto.randomUUID()`), `nowEpochMs` (`Date.now()` wrapper), `contentHash` (synchronous FNV-1a, 8-char hex). All exported via `src/util/index.ts` barrel. 34/34 tests green.
 - **2026-06-17** — Ticket 1.1 shipped. All 10 contract types locked in `src/contracts/`: `AccessMode`, `SnapshotType` (with runtime arrays `ACCESS_MODES`/`SNAPSHOT_TYPES`), `Bounds`, `CoordinateSpace`, `CandidateSignal`, `AdCandidate`, `SnapshotPrivacy`, `VisualCapture`, `CreativeSnapshot`, `CreativeSnapshotConsumer`. Fixture test updated to import from contracts instead of inline literals. 22/22 tests green.
