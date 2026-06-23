@@ -2,7 +2,7 @@ import type { AdCandidate, CreativeSnapshotConsumer } from "../contracts";
 import type { AegisExtractionConfig, DeepPartial } from "../config";
 import { resolveConfig } from "../config";
 import { MetricsReporter } from "../metrics/MetricsReporter";
-import { extractStub } from "../extraction/stub-extractor";
+import { extract } from "../extraction";
 
 export class CreativeDetectionPipeline {
   private readonly config: AegisExtractionConfig;
@@ -26,7 +26,7 @@ export class CreativeDetectionPipeline {
     }
 
     try {
-      const snapshot = extractStub(candidate);
+      const snapshot = extract(candidate);
       await this.consumer.handle(snapshot, candidate);
       this.metrics.increment("snapshot.extraction_success");
     } catch {
