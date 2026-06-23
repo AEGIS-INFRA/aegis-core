@@ -14,6 +14,7 @@ export class CandidateDetector {
   private readonly config: AegisExtractionConfig;
   private readonly observer: PageObserver;
   private candidateCb: CandidateCallback | null = null;
+  private emittedCount = 0;
 
   constructor(
     config?: DeepPartial<AegisExtractionConfig>,
@@ -37,13 +38,23 @@ export class CandidateDetector {
 
   stop(): void {
     this.observer.stop();
+    this.emittedCount = 0;
   }
 
   private evaluate(node: Element): void {
+    const { adLikelihoodThreshold, maxCandidatesPerView, deferBelowScore } =
+      this.config.detection;
+
+    if (this.emittedCount >= maxCandidatesPerView) return;
+
     const features = extractFeatures(node);
     const { score, signals } = scoreWithBreakdown(features);
 
-    if (score < this.config.detection.adLikelihoodThreshold) return;
+    if (score < adLikelihoodThreshold) return;
+
+    // Under load: skip low-confidence candidates to protect the cap for high-confidence ones.
+    const underLoad = this.emittedCount >= Math.floor(maxCandidatesPerView / 2);
+    if (underLoad && score < deferBelowScore) return;
 
     const crossOrigin = (features["cross_origin_iframe"] ?? 0) > 0;
     const isIframe = node.tagName === "IFRAME";
@@ -65,6 +76,7 @@ export class CandidateDetector {
       },
     };
 
+    this.emittedCount++;
     this.candidateCb?.(candidate);
   }
 }
