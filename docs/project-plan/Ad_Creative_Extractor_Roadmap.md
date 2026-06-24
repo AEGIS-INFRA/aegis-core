@@ -343,9 +343,9 @@ npm run build      # dist/ (ESM + CJS + d.ts)
 
 ### ▶ Current state
 
-- **Status:** Milestone A ✅ · Milestone B ✅ · Milestone C ✅ · Milestone D in progress — 6.1 and 7.1 shipped.
-- **Next ticket: `7.2 — DOM-accessible extractor`** — `domText`, `linkUrls`, `imageRefs`, bounds, notes.
-- **After that:** 7.3 Cross-origin iframe extractor.
+- **Status:** Milestone A ✅ · Milestone B ✅ · Milestone C ✅ · Milestone D in progress — 6.1, 7.1, 7.2 shipped.
+- **Next ticket: `7.3 — Cross-origin iframe extractor`** — iframe `src`, bounds, nearby label; D1 inaccessibility notes.
+- **After that:** 7.4 RegionCaptureService.
 
 ### Open notes / blockers
 
@@ -384,8 +384,8 @@ npm run build      # dist/ (ESM + CJS + d.ts)
 **Milestone D — Capturing the creative**
 - [x] 6.1 AccessModeResolver
 - [x] 7.1 Extractor scaffold + dispatch
-- [ ] 7.2 DOM-accessible extractor  ← **next**
-- [ ] 7.3 Cross-origin iframe extractor
+- [x] 7.2 DOM-accessible extractor
+- [ ] 7.3 Cross-origin iframe extractor  ← **next**
 - [ ] 7.4 RegionCaptureService (privacy-gated; cross-origin = unavailable per D1)
 - [ ] 7.5 Remaining mode extractors
 - [ ] 7.6 extractionNotes audit trail
