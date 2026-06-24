@@ -343,9 +343,9 @@ npm run build      # dist/ (ESM + CJS + d.ts)
 
 ### ▶ Current state
 
-- **Status:** Milestone A ✅ · Milestone B ✅ · Milestone C ✅ · Milestone D in progress — 6.1, 7.1, 7.2 shipped.
-- **Next ticket: `7.3 — Cross-origin iframe extractor`** — iframe `src`, bounds, nearby label; D1 inaccessibility notes.
-- **After that:** 7.4 RegionCaptureService.
+- **Status:** Milestone A ✅ · Milestone B ✅ · Milestone C ✅ · Milestone D in progress — 6.1, 7.1, 7.2, 7.3 shipped.
+- **Next ticket: `7.4 — RegionCaptureService`** — visual crop, privacy-gated; off by default.
+- **After that:** 7.5 Remaining mode extractors.
 
 ### Open notes / blockers
 
@@ -385,8 +385,8 @@ npm run build      # dist/ (ESM + CJS + d.ts)
 - [x] 6.1 AccessModeResolver
 - [x] 7.1 Extractor scaffold + dispatch
 - [x] 7.2 DOM-accessible extractor
-- [ ] 7.3 Cross-origin iframe extractor  ← **next**
-- [ ] 7.4 RegionCaptureService (privacy-gated; cross-origin = unavailable per D1)
+- [x] 7.3 Cross-origin iframe extractor
+- [ ] 7.4 RegionCaptureService  ← **next** (privacy-gated; cross-origin = unavailable per D1)
 - [ ] 7.5 Remaining mode extractors
 - [ ] 7.6 extractionNotes audit trail
 
