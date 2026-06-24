@@ -343,8 +343,8 @@ npm run build      # dist/ (ESM + CJS + d.ts)
 
 ### ▶ Current state
 
-- **Status:** Milestone A ✅ · Milestone B ✅ · Milestone C ✅ · Milestone D ✅ · Milestone E in progress — 8.1–8.3, 9.1 shipped.
-- **Next ticket: `9.2 — Detected/extracted events`**.
+- **Status:** Milestone A ✅ · Milestone B ✅ · Milestone C ✅ · Milestone D ✅ · Milestone E ✅
+- **Next ticket: `10.1 — Full pipeline acceptance`** (Milestone F).
 
 ### Open notes / blockers
 
@@ -394,7 +394,7 @@ npm run build      # dist/ (ESM + CJS + d.ts)
 - [x] 8.2 Content-hash cache
 - [x] 8.3 Privacy invariants
 - [x] 9.1 Counters
-- [ ] 9.2 Detected/extracted events  ← **next**
+- [x] 9.2 Detected/extracted events
 
 **Milestone F — Make it real**
 - [ ] 10.1 Full pipeline acceptance (golden fixture passes)
