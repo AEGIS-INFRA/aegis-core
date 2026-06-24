@@ -343,9 +343,9 @@ npm run build      # dist/ (ESM + CJS + d.ts)
 
 ### ▶ Current state
 
-- **Status:** Milestone A ✅ · Milestone B ✅ · Milestone C ✅ · Milestone D in progress — 6.1, 7.1–7.4 shipped.
-- **Next ticket: `7.5 — Remaining mode extractors`** — shadow_host_only, canvas_region_only, video_container_only, metadata_and_bounds_only.
-- **After that:** 7.6 extractionNotes audit trail.
+- **Status:** Milestone A ✅ · Milestone B ✅ · Milestone C ✅ · Milestone D in progress — 6.1, 7.1–7.5 shipped.
+- **Next ticket: `7.6 — extractionNotes audit trail`** — shared note vocabulary + audit test.
+- **After that:** Milestone E (8.1 Snapshot store + TTL).
 
 ### Open notes / blockers
 
@@ -387,8 +387,8 @@ npm run build      # dist/ (ESM + CJS + d.ts)
 - [x] 7.2 DOM-accessible extractor
 - [x] 7.3 Cross-origin iframe extractor
 - [x] 7.4 RegionCaptureService
-- [ ] 7.5 Remaining mode extractors  ← **next**
-- [ ] 7.6 extractionNotes audit trail
+- [x] 7.5 Remaining mode extractors
+- [ ] 7.6 extractionNotes audit trail  ← **next**
 
 **Milestone E — Trust & operability**
 - [ ] 8.1 Snapshot store + TTL
