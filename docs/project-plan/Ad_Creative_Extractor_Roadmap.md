@@ -343,9 +343,9 @@ npm run build      # dist/ (ESM + CJS + d.ts)
 
 ### ▶ Current state
 
-- **Status:** Milestone A ✅ · Milestone B ✅ · Milestone C ✅ · Milestone D in progress — 6.1, 7.1, 7.2, 7.3 shipped.
-- **Next ticket: `7.4 — RegionCaptureService`** — visual crop, privacy-gated; off by default.
-- **After that:** 7.5 Remaining mode extractors.
+- **Status:** Milestone A ✅ · Milestone B ✅ · Milestone C ✅ · Milestone D in progress — 6.1, 7.1–7.4 shipped.
+- **Next ticket: `7.5 — Remaining mode extractors`** — shadow_host_only, canvas_region_only, video_container_only, metadata_and_bounds_only.
+- **After that:** 7.6 extractionNotes audit trail.
 
 ### Open notes / blockers
 
@@ -386,8 +386,8 @@ npm run build      # dist/ (ESM + CJS + d.ts)
 - [x] 7.1 Extractor scaffold + dispatch
 - [x] 7.2 DOM-accessible extractor
 - [x] 7.3 Cross-origin iframe extractor
-- [ ] 7.4 RegionCaptureService  ← **next** (privacy-gated; cross-origin = unavailable per D1)
-- [ ] 7.5 Remaining mode extractors
+- [x] 7.4 RegionCaptureService
+- [ ] 7.5 Remaining mode extractors  ← **next**
 - [ ] 7.6 extractionNotes audit trail
 
 **Milestone E — Trust & operability**

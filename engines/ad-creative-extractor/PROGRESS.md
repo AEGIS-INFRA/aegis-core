@@ -8,11 +8,11 @@
 
 ## Current state
 
-- **Status:** Milestone D in progress — tickets 6.1, 7.1, 7.2, 7.3 shipped; RegionCaptureService (7.4) next.
-- **Next ticket: `7.4 — RegionCaptureService`**
-  Visual crop, privacy-gated (`captureScreenshot: true` only). Off by default → no screenshot; cross-origin → records unavailable.
+- **Status:** Milestone D in progress — tickets 6.1, 7.1–7.4 shipped; remaining mode extractors (7.5) next.
+- **Next ticket: `7.5 — Remaining mode extractors`**
+  `shadow_host_only`, `canvas_region_only`, `video_container_only`, `metadata_and_bounds_only` — each captures only what the mode permits.
 
-- **After that:** 7.5 Remaining mode extractors.
+- **After that:** 7.6 extractionNotes audit trail.
 
 ---
 
@@ -57,8 +57,8 @@
 - [x] 7.1 Extractor scaffold + dispatch
 - [x] 7.2 DOM-accessible extractor
 - [x] 7.3 Cross-origin iframe extractor
-- [ ] 7.4 RegionCaptureService  ← **next** (privacy-gated)
-- [ ] 7.5 Remaining mode extractors
+- [x] 7.4 RegionCaptureService
+- [ ] 7.5 Remaining mode extractors  ← **next**
 - [ ] 7.6 extractionNotes audit trail
 
 **Milestone E — Trust & operability**
@@ -97,6 +97,7 @@ Do **not** weaken the fixture to make code pass — fix the code.
 
 ## Session log (newest first)
 
+- **2026-06-23** — Ticket 7.4 shipped. `ScreenshotProvider` injectable interface (`capture(bounds) → VisualCapture`). `RegionCaptureService`: no-op when `captureScreenshot: false` (notes `capture_disabled`), blocks cross-origin regardless of flag (notes `capture_unavailable_cross_origin`), delegates to provider when enabled and same-origin, handles missing provider (`capture_no_provider`) and provider failure (`capture_failed`). 285/285 tests green.
 - **2026-06-23** — Ticket 7.3 shipped. `CrossOriginIframeExtractor`: iframe src from `candidate.source.frameOriginHint` (stamped at detection time, survives about:blank test replacement), nearby label from `aria-label` on iframe then parent, D1 notes (`cross_origin_iframe`, `dom_not_accessible`, `capture_unavailable_cross_origin`), snapshotType `iframe_region`. Detector updated to stamp `frameOriginHint` on iframe candidates. Golden: sidebar-iframe fixture assertions pass. 274/274 tests green.
 - **2026-06-23** — Ticket 7.2 shipped. `extractDomText` (whitespace-collapsed, 2000-char cap), `extractLinkUrls` (anchor hrefs, filters fragments/javascript:), `extractImageRefs` (img srcs, filters data: URIs), assembled into `DomSubtreeExtractor`. `CandidateCallback` now passes element alongside candidate so extractors can read the DOM. `extract()` and `CreativeDetectionPipeline.process()` updated to thread element through. Golden: sponsored-card fixture produces `dom_text_and_image` snapshot with correct domText, linkUrls, imageRefs. 259/259 tests green.
 - **2026-06-23** — Tickets 6.1 and 7.1 shipped. `resolveAccessMode(candidate) → AccessMode`: 6-branch pure function (iframe+cross-origin, same-origin iframe, canvas, video, shadow-host, metadata fallback). `extract(candidate)`: switch-on-accessMode dispatcher wired into `CreativeDetectionPipeline`, replacing `extractStub`; all branches stub to `metadata_only` pending 7.2–7.5. 223/223 tests green.
