@@ -8,5 +8,6 @@ export const DEFAULT_CONFIG: AegisExtractionConfig = {
   },
   creativeExtraction: {
     captureScreenshot: false,
+    dedupeWindowMs: 30_000,
   },
 };

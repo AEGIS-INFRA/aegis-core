@@ -1,6 +1,7 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { CreativeDetectionPipeline } from "./CreativeDetectionPipeline";
 import { MetricsReporter } from "../metrics/MetricsReporter";
+import { ContentHashCache } from "../store/ContentHashCache";
 import type { AdCandidate, CreativeSnapshot, CreativeSnapshotConsumer } from "../contracts";
 
 const makeCandidate = (adLikelihood: number): AdCandidate => ({
@@ -32,6 +33,10 @@ describe("CreativeDetectionPipeline", () => {
     metrics = new MetricsReporter();
     consumer = makeConsumer();
     pipeline = new CreativeDetectionPipeline(consumer, {}, metrics);
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
   });
 
   describe("threshold gate", () => {
@@ -95,6 +100,57 @@ describe("CreativeDetectionPipeline", () => {
       );
       await strict.process(makeCandidate(0.70));
       expect(consumer.handle).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("dedup cache", () => {
+    it("second call with same content is silently skipped", async () => {
+      const el = document.createElement("div");
+      el.textContent = "Buy now — limited offer";
+      await pipeline.process(makeCandidate(0.91), el);
+      await pipeline.process(makeCandidate(0.91), el);
+      expect(consumer.handle).toHaveBeenCalledOnce();
+    });
+
+    it("different content is not deduplicated", async () => {
+      const el1 = document.createElement("div");
+      el1.textContent = "Ad copy A";
+      const el2 = document.createElement("div");
+      el2.textContent = "Ad copy B";
+      await pipeline.process(makeCandidate(0.91), el1);
+      await pipeline.process(makeCandidate(0.91), el2);
+      expect(consumer.handle).toHaveBeenCalledTimes(2);
+    });
+
+    it("same content is re-extracted after the dedup window expires", async () => {
+      vi.useFakeTimers();
+      const el = document.createElement("div");
+      el.textContent = "Sponsored content";
+      await pipeline.process(makeCandidate(0.91), el);
+      vi.advanceTimersByTime(30_001);
+      await pipeline.process(makeCandidate(0.91), el);
+      expect(consumer.handle).toHaveBeenCalledTimes(2);
+    });
+
+    it("accepts an injected ContentHashCache", async () => {
+      const cache = new ContentHashCache();
+      const p = new CreativeDetectionPipeline(consumer, {}, metrics, cache);
+      const el = document.createElement("div");
+      el.textContent = "inject test";
+      await p.process(makeCandidate(0.91), el);
+      // Record is now in the injected cache — second call skipped
+      await p.process(makeCandidate(0.91), el);
+      expect(consumer.handle).toHaveBeenCalledOnce();
+    });
+
+    it("below-threshold candidates bypass the cache entirely", async () => {
+      const el = document.createElement("div");
+      el.textContent = "Low score content";
+      // Call twice below threshold — no cache interaction, just dropped
+      await pipeline.process(makeCandidate(0.20), el);
+      await pipeline.process(makeCandidate(0.20), el);
+      expect(consumer.handle).not.toHaveBeenCalled();
+      expect(metrics.get("candidate.below_threshold")).toBe(2);
     });
   });
 });
