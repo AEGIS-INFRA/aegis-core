@@ -8,10 +8,9 @@
 
 ## Current state
 
-- **Status:** Milestone C complete — tickets 3.1–3.5, 4.1–4.3, 5.1–5.2 all shipped.
-- **Next ticket: `6.1 — AccessModeResolver`** (Milestone D)
-
-- **After that:** 7.1 Extractor scaffold + dispatch.
+- **Status:** **Milestone D complete.** All tickets 6.1, 7.1–7.6 shipped and green.
+- **Next ticket: `8.1 — Snapshot store + TTL`** (Milestone E)
+  Persist `CreativeSnapshot` objects with a configurable TTL; expose a lookup API for deduplication.
 
 ---
 
@@ -52,13 +51,13 @@
 - [x] 5.2 Dedup & stability
 
 **Milestone D — Capturing the creative**
-- [ ] 6.1 AccessModeResolver
-- [ ] 7.1 Extractor scaffold + dispatch
-- [ ] 7.2 DOM-accessible extractor
-- [ ] 7.3 Cross-origin iframe extractor
-- [ ] 7.4 RegionCaptureService (privacy-gated)
-- [ ] 7.5 Remaining mode extractors
-- [ ] 7.6 extractionNotes audit trail
+- [x] 6.1 AccessModeResolver
+- [x] 7.1 Extractor scaffold + dispatch
+- [x] 7.2 DOM-accessible extractor
+- [x] 7.3 Cross-origin iframe extractor
+- [x] 7.4 RegionCaptureService
+- [x] 7.5 Remaining mode extractors
+- [x] 7.6 extractionNotes audit trail
 
 **Milestone E — Trust & operability**
 - [ ] 8.1 Snapshot store + TTL
@@ -96,6 +95,12 @@ Do **not** weaken the fixture to make code pass — fix the code.
 
 ## Session log (newest first)
 
+- **2026-06-23** — **Milestone D complete.** Ticket 7.6 shipped. `EXTRACTION_NOTES` typed const + `EXTRACTION_NOTE_SET` vocabulary; audit test (308/308 green) asserts: (a) every note emitted by any extractor across all 6 access modes is in the vocabulary, (b) extractors that record a limitation emit at least one note, (c) the set mirrors the array. Fixed: `dom_text_and_image` correctly has no notes on success (no limitation to report).
+- **2026-06-23** — Ticket 7.5 shipped. Four remaining mode extractors: `MetadataAndBoundsExtractor` (`metadata_only` + `dom_not_accessible`), `ShadowHostExtractor` (`metadata_only` + `shadow_dom_boundary`/`dom_not_accessible`), `CanvasRegionExtractor` (`canvas_region` + `canvas_pixel_data_inaccessible`), `VideoContainerExtractor` (`video_container` + captures video src/poster attrs + `video_stream_inaccessible`). All wired into dispatcher. 305/305 tests green.
+- **2026-06-23** — Ticket 7.4 shipped. `ScreenshotProvider` injectable interface (`capture(bounds) → VisualCapture`). `RegionCaptureService`: no-op when `captureScreenshot: false` (notes `capture_disabled`), blocks cross-origin regardless of flag (notes `capture_unavailable_cross_origin`), delegates to provider when enabled and same-origin, handles missing provider (`capture_no_provider`) and provider failure (`capture_failed`). 285/285 tests green.
+- **2026-06-23** — Ticket 7.3 shipped. `CrossOriginIframeExtractor`: iframe src from `candidate.source.frameOriginHint` (stamped at detection time, survives about:blank test replacement), nearby label from `aria-label` on iframe then parent, D1 notes (`cross_origin_iframe`, `dom_not_accessible`, `capture_unavailable_cross_origin`), snapshotType `iframe_region`. Detector updated to stamp `frameOriginHint` on iframe candidates. Golden: sidebar-iframe fixture assertions pass. 274/274 tests green.
+- **2026-06-23** — Ticket 7.2 shipped. `extractDomText` (whitespace-collapsed, 2000-char cap), `extractLinkUrls` (anchor hrefs, filters fragments/javascript:), `extractImageRefs` (img srcs, filters data: URIs), assembled into `DomSubtreeExtractor`. `CandidateCallback` now passes element alongside candidate so extractors can read the DOM. `extract()` and `CreativeDetectionPipeline.process()` updated to thread element through. Golden: sponsored-card fixture produces `dom_text_and_image` snapshot with correct domText, linkUrls, imageRefs. 259/259 tests green.
+- **2026-06-23** — Tickets 6.1 and 7.1 shipped. `resolveAccessMode(candidate) → AccessMode`: 6-branch pure function (iframe+cross-origin, same-origin iframe, canvas, video, shadow-host, metadata fallback). `extract(candidate)`: switch-on-accessMode dispatcher wired into `CreativeDetectionPipeline`, replacing `extractStub`; all branches stub to `metadata_only` pending 7.2–7.5. 223/223 tests green.
 - **2026-06-23** — Ticket 5.2 shipped. **Milestone C complete.** Content-hash dedup: `elementFingerprint` (FNV-1a hash of `tagName|id|textContent[:200]`) tracked in `seenHashes` per detector instance, persisting across `stop()`/`start()` cycles. `reset()` clears both dedup store and emitted-count cap. Updated backpressure test to use distinct ad content per session (real-world replacement scenario). 205/205 tests green.
 - **2026-06-23** — Ticket 5.1 shipped. `groupCandidates(ScoredElement[]) → AdCandidate[]`: classifies candidates as anchor (attribute-based signals) vs text-only (textContent-derived), discards text-only false-positive ancestors, merges anchors sharing a DOM lineage (keeps highest scorer), integrated into CandidateDetector batch processing. Fixed bidirectional lineage check bug. 200/200 tests green.
 - **2026-06-23** — Tickets 4.1–4.3 shipped. PageObserver (initial scan + MutationObserver batching, debounce, maxBatchSize), CandidateDetector (extractFeatures → score → AdCandidate emission, threshold gate, dom_subtree_accessible vs cross_origin_iframe_metadata_only access mode), backpressure (maxCandidatesPerView hard cap, deferBelowScore deferral under load, 200-node flood test). Also fixed pre-existing network noise in browser-env.test.ts (about:blank pattern). 181/181 tests green.

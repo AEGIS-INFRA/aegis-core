@@ -8,3 +8,5 @@ export * from "./scoring";
 export * from "./features";
 export * from "./observer";
 export * from "./detector";
+export * from "./resolver";
+export * from "./capture";

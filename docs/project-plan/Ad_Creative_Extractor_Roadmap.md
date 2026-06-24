@@ -343,9 +343,8 @@ npm run build      # dist/ (ESM + CJS + d.ts)
 
 ### ▶ Current state
 
-- **Status:** Milestone A ✅ · Milestone B ✅ · Milestone C ✅ — all tickets 3.1–3.5, 4.1–4.3, 5.1–5.2 shipped.
-- **Next ticket: `6.1 — AccessModeResolver`** (Milestone D) — assign access mode before extraction.
-- **After that:** 7.1 Extractor scaffold + dispatch.
+- **Status:** Milestone A ✅ · Milestone B ✅ · Milestone C ✅ · Milestone D ✅
+- **Next ticket: `8.1 — Snapshot store + TTL`** (Milestone E).
 
 ### Open notes / blockers
 
@@ -382,13 +381,13 @@ npm run build      # dist/ (ESM + CJS + d.ts)
 - [x] 5.2 Dedup & stability
 
 **Milestone D — Capturing the creative**
-- [ ] 6.1 AccessModeResolver
-- [ ] 7.1 Extractor scaffold + dispatch
-- [ ] 7.2 DOM-accessible extractor
-- [ ] 7.3 Cross-origin iframe extractor
-- [ ] 7.4 RegionCaptureService (privacy-gated; cross-origin = unavailable per D1)
-- [ ] 7.5 Remaining mode extractors
-- [ ] 7.6 extractionNotes audit trail
+- [x] 6.1 AccessModeResolver
+- [x] 7.1 Extractor scaffold + dispatch
+- [x] 7.2 DOM-accessible extractor
+- [x] 7.3 Cross-origin iframe extractor
+- [x] 7.4 RegionCaptureService
+- [x] 7.5 Remaining mode extractors
+- [x] 7.6 extractionNotes audit trail
 
 **Milestone E — Trust & operability**
 - [ ] 8.1 Snapshot store + TTL
