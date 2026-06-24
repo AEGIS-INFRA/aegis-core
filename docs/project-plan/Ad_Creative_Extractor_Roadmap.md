@@ -343,9 +343,8 @@ npm run build      # dist/ (ESM + CJS + d.ts)
 
 ### ▶ Current state
 
-- **Status:** Milestone A ✅ · Milestone B ✅ · Milestone C ✅ · Milestone D in progress — 6.1, 7.1–7.5 shipped.
-- **Next ticket: `7.6 — extractionNotes audit trail`** — shared note vocabulary + audit test.
-- **After that:** Milestone E (8.1 Snapshot store + TTL).
+- **Status:** Milestone A ✅ · Milestone B ✅ · Milestone C ✅ · Milestone D ✅
+- **Next ticket: `8.1 — Snapshot store + TTL`** (Milestone E).
 
 ### Open notes / blockers
 
@@ -388,7 +387,7 @@ npm run build      # dist/ (ESM + CJS + d.ts)
 - [x] 7.3 Cross-origin iframe extractor
 - [x] 7.4 RegionCaptureService
 - [x] 7.5 Remaining mode extractors
-- [ ] 7.6 extractionNotes audit trail  ← **next**
+- [x] 7.6 extractionNotes audit trail
 
 **Milestone E — Trust & operability**
 - [ ] 8.1 Snapshot store + TTL

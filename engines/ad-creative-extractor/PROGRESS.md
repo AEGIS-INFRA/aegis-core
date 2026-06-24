@@ -8,11 +8,9 @@
 
 ## Current state
 
-- **Status:** Milestone D in progress — tickets 6.1, 7.1–7.5 shipped; extractionNotes audit trail (7.6) is the last D ticket.
-- **Next ticket: `7.6 — extractionNotes audit trail`**
-  Shared note vocabulary constants + audit test asserting every snapshot's notes use only known vocabulary.
-
-- **After that:** Milestone E (8.1 Snapshot store + TTL).
+- **Status:** **Milestone D complete.** All tickets 6.1, 7.1–7.6 shipped and green.
+- **Next ticket: `8.1 — Snapshot store + TTL`** (Milestone E)
+  Persist `CreativeSnapshot` objects with a configurable TTL; expose a lookup API for deduplication.
 
 ---
 
@@ -59,7 +57,7 @@
 - [x] 7.3 Cross-origin iframe extractor
 - [x] 7.4 RegionCaptureService
 - [x] 7.5 Remaining mode extractors
-- [ ] 7.6 extractionNotes audit trail  ← **next**
+- [x] 7.6 extractionNotes audit trail
 
 **Milestone E — Trust & operability**
 - [ ] 8.1 Snapshot store + TTL
@@ -97,6 +95,7 @@ Do **not** weaken the fixture to make code pass — fix the code.
 
 ## Session log (newest first)
 
+- **2026-06-23** — **Milestone D complete.** Ticket 7.6 shipped. `EXTRACTION_NOTES` typed const + `EXTRACTION_NOTE_SET` vocabulary; audit test (308/308 green) asserts: (a) every note emitted by any extractor across all 6 access modes is in the vocabulary, (b) extractors that record a limitation emit at least one note, (c) the set mirrors the array. Fixed: `dom_text_and_image` correctly has no notes on success (no limitation to report).
 - **2026-06-23** — Ticket 7.5 shipped. Four remaining mode extractors: `MetadataAndBoundsExtractor` (`metadata_only` + `dom_not_accessible`), `ShadowHostExtractor` (`metadata_only` + `shadow_dom_boundary`/`dom_not_accessible`), `CanvasRegionExtractor` (`canvas_region` + `canvas_pixel_data_inaccessible`), `VideoContainerExtractor` (`video_container` + captures video src/poster attrs + `video_stream_inaccessible`). All wired into dispatcher. 305/305 tests green.
 - **2026-06-23** — Ticket 7.4 shipped. `ScreenshotProvider` injectable interface (`capture(bounds) → VisualCapture`). `RegionCaptureService`: no-op when `captureScreenshot: false` (notes `capture_disabled`), blocks cross-origin regardless of flag (notes `capture_unavailable_cross_origin`), delegates to provider when enabled and same-origin, handles missing provider (`capture_no_provider`) and provider failure (`capture_failed`). 285/285 tests green.
 - **2026-06-23** — Ticket 7.3 shipped. `CrossOriginIframeExtractor`: iframe src from `candidate.source.frameOriginHint` (stamped at detection time, survives about:blank test replacement), nearby label from `aria-label` on iframe then parent, D1 notes (`cross_origin_iframe`, `dom_not_accessible`, `capture_unavailable_cross_origin`), snapshotType `iframe_region`. Detector updated to stamp `frameOriginHint` on iframe candidates. Golden: sidebar-iframe fixture assertions pass. 274/274 tests green.
