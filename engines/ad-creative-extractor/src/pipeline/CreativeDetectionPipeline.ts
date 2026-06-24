@@ -2,19 +2,31 @@ import type { AdCandidate, CreativeSnapshotConsumer } from "../contracts";
 import type { AegisExtractionConfig, DeepPartial } from "../config";
 import { resolveConfig } from "../config";
 import { MetricsReporter } from "../metrics/MetricsReporter";
+import { ContentHashCache } from "../store/ContentHashCache";
+import { contentHash } from "../util";
 import { extract } from "../extraction";
+
+function creativeContentKey(candidate: AdCandidate, element?: Element): string {
+  const tag = candidate.source.tagName ?? "";
+  const text = element?.textContent?.slice(0, 200) ?? "";
+  const hint = candidate.source.frameOriginHint ?? "";
+  return `${tag}|${text}|${hint}`;
+}
 
 export class CreativeDetectionPipeline {
   private readonly config: AegisExtractionConfig;
   private readonly metrics: MetricsReporter;
+  private readonly dedupeCache: ContentHashCache;
 
   constructor(
     private readonly consumer: CreativeSnapshotConsumer,
     config?: DeepPartial<AegisExtractionConfig>,
-    metrics?: MetricsReporter
+    metrics?: MetricsReporter,
+    dedupeCache?: ContentHashCache
   ) {
     this.config = resolveConfig(config);
     this.metrics = metrics ?? new MetricsReporter();
+    this.dedupeCache = dedupeCache ?? new ContentHashCache();
   }
 
   async process(candidate: AdCandidate, element?: Element): Promise<void> {
@@ -24,6 +36,12 @@ export class CreativeDetectionPipeline {
       this.metrics.increment("candidate.below_threshold");
       return;
     }
+
+    const hash = contentHash(creativeContentKey(candidate, element));
+    if (this.dedupeCache.isFresh(hash, this.config.creativeExtraction.dedupeWindowMs)) {
+      return;
+    }
+    this.dedupeCache.record(hash);
 
     try {
       const snapshot = extract(candidate, element);

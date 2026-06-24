@@ -11,6 +11,8 @@ export interface DetectionConfig {
 
 export interface CreativeExtractionConfig {
   captureScreenshot: boolean;
+  /** Skip re-extraction of a creative whose content hash was seen within this window. Default: 30000ms. */
+  dedupeWindowMs: number;
 }
 
 export interface AegisExtractionConfig {
