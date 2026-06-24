@@ -2,6 +2,10 @@ import type { AdCandidate, CreativeSnapshot } from "../contracts";
 import { newEphemeralId, nowEpochMs } from "../util";
 import { extractDomSubtree } from "./dom-subtree/DomSubtreeExtractor";
 import { extractCrossOriginIframe } from "./cross-origin-iframe/CrossOriginIframeExtractor";
+import { extractMetadataAndBounds } from "./remaining/MetadataAndBoundsExtractor";
+import { extractShadowHost } from "./remaining/ShadowHostExtractor";
+import { extractCanvasRegion } from "./remaining/CanvasRegionExtractor";
+import { extractVideoContainer } from "./remaining/VideoContainerExtractor";
 
 function metadataOnly(candidate: AdCandidate): CreativeSnapshot {
   return {
@@ -30,12 +34,14 @@ export function extract(candidate: AdCandidate, element?: Element): CreativeSnap
         ? extractCrossOriginIframe(candidate, element)
         : metadataOnly(candidate);
     case "shadow_host_only":
-      return metadataOnly(candidate);
+      return extractShadowHost(candidate);
     case "canvas_region_only":
-      return metadataOnly(candidate);
+      return extractCanvasRegion(candidate);
     case "video_container_only":
-      return metadataOnly(candidate);
+      return element !== undefined
+        ? extractVideoContainer(candidate, element)
+        : metadataOnly(candidate);
     case "metadata_and_bounds_only":
-      return metadataOnly(candidate);
+      return extractMetadataAndBounds(candidate);
   }
 }
