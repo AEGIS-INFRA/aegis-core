@@ -97,4 +97,26 @@ describe("CreativeDetectionPipeline", () => {
       expect(consumer.handle).not.toHaveBeenCalled();
     });
   });
+
+  describe("store", () => {
+    it("extracted snapshot is retrievable from getStore()", async () => {
+      await pipeline.process(makeCandidate(0.91));
+      const snap = consumer.snapshots[0];
+      expect(snap).toBeDefined();
+      expect(pipeline.getStore().get(snap!.snapshotId)).toBe(snap);
+    });
+
+    it("below-threshold candidates are not stored", async () => {
+      await pipeline.process(makeCandidate(0.20));
+      expect(pipeline.getStore().size()).toBe(0);
+    });
+
+    it("accepts an injected SnapshotStore", async () => {
+      const { SnapshotStore } = await import("../store/SnapshotStore");
+      const store = new SnapshotStore();
+      const p = new CreativeDetectionPipeline(consumer, {}, metrics, store);
+      await p.process(makeCandidate(0.91));
+      expect(store.size()).toBe(1);
+    });
+  });
 });
