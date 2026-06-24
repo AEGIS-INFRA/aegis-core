@@ -1,6 +1,7 @@
 import type { AdCandidate, CreativeSnapshot } from "../contracts";
 import { newEphemeralId, nowEpochMs } from "../util";
 import { extractDomSubtree } from "./dom-subtree/DomSubtreeExtractor";
+import { extractCrossOriginIframe } from "./cross-origin-iframe/CrossOriginIframeExtractor";
 
 function metadataOnly(candidate: AdCandidate): CreativeSnapshot {
   return {
@@ -25,7 +26,9 @@ export function extract(candidate: AdCandidate, element?: Element): CreativeSnap
         ? extractDomSubtree(candidate, element)
         : metadataOnly(candidate);
     case "cross_origin_iframe_metadata_only":
-      return metadataOnly(candidate);
+      return element !== undefined
+        ? extractCrossOriginIframe(candidate, element)
+        : metadataOnly(candidate);
     case "shadow_host_only":
       return metadataOnly(candidate);
     case "canvas_region_only":

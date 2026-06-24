@@ -88,6 +88,8 @@ export class CandidateDetector {
           ? "cross_origin_iframe_metadata_only"
           : "dom_subtree_accessible";
 
+      const iframeSrc = isIframe ? (node.getAttribute("src") ?? undefined) : undefined;
+
       const candidate: AdCandidate = {
         candidateId: newEphemeralId(),
         adLikelihood: score,
@@ -98,6 +100,7 @@ export class CandidateDetector {
         source: {
           tagName: node.tagName.toLowerCase(),
           discoveredAtEpochMs: nowEpochMs(),
+          ...(iframeSrc !== undefined && { frameOriginHint: iframeSrc }),
         },
       };
 
