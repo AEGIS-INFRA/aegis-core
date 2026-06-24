@@ -3,6 +3,7 @@ import { CreativeDetectionPipeline } from "./CreativeDetectionPipeline";
 import { MetricsReporter } from "../metrics/MetricsReporter";
 import { ContentHashCache } from "../store/ContentHashCache";
 import type { AdCandidate, CreativeSnapshot, CreativeSnapshotConsumer } from "../contracts";
+import type { CreativeEventListener, DetectedEvent, ExtractedEvent } from "../events";
 
 const makeCandidate = (adLikelihood: number): AdCandidate => ({
   candidateId: "eph_test",
@@ -171,6 +172,59 @@ describe("CreativeDetectionPipeline", () => {
       await pipeline.process(makeCandidate(0.20), el);
       expect(consumer.handle).not.toHaveBeenCalled();
       expect(metrics.get("candidate.below_threshold")).toBe(2);
+    });
+  });
+
+  describe("event listener", () => {
+    function makeListener() {
+      const detected: DetectedEvent[] = [];
+      const extracted: ExtractedEvent[] = [];
+      const listener: CreativeEventListener = {
+        onDetected: vi.fn((e) => detected.push(e)),
+        onExtracted: vi.fn((e) => extracted.push(e)),
+      };
+      return { listener, detected, extracted };
+    }
+
+    it("onDetected fires once per candidate that clears the threshold", async () => {
+      const { listener, detected } = makeListener();
+      const p = new CreativeDetectionPipeline(consumer, {}, metrics, undefined, undefined, listener);
+      await p.process(makeCandidate(0.91));
+      expect(detected).toHaveLength(1);
+      expect(detected[0]?.adLikelihood).toBe(0.91);
+      expect(detected[0]?.accessMode).toBe("dom_subtree_accessible");
+    });
+
+    it("onDetected does not fire for below-threshold candidates", async () => {
+      const { listener, detected } = makeListener();
+      const p = new CreativeDetectionPipeline(consumer, {}, metrics, undefined, undefined, listener);
+      await p.process(makeCandidate(0.20));
+      expect(detected).toHaveLength(0);
+    });
+
+    it("onExtracted fires after successful extraction", async () => {
+      const { listener, extracted } = makeListener();
+      const p = new CreativeDetectionPipeline(consumer, {}, metrics, undefined, undefined, listener);
+      await p.process(makeCandidate(0.91));
+      expect(extracted).toHaveLength(1);
+      expect(extracted[0]?.snapshotType).toBe("metadata_only");
+      expect(typeof extracted[0]?.hasText).toBe("boolean");
+      expect(typeof extracted[0]?.hasImage).toBe("boolean");
+    });
+
+    it("onExtracted hasText is true when domText is present", async () => {
+      const { listener, extracted } = makeListener();
+      const p = new CreativeDetectionPipeline(consumer, {}, metrics, undefined, undefined, listener);
+      const el = document.createElement("div");
+      el.textContent = "Buy this product now";
+      const c = { ...makeCandidate(0.91), accessMode: "dom_subtree_accessible" as const };
+      await p.process(c, el);
+      expect(extracted[0]?.hasText).toBe(true);
+    });
+
+    it("pipeline works normally with no event listener provided", async () => {
+      await pipeline.process(makeCandidate(0.91));
+      expect(consumer.handle).toHaveBeenCalledOnce();
     });
   });
 });
