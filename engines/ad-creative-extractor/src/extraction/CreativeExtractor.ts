@@ -1,5 +1,6 @@
 import type { AdCandidate, CreativeSnapshot } from "../contracts";
 import { newEphemeralId, nowEpochMs } from "../util";
+import { extractDomSubtree } from "./dom-subtree/DomSubtreeExtractor";
 
 function metadataOnly(candidate: AdCandidate): CreativeSnapshot {
   return {
@@ -17,10 +18,12 @@ function metadataOnly(candidate: AdCandidate): CreativeSnapshot {
   };
 }
 
-export function extract(candidate: AdCandidate): CreativeSnapshot {
+export function extract(candidate: AdCandidate, element?: Element): CreativeSnapshot {
   switch (candidate.accessMode) {
     case "dom_subtree_accessible":
-      return metadataOnly(candidate);
+      return element !== undefined
+        ? extractDomSubtree(candidate, element)
+        : metadataOnly(candidate);
     case "cross_origin_iframe_metadata_only":
       return metadataOnly(candidate);
     case "shadow_host_only":

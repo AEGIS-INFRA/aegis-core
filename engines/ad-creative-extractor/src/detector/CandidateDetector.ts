@@ -10,7 +10,7 @@ import type { PageObserverConfig } from "../observer";
 import { groupCandidates } from "../grouper";
 import type { ScoredElement } from "../grouper";
 
-export type CandidateCallback = (candidate: AdCandidate) => void;
+export type CandidateCallback = (candidate: AdCandidate, element: Element) => void;
 
 // Produces a stable string that identifies an ad element by its observable
 // content. Stable across re-observations of unchanged elements; changes when
@@ -116,7 +116,7 @@ export class CandidateDetector {
 
       this.seenHashes.add(hash);
       this.emittedCount++;
-      this.candidateCb?.(candidate);
+      this.candidateCb?.(candidate, element);
     }
   }
 }
