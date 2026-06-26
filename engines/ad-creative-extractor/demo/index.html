@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AEGIS — Ad Creative Extractor demo</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="page"><!-- fixture page is injected here at runtime --></div>
+
+    <aside id="panel">
+      <h1>AEGIS demo</h1>
+      <p class="sub">Detection + extraction over a sample page.</p>
+
+      <div class="control">
+        <label for="threshold">
+          adLikelihoodThreshold: <strong id="threshold-value">0.40</strong>
+        </label>
+        <input id="threshold" type="range" min="0" max="1" step="0.01" value="0.40" />
+        <div class="hint">
+          Drag to see broad-recall (low) vs high-precision (high) detection.
+        </div>
+      </div>
+
+      <div id="summary" class="summary"></div>
+      <ol id="results" class="results"></ol>
+
+      <div class="legend">
+        <span class="swatch band-high"></span> ≥0.90
+        <span class="swatch band-strong"></span> ≥0.70
+        <span class="swatch band-possible"></span> ≥0.40
+        <span class="swatch band-unlikely"></span> &lt;0.40
+      </div>
+    </aside>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

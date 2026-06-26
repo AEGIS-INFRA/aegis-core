@@ -17,12 +17,15 @@
     "build": "tsup",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "check": "npm run typecheck && npm run test"
+    "check": "npm run typecheck && npm run test",
+    "demo": "vite --config vite.demo.config.ts",
+    "demo:build": "vite build --config vite.demo.config.ts"
   },
   "devDependencies": {
     "happy-dom": "^20.10.5",
     "tsup": "^8.0.0",
     "typescript": "^5.4.5",
+    "vite": "^5.4.0",
     "vitest": "^2.0.0"
   }
 }
