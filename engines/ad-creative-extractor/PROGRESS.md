@@ -8,8 +8,8 @@
 
 ## Current state
 
-- **Status:** Milestone F in progress — 10.1, 10.2 shipped. Orchestrator + acceptance + browser demo.
-- **Next ticket: `10.3 — Performance budget tests`** (Milestone F)
+- **Status:** **Milestone F complete.** 10.1 (orchestrator + acceptance), 10.2 (browser demo), 10.3 (perf budgets) all shipped. MVP feature-complete.
+- **Next ticket: `11.1 — Mobile extractor contract`** (Hardening, post-MVP). Also pending: **11.3 reconciliation** (sponsored-card calibration — see Open notes).
 
 ---
 
@@ -69,7 +69,7 @@
 **Milestone F — Make it real**
 - [x] 10.1 Full pipeline acceptance (golden fixture passes)
 - [x] 10.2 Browser demo harness
-- [ ] 10.3 Performance budget tests
+- [x] 10.3 Performance budget tests
 
 **Milestone — Hardening (post-MVP)**
 - [ ] 11.1 Mobile extractor contract
@@ -95,6 +95,7 @@ Do **not** weaken the fixture to make code pass — fix the code.
 
 ## Session log (newest first)
 
+- **2026-06-26** — **Milestone F complete.** Ticket 10.3 shipped. Performance budget tests (`test/perf/perf-budget.test.ts`): busy ~100-node page scan < 300ms, large ~250-node page < 600ms (generous CI-safe ceilings; observed local runtime well under), backpressure cap bounds extraction under a 60-ad flood (cap 10 → ≤10 extracted), and unchanged-page re-scan does no extraction work. 363/363 tests green. MVP feature-complete.
 - **2026-06-26** — Ticket 10.2 shipped. Browser demo harness under `demo/` (Vite, `npm run demo`). Loads the golden fixture, runs `AegisDetectionOrchestrator`, draws likelihood-banded overlays over extracted surfaces, lists each in a side panel (access mode + notes), and exposes an `adLikelihoodThreshold` slider to show broad-recall vs high-precision live. `vite.demo.config.ts` serves `demo/` with fs access to engine source; `demo:build` bundles for a browser-free compile check (48 modules, clean). Demo excluded from `tsconfig`/vitest so `npm run check` is unaffected (359/359). Vite added as explicit devDependency. **Needs a manual browser smoke test.**
 - **2026-06-26** — Ticket 10.1 shipped. `AegisDetectionOrchestrator` (the single public entry) wires `CandidateDetector` → `CreativeDetectionPipeline`; `scan()` does a one-shot body scan and resolves once all extractions settle. Golden-fixture acceptance test: per-surface (sidebar → cross-origin iframe_region high-confidence, sponsored → dom_text_and_image confident extract, sticky → possible band, editorial → unlikely/ignored) + end-to-end (broad-recall 0.40 extracts 3 surfaces, high-precision 0.70 extracts 2, editorial never extracts). Real cross-origin iframe src restored with happy-dom iframe loading disabled to avoid network. Sponsored-card scores 0.80 not 0.91 — asserted by decision, calibration noted for 11.3. 359/359 tests green.
 - **2026-06-24** — **Milestone E complete.** Ticket 9.2 shipped. `DetectedEvent` + `ExtractedEvent` + `CreativeEventListener` types; pipeline fires `onDetected` at threshold gate and `onExtracted` after consumer call; privacy guard test asserts both event shapes contain only the allowed keys with no raw DOM content, no link URLs, no image bytes. 346/346 tests green.

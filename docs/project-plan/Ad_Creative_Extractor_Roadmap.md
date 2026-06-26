@@ -343,8 +343,8 @@ npm run build      # dist/ (ESM + CJS + d.ts)
 
 ### ▶ Current state
 
-- **Status:** Milestone A ✅ · Milestone B ✅ · Milestone C ✅ · Milestone D ✅ · Milestone E ✅ · Milestone F in progress — 10.1, 10.2 shipped.
-- **Next ticket: `10.3 — Performance budget tests`** (Milestone F).
+- **Status:** Milestone A ✅ · Milestone B ✅ · Milestone C ✅ · Milestone D ✅ · Milestone E ✅ · Milestone F ✅ — **MVP feature-complete.**
+- **Next ticket: `11.1 — Mobile extractor contract`** (Hardening, post-MVP).
 
 ### Open notes / blockers
 
@@ -399,7 +399,7 @@ npm run build      # dist/ (ESM + CJS + d.ts)
 **Milestone F — Make it real**
 - [x] 10.1 Full pipeline acceptance (golden fixture passes)
 - [x] 10.2 Browser demo harness
-- [ ] 10.3 Performance budget tests
+- [x] 10.3 Performance budget tests
 
 **Milestone — Hardening (post-MVP)**
 - [ ] 11.1 Mobile extractor contract
