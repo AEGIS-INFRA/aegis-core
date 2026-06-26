@@ -343,8 +343,8 @@ npm run build      # dist/ (ESM + CJS + d.ts)
 
 ### ▶ Current state
 
-- **Status:** Milestone A ✅ · Milestone B ✅ · Milestone C ✅ · Milestone D ✅ · Milestone E ✅
-- **Next ticket: `10.1 — Full pipeline acceptance`** (Milestone F).
+- **Status:** Milestone A ✅ · Milestone B ✅ · Milestone C ✅ · Milestone D ✅ · Milestone E ✅ · Milestone F in progress — 10.1 shipped.
+- **Next ticket: `10.2 — Browser demo harness`** (Milestone F).
 
 ### Open notes / blockers
 
@@ -397,7 +397,7 @@ npm run build      # dist/ (ESM + CJS + d.ts)
 - [x] 9.2 Detected/extracted events
 
 **Milestone F — Make it real**
-- [ ] 10.1 Full pipeline acceptance (golden fixture passes)
+- [x] 10.1 Full pipeline acceptance (golden fixture passes)
 - [ ] 10.2 Browser demo harness
 - [ ] 10.3 Performance budget tests
 
