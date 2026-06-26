@@ -8,8 +8,8 @@
 
 ## Current state
 
-- **Status:** Milestone F in progress — 10.1 shipped. `AegisDetectionOrchestrator` + golden-fixture acceptance.
-- **Next ticket: `10.2 — Browser demo harness`** (Milestone F)
+- **Status:** Milestone F in progress — 10.1, 10.2 shipped. Orchestrator + acceptance + browser demo.
+- **Next ticket: `10.3 — Performance budget tests`** (Milestone F)
 
 ---
 
@@ -68,7 +68,7 @@
 
 **Milestone F — Make it real**
 - [x] 10.1 Full pipeline acceptance (golden fixture passes)
-- [ ] 10.2 Browser demo harness
+- [x] 10.2 Browser demo harness
 - [ ] 10.3 Performance budget tests
 
 **Milestone — Hardening (post-MVP)**
@@ -95,6 +95,7 @@ Do **not** weaken the fixture to make code pass — fix the code.
 
 ## Session log (newest first)
 
+- **2026-06-26** — Ticket 10.2 shipped. Browser demo harness under `demo/` (Vite, `npm run demo`). Loads the golden fixture, runs `AegisDetectionOrchestrator`, draws likelihood-banded overlays over extracted surfaces, lists each in a side panel (access mode + notes), and exposes an `adLikelihoodThreshold` slider to show broad-recall vs high-precision live. `vite.demo.config.ts` serves `demo/` with fs access to engine source; `demo:build` bundles for a browser-free compile check (48 modules, clean). Demo excluded from `tsconfig`/vitest so `npm run check` is unaffected (359/359). Vite added as explicit devDependency. **Needs a manual browser smoke test.**
 - **2026-06-26** — Ticket 10.1 shipped. `AegisDetectionOrchestrator` (the single public entry) wires `CandidateDetector` → `CreativeDetectionPipeline`; `scan()` does a one-shot body scan and resolves once all extractions settle. Golden-fixture acceptance test: per-surface (sidebar → cross-origin iframe_region high-confidence, sponsored → dom_text_and_image confident extract, sticky → possible band, editorial → unlikely/ignored) + end-to-end (broad-recall 0.40 extracts 3 surfaces, high-precision 0.70 extracts 2, editorial never extracts). Real cross-origin iframe src restored with happy-dom iframe loading disabled to avoid network. Sponsored-card scores 0.80 not 0.91 — asserted by decision, calibration noted for 11.3. 359/359 tests green.
 - **2026-06-24** — **Milestone E complete.** Ticket 9.2 shipped. `DetectedEvent` + `ExtractedEvent` + `CreativeEventListener` types; pipeline fires `onDetected` at threshold gate and `onExtracted` after consumer call; privacy guard test asserts both event shapes contain only the allowed keys with no raw DOM content, no link URLs, no image bytes. 346/346 tests green.
 - **2026-06-24** — Tickets 8.1, 8.2, 8.3 shipped; 9.1 closed (already complete). `SnapshotStore` (put/get/evict with TTL), `ContentHashCache` (debounce window, `dedupeWindowMs` config field), privacy invariant test (all 6 access modes assert `containsRawDom: false`, `containsScreenshot: false`, `visualCapture: undefined` under default config). 331/331 tests green.
