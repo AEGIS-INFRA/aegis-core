@@ -19,7 +19,9 @@
     "typecheck": "tsc --noEmit",
     "check": "npm run typecheck && npm run test",
     "demo": "vite --config vite.demo.config.ts",
-    "demo:build": "vite build --config vite.demo.config.ts"
+    "demo:build": "vite build --config vite.demo.config.ts",
+    "scan": "vite-node demo/scan-page.ts --",
+    "scan:all": "vite-node demo/scan-all.ts --"
   },
   "devDependencies": {
     "happy-dom": "^20.10.5",

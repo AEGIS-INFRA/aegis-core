@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Tribune — Tech News</title>
+</head>
+<body>
+
+  <header>
+    <nav aria-label="Site navigation">
+      <a href="/">Daily Tribune</a>
+      <a href="/tech">Tech</a>
+      <a href="/business">Business</a>
+      <a href="/world">World</a>
+    </nav>
+  </header>
+
+  <div class="page-layout">
+
+    <main class="main-content">
+
+      <article>
+        <h1>AI Startups Raise Record Funding in Q2</h1>
+        <p>
+          Venture capital firms poured billions into artificial intelligence companies
+          during the second quarter, marking the largest single period of AI investment
+          on record. Analysts say the trend reflects growing confidence in large language
+          models as a foundation for enterprise software.
+        </p>
+        <p>
+          Several firms closed rounds exceeding one billion dollars, with a handful
+          reaching valuations that would have seemed implausible just two years ago.
+        </p>
+      </article>
+
+      <!--
+        Surface: sponsored-card
+        Expected adLikelihood: ~0.91 (high-confidence)
+        Signals: explicit disclosure label (+0.45), ad attribute tokens (+0.20),
+                 CTA density (+0.15), recommendation language (+0.10 via aria-label)
+      -->
+      <div
+        id="sponsored-card"
+        class="native-ad ad-slot"
+        data-sponsored="true"
+        aria-label="Sponsored content"
+      >
+        <span class="ad-disclosure-label">Sponsored</span>
+        <img src="/ads/cloudpro-banner.jpg" alt="CloudPro enterprise cloud solutions" />
+        <h3>Cut Your Cloud Bill by 40% with CloudPro</h3>
+        <p>Join thousands of enterprises already saving with intelligent cloud cost optimization.</p>
+        <a href="https://cloudpro.example.com/landing?ref=tribune" class="cta-button">
+          Get a Free Quote
+        </a>
+      </div>
+
+      <article>
+        <h2>Open Source Projects Gain Enterprise Traction</h2>
+        <p>
+          More companies are contributing to open source as a deliberate strategic move,
+          shifting from passive consumers of community software to active maintainers.
+          The change is reshaping how enterprise vendors think about product development.
+        </p>
+      </article>
+
+      <!--
+        Surface: editorial-recommendations
+        Expected adLikelihood: ~0.22 (unlikely — should be ignored)
+        Signals: editorial marker penalty (-0.25), navigation penalty (partial),
+                 no disclosure label, no CTA, all internal links
+      -->
+      <aside
+        id="editorial-recommendations"
+        class="editorial-block"
+        data-editorial="true"
+        aria-label="Editor's picks"
+      >
+        <h4>Editor's Picks</h4>
+        <ul>
+          <li>
+            <a href="/tech/quantum-computing-explained">
+              Quantum Computing: What You Need to Know
+            </a>
+          </li>
+          <li>
+            <a href="/business/remote-work-trends-2026">
+              Remote Work Trends Reshaping Business in 2026
+            </a>
+          </li>
+          <li>
+            <a href="/tech/open-source-security">
+              Why Open Source Security Matters More Than Ever
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+    </main>
+
+    <aside class="sidebar">
+
+      <!--
+        Surface: sidebar-iframe
+        Expected adLikelihood: ~0.94 (high-confidence)
+        Signals: explicit disclosure via aria-label (+0.45), cross-origin iframe (+0.20),
+                 ad attribute tokens (+0.20), standard ad dimensions 300x250 (+0.08)
+      -->
+      <div
+        id="sidebar-ad-slot"
+        class="ad-slot"
+        data-ad-unit="sidebar-300x250"
+      >
+        <iframe
+          id="sidebar-iframe"
+          src="https://ads.doubleclick.example.com/slot?sz=300x250&pos=sidebar&ord=12345"
+          width="300"
+          height="250"
+          scrolling="no"
+          frameborder="0"
+          aria-label="Advertisement"
+        ></iframe>
+      </div>
+
+      <div class="sidebar-editorial">
+        <h4>Most Read</h4>
+        <ul>
+          <li><a href="/tech/llm-benchmarks">New LLM Benchmarks Stir Debate</a></li>
+          <li><a href="/business/startup-layoffs">Startup Layoffs Continue Into Q3</a></li>
+        </ul>
+      </div>
+
+    </aside>
+
+  </div>
+
+  <!--
+    Surface: sticky-promo
+    Expected adLikelihood: ~0.68 (possible — extract in broad-recall mode only)
+    Signals: ad attribute tokens (+0.20), sticky placement (+0.10), CTA density (+0.15),
+             late-mutation hint (+0.08 when injected dynamically), no explicit disclosure label
+  -->
+  <div
+    id="sticky-promo"
+    class="ad-banner"
+    style="position:fixed;bottom:0;left:0;right:0;z-index:999;"
+    data-placement="sticky-footer"
+  >
+    <span>Limited time: Professional plan at half price</span>
+    <a href="https://offers.example.com/pro?src=sticky-banner">
+      Claim 50% Off
+    </a>
+  </div>
+
+</body>
+</html>
