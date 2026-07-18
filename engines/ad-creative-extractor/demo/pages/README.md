@@ -1,29 +1,41 @@
-# Real-page detection checks
+# Sample pages for the scanner
 
 Saved real-world pages used to sanity-check the extractor against production
-markup (not the curated golden fixture).
+markup (not the curated golden fixture). These are just inputs — the generic
+scanner at `demo/scan-page.ts` is what runs them.
 
-## SFGATE homepage
+## Scanning a page
 
-`SFGATE_ San Francisco_News_Page.mhtml` — a full saved snapshot of sfgate.com.
-
-Run the extractor over it and log every detected creative:
+Point the scanner at any saved page — an MHTML archive (`.mhtml`/`.mht`) or a
+plain HTML file (`.html`/`.htm`):
 
 ```bash
-npx vite-node "demo/pages/detect-sfgate.ts"
+# from engines/ad-creative-extractor
+npm run scan -- "demo/pages/SFGATE_ San Francisco_News_Page.mhtml"
+npm run scan -- test/fixtures/news-page.html --threshold 0.70
+
+# or directly
+npx vite-node demo/scan-page.ts <page-file> [--threshold 0.40] [--no-report]
 ```
 
-The harness extracts the HTML document out of the MHTML archive, loads it into a
-happy-dom `Window`, wires the DOM globals the engine needs, and runs the real
-`AegisDetectionOrchestrator` at `adLikelihoodThreshold: 0.40`. It prints a table
-of detections (score, access mode, snapshot type, text/link) plus counters, and
-writes a decoded `sfgate.html` (git-ignored) alongside the archive.
+The scanner loads the page into a happy-dom `Window` (recovering the original
+origin URL from MHTML headers so cross-origin iframe detection behaves as it did
+live), runs the real `AegisDetectionOrchestrator`, prints a table of detections
+(score, snapshot type, access mode, tag, label) plus counters to the console,
+and — unless `--no-report` — writes a Markdown + JSON report to
+`demo/test_results/` named after the input file.
 
-### Observed result (threshold 0.40)
+Flags:
 
-- Finds the genuine ad surfaces: a cross-origin `iframe_region` labeled
-  "Advertisement", ad-slot containers, and the "Sponsor Content" native ad.
-- Also over-fires on a few dense editorial homepage cards — a real
-  precision finding on production markup. Raising the threshold toward ~0.70
-  trims most of that editorial noise (at the cost of the lower-confidence ad
-  slots). Calibration is tracked under tickets 11.2 / 11.3.
+- `--threshold <0..1>` — `adLikelihoodThreshold` (default `0.40`).
+- `--no-report` — print to the console only, skip the report files.
+
+## Included sample
+
+`SFGATE_ San Francisco_News_Page.mhtml` — a full saved snapshot of sfgate.com.
+Its homepage packs editorial cards next to bare "Advertisement" divider labels,
+which makes it a good stress test for disclosure-signal precision (see the
+`nearbyDisclosure` guard in `src/features/disclosure.ts`). At threshold `0.40`
+the scanner finds the genuine ad surfaces — a cross-origin `iframe_region`, ad
+slots, and the native "Sponsor Content" unit — without tagging the editorial
+cards.

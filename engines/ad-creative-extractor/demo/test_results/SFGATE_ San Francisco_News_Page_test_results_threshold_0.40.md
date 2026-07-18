@@ -1,7 +1,7 @@
-# SFGATE homepage — detection results
+# SFGATE_ San Francisco_News_Page — detection results
 
-Source: `demo/pages/SFGATE_ San Francisco_News_Page.mhtml` (saved snapshot of sfgate.com)
-Engine: `AegisDetectionOrchestrator` · threshold **0.40** · 2381 DOM nodes scanned in 1110ms
+Source: `demo\pages\SFGATE_ San Francisco_News_Page.mhtml` (mhtml, origin `https://www.sfgate.com/`)
+Engine: `AegisDetectionOrchestrator` · threshold **0.40** · 2381 DOM nodes scanned in 506ms
 
 **5 creative(s) detected.** Counters — emitted: 9, below threshold: 0, extracted: 5.
 

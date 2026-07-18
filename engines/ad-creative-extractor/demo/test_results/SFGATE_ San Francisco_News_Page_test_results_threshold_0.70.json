@@ -1,8 +1,10 @@
 {
-  "source": "SFGATE_ San Francisco_News_Page.mhtml",
+  "source": "demo\\pages\\SFGATE_ San Francisco_News_Page.mhtml",
+  "format": "mhtml",
+  "sourceUrl": "https://www.sfgate.com/",
   "threshold": 0.7,
   "scannedNodes": 2381,
-  "scanMs": 1040,
+  "scanMs": 452,
   "counters": {
     "emitted": 1,
     "belowThreshold": 0,
