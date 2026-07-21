@@ -1,3 +1,5 @@
+import { readableText } from "./frame-content";
+
 export interface DisclosureFeatures {
   explicitDisclosure: boolean;  // disclosure keyword found in the node's visible text
   accessibilityLabel: boolean;  // aria-label on the node contains a disclosure keyword
@@ -167,7 +169,10 @@ function checkNearbyDisclosure(node: Element): boolean {
 }
 
 export function extractDisclosureFeatures(node: Element): DisclosureFeatures {
-  const explicitDisclosure = matchesDisclosure(node.textContent ?? "");
+  // Frame-aware: an ad served in a srcdoc or same-origin frame keeps its
+  // disclosure inside the frame document (H3).
+  const text = readableText(node);
+  const explicitDisclosure = matchesDisclosure(text);
   const accessibilityLabel = matchesDisclosure(
     node.getAttribute("aria-label") ?? ""
   );
@@ -178,7 +183,7 @@ export function extractDisclosureFeatures(node: Element): DisclosureFeatures {
     !explicitDisclosure &&
     !accessibilityLabel &&
     !nearbyDisclosure &&
-    matchesWeakDisclosure(node.textContent ?? "");
+    matchesWeakDisclosure(text);
 
   return { explicitDisclosure, accessibilityLabel, nearbyDisclosure, weakDisclosure };
 }

@@ -52,7 +52,11 @@
     "description": "Canvas-rendered creative — detected, but routed to the DOM extractor which cannot read pixels",
     "expected": {
       "score": 0.73,
-      "firedSignals": ["explicit_disclosure_label", "ad_attr_tokens", "standard_ad_dimensions"],
+      "firedSignals": [
+        "explicit_disclosure_label",
+        "ad_attr_tokens",
+        "standard_ad_dimensions"
+      ],
       "accessMode": "dom_subtree_accessible",
       "snapshotType": "dom_text_and_image",
       "hasDomText": false,
@@ -71,7 +75,10 @@
     "description": "Video placement with poster — poster/src never reach the snapshot",
     "expected": {
       "score": 0.65,
-      "firedSignals": ["explicit_disclosure_label", "ad_attr_tokens"],
+      "firedSignals": [
+        "explicit_disclosure_label",
+        "ad_attr_tokens"
+      ],
       "accessMode": "dom_subtree_accessible",
       "snapshotType": "dom_text_and_image",
       "hasDomText": false,
@@ -90,7 +97,10 @@
     "description": "Web-component ad — shadow_host_only is unreachable even via the resolver",
     "expected": {
       "score": 0.65,
-      "firedSignals": ["explicit_disclosure_label", "ad_attr_tokens"],
+      "firedSignals": [
+        "explicit_disclosure_label",
+        "ad_attr_tokens"
+      ],
       "accessMode": "dom_subtree_accessible",
       "snapshotType": "dom_text_and_image",
       "hasDomText": false,
@@ -109,7 +119,11 @@
     "description": "Reserved empty ad slot — metadata_and_bounds_only requires an empty tagName, which a real element never has",
     "expected": {
       "score": 0.73,
-      "firedSignals": ["explicit_disclosure_label", "ad_attr_tokens", "standard_ad_dimensions"],
+      "firedSignals": [
+        "explicit_disclosure_label",
+        "ad_attr_tokens",
+        "standard_ad_dimensions"
+      ],
       "accessMode": "dom_subtree_accessible",
       "snapshotType": "dom_text_and_image",
       "hasDomText": false,
@@ -128,7 +142,11 @@
     "description": "Bare <img> creative — the image_only snapshot type is declared but never emitted",
     "expected": {
       "score": 0.73,
-      "firedSignals": ["explicit_disclosure_label", "ad_attr_tokens", "standard_ad_dimensions"],
+      "firedSignals": [
+        "explicit_disclosure_label",
+        "ad_attr_tokens",
+        "standard_ad_dimensions"
+      ],
       "accessMode": "dom_subtree_accessible",
       "snapshotType": "dom_text_and_image",
       "hasDomText": false,
@@ -147,7 +165,11 @@
     "description": "Parity gate — the live detector and resolveAccessMode must agree; today they diverge on canvas and video",
     "expected": {
       "score": 0.73,
-      "firedSignals": ["explicit_disclosure_label", "ad_attr_tokens", "standard_ad_dimensions"],
+      "firedSignals": [
+        "explicit_disclosure_label",
+        "ad_attr_tokens",
+        "standard_ad_dimensions"
+      ],
       "accessMode": "dom_subtree_accessible",
       "snapshotType": "dom_text_and_image",
       "hasDomText": false,
@@ -165,8 +187,14 @@
     "surfaceId": "srcdoc-frame",
     "description": "srcdoc creative — silent empty snapshot, the core frame gap",
     "expected": {
-      "score": 0.28,
-      "firedSignals": ["ad_attr_tokens", "standard_ad_dimensions"],
+      "score": 1.0,
+      "firedSignals": [
+        "explicit_disclosure_label",
+        "ad_attr_tokens",
+        "promotional_language",
+        "cta_density",
+        "standard_ad_dimensions"
+      ],
       "accessMode": "dom_subtree_accessible",
       "snapshotType": "dom_text_and_image",
       "hasDomText": false,
@@ -174,8 +202,10 @@
       "extractionNotes": []
     },
     "target": {
-      "extractionNotes": ["frame_not_traversed"],
-      "gap": "A srcdoc frame has no src, so isCrossOriginSrc(null) is false and it is classified dom_subtree_accessible. DomSubtreeExtractor then reads the HOST subtree of an element whose children live in the frame document, producing empty domText, zero links, zero images — and NO extraction note recording the loss. Silent failure, not a declared limitation."
+      "extractionNotes": [
+        "frame_not_traversed"
+      ],
+      "gap": "H3 made the frame's text visible to DETECTION: the srcdoc document is read via a tree walk, so this now scores 1.0 instead of 0.28 and the ad is found. EXTRACTION is still not frame-aware — CreativeExtractor routes this to the DOM subtree extractor, which reads the host and returns empty domText, zero links and zero images with no note recording the loss. Detection and extraction now disagree more sharply than before, not less."
     }
   },
   {
@@ -184,8 +214,13 @@
     "surfaceId": "srcdoc-sandboxed",
     "description": "srcdoc with sandbox lacking allow-same-origin — an opaque origin treated as same-origin",
     "expected": {
-      "score": 0.28,
-      "firedSignals": ["ad_attr_tokens", "standard_ad_dimensions"],
+      "score": 0.93,
+      "firedSignals": [
+        "explicit_disclosure_label",
+        "ad_attr_tokens",
+        "cta_density",
+        "standard_ad_dimensions"
+      ],
       "accessMode": "dom_subtree_accessible",
       "snapshotType": "dom_text_and_image",
       "hasDomText": false,
@@ -194,7 +229,7 @@
     },
     "target": {
       "accessMode": "cross_origin_iframe_metadata_only",
-      "gap": "sandbox without allow-same-origin gives the frame an opaque origin — semantically cross-origin and genuinely unreadable. The detector inspects only src, never the sandbox attribute, so this is indistinguishable from an accessible frame."
+      "gap": "Unchanged in substance: the detector still inspects only `src` and never the sandbox attribute, so a frame with an opaque origin is indistinguishable from an accessible one. H3 does make its srcdoc text readable — which is correct here, since srcdoc lives in the host document and is readable regardless of the frame's own origin — so the score rose from 0.28 to 0.93. The access-mode classification is still wrong."
     }
   },
   {
@@ -204,7 +239,10 @@
     "description": "Same-origin src frame — contentDocument is readable in a browser but never read",
     "expected": {
       "score": 0.28,
-      "firedSignals": ["ad_attr_tokens", "standard_ad_dimensions"],
+      "firedSignals": [
+        "ad_attr_tokens",
+        "standard_ad_dimensions"
+      ],
       "accessMode": "dom_subtree_accessible",
       "snapshotType": "dom_text_and_image",
       "hasDomText": false,
@@ -212,7 +250,9 @@
       "extractionNotes": []
     },
     "target": {
-      "extractionNotes": ["frame_not_traversed"],
+      "extractionNotes": [
+        "frame_not_traversed"
+      ],
       "gap": "The extractor performs no frame descent of any kind: a repo-wide search for contentDocument/contentWindow/srcdoc returns nothing. Same-origin frame content is legally readable and still lost."
     }
   },
@@ -223,7 +263,11 @@
     "description": "Nested frames — the inner frame is never enumerated as a candidate",
     "expected": {
       "score": 0.48,
-      "firedSignals": ["ad_attr_tokens", "cross_origin_iframe", "standard_ad_dimensions"],
+      "firedSignals": [
+        "ad_attr_tokens",
+        "cross_origin_iframe",
+        "standard_ad_dimensions"
+      ],
       "accessMode": "cross_origin_iframe_metadata_only",
       "snapshotType": "iframe_region",
       "hasDomText": false,
@@ -245,7 +289,10 @@
     "description": "about:blank placeholder slot — correctly not treated as cross-origin",
     "expected": {
       "score": 0.28,
-      "firedSignals": ["ad_attr_tokens", "standard_ad_dimensions"],
+      "firedSignals": [
+        "ad_attr_tokens",
+        "standard_ad_dimensions"
+      ],
       "accessMode": "dom_subtree_accessible",
       "snapshotType": "dom_text_and_image",
       "hasDomText": false,
@@ -261,7 +308,11 @@
     "description": "srcdoc creative with the disclosure in the host DOM — high-confidence detection, zero extracted content",
     "expected": {
       "score": 0.73,
-      "firedSignals": ["explicit_disclosure_label", "ad_attr_tokens", "standard_ad_dimensions"],
+      "firedSignals": [
+        "explicit_disclosure_label",
+        "ad_attr_tokens",
+        "standard_ad_dimensions"
+      ],
       "accessMode": "dom_subtree_accessible",
       "snapshotType": "dom_text_and_image",
       "hasDomText": false,
@@ -269,7 +320,9 @@
       "extractionNotes": []
     },
     "target": {
-      "extractionNotes": ["frame_not_traversed"],
+      "extractionNotes": [
+        "frame_not_traversed"
+      ],
       "gap": "The worst shape of the srcdoc gap. The host-level disclosure label pushes this to 0.73 — comfortably past the 0.70 high-precision threshold — so a consumer receives a confidently-flagged ad whose snapshot contains no text, no links and no images, with nothing indicating the content was unreachable. Detection and extraction disagree silently."
     }
   }

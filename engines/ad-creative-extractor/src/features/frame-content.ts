@@ -1,0 +1,98 @@
+/**
+ * Frame-aware text reading (ticket H3).
+ *
+ * An advertisement served in a frame keeps its disclosure and its copy *inside*
+ * the frame document. Reading only `element.textContent` on the host returns the
+ * empty string, so every text-based signal — disclosure, promotional language,
+ * CTA — sees nothing and the frame scores on attributes alone.
+ *
+ * Measured over the 300-page corpus this was the worst-performing construct of
+ * any root tag: 29 of 32 iframe-rooted promotions missed, a 90.6% miss rate,
+ * against 1.7% for `<aside>` and 0% for `<figure>`.
+ *
+ * Two sources of frame text, in order of availability:
+ *
+ *   1. `srcdoc` — the document travels in the attribute itself, so it is readable
+ *      synchronously with no navigation and no same-origin question. This covers
+ *      the srcdoc and nested-frame cases.
+ *   2. `contentDocument` — readable only for a same-origin frame that has loaded,
+ *      and throws on a cross-origin one. Wrapped in a try/catch: a cross-origin
+ *      frame legitimately yields nothing, which is the D1 position (record the
+ *      limitation, never fake the content).
+ *
+ * Cross-origin frames are deliberately unchanged. Their content is inaccessible
+ * by design and `cross_origin_iframe` already scores them on that basis.
+ */
+
+/** Cap on frame text pulled into scoring, mirroring the DOM extractor's 2000. */
+const MAX_FRAME_TEXT = 2000;
+
+/**
+ * Strip markup from an HTML string without executing it or attaching it to the
+ * live document. `DOMParser` is used when available; the regex fallback exists
+ * for environments that lack it.
+ */
+function htmlToText(html: string): string {
+  try {
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const body = doc.body;
+    if (body === null) return "";
+    // Join text nodes with a space rather than reading `textContent` directly.
+    // textContent concatenates across element boundaries, so
+    // "<p>Advertisement</p><h3>Northsound</h3>" collapses to
+    // "AdvertisementNorthsound" — which destroys the word boundary the
+    // disclosure patterns depend on and silently stops "Advertisement"
+    // matching. This was measured: it held iframe_srcdoc_ad at 52.9%.
+    const parts: string[] = [];
+    const walker = doc.createTreeWalker(body, 4 /* NodeFilter.SHOW_TEXT */);
+    let n = walker.nextNode();
+    while (n !== null) {
+      const t = (n.nodeValue ?? "").trim();
+      if (t !== "") parts.push(t);
+      n = walker.nextNode();
+    }
+    return parts.join(" ");
+  } catch {
+    return html
+      .replace(/<script[\s\S]*?<\/script>/gi, " ")
+      .replace(/<style[\s\S]*?<\/style>/gi, " ")
+      .replace(/<[^>]+>/g, " ");
+  }
+}
+
+/**
+ * Text carried inside a frame element, or "" for anything that is not a readable
+ * frame. Never throws.
+ */
+export function frameText(node: Element): string {
+  if (node.tagName !== "IFRAME" && node.tagName !== "FRAME") return "";
+
+  const srcdoc = node.getAttribute("srcdoc");
+  if (srcdoc !== null && srcdoc !== "") {
+    return htmlToText(srcdoc).replace(/\s+/g, " ").trim().slice(0, MAX_FRAME_TEXT);
+  }
+
+  try {
+    // Throws a SecurityError for cross-origin frames; returns null before load.
+    const doc = (node as HTMLIFrameElement).contentDocument;
+    const text = doc?.body?.textContent ?? "";
+    return text.replace(/\s+/g, " ").trim().slice(0, MAX_FRAME_TEXT);
+  } catch {
+    return "";
+  }
+}
+
+/**
+ * The text a signal should read for `node`: its own subtree, plus the frame
+ * document when the node is a readable frame.
+ *
+ * Every text-based feature extractor goes through this rather than reading
+ * `textContent` directly, so frame awareness is added in one place instead of
+ * being reimplemented per signal.
+ */
+export function readableText(node: Element): string {
+  const own = node.textContent ?? "";
+  const framed = frameText(node);
+  if (framed === "") return own;
+  return own === "" ? framed : `${own} ${framed}`;
+}

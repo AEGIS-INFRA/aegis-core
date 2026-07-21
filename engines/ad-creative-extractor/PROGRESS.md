@@ -9,7 +9,7 @@
 ## Current state
 
 - **Status:** **Milestone F complete.** 10.1 (orchestrator + acceptance), 10.2 (browser demo), 10.3 (perf budgets) all shipped. MVP feature-complete.
-- **Measured detection accuracy: 76.6%** (1319/1722 instances across 300 corpus pages), precision 95.4%, zero false positives on declared distractors. Was 33.6%/83.1% before Milestone G. Run `npm run corpus:scan`; report in `test/corpus/results.md`. This is the first time the corpus has been pointed at the extractor.
+- **Measured detection accuracy: 77.8%** (1340/1722 instances across 300 corpus pages), precision 95.6%, zero false positives on declared distractors. Was 33.6%/83.1% before Milestone G. Run `npm run corpus:scan`; report in `test/corpus/results.md`. This is the first time the corpus has been pointed at the extractor.
 - **Next: the 90% target needs work beyond the original Milestone G plan.** 12.0-12.4 are all done and land at 71.7%. The remaining residue is structural rather than lexical — see the Milestone G section. 11.1, 11.2 and 12.5 remain open.
 
 ---
@@ -101,7 +101,7 @@ no longer about vocabulary. See the Milestone H section for the evidence.
 - [ ] H0 Config-exposed signal weights (= 11.2) — **prerequisite, do first**
 - [ ] H1 Signal aggregation: let independent weak signals corroborate
 - [ ] H2 Real-browser geometry (Playwright) — unblocks 2 dead signals
-- [ ] H3 Frame descent — srcdoc, same-origin, nested
+- [~] H3 Frame descent — **detection** done (77.5% -> 77.8%); extraction still not frame-aware
 - [ ] H4 Link-target analysis — outbound domain, affiliate parameters
 - [ ] H5 Image and alt-text analysis
 - [x] H6 Understand the SECTION concentration — **not dilution; it is a vocabulary tier**
@@ -249,10 +249,35 @@ are unvalidated and the 42 elements at `ad_attr + dims` are the only evidence
 either works. Also the only way to test the roadmap's viewport assumptions.
 Valuable but, per the arithmetic above, not sufficient alone.
 
-**H3 — Frame descent.** 29 missed roots are IFRAME: `iframe_srcdoc_ad` (15),
-`nested_frame_ad` (10), plus same-origin frames. This also closes the extraction
-defect recorded in `test/fixtures/access-modes/` — a srcdoc frame currently yields
-an empty snapshot with no note. Bounded, well-understood, ~29 instances.
+**H3 — Frame descent. Detection DONE (76.6% -> 77.8%); extraction still open.**
+
+`readableText()` in `src/features/frame-content.ts` gives every text-based signal
+the frame's own document: `srcdoc` synchronously from the attribute, and
+`contentDocument` for a loaded same-origin frame (try/catch, since a cross-origin
+frame throws and legitimately yields nothing — the D1 position).
+
+| type | before | after |
+|---|--:|--:|
+| `iframe_srcdoc_ad` | 5.9% | **100%** |
+| `nested_frame_ad` | 0% | **100%** |
+| `same_origin_frame_ad` | 0% | 20% |
+
+`same_origin_frame_ad` stays low because it uses `src` to a local document, which
+needs `contentDocument` — unavailable under happy-dom with iframe loading
+disabled. It should work in a real browser; verifying that belongs with H2.
+
+Note the bug found while building this, because it is the kind that hides: reading
+the parsed frame with `textContent` concatenates across element boundaries, so
+`<p>Advertisement</p><h3>Northsound</h3>` became `AdvertisementNorthsound` and the
+word boundary the disclosure patterns depend on vanished. The signal appeared to
+work — `nested_frame_ad` went straight to 100% — while `iframe_srcdoc_ad` sat at
+52.9%. Fixed by walking text nodes and joining with a space, which took it to 100%.
+
+**Still open: extraction is not frame-aware.** `CreativeExtractor` continues to
+route a srcdoc frame to the DOM subtree extractor, which reads the host and
+returns empty `domText`, zero links and zero images with no note. Detection and
+extraction now disagree *more* sharply than before H3, not less. Pinned by E33 in
+`test/fixtures/access-modes/`.
 
 **H4 — Link-target analysis.** Ads point outward. No signal currently reads link
 destinations: outbound domain, affiliate parameters (`tag=`, `ref=`, `aff=`,
