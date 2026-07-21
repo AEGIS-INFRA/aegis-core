@@ -29,8 +29,18 @@ stays fast; the default config excludes `test/corpus/**`.
 
 | file | contents |
 |---|---|
-| `results.md` | human-readable report: totals, undetectable types, per-type recall |
+| `results.md` | run summary, aggregate table, per-page table (300 rows), undetectable-type backlog, accuracy by type |
 | `results.json` | same data machine-readable, for diffing runs |
+
+`results.md` sections, in order: **Run summary** (timing, corpus size,
+environment) → **Aggregate results** (expected/detected/accuracy, precision, the
+four detection buckets) → **Per-page results** (one row per page: size, start,
+end, detector duration, expected, detected, accuracy) → **Types never detected**
+→ **Accuracy by type**.
+
+Per-page `Start`/`End`/`Duration` time the detector run only — the page read and
+DOM mount sit outside the timed window, so the number reflects detection cost
+rather than fixture I/O.
 
 Both are **committed**, so a change in detection behaviour shows up as a diff in
 review rather than having to be reproduced locally. Re-run the scan and commit
