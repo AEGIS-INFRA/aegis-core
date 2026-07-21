@@ -1,0 +1,80 @@
+{
+  "counts_by_type": {
+    "discount_offer": 1,
+    "social_proof_promotion": 1,
+    "sponsored_search_result": 1,
+    "sponsored_social_post": 1
+  },
+  "html_file": "pages/page-0287.html",
+  "instances": [
+    {
+      "brief_description": "social-proof promotional line",
+      "css_selector": "#promo-001",
+      "disclosure_text": "",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "div",
+      "type": "social_proof_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled sponsored social post for Riverstone Bank",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Advertisement",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "sponsored_social_post",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "discount offer for Kestrel & Co",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Limited-time offer",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "discount_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "sponsored search result resembling an organic result",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Sponsored",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "div",
+      "type": "sponsored_search_result",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "grid",
+  "negative_distractors": [
+    {
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+    },
+    {
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
+    },
+    {
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
+    }
+  ],
+  "page_category": "local_business",
+  "page_id": "page-0287",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "corporate",
+  "total_promotional_instances": 4
+}

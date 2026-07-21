@@ -1,49 +1,119 @@
 {
   "counts_by_type": {
-    "restaurant_special": 1,
+    "brand_partnership": 1,
+    "featured_listing": 1,
+    "floating_ad": 1,
+    "leaderboard_ad": 1,
+    "newsletter_promotion": 3,
     "sponsored_listing": 1
   },
   "html_file": "pages/page-0034.html",
   "instances": [
     {
-      "brief_description": "sponsored listing resembling an organic result",
+      "brief_description": "newsletter signup (promotional)",
       "css_selector": "#promo-001",
-      "disclosure_text": "Promoted",
+      "disclosure_text": "Subscribe",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
+      "tag_name": "section",
+      "type": "newsletter_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "sponsored listing resembling an organic result",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Sponsored",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "card_grid",
       "tag_name": "div",
       "type": "sponsored_listing",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "restaurant special",
-      "css_selector": "#promo-002",
-      "disclosure_text": "Today's special",
-      "id": "promo-002",
+      "brief_description": "728x90 display banner for fictional Cedarline",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Promoted",
+      "id": "promo-003",
       "inserted_dynamically": false,
       "location": "card_grid",
+      "tag_name": "aside",
+      "type": "leaderboard_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "floating corner ad",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Sponsored",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "floating",
+      "tag_name": "div",
+      "type": "floating_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "featured listing",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Featured",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "header",
       "tag_name": "article",
-      "type": "restaurant_special",
+      "type": "featured_listing",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "newsletter signup (promotional)",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Subscribe",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "newsletter_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled brand partnership for Veraline",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Promoted",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "brand_partnership",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "newsletter signup (promotional)",
+      "css_selector": "#promo-008",
+      "disclosure_text": "Subscribe",
+      "id": "promo-008",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "section",
+      "type": "newsletter_promotion",
       "visible_on_initial_load": true
     }
   ],
   "layout": "magazine",
   "negative_distractors": [
     {
-      "css_selector": "#share-bar",
-      "kind": "share_buttons",
-      "reason_not_promotional": "Social share controls; no product or offer"
-    },
-    {
-      "css_selector": "#comments",
-      "kind": "user_comments",
-      "reason_not_promotional": "Reader discussion; contains no marketing"
-    },
-    {
       "css_selector": "#author-bio",
       "kind": "author_bio",
       "reason_not_promotional": "Describes the author; not a promotion"
+    },
+    {
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
+    },
+    {
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
     }
   ],
   "page_category": "government_portal",
@@ -52,5 +122,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "retro",
-  "total_promotional_instances": 2
+  "total_promotional_instances": 8
 }

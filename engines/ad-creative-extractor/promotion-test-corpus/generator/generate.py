@@ -177,6 +177,31 @@ def _init_axes() -> None:
     _THEMES, _VIEWPORTS = THEMES, VIEWPORT_MODES
 
 
+#: Document served into `same_origin_frame_ad` frames. It is written by the
+#: generator rather than committed as a static file so that a corpus generated
+#: into *any* output directory is self-contained — the validator resolves every
+#: `src` against the output root, and pytest generates into a tmp dir.
+_FRAME_DOC = """<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Advertisement</title>
+<style>body{margin:0;font:13px/1.4 system-ui,sans-serif;text-align:center}
+.t{font-size:10px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}</style></head>
+<body>
+  <p class="t">Advertisement</p>
+  <h3>Harborline Travel</h3>
+  <p>Coastal routes from 49 a night.</p>
+  <a href="#">Book now</a>
+</body></html>
+"""
+
+
+def write_assets(root: Path) -> None:
+    """Materialise the static documents promo families reference by ``src``."""
+    frames = root / "assets" / "frames"
+    frames.mkdir(parents=True, exist_ok=True)
+    (frames / "creative.html").write_text(_FRAME_DOC, encoding="utf-8", newline="\n")
+
+
 def clean_output(root: Path) -> None:
     for sub, pattern in (("pages", "*.html"), ("annotations", "*.json"),
                          ("reports", "*.json"), ("reports", "*.md")):
@@ -302,6 +327,7 @@ def generate(count: int, seed: int, output: Path) -> list[RenderedPage]:
     pool = build_type_pool(sum(counts), master)
 
     clean_output(output)
+    write_assets(output)
     pages: list[RenderedPage] = []
     cursor = 0
     for i in range(count):

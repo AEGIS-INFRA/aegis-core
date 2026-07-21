@@ -1,0 +1,66 @@
+{
+  "counts_by_type": {
+    "leaderboard_ad": 1,
+    "video_ad": 1
+  },
+  "html_file": "pages/page-0267.html",
+  "instances": [
+    {
+      "brief_description": "video ad spot for Tidewater Co",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Ad",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "figure",
+      "type": "video_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "728x90 display banner for fictional Everly",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Advertisement",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "aside",
+      "type": "leaderboard_ad",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "two_column",
+  "negative_distractors": [
+    {
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+    },
+    {
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
+    },
+    {
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
+    },
+    {
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
+    },
+    {
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
+    }
+  ],
+  "page_category": "real_estate",
+  "page_id": "page-0267",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "light",
+  "total_promotional_instances": 2
+}

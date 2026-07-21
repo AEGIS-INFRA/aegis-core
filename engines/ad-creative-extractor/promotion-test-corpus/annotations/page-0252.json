@@ -1,0 +1,51 @@
+{
+  "counts_by_type": {
+    "featured_product": 1,
+    "seasonal_sale": 1
+  },
+  "html_file": "pages/page-0252.html",
+  "instances": [
+    {
+      "brief_description": "native-styled featured product for Harborlight",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Partner content",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "article",
+      "type": "featured_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "Seasonal sale for Mossgrove",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Seasonal sale",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "section",
+      "type": "seasonal_sale",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "grid",
+  "negative_distractors": [
+    {
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
+    },
+    {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
+    }
+  ],
+  "page_category": "comparison",
+  "page_id": "page-0252",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "corporate",
+  "total_promotional_instances": 2
+}

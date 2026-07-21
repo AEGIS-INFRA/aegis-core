@@ -1,0 +1,90 @@
+{
+  "counts_by_type": {
+    "classified_ad": 1,
+    "clearance_sale": 1,
+    "expandable_ad": 1,
+    "podcast_sponsorship": 1
+  },
+  "html_file": "pages/page-0290.html",
+  "instances": [
+    {
+      "brief_description": "podcast sponsor read for Vantablue",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Sponsored",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "figure",
+      "type": "podcast_sponsorship",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "Clearance for Delta Meridian",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Clearance",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "section",
+      "type": "clearance_sale",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "classified ad",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Classified",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "article",
+      "type": "classified_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "expandable ad revealed by local script",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Advertisement",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "overlay",
+      "tag_name": "div",
+      "type": "expandable_ad",
+      "visible_on_initial_load": false
+    }
+  ],
+  "layout": "single_column",
+  "negative_distractors": [
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
+    },
+    {
+      "css_selector": "#legal-notice",
+      "kind": "legal_notice",
+      "reason_not_promotional": "Legal/terms text; informational only"
+    },
+    {
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
+    },
+    {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
+    },
+    {
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
+    }
+  ],
+  "page_category": "music",
+  "page_id": "page-0290",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "dark",
+  "total_promotional_instances": 4
+}

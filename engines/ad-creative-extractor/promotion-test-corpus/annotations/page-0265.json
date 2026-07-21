@@ -1,0 +1,39 @@
+{
+  "counts_by_type": {
+    "bundle_offer": 1
+  },
+  "html_file": "pages/page-0265.html",
+  "instances": [
+    {
+      "brief_description": "bundle offer for Thornbury",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Save today",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "section",
+      "type": "bundle_offer",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "two_column",
+  "negative_distractors": [
+    {
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
+    },
+    {
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
+    }
+  ],
+  "page_category": "restaurant",
+  "page_id": "page-0265",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "colorful",
+  "total_promotional_instances": 1
+}

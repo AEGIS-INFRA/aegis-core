@@ -1,9 +1,9 @@
 {
   "counts_by_type": {
-    "credit_card_promotion": 1,
     "discount_offer": 1,
-    "influencer_promotion": 1,
-    "sponsored_listing": 1
+    "inline_ad": 1,
+    "sponsored_article": 1,
+    "video_ad": 1
   },
   "html_file": "pages/page-0136.html",
   "instances": [
@@ -19,45 +19,55 @@
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "sponsored listing resembling an organic result",
+      "brief_description": "video ad spot for Cindercup",
       "css_selector": "#promo-002",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Advertisement",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "div",
-      "type": "sponsored_listing",
+      "tag_name": "figure",
+      "type": "video_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "credit card promotion",
+      "brief_description": "native-styled sponsored article for Delta Meridian",
       "css_selector": "#promo-003",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Sponsored",
       "id": "promo-003",
       "inserted_dynamically": false,
-      "location": "main_feed",
+      "location": "sidebar",
       "tag_name": "article",
-      "type": "credit_card_promotion",
+      "type": "sponsored_article",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "influencer promotion from Cora Whitfield",
+      "brief_description": "468x60 display banner for fictional Brightwell",
       "css_selector": "#promo-004",
-      "disclosure_text": "Paid partnership",
+      "disclosure_text": "Promoted",
       "id": "promo-004",
       "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "figure",
-      "type": "influencer_promotion",
+      "location": "header",
+      "tag_name": "aside",
+      "type": "inline_ad",
       "visible_on_initial_load": true
     }
   ],
   "layout": "dashboard",
   "negative_distractors": [
     {
-      "css_selector": "#login-form",
-      "kind": "login_form",
-      "reason_not_promotional": "Authenticates existing users; does not market anything"
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
+    },
+    {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
+    },
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
     },
     {
       "css_selector": "#toc",

@@ -1,0 +1,49 @@
+{
+  "counts_by_type": {
+    "sponsored_navigation_item": 1
+  },
+  "html_file": "pages/page-0288.html",
+  "instances": [
+    {
+      "brief_description": "sponsored navigation item",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Ad",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "a",
+      "type": "sponsored_navigation_item",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "feed",
+  "negative_distractors": [
+    {
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
+    },
+    {
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
+    },
+    {
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
+    },
+    {
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
+    }
+  ],
+  "page_category": "portfolio",
+  "page_id": "page-0288",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "retro",
+  "total_promotional_instances": 1
+}

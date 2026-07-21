@@ -1,164 +1,178 @@
 {
   "dataset_statistics": {
     "counts_by_page_category": {
-      "airline": 5,
-      "banking": 5,
-      "blog": 6,
-      "book_review": 5,
-      "business_dashboard": 5,
-      "charity": 5,
-      "classifieds": 5,
-      "comparison": 5,
-      "conference": 5,
-      "developer_blog": 5,
-      "documentation": 5,
-      "event": 5,
-      "fitness": 5,
-      "food_delivery": 5,
-      "forum": 5,
-      "gaming_community": 5,
-      "government_portal": 5,
-      "healthcare_info": 5,
-      "hotel": 5,
-      "insurance": 5,
-      "job_board": 5,
-      "local_business": 5,
-      "magazine": 5,
-      "music": 5,
-      "news_publication": 6,
-      "online_course": 5,
-      "online_store": 6,
-      "personal_finance_blog": 5,
-      "podcast": 5,
-      "portfolio": 5,
-      "product_review": 6,
-      "real_estate": 5,
-      "recipe": 6,
-      "restaurant": 5,
-      "saas_landing": 5,
-      "search_engine": 6,
-      "social_media_feed": 6,
-      "sports_news": 5,
-      "streaming_service": 6,
-      "travel_booking": 6,
-      "university": 5,
-      "video_platform": 6
+      "airline": 7,
+      "banking": 7,
+      "blog": 8,
+      "book_review": 7,
+      "business_dashboard": 7,
+      "charity": 7,
+      "classifieds": 7,
+      "comparison": 7,
+      "conference": 7,
+      "developer_blog": 7,
+      "documentation": 7,
+      "event": 7,
+      "fitness": 7,
+      "food_delivery": 7,
+      "forum": 7,
+      "gaming_community": 7,
+      "government_portal": 7,
+      "healthcare_info": 7,
+      "hotel": 7,
+      "insurance": 7,
+      "job_board": 7,
+      "local_business": 7,
+      "magazine": 7,
+      "music": 7,
+      "news_publication": 8,
+      "online_course": 7,
+      "online_store": 8,
+      "personal_finance_blog": 7,
+      "podcast": 7,
+      "portfolio": 7,
+      "product_review": 8,
+      "real_estate": 7,
+      "recipe": 7,
+      "restaurant": 7,
+      "saas_landing": 7,
+      "search_engine": 8,
+      "social_media_feed": 8,
+      "sports_news": 7,
+      "streaming_service": 7,
+      "travel_booking": 7,
+      "university": 7,
+      "video_platform": 7
     },
     "counts_by_promotional_density": {
-      "high_6_to_9": 66,
-      "low_1_to_2": 44,
-      "medium_3_to_5": 77,
-      "very_high_10_to_14": 33
+      "high_6_to_9": 90,
+      "low_1_to_2": 60,
+      "medium_3_to_5": 105,
+      "very_high_10_to_14": 45
     },
     "counts_by_type": {
-      "advertorial": 9,
-      "affiliate_link": 37,
-      "affiliate_product_card": 35,
-      "app_install_banner": 13,
-      "audio_ad": 9,
+      "advertorial": 14,
+      "affiliate_link": 53,
+      "affiliate_product_card": 53,
+      "app_install_banner": 19,
+      "audio_ad": 16,
       "background_takeover": 10,
-      "brand_partnership": 9,
-      "bundle_offer": 10,
-      "buy_one_get_one": 15,
-      "classified_ad": 9,
-      "clearance_sale": 16,
-      "comparison_table_promotion": 6,
-      "contest": 7,
-      "countdown_promotion": 6,
-      "coupon_offer": 9,
-      "course_promotion": 8,
-      "credit_card_promotion": 9,
+      "brand_partnership": 11,
+      "bundle_offer": 13,
+      "buy_one_get_one": 16,
+      "canvas_ad": 9,
+      "classified_ad": 22,
+      "clearance_sale": 10,
+      "comparison_table_promotion": 9,
+      "contest": 11,
+      "countdown_promotion": 12,
+      "coupon_offer": 14,
+      "course_promotion": 10,
+      "credit_card_promotion": 12,
       "cross_sell": 11,
-      "discount_offer": 36,
-      "display_banner": 41,
-      "donation_appeal": 11,
-      "ebook_promotion": 6,
-      "exit_intent_popup": 7,
-      "expandable_ad": 5,
-      "featured_listing": 6,
-      "featured_product": 38,
-      "featured_service": 8,
-      "financial_product_promotion": 13,
-      "flash_sale": 5,
-      "floating_ad": 6,
-      "free_shipping_offer": 19,
-      "free_trial_offer": 8,
-      "fundraising_campaign": 10,
-      "gamified_promotion": 7,
-      "giveaway": 5,
-      "house_ad": 13,
-      "in_game_style_ad": 12,
-      "influencer_promotion": 12,
-      "inline_ad": 32,
-      "insurance_promotion": 12,
-      "interstitial_ad": 6,
+      "discount_offer": 54,
+      "display_banner": 55,
+      "donation_appeal": 7,
+      "ebook_promotion": 8,
+      "exit_intent_popup": 5,
+      "expandable_ad": 11,
+      "featured_listing": 9,
+      "featured_product": 53,
+      "featured_service": 13,
+      "financial_product_promotion": 7,
+      "flash_sale": 10,
+      "floating_ad": 20,
+      "free_shipping_offer": 11,
+      "free_trial_offer": 11,
+      "fundraising_campaign": 12,
+      "gamified_promotion": 10,
+      "giveaway": 14,
+      "house_ad": 12,
+      "iframe_srcdoc_ad": 17,
+      "image_only_ad": 15,
+      "in_game_style_ad": 8,
+      "influencer_promotion": 10,
+      "inline_ad": 47,
+      "insurance_promotion": 9,
+      "interstitial_ad": 9,
       "job_promotion": 10,
-      "lead_generation_form": 8,
-      "leaderboard_ad": 45,
-      "limited_time_offer": 28,
-      "loyalty_program": 7,
-      "membership_promotion": 4,
-      "mid_roll_ad": 9,
-      "modal_ad": 7,
-      "native_ad": 36,
-      "newsletter_promotion": 46,
-      "podcast_sponsorship": 10,
-      "post_roll_ad": 7,
-      "pre_roll_ad": 11,
+      "lead_generation_form": 17,
+      "leaderboard_ad": 59,
+      "limited_time_offer": 34,
+      "loyalty_program": 8,
+      "membership_promotion": 12,
+      "mid_roll_ad": 10,
+      "modal_ad": 8,
+      "native_ad": 59,
+      "nested_frame_ad": 10,
+      "newsletter_promotion": 56,
+      "podcast_sponsorship": 8,
+      "post_roll_ad": 13,
+      "pre_roll_ad": 12,
       "premium_upgrade": 12,
-      "price_anchor_promotion": 5,
-      "product_placement": 6,
-      "promoted_app": 10,
-      "promoted_event": 6,
-      "promotional_badge": 10,
-      "promotional_chat_message": 11,
-      "promotional_notification": 11,
-      "promotional_popup": 8,
-      "real_estate_promotion": 5,
-      "recommended_product": 33,
-      "referral_program": 9,
-      "related_product_promotion": 9,
-      "restaurant_special": 8,
-      "scarcity_message": 11,
-      "seasonal_sale": 12,
+      "price_anchor_promotion": 11,
+      "product_placement": 13,
+      "promoted_app": 11,
+      "promoted_event": 11,
+      "promotional_badge": 9,
+      "promotional_chat_message": 7,
+      "promotional_notification": 14,
+      "promotional_popup": 9,
+      "real_estate_promotion": 16,
+      "recommended_product": 46,
+      "referral_program": 14,
+      "related_product_promotion": 12,
+      "restaurant_special": 17,
+      "same_origin_frame_ad": 5,
+      "scarcity_message": 10,
+      "seasonal_sale": 13,
       "self_promotion": 7,
-      "sidebar_ad": 36,
-      "slide_in_ad": 15,
-      "social_proof_promotion": 38,
-      "sponsored_article": 35,
-      "sponsored_listing": 39,
-      "sponsored_navigation_item": 8,
-      "sponsored_product": 29,
-      "sponsored_search_result": 4,
+      "shadow_dom_ad": 22,
+      "sidebar_ad": 51,
+      "slide_in_ad": 12,
+      "social_proof_promotion": 47,
+      "sponsored_article": 47,
+      "sponsored_listing": 36,
+      "sponsored_navigation_item": 4,
+      "sponsored_product": 44,
+      "sponsored_search_result": 15,
       "sponsored_social_post": 14,
-      "sticky_footer_ad": 9,
-      "sticky_header_ad": 5,
-      "subscription_upsell": 12,
-      "sweepstakes": 4,
-      "testimonial_promotion": 11,
-      "travel_deal": 13,
-      "upsell": 10,
-      "video_ad": 9,
-      "webinar_promotion": 10,
-      "whitepaper_promotion": 6
+      "sticky_footer_ad": 11,
+      "sticky_header_ad": 10,
+      "subscription_upsell": 11,
+      "sweepstakes": 10,
+      "testimonial_promotion": 10,
+      "travel_deal": 6,
+      "upsell": 7,
+      "video_ad": 20,
+      "video_ad_container": 10,
+      "webinar_promotion": 8,
+      "whitepaper_promotion": 12
     },
-    "total_promotional_instances": 1254
+    "total_promotional_instances": 1722
   },
   "generator_seed": 20260720,
-  "page_count": 220,
+  "page_count": 300,
   "pages": [
     {
       "annotation_file": "annotations/page-0001.json",
       "html_file": "pages/page-0001.html",
       "page_category": "news_publication",
       "page_id": "page-0001",
-      "total_promotional_instances": 5,
+      "total_promotional_instances": 12,
       "types": [
-        "course_promotion",
-        "house_ad",
-        "leaderboard_ad",
-        "promotional_badge",
-        "sponsored_product"
+        "countdown_promotion",
+        "coupon_offer",
+        "display_banner",
+        "inline_ad",
+        "limited_time_offer",
+        "membership_promotion",
+        "product_placement",
+        "promotional_notification",
+        "referral_program",
+        "seasonal_sale",
+        "shadow_dom_ad",
+        "testimonial_promotion"
       ]
     },
     {
@@ -166,12 +180,10 @@
       "html_file": "pages/page-0002.html",
       "page_category": "blog",
       "page_id": "page-0002",
-      "total_promotional_instances": 4,
+      "total_promotional_instances": 2,
       "types": [
-        "in_game_style_ad",
-        "inline_ad",
-        "newsletter_promotion",
-        "related_product_promotion"
+        "featured_product",
+        "financial_product_promotion"
       ]
     },
     {
@@ -181,16 +193,15 @@
       "page_id": "page-0003",
       "total_promotional_instances": 10,
       "types": [
-        "advertorial",
-        "clearance_sale",
-        "display_banner",
-        "fundraising_campaign",
-        "inline_ad",
-        "limited_time_offer",
-        "promoted_app",
-        "scarcity_message",
-        "social_proof_promotion",
-        "sponsored_listing"
+        "coupon_offer",
+        "house_ad",
+        "influencer_promotion",
+        "newsletter_promotion",
+        "promoted_event",
+        "real_estate_promotion",
+        "seasonal_sale",
+        "sponsored_article",
+        "sponsored_product"
       ]
     },
     {
@@ -198,14 +209,12 @@
       "html_file": "pages/page-0004.html",
       "page_category": "product_review",
       "page_id": "page-0004",
-      "total_promotional_instances": 8,
+      "total_promotional_instances": 4,
       "types": [
-        "discount_offer",
-        "exit_intent_popup",
-        "leaderboard_ad",
-        "scarcity_message",
-        "slide_in_ad",
-        "sponsored_listing"
+        "app_install_banner",
+        "bundle_offer",
+        "promotional_notification",
+        "sponsored_article"
       ]
     },
     {
@@ -213,10 +222,16 @@
       "html_file": "pages/page-0005.html",
       "page_category": "search_engine",
       "page_id": "page-0005",
-      "total_promotional_instances": 2,
+      "total_promotional_instances": 9,
       "types": [
-        "affiliate_product_card",
-        "leaderboard_ad"
+        "audio_ad",
+        "contest",
+        "featured_product",
+        "fundraising_campaign",
+        "gamified_promotion",
+        "native_ad",
+        "sponsored_listing",
+        "sticky_footer_ad"
       ]
     },
     {
@@ -226,13 +241,13 @@
       "page_id": "page-0006",
       "total_promotional_instances": 7,
       "types": [
-        "display_banner",
-        "exit_intent_popup",
-        "fundraising_campaign",
-        "native_ad",
-        "newsletter_promotion",
-        "sidebar_ad",
-        "social_proof_promotion"
+        "buy_one_get_one",
+        "leaderboard_ad",
+        "post_roll_ad",
+        "promoted_app",
+        "promotional_notification",
+        "social_proof_promotion",
+        "sticky_footer_ad"
       ]
     },
     {
@@ -240,13 +255,9 @@
       "html_file": "pages/page-0007.html",
       "page_category": "video_platform",
       "page_id": "page-0007",
-      "total_promotional_instances": 9,
+      "total_promotional_instances": 2,
       "types": [
-        "affiliate_link",
-        "affiliate_product_card",
-        "discount_offer",
-        "free_shipping_offer",
-        "limited_time_offer",
+        "real_estate_promotion",
         "sidebar_ad"
       ]
     },
@@ -255,16 +266,10 @@
       "html_file": "pages/page-0008.html",
       "page_category": "streaming_service",
       "page_id": "page-0008",
-      "total_promotional_instances": 9,
+      "total_promotional_instances": 2,
       "types": [
-        "course_promotion",
-        "native_ad",
-        "newsletter_promotion",
-        "recommended_product",
-        "sponsored_product",
-        "sponsored_search_result",
-        "sweepstakes",
-        "testimonial_promotion"
+        "mid_roll_ad",
+        "promoted_app"
       ]
     },
     {
@@ -272,15 +277,9 @@
       "html_file": "pages/page-0009.html",
       "page_category": "recipe",
       "page_id": "page-0009",
-      "total_promotional_instances": 7,
+      "total_promotional_instances": 1,
       "types": [
-        "buy_one_get_one",
-        "credit_card_promotion",
-        "display_banner",
-        "fundraising_campaign",
-        "insurance_promotion",
-        "price_anchor_promotion",
-        "sponsored_article"
+        "subscription_upsell"
       ]
     },
     {
@@ -288,9 +287,15 @@
       "html_file": "pages/page-0010.html",
       "page_category": "travel_booking",
       "page_id": "page-0010",
-      "total_promotional_instances": 1,
+      "total_promotional_instances": 7,
       "types": [
-        "scarcity_message"
+        "featured_service",
+        "modal_ad",
+        "newsletter_promotion",
+        "promotional_notification",
+        "real_estate_promotion",
+        "social_proof_promotion",
+        "sponsored_listing"
       ]
     },
     {
@@ -298,11 +303,14 @@
       "html_file": "pages/page-0011.html",
       "page_category": "hotel",
       "page_id": "page-0011",
-      "total_promotional_instances": 3,
+      "total_promotional_instances": 7,
       "types": [
-        "advertorial",
+        "affiliate_product_card",
+        "app_install_banner",
+        "clearance_sale",
+        "free_trial_offer",
         "leaderboard_ad",
-        "seasonal_sale"
+        "real_estate_promotion"
       ]
     },
     {
@@ -310,11 +318,14 @@
       "html_file": "pages/page-0012.html",
       "page_category": "airline",
       "page_id": "page-0012",
-      "total_promotional_instances": 3,
+      "total_promotional_instances": 6,
       "types": [
-        "self_promotion",
-        "slide_in_ad",
-        "webinar_promotion"
+        "affiliate_link",
+        "display_banner",
+        "inline_ad",
+        "leaderboard_ad",
+        "restaurant_special",
+        "sidebar_ad"
       ]
     },
     {
@@ -322,15 +333,11 @@
       "html_file": "pages/page-0013.html",
       "page_category": "restaurant",
       "page_id": "page-0013",
-      "total_promotional_instances": 7,
+      "total_promotional_instances": 3,
       "types": [
-        "buy_one_get_one",
-        "in_game_style_ad",
-        "job_promotion",
-        "loyalty_program",
-        "native_ad",
-        "promoted_app",
-        "slide_in_ad"
+        "contest",
+        "countdown_promotion",
+        "sticky_footer_ad"
       ]
     },
     {
@@ -338,13 +345,18 @@
       "html_file": "pages/page-0014.html",
       "page_category": "food_delivery",
       "page_id": "page-0014",
-      "total_promotional_instances": 5,
+      "total_promotional_instances": 10,
       "types": [
-        "brand_partnership",
-        "coupon_offer",
+        "affiliate_link",
+        "discount_offer",
+        "display_banner",
+        "floating_ad",
+        "fundraising_campaign",
         "giveaway",
-        "promotional_badge",
-        "sidebar_ad"
+        "sponsored_social_post",
+        "sticky_footer_ad",
+        "testimonial_promotion",
+        "upsell"
       ]
     },
     {
@@ -352,13 +364,22 @@
       "html_file": "pages/page-0015.html",
       "page_category": "real_estate",
       "page_id": "page-0015",
-      "total_promotional_instances": 5,
+      "total_promotional_instances": 14,
       "types": [
         "affiliate_link",
-        "donation_appeal",
-        "exit_intent_popup",
-        "leaderboard_ad",
-        "pre_roll_ad"
+        "display_banner",
+        "featured_product",
+        "financial_product_promotion",
+        "iframe_srcdoc_ad",
+        "membership_promotion",
+        "native_ad",
+        "newsletter_promotion",
+        "price_anchor_promotion",
+        "product_placement",
+        "shadow_dom_ad",
+        "sponsored_listing",
+        "sponsored_search_result",
+        "subscription_upsell"
       ]
     },
     {
@@ -368,10 +389,10 @@
       "page_id": "page-0016",
       "total_promotional_instances": 4,
       "types": [
-        "bundle_offer",
-        "podcast_sponsorship",
-        "promotional_popup",
-        "subscription_upsell"
+        "affiliate_product_card",
+        "featured_product",
+        "modal_ad",
+        "sponsored_social_post"
       ]
     },
     {
@@ -379,13 +400,21 @@
       "html_file": "pages/page-0017.html",
       "page_category": "university",
       "page_id": "page-0017",
-      "total_promotional_instances": 5,
+      "total_promotional_instances": 14,
       "types": [
-        "influencer_promotion",
+        "affiliate_product_card",
+        "giveaway",
         "inline_ad",
-        "recommended_product",
-        "scarcity_message",
-        "seasonal_sale"
+        "interstitial_ad",
+        "lead_generation_form",
+        "leaderboard_ad",
+        "native_ad",
+        "product_placement",
+        "promoted_app",
+        "sidebar_ad",
+        "social_proof_promotion",
+        "sponsored_listing",
+        "sponsored_navigation_item"
       ]
     },
     {
@@ -393,9 +422,11 @@
       "html_file": "pages/page-0018.html",
       "page_category": "online_course",
       "page_id": "page-0018",
-      "total_promotional_instances": 1,
+      "total_promotional_instances": 3,
       "types": [
-        "newsletter_promotion"
+        "inline_ad",
+        "scarcity_message",
+        "webinar_promotion"
       ]
     },
     {
@@ -403,9 +434,11 @@
       "html_file": "pages/page-0019.html",
       "page_category": "documentation",
       "page_id": "page-0019",
-      "total_promotional_instances": 1,
+      "total_promotional_instances": 3,
       "types": [
-        "discount_offer"
+        "affiliate_product_card",
+        "featured_product",
+        "sponsored_product"
       ]
     },
     {
@@ -415,7 +448,7 @@
       "page_id": "page-0020",
       "total_promotional_instances": 1,
       "types": [
-        "countdown_promotion"
+        "video_ad"
       ]
     },
     {
@@ -423,19 +456,15 @@
       "html_file": "pages/page-0021.html",
       "page_category": "saas_landing",
       "page_id": "page-0021",
-      "total_promotional_instances": 12,
+      "total_promotional_instances": 8,
       "types": [
-        "affiliate_link",
-        "brand_partnership",
-        "clearance_sale",
-        "discount_offer",
-        "free_trial_offer",
-        "giveaway",
-        "house_ad",
-        "leaderboard_ad",
-        "newsletter_promotion",
-        "podcast_sponsorship",
-        "promoted_app"
+        "buy_one_get_one",
+        "expandable_ad",
+        "floating_ad",
+        "inline_ad",
+        "product_placement",
+        "shadow_dom_ad",
+        "sidebar_ad"
       ]
     },
     {
@@ -443,10 +472,12 @@
       "html_file": "pages/page-0022.html",
       "page_category": "business_dashboard",
       "page_id": "page-0022",
-      "total_promotional_instances": 2,
+      "total_promotional_instances": 4,
       "types": [
-        "inline_ad",
-        "newsletter_promotion"
+        "brand_partnership",
+        "leaderboard_ad",
+        "sweepstakes",
+        "whitepaper_promotion"
       ]
     },
     {
@@ -454,17 +485,9 @@
       "html_file": "pages/page-0023.html",
       "page_category": "banking",
       "page_id": "page-0023",
-      "total_promotional_instances": 10,
+      "total_promotional_instances": 1,
       "types": [
-        "affiliate_link",
-        "app_install_banner",
-        "featured_product",
-        "inline_ad",
-        "job_promotion",
-        "leaderboard_ad",
-        "promotional_notification",
-        "sponsored_listing",
-        "sticky_footer_ad"
+        "related_product_promotion"
       ]
     },
     {
@@ -472,20 +495,12 @@
       "html_file": "pages/page-0024.html",
       "page_category": "insurance",
       "page_id": "page-0024",
-      "total_promotional_instances": 13,
+      "total_promotional_instances": 4,
       "types": [
-        "clearance_sale",
-        "contest",
-        "countdown_promotion",
-        "display_banner",
-        "influencer_promotion",
-        "newsletter_promotion",
-        "premium_upgrade",
-        "recommended_product",
-        "related_product_promotion",
-        "social_proof_promotion",
-        "sponsored_article",
-        "webinar_promotion"
+        "expandable_ad",
+        "lead_generation_form",
+        "leaderboard_ad",
+        "newsletter_promotion"
       ]
     },
     {
@@ -493,16 +508,10 @@
       "html_file": "pages/page-0025.html",
       "page_category": "personal_finance_blog",
       "page_id": "page-0025",
-      "total_promotional_instances": 8,
+      "total_promotional_instances": 2,
       "types": [
-        "clearance_sale",
         "featured_product",
-        "fundraising_campaign",
-        "promotional_badge",
-        "related_product_promotion",
-        "sponsored_product",
-        "video_ad",
-        "whitepaper_promotion"
+        "nested_frame_ad"
       ]
     },
     {
@@ -510,15 +519,10 @@
       "html_file": "pages/page-0026.html",
       "page_category": "healthcare_info",
       "page_id": "page-0026",
-      "total_promotional_instances": 8,
+      "total_promotional_instances": 2,
       "types": [
-        "affiliate_product_card",
-        "display_banner",
-        "donation_appeal",
-        "limited_time_offer",
-        "promotional_badge",
-        "promotional_notification",
-        "sidebar_ad"
+        "native_ad",
+        "social_proof_promotion"
       ]
     },
     {
@@ -526,13 +530,8 @@
       "html_file": "pages/page-0027.html",
       "page_category": "fitness",
       "page_id": "page-0027",
-      "total_promotional_instances": 6,
+      "total_promotional_instances": 1,
       "types": [
-        "app_install_banner",
-        "brand_partnership",
-        "buy_one_get_one",
-        "promotional_chat_message",
-        "sponsored_listing",
         "sponsored_product"
       ]
     },
@@ -543,11 +542,11 @@
       "page_id": "page-0028",
       "total_promotional_instances": 5,
       "types": [
-        "affiliate_link",
-        "cross_sell",
-        "recommended_product",
-        "sponsored_listing",
-        "subscription_upsell"
+        "clearance_sale",
+        "floating_ad",
+        "native_ad",
+        "seasonal_sale",
+        "sponsored_listing"
       ]
     },
     {
@@ -555,12 +554,10 @@
       "html_file": "pages/page-0029.html",
       "page_category": "gaming_community",
       "page_id": "page-0029",
-      "total_promotional_instances": 4,
+      "total_promotional_instances": 2,
       "types": [
         "display_banner",
-        "gamified_promotion",
-        "leaderboard_ad",
-        "sponsored_listing"
+        "recommended_product"
       ]
     },
     {
@@ -570,15 +567,16 @@
       "page_id": "page-0030",
       "total_promotional_instances": 12,
       "types": [
+        "affiliate_link",
         "affiliate_product_card",
-        "buy_one_get_one",
-        "expandable_ad",
-        "mid_roll_ad",
+        "comparison_table_promotion",
+        "featured_product",
+        "free_shipping_offer",
+        "leaderboard_ad",
+        "podcast_sponsorship",
         "pre_roll_ad",
-        "real_estate_promotion",
-        "sidebar_ad",
-        "sponsored_article",
-        "sticky_footer_ad",
+        "recommended_product",
+        "sponsored_listing",
         "sticky_header_ad"
       ]
     },
@@ -587,9 +585,11 @@
       "html_file": "pages/page-0031.html",
       "page_category": "event",
       "page_id": "page-0031",
-      "total_promotional_instances": 1,
+      "total_promotional_instances": 3,
       "types": [
-        "leaderboard_ad"
+        "featured_product",
+        "leaderboard_ad",
+        "newsletter_promotion"
       ]
     },
     {
@@ -597,10 +597,11 @@
       "html_file": "pages/page-0032.html",
       "page_category": "conference",
       "page_id": "page-0032",
-      "total_promotional_instances": 2,
+      "total_promotional_instances": 4,
       "types": [
-        "discount_offer",
-        "featured_product"
+        "affiliate_link",
+        "lead_generation_form",
+        "native_ad"
       ]
     },
     {
@@ -608,20 +609,10 @@
       "html_file": "pages/page-0033.html",
       "page_category": "charity",
       "page_id": "page-0033",
-      "total_promotional_instances": 12,
+      "total_promotional_instances": 2,
       "types": [
-        "display_banner",
-        "featured_product",
-        "inline_ad",
-        "leaderboard_ad",
-        "mid_roll_ad",
-        "native_ad",
-        "premium_upgrade",
-        "recommended_product",
-        "sidebar_ad",
-        "social_proof_promotion",
-        "sponsored_product",
-        "testimonial_promotion"
+        "audio_ad",
+        "floating_ad"
       ]
     },
     {
@@ -629,9 +620,13 @@
       "html_file": "pages/page-0034.html",
       "page_category": "government_portal",
       "page_id": "page-0034",
-      "total_promotional_instances": 2,
+      "total_promotional_instances": 8,
       "types": [
-        "restaurant_special",
+        "brand_partnership",
+        "featured_listing",
+        "floating_ad",
+        "leaderboard_ad",
+        "newsletter_promotion",
         "sponsored_listing"
       ]
     },
@@ -640,12 +635,16 @@
       "html_file": "pages/page-0035.html",
       "page_category": "local_business",
       "page_id": "page-0035",
-      "total_promotional_instances": 5,
+      "total_promotional_instances": 8,
       "types": [
-        "affiliate_product_card",
-        "native_ad",
-        "social_proof_promotion",
-        "sponsored_article"
+        "affiliate_link",
+        "classified_ad",
+        "discount_offer",
+        "leaderboard_ad",
+        "limited_time_offer",
+        "membership_promotion",
+        "restaurant_special",
+        "social_proof_promotion"
       ]
     },
     {
@@ -655,10 +654,11 @@
       "page_id": "page-0036",
       "total_promotional_instances": 5,
       "types": [
-        "audio_ad",
-        "credit_card_promotion",
-        "subscription_upsell",
-        "video_ad"
+        "background_takeover",
+        "display_banner",
+        "image_only_ad",
+        "native_ad",
+        "sponsored_listing"
       ]
     },
     {
@@ -666,9 +666,11 @@
       "html_file": "pages/page-0037.html",
       "page_category": "podcast",
       "page_id": "page-0037",
-      "total_promotional_instances": 1,
+      "total_promotional_instances": 3,
       "types": [
-        "donation_appeal"
+        "affiliate_product_card",
+        "featured_service",
+        "lead_generation_form"
       ]
     },
     {
@@ -676,12 +678,16 @@
       "html_file": "pages/page-0038.html",
       "page_category": "music",
       "page_id": "page-0038",
-      "total_promotional_instances": 4,
+      "total_promotional_instances": 8,
       "types": [
         "affiliate_link",
-        "free_shipping_offer",
-        "pre_roll_ad",
-        "social_proof_promotion"
+        "affiliate_product_card",
+        "canvas_ad",
+        "discount_offer",
+        "display_banner",
+        "featured_product",
+        "limited_time_offer",
+        "membership_promotion"
       ]
     },
     {
@@ -691,10 +697,10 @@
       "page_id": "page-0039",
       "total_promotional_instances": 4,
       "types": [
-        "gamified_promotion",
-        "influencer_promotion",
-        "recommended_product",
-        "sidebar_ad"
+        "affiliate_link",
+        "background_takeover",
+        "clearance_sale",
+        "sponsored_social_post"
       ]
     },
     {
@@ -702,13 +708,13 @@
       "html_file": "pages/page-0040.html",
       "page_category": "magazine",
       "page_id": "page-0040",
-      "total_promotional_instances": 6,
+      "total_promotional_instances": 5,
       "types": [
-        "affiliate_product_card",
-        "clearance_sale",
-        "modal_ad",
-        "social_proof_promotion",
-        "sponsored_product"
+        "buy_one_get_one",
+        "countdown_promotion",
+        "display_banner",
+        "newsletter_promotion",
+        "referral_program"
       ]
     },
     {
@@ -716,18 +722,12 @@
       "html_file": "pages/page-0041.html",
       "page_category": "classifieds",
       "page_id": "page-0041",
-      "total_promotional_instances": 13,
+      "total_promotional_instances": 4,
       "types": [
-        "classified_ad",
-        "influencer_promotion",
-        "inline_ad",
-        "leaderboard_ad",
-        "limited_time_offer",
-        "newsletter_promotion",
-        "promotional_chat_message",
-        "promotional_notification",
-        "related_product_promotion",
-        "sponsored_article"
+        "cross_sell",
+        "display_banner",
+        "featured_product",
+        "product_placement"
       ]
     },
     {
@@ -735,10 +735,16 @@
       "html_file": "pages/page-0042.html",
       "page_category": "comparison",
       "page_id": "page-0042",
-      "total_promotional_instances": 2,
+      "total_promotional_instances": 8,
       "types": [
-        "countdown_promotion",
-        "sweepstakes"
+        "affiliate_link",
+        "app_install_banner",
+        "brand_partnership",
+        "credit_card_promotion",
+        "display_banner",
+        "leaderboard_ad",
+        "limited_time_offer",
+        "price_anchor_promotion"
       ]
     },
     {
@@ -746,17 +752,12 @@
       "html_file": "pages/page-0043.html",
       "page_category": "news_publication",
       "page_id": "page-0043",
-      "total_promotional_instances": 12,
+      "total_promotional_instances": 4,
       "types": [
-        "affiliate_link",
-        "affiliate_product_card",
-        "app_install_banner",
-        "display_banner",
-        "promotional_chat_message",
-        "restaurant_special",
-        "sponsored_listing",
-        "sponsored_product",
-        "travel_deal"
+        "featured_product",
+        "insurance_promotion",
+        "leaderboard_ad",
+        "native_ad"
       ]
     },
     {
@@ -764,20 +765,12 @@
       "html_file": "pages/page-0044.html",
       "page_category": "blog",
       "page_id": "page-0044",
-      "total_promotional_instances": 12,
+      "total_promotional_instances": 4,
       "types": [
-        "donation_appeal",
-        "financial_product_promotion",
-        "insurance_promotion",
-        "lead_generation_form",
-        "leaderboard_ad",
-        "limited_time_offer",
-        "native_ad",
         "newsletter_promotion",
+        "price_anchor_promotion",
         "recommended_product",
-        "self_promotion",
-        "sponsored_article",
-        "sponsored_listing"
+        "video_ad"
       ]
     },
     {
@@ -785,19 +778,16 @@
       "html_file": "pages/page-0045.html",
       "page_category": "online_store",
       "page_id": "page-0045",
-      "total_promotional_instances": 12,
+      "total_promotional_instances": 8,
       "types": [
         "affiliate_product_card",
-        "brand_partnership",
-        "ebook_promotion",
-        "featured_product",
-        "house_ad",
-        "in_game_style_ad",
+        "expandable_ad",
+        "free_trial_offer",
+        "fundraising_campaign",
+        "inline_ad",
+        "limited_time_offer",
         "native_ad",
-        "pre_roll_ad",
-        "scarcity_message",
-        "sponsored_product",
-        "subscription_upsell"
+        "sweepstakes"
       ]
     },
     {
@@ -805,17 +795,11 @@
       "html_file": "pages/page-0046.html",
       "page_category": "product_review",
       "page_id": "page-0046",
-      "total_promotional_instances": 10,
+      "total_promotional_instances": 3,
       "types": [
-        "affiliate_link",
-        "classified_ad",
-        "countdown_promotion",
-        "in_game_style_ad",
-        "influencer_promotion",
-        "leaderboard_ad",
-        "modal_ad",
-        "referral_program",
-        "sidebar_ad"
+        "expandable_ad",
+        "featured_service",
+        "leaderboard_ad"
       ]
     },
     {
@@ -823,10 +807,20 @@
       "html_file": "pages/page-0047.html",
       "page_category": "search_engine",
       "page_id": "page-0047",
-      "total_promotional_instances": 2,
+      "total_promotional_instances": 13,
       "types": [
-        "inline_ad",
-        "sticky_footer_ad"
+        "ebook_promotion",
+        "featured_product",
+        "house_ad",
+        "image_only_ad",
+        "limited_time_offer",
+        "native_ad",
+        "premium_upgrade",
+        "sidebar_ad",
+        "sponsored_product",
+        "sponsored_social_post",
+        "subscription_upsell",
+        "upsell"
       ]
     },
     {
@@ -836,16 +830,16 @@
       "page_id": "page-0048",
       "total_promotional_instances": 10,
       "types": [
-        "audio_ad",
-        "background_takeover",
-        "featured_product",
-        "job_promotion",
-        "leaderboard_ad",
-        "limited_time_offer",
-        "promotional_popup",
-        "restaurant_special",
-        "sidebar_ad",
-        "video_ad"
+        "affiliate_product_card",
+        "classified_ad",
+        "house_ad",
+        "native_ad",
+        "nested_frame_ad",
+        "newsletter_promotion",
+        "promoted_event",
+        "real_estate_promotion",
+        "sponsored_listing",
+        "sponsored_search_result"
       ]
     },
     {
@@ -855,10 +849,12 @@
       "page_id": "page-0049",
       "total_promotional_instances": 6,
       "types": [
-        "display_banner",
-        "donation_appeal",
-        "native_ad",
-        "social_proof_promotion"
+        "audio_ad",
+        "buy_one_get_one",
+        "cross_sell",
+        "featured_service",
+        "newsletter_promotion",
+        "sticky_header_ad"
       ]
     },
     {
@@ -866,11 +862,18 @@
       "html_file": "pages/page-0050.html",
       "page_category": "streaming_service",
       "page_id": "page-0050",
-      "total_promotional_instances": 3,
+      "total_promotional_instances": 11,
       "types": [
-        "premium_upgrade",
-        "recommended_product",
-        "sponsored_product"
+        "advertorial",
+        "classified_ad",
+        "discount_offer",
+        "ebook_promotion",
+        "floating_ad",
+        "iframe_srcdoc_ad",
+        "promotional_chat_message",
+        "sidebar_ad",
+        "sponsored_product",
+        "whitepaper_promotion"
       ]
     },
     {
@@ -878,12 +881,16 @@
       "html_file": "pages/page-0051.html",
       "page_category": "recipe",
       "page_id": "page-0051",
-      "total_promotional_instances": 4,
+      "total_promotional_instances": 9,
       "types": [
-        "app_install_banner",
-        "display_banner",
-        "sticky_footer_ad",
-        "subscription_upsell"
+        "advertorial",
+        "discount_offer",
+        "fundraising_campaign",
+        "limited_time_offer",
+        "seasonal_sale",
+        "shadow_dom_ad",
+        "sidebar_ad",
+        "travel_deal"
       ]
     },
     {
@@ -891,10 +898,16 @@
       "html_file": "pages/page-0052.html",
       "page_category": "travel_booking",
       "page_id": "page-0052",
-      "total_promotional_instances": 2,
+      "total_promotional_instances": 8,
       "types": [
-        "promotional_chat_message",
-        "testimonial_promotion"
+        "affiliate_link",
+        "brand_partnership",
+        "discount_offer",
+        "inline_ad",
+        "lead_generation_form",
+        "shadow_dom_ad",
+        "sidebar_ad",
+        "social_proof_promotion"
       ]
     },
     {
@@ -902,13 +915,15 @@
       "html_file": "pages/page-0053.html",
       "page_category": "hotel",
       "page_id": "page-0053",
-      "total_promotional_instances": 5,
+      "total_promotional_instances": 7,
       "types": [
-        "countdown_promotion",
-        "display_banner",
-        "house_ad",
-        "product_placement",
-        "sticky_footer_ad"
+        "affiliate_product_card",
+        "featured_listing",
+        "featured_product",
+        "real_estate_promotion",
+        "recommended_product",
+        "sidebar_ad",
+        "whitepaper_promotion"
       ]
     },
     {
@@ -918,10 +933,10 @@
       "page_id": "page-0054",
       "total_promotional_instances": 4,
       "types": [
-        "background_takeover",
-        "coupon_offer",
-        "financial_product_promotion",
-        "newsletter_promotion"
+        "advertorial",
+        "affiliate_product_card",
+        "premium_upgrade",
+        "sponsored_product"
       ]
     },
     {
@@ -929,20 +944,16 @@
       "html_file": "pages/page-0055.html",
       "page_category": "restaurant",
       "page_id": "page-0055",
-      "total_promotional_instances": 14,
+      "total_promotional_instances": 8,
       "types": [
-        "affiliate_product_card",
-        "audio_ad",
-        "coupon_offer",
         "discount_offer",
         "display_banner",
-        "flash_sale",
         "floating_ad",
-        "inline_ad",
-        "lead_generation_form",
-        "native_ad",
-        "slide_in_ad",
-        "sponsored_listing"
+        "job_promotion",
+        "sidebar_ad",
+        "sponsored_article",
+        "sponsored_listing",
+        "whitepaper_promotion"
       ]
     },
     {
@@ -950,21 +961,13 @@
       "html_file": "pages/page-0056.html",
       "page_category": "food_delivery",
       "page_id": "page-0056",
-      "total_promotional_instances": 13,
+      "total_promotional_instances": 5,
       "types": [
-        "advertorial",
         "affiliate_product_card",
-        "clearance_sale",
-        "contest",
-        "discount_offer",
-        "display_banner",
-        "featured_product",
-        "leaderboard_ad",
-        "limited_time_offer",
-        "recommended_product",
-        "referral_program",
-        "self_promotion",
-        "sponsored_article"
+        "buy_one_get_one",
+        "floating_ad",
+        "mid_roll_ad",
+        "modal_ad"
       ]
     },
     {
@@ -974,10 +977,10 @@
       "page_id": "page-0057",
       "total_promotional_instances": 4,
       "types": [
-        "native_ad",
-        "price_anchor_promotion",
-        "product_placement",
-        "recommended_product"
+        "inline_ad",
+        "leaderboard_ad",
+        "recommended_product",
+        "restaurant_special"
       ]
     },
     {
@@ -985,21 +988,13 @@
       "html_file": "pages/page-0058.html",
       "page_category": "job_board",
       "page_id": "page-0058",
-      "total_promotional_instances": 14,
+      "total_promotional_instances": 6,
       "types": [
-        "affiliate_link",
-        "discount_offer",
-        "featured_product",
-        "free_shipping_offer",
-        "limited_time_offer",
-        "post_roll_ad",
-        "seasonal_sale",
+        "canvas_ad",
+        "promotional_popup",
+        "recommended_product",
         "sidebar_ad",
-        "sponsored_article",
-        "sponsored_listing",
-        "sponsored_navigation_item",
-        "travel_deal",
-        "upsell"
+        "sponsored_article"
       ]
     },
     {
@@ -1009,14 +1004,14 @@
       "page_id": "page-0059",
       "total_promotional_instances": 8,
       "types": [
-        "ebook_promotion",
-        "free_shipping_offer",
-        "post_roll_ad",
-        "scarcity_message",
-        "seasonal_sale",
-        "sponsored_product",
-        "travel_deal",
-        "upsell"
+        "affiliate_product_card",
+        "display_banner",
+        "in_game_style_ad",
+        "limited_time_offer",
+        "premium_upgrade",
+        "product_placement",
+        "sponsored_search_result",
+        "video_ad_container"
       ]
     },
     {
@@ -1024,11 +1019,9 @@
       "html_file": "pages/page-0060.html",
       "page_category": "online_course",
       "page_id": "page-0060",
-      "total_promotional_instances": 3,
+      "total_promotional_instances": 1,
       "types": [
-        "clearance_sale",
-        "social_proof_promotion",
-        "sponsored_article"
+        "floating_ad"
       ]
     },
     {
@@ -1036,8 +1029,12 @@
       "html_file": "pages/page-0061.html",
       "page_category": "documentation",
       "page_id": "page-0061",
-      "total_promotional_instances": 1,
+      "total_promotional_instances": 5,
       "types": [
+        "affiliate_link",
+        "in_game_style_ad",
+        "recommended_product",
+        "social_proof_promotion",
         "sponsored_article"
       ]
     },
@@ -1048,10 +1045,11 @@
       "page_id": "page-0062",
       "total_promotional_instances": 5,
       "types": [
-        "affiliate_product_card",
-        "featured_product",
-        "featured_service",
-        "fundraising_campaign"
+        "giveaway",
+        "job_promotion",
+        "native_ad",
+        "newsletter_promotion",
+        "social_proof_promotion"
       ]
     },
     {
@@ -1059,11 +1057,10 @@
       "html_file": "pages/page-0063.html",
       "page_category": "saas_landing",
       "page_id": "page-0063",
-      "total_promotional_instances": 4,
+      "total_promotional_instances": 2,
       "types": [
-        "audio_ad",
-        "inline_ad",
-        "social_proof_promotion"
+        "modal_ad",
+        "recommended_product"
       ]
     },
     {
@@ -1071,13 +1068,11 @@
       "html_file": "pages/page-0064.html",
       "page_category": "business_dashboard",
       "page_id": "page-0064",
-      "total_promotional_instances": 6,
+      "total_promotional_instances": 3,
       "types": [
-        "buy_one_get_one",
-        "discount_offer",
-        "featured_service",
-        "sponsored_listing",
-        "sponsored_social_post"
+        "affiliate_product_card",
+        "financial_product_promotion",
+        "related_product_promotion"
       ]
     },
     {
@@ -1085,15 +1080,13 @@
       "html_file": "pages/page-0065.html",
       "page_category": "banking",
       "page_id": "page-0065",
-      "total_promotional_instances": 7,
+      "total_promotional_instances": 5,
       "types": [
-        "countdown_promotion",
-        "donation_appeal",
-        "free_shipping_offer",
-        "podcast_sponsorship",
-        "recommended_product",
-        "sponsored_product",
-        "testimonial_promotion"
+        "affiliate_product_card",
+        "flash_sale",
+        "native_ad",
+        "promoted_event",
+        "webinar_promotion"
       ]
     },
     {
@@ -1101,15 +1094,12 @@
       "html_file": "pages/page-0066.html",
       "page_category": "insurance",
       "page_id": "page-0066",
-      "total_promotional_instances": 8,
+      "total_promotional_instances": 4,
       "types": [
         "affiliate_product_card",
-        "clearance_sale",
-        "donation_appeal",
-        "flash_sale",
-        "giveaway",
-        "interstitial_ad",
-        "leaderboard_ad"
+        "contest",
+        "countdown_promotion",
+        "display_banner"
       ]
     },
     {
@@ -1119,9 +1109,8 @@
       "page_id": "page-0067",
       "total_promotional_instances": 3,
       "types": [
-        "affiliate_link",
-        "post_roll_ad",
-        "travel_deal"
+        "price_anchor_promotion",
+        "testimonial_promotion"
       ]
     },
     {
@@ -1129,18 +1118,9 @@
       "html_file": "pages/page-0068.html",
       "page_category": "healthcare_info",
       "page_id": "page-0068",
-      "total_promotional_instances": 11,
+      "total_promotional_instances": 1,
       "types": [
-        "bundle_offer",
-        "clearance_sale",
-        "cross_sell",
-        "discount_offer",
-        "interstitial_ad",
-        "newsletter_promotion",
-        "recommended_product",
-        "sidebar_ad",
-        "sponsored_article",
-        "sponsored_social_post"
+        "social_proof_promotion"
       ]
     },
     {
@@ -1150,12 +1130,12 @@
       "page_id": "page-0069",
       "total_promotional_instances": 6,
       "types": [
-        "credit_card_promotion",
-        "featured_service",
-        "inline_ad",
-        "referral_program",
-        "social_proof_promotion",
-        "sponsored_social_post"
+        "financial_product_promotion",
+        "gamified_promotion",
+        "native_ad",
+        "newsletter_promotion",
+        "seasonal_sale",
+        "sweepstakes"
       ]
     },
     {
@@ -1163,12 +1143,10 @@
       "html_file": "pages/page-0070.html",
       "page_category": "sports_news",
       "page_id": "page-0070",
-      "total_promotional_instances": 4,
+      "total_promotional_instances": 2,
       "types": [
-        "featured_product",
-        "leaderboard_ad",
-        "newsletter_promotion",
-        "sponsored_listing"
+        "coupon_offer",
+        "featured_product"
       ]
     },
     {
@@ -1178,9 +1156,9 @@
       "page_id": "page-0071",
       "total_promotional_instances": 3,
       "types": [
-        "donation_appeal",
-        "premium_upgrade",
-        "social_proof_promotion"
+        "related_product_promotion",
+        "restaurant_special",
+        "sticky_footer_ad"
       ]
     },
     {
@@ -1188,11 +1166,15 @@
       "html_file": "pages/page-0072.html",
       "page_category": "forum",
       "page_id": "page-0072",
-      "total_promotional_instances": 3,
+      "total_promotional_instances": 7,
       "types": [
+        "affiliate_link",
+        "classified_ad",
         "coupon_offer",
-        "limited_time_offer",
-        "social_proof_promotion"
+        "display_banner",
+        "image_only_ad",
+        "recommended_product",
+        "sponsored_article"
       ]
     },
     {
@@ -1200,9 +1182,11 @@
       "html_file": "pages/page-0073.html",
       "page_category": "event",
       "page_id": "page-0073",
-      "total_promotional_instances": 1,
+      "total_promotional_instances": 3,
       "types": [
-        "influencer_promotion"
+        "display_banner",
+        "giveaway",
+        "sidebar_ad"
       ]
     },
     {
@@ -1210,15 +1194,18 @@
       "html_file": "pages/page-0074.html",
       "page_category": "conference",
       "page_id": "page-0074",
-      "total_promotional_instances": 7,
+      "total_promotional_instances": 11,
       "types": [
-        "display_banner",
-        "fundraising_campaign",
-        "house_ad",
-        "promotional_badge",
+        "app_install_banner",
+        "audio_ad",
+        "expandable_ad",
+        "featured_product",
+        "leaderboard_ad",
+        "limited_time_offer",
+        "premium_upgrade",
+        "real_estate_promotion",
         "recommended_product",
-        "referral_program",
-        "video_ad"
+        "sponsored_product"
       ]
     },
     {
@@ -1226,10 +1213,12 @@
       "html_file": "pages/page-0075.html",
       "page_category": "charity",
       "page_id": "page-0075",
-      "total_promotional_instances": 2,
+      "total_promotional_instances": 4,
       "types": [
-        "job_promotion",
-        "whitepaper_promotion"
+        "bundle_offer",
+        "limited_time_offer",
+        "related_product_promotion",
+        "scarcity_message"
       ]
     },
     {
@@ -1237,13 +1226,10 @@
       "html_file": "pages/page-0076.html",
       "page_category": "government_portal",
       "page_id": "page-0076",
-      "total_promotional_instances": 5,
+      "total_promotional_instances": 2,
       "types": [
-        "app_install_banner",
-        "cross_sell",
-        "featured_product",
-        "interstitial_ad",
-        "recommended_product"
+        "shadow_dom_ad",
+        "sponsored_product"
       ]
     },
     {
@@ -1251,10 +1237,17 @@
       "html_file": "pages/page-0077.html",
       "page_category": "local_business",
       "page_id": "page-0077",
-      "total_promotional_instances": 2,
+      "total_promotional_instances": 9,
       "types": [
-        "newsletter_promotion",
-        "promotional_notification"
+        "discount_offer",
+        "featured_listing",
+        "featured_service",
+        "flash_sale",
+        "iframe_srcdoc_ad",
+        "nested_frame_ad",
+        "sidebar_ad",
+        "slide_in_ad",
+        "sponsored_product"
       ]
     },
     {
@@ -1262,15 +1255,20 @@
       "html_file": "pages/page-0078.html",
       "page_category": "portfolio",
       "page_id": "page-0078",
-      "total_promotional_instances": 9,
+      "total_promotional_instances": 13,
       "types": [
+        "affiliate_link",
         "app_install_banner",
-        "background_takeover",
+        "credit_card_promotion",
         "display_banner",
-        "newsletter_promotion",
-        "podcast_sponsorship",
+        "featured_service",
+        "iframe_srcdoc_ad",
+        "leaderboard_ad",
+        "sidebar_ad",
+        "social_proof_promotion",
         "sponsored_article",
-        "whitepaper_promotion"
+        "sponsored_listing",
+        "video_ad"
       ]
     },
     {
@@ -1278,12 +1276,11 @@
       "html_file": "pages/page-0079.html",
       "page_category": "podcast",
       "page_id": "page-0079",
-      "total_promotional_instances": 7,
+      "total_promotional_instances": 3,
       "types": [
-        "affiliate_link",
-        "display_banner",
-        "featured_product",
-        "newsletter_promotion"
+        "giveaway",
+        "lead_generation_form",
+        "recommended_product"
       ]
     },
     {
@@ -1291,9 +1288,13 @@
       "html_file": "pages/page-0080.html",
       "page_category": "music",
       "page_id": "page-0080",
-      "total_promotional_instances": 1,
+      "total_promotional_instances": 5,
       "types": [
-        "native_ad"
+        "buy_one_get_one",
+        "contest",
+        "inline_ad",
+        "nested_frame_ad",
+        "sponsored_social_post"
       ]
     },
     {
@@ -1303,14 +1304,14 @@
       "page_id": "page-0081",
       "total_promotional_instances": 8,
       "types": [
-        "affiliate_product_card",
-        "bundle_offer",
-        "discount_offer",
-        "featured_product",
-        "job_promotion",
-        "limited_time_offer",
-        "slide_in_ad",
-        "sponsored_product"
+        "display_banner",
+        "ebook_promotion",
+        "floating_ad",
+        "leaderboard_ad",
+        "native_ad",
+        "newsletter_promotion",
+        "shadow_dom_ad",
+        "sponsored_listing"
       ]
     },
     {
@@ -1320,12 +1321,11 @@
       "page_id": "page-0082",
       "total_promotional_instances": 6,
       "types": [
-        "audio_ad",
-        "buy_one_get_one",
-        "free_shipping_offer",
-        "mid_roll_ad",
-        "seasonal_sale",
-        "webinar_promotion"
+        "affiliate_link",
+        "inline_ad",
+        "newsletter_promotion",
+        "post_roll_ad",
+        "sweepstakes"
       ]
     },
     {
@@ -1333,11 +1333,9 @@
       "html_file": "pages/page-0083.html",
       "page_category": "classifieds",
       "page_id": "page-0083",
-      "total_promotional_instances": 3,
+      "total_promotional_instances": 1,
       "types": [
-        "insurance_promotion",
-        "newsletter_promotion",
-        "social_proof_promotion"
+        "native_ad"
       ]
     },
     {
@@ -1345,14 +1343,9 @@
       "html_file": "pages/page-0084.html",
       "page_category": "comparison",
       "page_id": "page-0084",
-      "total_promotional_instances": 6,
+      "total_promotional_instances": 1,
       "types": [
-        "discount_offer",
-        "free_trial_offer",
-        "inline_ad",
-        "insurance_promotion",
-        "premium_upgrade",
-        "sidebar_ad"
+        "testimonial_promotion"
       ]
     },
     {
@@ -1362,10 +1355,10 @@
       "page_id": "page-0085",
       "total_promotional_instances": 4,
       "types": [
-        "affiliate_link",
-        "affiliate_product_card",
-        "course_promotion",
-        "native_ad"
+        "iframe_srcdoc_ad",
+        "leaderboard_ad",
+        "limited_time_offer",
+        "sponsored_listing"
       ]
     },
     {
@@ -1375,14 +1368,14 @@
       "page_id": "page-0086",
       "total_promotional_instances": 9,
       "types": [
+        "contest",
         "featured_product",
-        "gamified_promotion",
-        "lead_generation_form",
-        "mid_roll_ad",
+        "free_trial_offer",
+        "native_ad",
+        "newsletter_promotion",
         "restaurant_special",
-        "slide_in_ad",
-        "subscription_upsell",
-        "testimonial_promotion"
+        "upsell",
+        "webinar_promotion"
       ]
     },
     {
@@ -1390,16 +1383,11 @@
       "html_file": "pages/page-0087.html",
       "page_category": "online_store",
       "page_id": "page-0087",
-      "total_promotional_instances": 8,
+      "total_promotional_instances": 4,
       "types": [
-        "affiliate_product_card",
-        "course_promotion",
-        "cross_sell",
-        "native_ad",
-        "promotional_popup",
-        "related_product_promotion",
-        "sidebar_ad",
-        "sponsored_social_post"
+        "featured_product",
+        "inline_ad",
+        "social_proof_promotion"
       ]
     },
     {
@@ -1409,13 +1397,13 @@
       "page_id": "page-0088",
       "total_promotional_instances": 8,
       "types": [
-        "display_banner",
-        "featured_product",
-        "interstitial_ad",
+        "app_install_banner",
+        "free_trial_offer",
+        "gamified_promotion",
         "mid_roll_ad",
+        "recommended_product",
         "social_proof_promotion",
-        "sponsored_article",
-        "sponsored_product"
+        "sponsored_article"
       ]
     },
     {
@@ -1425,14 +1413,16 @@
       "page_id": "page-0089",
       "total_promotional_instances": 10,
       "types": [
-        "affiliate_link",
-        "buy_one_get_one",
-        "financial_product_promotion",
-        "free_shipping_offer",
-        "free_trial_offer",
-        "recommended_product",
-        "upsell",
-        "webinar_promotion"
+        "app_install_banner",
+        "audio_ad",
+        "discount_offer",
+        "giveaway",
+        "interstitial_ad",
+        "leaderboard_ad",
+        "shadow_dom_ad",
+        "sidebar_ad",
+        "sponsored_listing",
+        "sponsored_product"
       ]
     },
     {
@@ -1440,16 +1430,10 @@
       "html_file": "pages/page-0090.html",
       "page_category": "social_media_feed",
       "page_id": "page-0090",
-      "total_promotional_instances": 8,
+      "total_promotional_instances": 2,
       "types": [
-        "brand_partnership",
-        "in_game_style_ad",
-        "pre_roll_ad",
-        "restaurant_special",
-        "sidebar_ad",
-        "social_proof_promotion",
-        "sponsored_article",
-        "sponsored_social_post"
+        "audio_ad",
+        "credit_card_promotion"
       ]
     },
     {
@@ -1457,10 +1441,16 @@
       "html_file": "pages/page-0091.html",
       "page_category": "video_platform",
       "page_id": "page-0091",
-      "total_promotional_instances": 2,
+      "total_promotional_instances": 8,
       "types": [
-        "leaderboard_ad",
-        "testimonial_promotion"
+        "inline_ad",
+        "job_promotion",
+        "nested_frame_ad",
+        "newsletter_promotion",
+        "shadow_dom_ad",
+        "sponsored_article",
+        "sponsored_product",
+        "sweepstakes"
       ]
     },
     {
@@ -1468,14 +1458,13 @@
       "html_file": "pages/page-0092.html",
       "page_category": "streaming_service",
       "page_id": "page-0092",
-      "total_promotional_instances": 6,
+      "total_promotional_instances": 5,
       "types": [
-        "affiliate_link",
         "bundle_offer",
-        "floating_ad",
-        "job_promotion",
-        "sponsored_listing",
-        "sponsored_navigation_item"
+        "inline_ad",
+        "recommended_product",
+        "sidebar_ad",
+        "sticky_footer_ad"
       ]
     },
     {
@@ -1483,10 +1472,12 @@
       "html_file": "pages/page-0093.html",
       "page_category": "recipe",
       "page_id": "page-0093",
-      "total_promotional_instances": 2,
+      "total_promotional_instances": 4,
       "types": [
-        "affiliate_product_card",
-        "native_ad"
+        "advertorial",
+        "credit_card_promotion",
+        "free_trial_offer",
+        "inline_ad"
       ]
     },
     {
@@ -1496,10 +1487,10 @@
       "page_id": "page-0094",
       "total_promotional_instances": 4,
       "types": [
-        "classified_ad",
         "featured_product",
-        "in_game_style_ad",
-        "leaderboard_ad"
+        "leaderboard_ad",
+        "newsletter_promotion",
+        "sponsored_product"
       ]
     },
     {
@@ -1507,15 +1498,11 @@
       "html_file": "pages/page-0095.html",
       "page_category": "hotel",
       "page_id": "page-0095",
-      "total_promotional_instances": 7,
+      "total_promotional_instances": 3,
       "types": [
-        "affiliate_link",
-        "display_banner",
-        "promoted_app",
-        "promotional_popup",
-        "real_estate_promotion",
-        "restaurant_special",
-        "sponsored_product"
+        "sidebar_ad",
+        "sponsored_article",
+        "travel_deal"
       ]
     },
     {
@@ -1525,14 +1512,14 @@
       "page_id": "page-0096",
       "total_promotional_instances": 8,
       "types": [
-        "classified_ad",
-        "display_banner",
+        "app_install_banner",
+        "course_promotion",
         "donation_appeal",
-        "inline_ad",
-        "newsletter_promotion",
-        "post_roll_ad",
-        "recommended_product",
-        "video_ad"
+        "in_game_style_ad",
+        "limited_time_offer",
+        "loyalty_program",
+        "referral_program",
+        "social_proof_promotion"
       ]
     },
     {
@@ -1542,9 +1529,9 @@
       "page_id": "page-0097",
       "total_promotional_instances": 3,
       "types": [
-        "house_ad",
-        "restaurant_special",
-        "upsell"
+        "discount_offer",
+        "job_promotion",
+        "limited_time_offer"
       ]
     },
     {
@@ -1552,12 +1539,10 @@
       "html_file": "pages/page-0098.html",
       "page_category": "food_delivery",
       "page_id": "page-0098",
-      "total_promotional_instances": 4,
+      "total_promotional_instances": 2,
       "types": [
-        "cross_sell",
-        "display_banner",
-        "leaderboard_ad",
-        "promotional_notification"
+        "coupon_offer",
+        "social_proof_promotion"
       ]
     },
     {
@@ -1565,11 +1550,9 @@
       "html_file": "pages/page-0099.html",
       "page_category": "real_estate",
       "page_id": "page-0099",
-      "total_promotional_instances": 3,
+      "total_promotional_instances": 1,
       "types": [
-        "course_promotion",
-        "social_proof_promotion",
-        "sponsored_article"
+        "buy_one_get_one"
       ]
     },
     {
@@ -1577,9 +1560,17 @@
       "html_file": "pages/page-0100.html",
       "page_category": "job_board",
       "page_id": "page-0100",
-      "total_promotional_instances": 1,
+      "total_promotional_instances": 10,
       "types": [
-        "affiliate_link"
+        "credit_card_promotion",
+        "featured_service",
+        "inline_ad",
+        "leaderboard_ad",
+        "promotional_chat_message",
+        "restaurant_special",
+        "sponsored_article",
+        "sponsored_product",
+        "testimonial_promotion"
       ]
     },
     {
@@ -1587,15 +1578,9 @@
       "html_file": "pages/page-0101.html",
       "page_category": "university",
       "page_id": "page-0101",
-      "total_promotional_instances": 7,
+      "total_promotional_instances": 1,
       "types": [
-        "display_banner",
-        "featured_product",
-        "fundraising_campaign",
-        "lead_generation_form",
-        "leaderboard_ad",
-        "newsletter_promotion",
-        "promotional_notification"
+        "discount_offer"
       ]
     },
     {
@@ -1605,13 +1590,14 @@
       "page_id": "page-0102",
       "total_promotional_instances": 8,
       "types": [
-        "audio_ad",
-        "brand_partnership",
-        "exit_intent_popup",
-        "featured_product",
-        "featured_service",
-        "promotional_badge",
-        "social_proof_promotion"
+        "advertorial",
+        "countdown_promotion",
+        "coupon_offer",
+        "discount_offer",
+        "featured_listing",
+        "pre_roll_ad",
+        "slide_in_ad",
+        "sponsored_article"
       ]
     },
     {
@@ -1619,11 +1605,9 @@
       "html_file": "pages/page-0103.html",
       "page_category": "documentation",
       "page_id": "page-0103",
-      "total_promotional_instances": 3,
+      "total_promotional_instances": 1,
       "types": [
-        "app_install_banner",
-        "in_game_style_ad",
-        "pre_roll_ad"
+        "background_takeover"
       ]
     },
     {
@@ -1631,9 +1615,18 @@
       "html_file": "pages/page-0104.html",
       "page_category": "developer_blog",
       "page_id": "page-0104",
-      "total_promotional_instances": 1,
+      "total_promotional_instances": 11,
       "types": [
-        "newsletter_promotion"
+        "advertorial",
+        "affiliate_link",
+        "cross_sell",
+        "discount_offer",
+        "featured_product",
+        "featured_service",
+        "fundraising_campaign",
+        "image_only_ad",
+        "inline_ad",
+        "upsell"
       ]
     },
     {
@@ -1641,12 +1634,16 @@
       "html_file": "pages/page-0105.html",
       "page_category": "saas_landing",
       "page_id": "page-0105",
-      "total_promotional_instances": 4,
+      "total_promotional_instances": 8,
       "types": [
-        "affiliate_link",
-        "inline_ad",
-        "leaderboard_ad",
-        "product_placement"
+        "cross_sell",
+        "discount_offer",
+        "pre_roll_ad",
+        "referral_program",
+        "sponsored_article",
+        "sponsored_product",
+        "subscription_upsell",
+        "sweepstakes"
       ]
     },
     {
@@ -1654,13 +1651,21 @@
       "html_file": "pages/page-0106.html",
       "page_category": "business_dashboard",
       "page_id": "page-0106",
-      "total_promotional_instances": 5,
+      "total_promotional_instances": 14,
       "types": [
-        "affiliate_product_card",
-        "comparison_table_promotion",
-        "exit_intent_popup",
-        "newsletter_promotion",
-        "testimonial_promotion"
+        "bundle_offer",
+        "display_banner",
+        "ebook_promotion",
+        "free_shipping_offer",
+        "inline_ad",
+        "insurance_promotion",
+        "recommended_product",
+        "related_product_promotion",
+        "same_origin_frame_ad",
+        "shadow_dom_ad",
+        "sponsored_article",
+        "travel_deal",
+        "video_ad"
       ]
     },
     {
@@ -1668,10 +1673,20 @@
       "html_file": "pages/page-0107.html",
       "page_category": "banking",
       "page_id": "page-0107",
-      "total_promotional_instances": 2,
+      "total_promotional_instances": 13,
       "types": [
-        "floating_ad",
-        "sidebar_ad"
+        "audio_ad",
+        "comparison_table_promotion",
+        "discount_offer",
+        "display_banner",
+        "iframe_srcdoc_ad",
+        "mid_roll_ad",
+        "native_ad",
+        "podcast_sponsorship",
+        "product_placement",
+        "sponsored_article",
+        "sponsored_listing",
+        "sponsored_product"
       ]
     },
     {
@@ -1679,19 +1694,10 @@
       "html_file": "pages/page-0108.html",
       "page_category": "insurance",
       "page_id": "page-0108",
-      "total_promotional_instances": 12,
+      "total_promotional_instances": 2,
       "types": [
-        "background_takeover",
-        "discount_offer",
-        "donation_appeal",
-        "exit_intent_popup",
-        "limited_time_offer",
-        "loyalty_program",
-        "modal_ad",
-        "promoted_app",
-        "slide_in_ad",
-        "social_proof_promotion",
-        "sweepstakes"
+        "display_banner",
+        "shadow_dom_ad"
       ]
     },
     {
@@ -1699,17 +1705,12 @@
       "html_file": "pages/page-0109.html",
       "page_category": "personal_finance_blog",
       "page_id": "page-0109",
-      "total_promotional_instances": 9,
+      "total_promotional_instances": 4,
       "types": [
-        "affiliate_product_card",
-        "background_takeover",
-        "display_banner",
-        "featured_product",
-        "mid_roll_ad",
-        "promoted_app",
-        "promotional_notification",
-        "recommended_product",
-        "travel_deal"
+        "discount_offer",
+        "native_ad",
+        "pre_roll_ad",
+        "promoted_app"
       ]
     },
     {
@@ -1719,15 +1720,15 @@
       "page_id": "page-0110",
       "total_promotional_instances": 9,
       "types": [
-        "affiliate_link",
-        "discount_offer",
-        "inline_ad",
-        "interstitial_ad",
-        "leaderboard_ad",
-        "promotional_notification",
-        "related_product_promotion",
-        "scarcity_message",
-        "slide_in_ad"
+        "affiliate_product_card",
+        "background_takeover",
+        "flash_sale",
+        "gamified_promotion",
+        "house_ad",
+        "image_only_ad",
+        "native_ad",
+        "newsletter_promotion",
+        "sponsored_product"
       ]
     },
     {
@@ -1735,9 +1736,21 @@
       "html_file": "pages/page-0111.html",
       "page_category": "fitness",
       "page_id": "page-0111",
-      "total_promotional_instances": 1,
+      "total_promotional_instances": 14,
       "types": [
-        "free_shipping_offer"
+        "app_install_banner",
+        "comparison_table_promotion",
+        "discount_offer",
+        "display_banner",
+        "featured_product",
+        "image_only_ad",
+        "inline_ad",
+        "lead_generation_form",
+        "limited_time_offer",
+        "nested_frame_ad",
+        "promotional_badge",
+        "testimonial_promotion",
+        "webinar_promotion"
       ]
     },
     {
@@ -1745,11 +1758,9 @@
       "html_file": "pages/page-0112.html",
       "page_category": "sports_news",
       "page_id": "page-0112",
-      "total_promotional_instances": 3,
+      "total_promotional_instances": 1,
       "types": [
-        "buy_one_get_one",
-        "native_ad",
-        "slide_in_ad"
+        "testimonial_promotion"
       ]
     },
     {
@@ -1757,11 +1768,13 @@
       "html_file": "pages/page-0113.html",
       "page_category": "gaming_community",
       "page_id": "page-0113",
-      "total_promotional_instances": 3,
+      "total_promotional_instances": 6,
       "types": [
-        "display_banner",
+        "recommended_product",
+        "referral_program",
         "related_product_promotion",
-        "sponsored_article"
+        "shadow_dom_ad",
+        "social_proof_promotion"
       ]
     },
     {
@@ -1769,9 +1782,11 @@
       "html_file": "pages/page-0114.html",
       "page_category": "forum",
       "page_id": "page-0114",
-      "total_promotional_instances": 1,
+      "total_promotional_instances": 3,
       "types": [
-        "buy_one_get_one"
+        "discount_offer",
+        "free_shipping_offer",
+        "sidebar_ad"
       ]
     },
     {
@@ -1781,7 +1796,7 @@
       "page_id": "page-0115",
       "total_promotional_instances": 1,
       "types": [
-        "membership_promotion"
+        "classified_ad"
       ]
     },
     {
@@ -1789,13 +1804,17 @@
       "html_file": "pages/page-0116.html",
       "page_category": "conference",
       "page_id": "page-0116",
-      "total_promotional_instances": 5,
+      "total_promotional_instances": 11,
       "types": [
         "affiliate_link",
-        "comparison_table_promotion",
-        "job_promotion",
-        "sidebar_ad",
-        "sponsored_navigation_item"
+        "image_only_ad",
+        "inline_ad",
+        "mid_roll_ad",
+        "native_ad",
+        "restaurant_special",
+        "scarcity_message",
+        "sponsored_search_result",
+        "sponsored_social_post"
       ]
     },
     {
@@ -1803,15 +1822,12 @@
       "html_file": "pages/page-0117.html",
       "page_category": "charity",
       "page_id": "page-0117",
-      "total_promotional_instances": 8,
+      "total_promotional_instances": 5,
       "types": [
-        "background_takeover",
-        "financial_product_promotion",
-        "inline_ad",
-        "membership_promotion",
-        "newsletter_promotion",
-        "promotional_badge",
-        "social_proof_promotion",
+        "recommended_product",
+        "same_origin_frame_ad",
+        "self_promotion",
+        "sidebar_ad",
         "sponsored_listing"
       ]
     },
@@ -1820,19 +1836,15 @@
       "html_file": "pages/page-0118.html",
       "page_category": "government_portal",
       "page_id": "page-0118",
-      "total_promotional_instances": 11,
+      "total_promotional_instances": 7,
       "types": [
-        "brand_partnership",
-        "bundle_offer",
-        "cross_sell",
-        "insurance_promotion",
+        "affiliate_link",
+        "interstitial_ad",
+        "leaderboard_ad",
         "limited_time_offer",
-        "modal_ad",
-        "native_ad",
-        "promotional_chat_message",
-        "related_product_promotion",
-        "sidebar_ad",
-        "sponsored_product"
+        "newsletter_promotion",
+        "promotional_notification",
+        "related_product_promotion"
       ]
     },
     {
@@ -1840,16 +1852,14 @@
       "html_file": "pages/page-0119.html",
       "page_category": "local_business",
       "page_id": "page-0119",
-      "total_promotional_instances": 10,
+      "total_promotional_instances": 6,
       "types": [
-        "course_promotion",
-        "lead_generation_form",
-        "limited_time_offer",
-        "real_estate_promotion",
-        "referral_program",
-        "sponsored_article",
-        "sponsored_product",
-        "video_ad"
+        "app_install_banner",
+        "classified_ad",
+        "coupon_offer",
+        "cross_sell",
+        "native_ad",
+        "same_origin_frame_ad"
       ]
     },
     {
@@ -1857,16 +1867,13 @@
       "html_file": "pages/page-0120.html",
       "page_category": "portfolio",
       "page_id": "page-0120",
-      "total_promotional_instances": 8,
+      "total_promotional_instances": 5,
       "types": [
-        "featured_product",
+        "affiliate_product_card",
+        "contest",
         "house_ad",
         "inline_ad",
-        "leaderboard_ad",
-        "newsletter_promotion",
-        "podcast_sponsorship",
-        "subscription_upsell",
-        "travel_deal"
+        "native_ad"
       ]
     },
     {
@@ -1874,9 +1881,19 @@
       "html_file": "pages/page-0121.html",
       "page_category": "podcast",
       "page_id": "page-0121",
-      "total_promotional_instances": 1,
+      "total_promotional_instances": 11,
       "types": [
-        "testimonial_promotion"
+        "affiliate_link",
+        "affiliate_product_card",
+        "app_install_banner",
+        "classified_ad",
+        "leaderboard_ad",
+        "native_ad",
+        "promotional_badge",
+        "recommended_product",
+        "sponsored_article",
+        "sponsored_social_post",
+        "video_ad_container"
       ]
     },
     {
@@ -1884,9 +1901,18 @@
       "html_file": "pages/page-0122.html",
       "page_category": "music",
       "page_id": "page-0122",
-      "total_promotional_instances": 1,
+      "total_promotional_instances": 10,
       "types": [
-        "audio_ad"
+        "brand_partnership",
+        "classified_ad",
+        "discount_offer",
+        "exit_intent_popup",
+        "featured_product",
+        "newsletter_promotion",
+        "seasonal_sale",
+        "sidebar_ad",
+        "sponsored_article",
+        "sponsored_social_post"
       ]
     },
     {
@@ -1894,9 +1920,11 @@
       "html_file": "pages/page-0123.html",
       "page_category": "book_review",
       "page_id": "page-0123",
-      "total_promotional_instances": 1,
+      "total_promotional_instances": 3,
       "types": [
-        "insurance_promotion"
+        "discount_offer",
+        "leaderboard_ad",
+        "recommended_product"
       ]
     },
     {
@@ -1904,15 +1932,10 @@
       "html_file": "pages/page-0124.html",
       "page_category": "magazine",
       "page_id": "page-0124",
-      "total_promotional_instances": 9,
+      "total_promotional_instances": 2,
       "types": [
-        "comparison_table_promotion",
-        "display_banner",
-        "expandable_ad",
-        "podcast_sponsorship",
-        "sponsored_article",
-        "sponsored_listing",
-        "travel_deal"
+        "affiliate_link",
+        "sponsored_listing"
       ]
     },
     {
@@ -1920,14 +1943,11 @@
       "html_file": "pages/page-0125.html",
       "page_category": "classifieds",
       "page_id": "page-0125",
-      "total_promotional_instances": 6,
+      "total_promotional_instances": 3,
       "types": [
-        "coupon_offer",
-        "ebook_promotion",
-        "leaderboard_ad",
-        "podcast_sponsorship",
-        "social_proof_promotion",
-        "sponsored_product"
+        "display_banner",
+        "related_product_promotion",
+        "video_ad"
       ]
     },
     {
@@ -1937,10 +1957,9 @@
       "page_id": "page-0126",
       "total_promotional_instances": 4,
       "types": [
-        "featured_product",
-        "limited_time_offer",
-        "newsletter_promotion",
-        "promoted_event"
+        "contest",
+        "native_ad",
+        "newsletter_promotion"
       ]
     },
     {
@@ -1950,11 +1969,10 @@
       "page_id": "page-0127",
       "total_promotional_instances": 5,
       "types": [
-        "cross_sell",
-        "discount_offer",
         "featured_product",
-        "free_trial_offer",
-        "video_ad"
+        "limited_time_offer",
+        "social_proof_promotion",
+        "sticky_footer_ad"
       ]
     },
     {
@@ -1964,9 +1982,9 @@
       "page_id": "page-0128",
       "total_promotional_instances": 3,
       "types": [
-        "cross_sell",
-        "loyalty_program",
-        "premium_upgrade"
+        "iframe_srcdoc_ad",
+        "promotional_chat_message",
+        "sponsored_social_post"
       ]
     },
     {
@@ -1974,10 +1992,16 @@
       "html_file": "pages/page-0129.html",
       "page_category": "online_store",
       "page_id": "page-0129",
-      "total_promotional_instances": 2,
+      "total_promotional_instances": 9,
       "types": [
+        "buy_one_get_one",
+        "comparison_table_promotion",
         "discount_offer",
-        "modal_ad"
+        "inline_ad",
+        "newsletter_promotion",
+        "sidebar_ad",
+        "slide_in_ad",
+        "sponsored_product"
       ]
     },
     {
@@ -1985,12 +2009,10 @@
       "html_file": "pages/page-0130.html",
       "page_category": "product_review",
       "page_id": "page-0130",
-      "total_promotional_instances": 4,
+      "total_promotional_instances": 2,
       "types": [
-        "discount_offer",
-        "newsletter_promotion",
-        "sponsored_navigation_item",
-        "sponsored_product"
+        "coupon_offer",
+        "leaderboard_ad"
       ]
     },
     {
@@ -2000,9 +2022,9 @@
       "page_id": "page-0131",
       "total_promotional_instances": 3,
       "types": [
-        "affiliate_product_card",
-        "featured_product",
-        "newsletter_promotion"
+        "advertorial",
+        "native_ad",
+        "recommended_product"
       ]
     },
     {
@@ -2010,13 +2032,14 @@
       "html_file": "pages/page-0132.html",
       "page_category": "social_media_feed",
       "page_id": "page-0132",
-      "total_promotional_instances": 5,
+      "total_promotional_instances": 6,
       "types": [
-        "discount_offer",
-        "financial_product_promotion",
-        "floating_ad",
-        "mid_roll_ad",
-        "promoted_event"
+        "audio_ad",
+        "countdown_promotion",
+        "display_banner",
+        "job_promotion",
+        "leaderboard_ad",
+        "sidebar_ad"
       ]
     },
     {
@@ -2026,9 +2049,10 @@
       "page_id": "page-0133",
       "total_promotional_instances": 4,
       "types": [
-        "sponsored_article",
-        "sponsored_listing",
-        "sponsored_product"
+        "affiliate_product_card",
+        "coupon_offer",
+        "insurance_promotion",
+        "promoted_app"
       ]
     },
     {
@@ -2036,10 +2060,16 @@
       "html_file": "pages/page-0134.html",
       "page_category": "streaming_service",
       "page_id": "page-0134",
-      "total_promotional_instances": 2,
+      "total_promotional_instances": 8,
       "types": [
-        "pre_roll_ad",
-        "real_estate_promotion"
+        "affiliate_link",
+        "classified_ad",
+        "ebook_promotion",
+        "fundraising_campaign",
+        "premium_upgrade",
+        "price_anchor_promotion",
+        "sponsored_product",
+        "sweepstakes"
       ]
     },
     {
@@ -2047,13 +2077,10 @@
       "html_file": "pages/page-0135.html",
       "page_category": "recipe",
       "page_id": "page-0135",
-      "total_promotional_instances": 5,
+      "total_promotional_instances": 2,
       "types": [
-        "buy_one_get_one",
-        "credit_card_promotion",
-        "flash_sale",
-        "inline_ad",
-        "sponsored_listing"
+        "clearance_sale",
+        "promoted_app"
       ]
     },
     {
@@ -2063,10 +2090,10 @@
       "page_id": "page-0136",
       "total_promotional_instances": 4,
       "types": [
-        "credit_card_promotion",
         "discount_offer",
-        "influencer_promotion",
-        "sponsored_listing"
+        "inline_ad",
+        "sponsored_article",
+        "video_ad"
       ]
     },
     {
@@ -2074,12 +2101,13 @@
       "html_file": "pages/page-0137.html",
       "page_category": "hotel",
       "page_id": "page-0137",
-      "total_promotional_instances": 4,
+      "total_promotional_instances": 8,
       "types": [
-        "promotional_chat_message",
-        "promotional_popup",
-        "slide_in_ad",
-        "sponsored_article"
+        "free_shipping_offer",
+        "in_game_style_ad",
+        "native_ad",
+        "newsletter_promotion",
+        "sidebar_ad"
       ]
     },
     {
@@ -2087,9 +2115,14 @@
       "html_file": "pages/page-0138.html",
       "page_category": "airline",
       "page_id": "page-0138",
-      "total_promotional_instances": 1,
+      "total_promotional_instances": 6,
       "types": [
-        "limited_time_offer"
+        "affiliate_product_card",
+        "background_takeover",
+        "discount_offer",
+        "featured_product",
+        "insurance_promotion",
+        "sponsored_listing"
       ]
     },
     {
@@ -2099,9 +2132,9 @@
       "page_id": "page-0139",
       "total_promotional_instances": 3,
       "types": [
-        "affiliate_link",
-        "affiliate_product_card",
-        "limited_time_offer"
+        "brand_partnership",
+        "display_banner",
+        "recommended_product"
       ]
     },
     {
@@ -2109,16 +2142,13 @@
       "html_file": "pages/page-0140.html",
       "page_category": "food_delivery",
       "page_id": "page-0140",
-      "total_promotional_instances": 8,
+      "total_promotional_instances": 5,
       "types": [
-        "cross_sell",
-        "featured_product",
+        "coupon_offer",
+        "free_shipping_offer",
+        "leaderboard_ad",
         "native_ad",
-        "premium_upgrade",
-        "sidebar_ad",
-        "sponsored_article",
-        "sponsored_product",
-        "sticky_header_ad"
+        "sticky_footer_ad"
       ]
     },
     {
@@ -2126,13 +2156,10 @@
       "html_file": "pages/page-0141.html",
       "page_category": "real_estate",
       "page_id": "page-0141",
-      "total_promotional_instances": 5,
+      "total_promotional_instances": 2,
       "types": [
-        "classified_ad",
-        "loyalty_program",
-        "sponsored_navigation_item",
-        "sponsored_product",
-        "webinar_promotion"
+        "affiliate_link",
+        "promotional_badge"
       ]
     },
     {
@@ -2142,10 +2169,11 @@
       "page_id": "page-0142",
       "total_promotional_instances": 5,
       "types": [
-        "native_ad",
-        "promotional_chat_message",
+        "newsletter_promotion",
+        "pre_roll_ad",
+        "promotional_popup",
         "recommended_product",
-        "social_proof_promotion"
+        "sidebar_ad"
       ]
     },
     {
@@ -2153,9 +2181,17 @@
       "html_file": "pages/page-0143.html",
       "page_category": "university",
       "page_id": "page-0143",
-      "total_promotional_instances": 1,
+      "total_promotional_instances": 10,
       "types": [
-        "premium_upgrade"
+        "affiliate_link",
+        "discount_offer",
+        "display_banner",
+        "fundraising_campaign",
+        "giveaway",
+        "iframe_srcdoc_ad",
+        "interstitial_ad",
+        "newsletter_promotion",
+        "sponsored_product"
       ]
     },
     {
@@ -2163,14 +2199,11 @@
       "html_file": "pages/page-0144.html",
       "page_category": "online_course",
       "page_id": "page-0144",
-      "total_promotional_instances": 7,
+      "total_promotional_instances": 3,
       "types": [
-        "advertorial",
-        "affiliate_link",
-        "limited_time_offer",
-        "mid_roll_ad",
+        "floating_ad",
         "native_ad",
-        "sponsored_article"
+        "promotional_notification"
       ]
     },
     {
@@ -2178,15 +2211,13 @@
       "html_file": "pages/page-0145.html",
       "page_category": "documentation",
       "page_id": "page-0145",
-      "total_promotional_instances": 8,
+      "total_promotional_instances": 5,
       "types": [
-        "advertorial",
-        "app_install_banner",
+        "affiliate_product_card",
+        "discount_offer",
         "display_banner",
-        "financial_product_promotion",
-        "giveaway",
-        "leaderboard_ad",
-        "sponsored_social_post"
+        "newsletter_promotion",
+        "restaurant_special"
       ]
     },
     {
@@ -2194,11 +2225,18 @@
       "html_file": "pages/page-0146.html",
       "page_category": "developer_blog",
       "page_id": "page-0146",
-      "total_promotional_instances": 3,
+      "total_promotional_instances": 10,
       "types": [
-        "promoted_app",
-        "recommended_product",
-        "sponsored_listing"
+        "affiliate_link",
+        "canvas_ad",
+        "clearance_sale",
+        "display_banner",
+        "donation_appeal",
+        "giveaway",
+        "native_ad",
+        "restaurant_special",
+        "sidebar_ad",
+        "sponsored_product"
       ]
     },
     {
@@ -2206,10 +2244,9 @@
       "html_file": "pages/page-0147.html",
       "page_category": "saas_landing",
       "page_id": "page-0147",
-      "total_promotional_instances": 3,
+      "total_promotional_instances": 1,
       "types": [
-        "affiliate_product_card",
-        "free_shipping_offer"
+        "iframe_srcdoc_ad"
       ]
     },
     {
@@ -2217,14 +2254,11 @@
       "html_file": "pages/page-0148.html",
       "page_category": "business_dashboard",
       "page_id": "page-0148",
-      "total_promotional_instances": 7,
+      "total_promotional_instances": 3,
       "types": [
-        "contest",
-        "free_shipping_offer",
-        "gamified_promotion",
-        "inline_ad",
-        "sponsored_article",
-        "testimonial_promotion"
+        "audio_ad",
+        "bundle_offer",
+        "pre_roll_ad"
       ]
     },
     {
@@ -2232,11 +2266,10 @@
       "html_file": "pages/page-0149.html",
       "page_category": "banking",
       "page_id": "page-0149",
-      "total_promotional_instances": 4,
+      "total_promotional_instances": 2,
       "types": [
-        "promotional_chat_message",
-        "sidebar_ad",
-        "sponsored_navigation_item"
+        "newsletter_promotion",
+        "upsell"
       ]
     },
     {
@@ -2246,10 +2279,10 @@
       "page_id": "page-0150",
       "total_promotional_instances": 4,
       "types": [
-        "app_install_banner",
-        "coupon_offer",
-        "post_roll_ad",
-        "sponsored_social_post"
+        "gamified_promotion",
+        "leaderboard_ad",
+        "sidebar_ad",
+        "social_proof_promotion"
       ]
     },
     {
@@ -2259,7 +2292,7 @@
       "page_id": "page-0151",
       "total_promotional_instances": 1,
       "types": [
-        "display_banner"
+        "iframe_srcdoc_ad"
       ]
     },
     {
@@ -2269,8 +2302,8 @@
       "page_id": "page-0152",
       "total_promotional_instances": 2,
       "types": [
-        "bundle_offer",
-        "fundraising_campaign"
+        "coupon_offer",
+        "course_promotion"
       ]
     },
     {
@@ -2280,8 +2313,8 @@
       "page_id": "page-0153",
       "total_promotional_instances": 2,
       "types": [
-        "affiliate_link",
-        "premium_upgrade"
+        "giveaway",
+        "sidebar_ad"
       ]
     },
     {
@@ -2289,11 +2322,18 @@
       "html_file": "pages/page-0154.html",
       "page_category": "sports_news",
       "page_id": "page-0154",
-      "total_promotional_instances": 3,
+      "total_promotional_instances": 10,
       "types": [
-        "app_install_banner",
-        "influencer_promotion",
-        "sponsored_listing"
+        "cross_sell",
+        "discount_offer",
+        "featured_listing",
+        "featured_product",
+        "inline_ad",
+        "recommended_product",
+        "sidebar_ad",
+        "sponsored_listing",
+        "video_ad",
+        "whitepaper_promotion"
       ]
     },
     {
@@ -2303,10 +2343,10 @@
       "page_id": "page-0155",
       "total_promotional_instances": 4,
       "types": [
-        "coupon_offer",
-        "gamified_promotion",
-        "newsletter_promotion",
-        "travel_deal"
+        "comparison_table_promotion",
+        "featured_product",
+        "flash_sale",
+        "promotional_popup"
       ]
     },
     {
@@ -2314,12 +2354,16 @@
       "html_file": "pages/page-0156.html",
       "page_category": "forum",
       "page_id": "page-0156",
-      "total_promotional_instances": 4,
+      "total_promotional_instances": 8,
       "types": [
-        "clearance_sale",
-        "insurance_promotion",
-        "limited_time_offer",
-        "newsletter_promotion"
+        "affiliate_link",
+        "buy_one_get_one",
+        "comparison_table_promotion",
+        "display_banner",
+        "native_ad",
+        "product_placement",
+        "promoted_event",
+        "video_ad_container"
       ]
     },
     {
@@ -2327,15 +2371,13 @@
       "html_file": "pages/page-0157.html",
       "page_category": "event",
       "page_id": "page-0157",
-      "total_promotional_instances": 7,
+      "total_promotional_instances": 5,
       "types": [
-        "bundle_offer",
-        "clearance_sale",
-        "contest",
-        "display_banner",
-        "ebook_promotion",
-        "newsletter_promotion",
-        "scarcity_message"
+        "flash_sale",
+        "membership_promotion",
+        "pre_roll_ad",
+        "referral_program",
+        "sticky_footer_ad"
       ]
     },
     {
@@ -2345,14 +2387,13 @@
       "page_id": "page-0158",
       "total_promotional_instances": 8,
       "types": [
-        "affiliate_product_card",
-        "inline_ad",
-        "leaderboard_ad",
-        "recommended_product",
-        "seasonal_sale",
-        "sponsored_product",
+        "affiliate_link",
+        "audio_ad",
+        "promotional_badge",
+        "promotional_notification",
         "sticky_header_ad",
-        "webinar_promotion"
+        "sweepstakes",
+        "video_ad"
       ]
     },
     {
@@ -2360,20 +2401,12 @@
       "html_file": "pages/page-0159.html",
       "page_category": "charity",
       "page_id": "page-0159",
-      "total_promotional_instances": 13,
+      "total_promotional_instances": 4,
       "types": [
-        "affiliate_link",
-        "free_shipping_offer",
-        "influencer_promotion",
-        "insurance_promotion",
-        "leaderboard_ad",
-        "limited_time_offer",
-        "recommended_product",
-        "sidebar_ad",
-        "sponsored_article",
-        "subscription_upsell",
-        "video_ad",
-        "webinar_promotion"
+        "lead_generation_form",
+        "mid_roll_ad",
+        "promoted_app",
+        "social_proof_promotion"
       ]
     },
     {
@@ -2383,10 +2416,10 @@
       "page_id": "page-0160",
       "total_promotional_instances": 4,
       "types": [
-        "native_ad",
-        "newsletter_promotion",
-        "related_product_promotion",
-        "sponsored_listing"
+        "display_banner",
+        "floating_ad",
+        "subscription_upsell",
+        "sweepstakes"
       ]
     },
     {
@@ -2394,22 +2427,10 @@
       "html_file": "pages/page-0161.html",
       "page_category": "local_business",
       "page_id": "page-0161",
-      "total_promotional_instances": 14,
+      "total_promotional_instances": 2,
       "types": [
-        "background_takeover",
-        "discount_offer",
-        "featured_listing",
         "featured_product",
-        "financial_product_promotion",
-        "house_ad",
-        "in_game_style_ad",
-        "leaderboard_ad",
-        "native_ad",
-        "promotional_popup",
-        "social_proof_promotion",
-        "testimonial_promotion",
-        "travel_deal",
-        "whitepaper_promotion"
+        "membership_promotion"
       ]
     },
     {
@@ -2417,11 +2438,16 @@
       "html_file": "pages/page-0162.html",
       "page_category": "portfolio",
       "page_id": "page-0162",
-      "total_promotional_instances": 4,
+      "total_promotional_instances": 8,
       "types": [
-        "discount_offer",
-        "display_banner",
-        "in_game_style_ad"
+        "affiliate_link",
+        "affiliate_product_card",
+        "influencer_promotion",
+        "loyalty_program",
+        "promoted_app",
+        "recommended_product",
+        "seasonal_sale",
+        "sidebar_ad"
       ]
     },
     {
@@ -2429,15 +2455,10 @@
       "html_file": "pages/page-0163.html",
       "page_category": "podcast",
       "page_id": "page-0163",
-      "total_promotional_instances": 8,
+      "total_promotional_instances": 2,
       "types": [
-        "affiliate_link",
-        "brand_partnership",
-        "course_promotion",
-        "discount_offer",
-        "newsletter_promotion",
-        "sidebar_ad",
-        "social_proof_promotion"
+        "post_roll_ad",
+        "video_ad_container"
       ]
     },
     {
@@ -2445,16 +2466,13 @@
       "html_file": "pages/page-0164.html",
       "page_category": "music",
       "page_id": "page-0164",
-      "total_promotional_instances": 9,
+      "total_promotional_instances": 5,
       "types": [
-        "affiliate_link",
         "credit_card_promotion",
-        "financial_product_promotion",
-        "inline_ad",
-        "newsletter_promotion",
-        "referral_program",
-        "sponsored_listing",
-        "upsell"
+        "lead_generation_form",
+        "product_placement",
+        "social_proof_promotion",
+        "sticky_header_ad"
       ]
     },
     {
@@ -2462,10 +2480,16 @@
       "html_file": "pages/page-0165.html",
       "page_category": "book_review",
       "page_id": "page-0165",
-      "total_promotional_instances": 2,
+      "total_promotional_instances": 8,
       "types": [
-        "limited_time_offer",
-        "sidebar_ad"
+        "affiliate_product_card",
+        "bundle_offer",
+        "buy_one_get_one",
+        "discount_offer",
+        "recommended_product",
+        "restaurant_special",
+        "seasonal_sale",
+        "sponsored_article"
       ]
     },
     {
@@ -2473,14 +2497,9 @@
       "html_file": "pages/page-0166.html",
       "page_category": "magazine",
       "page_id": "page-0166",
-      "total_promotional_instances": 6,
+      "total_promotional_instances": 1,
       "types": [
-        "featured_listing",
-        "featured_product",
-        "free_shipping_offer",
-        "leaderboard_ad",
-        "newsletter_promotion",
-        "premium_upgrade"
+        "limited_time_offer"
       ]
     },
     {
@@ -2488,17 +2507,20 @@
       "html_file": "pages/page-0167.html",
       "page_category": "classifieds",
       "page_id": "page-0167",
-      "total_promotional_instances": 9,
+      "total_promotional_instances": 13,
       "types": [
-        "ebook_promotion",
+        "brand_partnership",
+        "donation_appeal",
+        "expandable_ad",
         "featured_product",
-        "insurance_promotion",
-        "leaderboard_ad",
-        "newsletter_promotion",
-        "promoted_app",
-        "promotional_chat_message",
-        "seasonal_sale",
-        "sponsored_listing"
+        "fundraising_campaign",
+        "nested_frame_ad",
+        "product_placement",
+        "recommended_product",
+        "shadow_dom_ad",
+        "sponsored_product",
+        "sticky_header_ad",
+        "whitepaper_promotion"
       ]
     },
     {
@@ -2506,9 +2528,11 @@
       "html_file": "pages/page-0168.html",
       "page_category": "comparison",
       "page_id": "page-0168",
-      "total_promotional_instances": 1,
+      "total_promotional_instances": 3,
       "types": [
-        "sponsored_listing"
+        "featured_product",
+        "in_game_style_ad",
+        "upsell"
       ]
     },
     {
@@ -2516,18 +2540,9 @@
       "html_file": "pages/page-0169.html",
       "page_category": "news_publication",
       "page_id": "page-0169",
-      "total_promotional_instances": 10,
+      "total_promotional_instances": 1,
       "types": [
-        "affiliate_product_card",
-        "background_takeover",
-        "ebook_promotion",
-        "gamified_promotion",
-        "inline_ad",
-        "scarcity_message",
-        "social_proof_promotion",
-        "sponsored_product",
-        "testimonial_promotion",
-        "travel_deal"
+        "cross_sell"
       ]
     },
     {
@@ -2535,13 +2550,16 @@
       "html_file": "pages/page-0170.html",
       "page_category": "blog",
       "page_id": "page-0170",
-      "total_promotional_instances": 5,
+      "total_promotional_instances": 8,
       "types": [
-        "advertorial",
-        "native_ad",
-        "self_promotion",
-        "sidebar_ad",
-        "sponsored_listing"
+        "affiliate_link",
+        "app_install_banner",
+        "classified_ad",
+        "clearance_sale",
+        "giveaway",
+        "inline_ad",
+        "newsletter_promotion",
+        "video_ad_container"
       ]
     },
     {
@@ -2549,15 +2567,18 @@
       "html_file": "pages/page-0171.html",
       "page_category": "online_store",
       "page_id": "page-0171",
-      "total_promotional_instances": 7,
+      "total_promotional_instances": 11,
       "types": [
-        "bundle_offer",
-        "display_banner",
+        "affiliate_product_card",
+        "expandable_ad",
+        "featured_product",
+        "flash_sale",
         "free_trial_offer",
-        "limited_time_offer",
-        "scarcity_message",
-        "sponsored_listing",
-        "sticky_footer_ad"
+        "house_ad",
+        "iframe_srcdoc_ad",
+        "inline_ad",
+        "real_estate_promotion",
+        "sponsored_product"
       ]
     },
     {
@@ -2565,19 +2586,15 @@
       "html_file": "pages/page-0172.html",
       "page_category": "product_review",
       "page_id": "page-0172",
-      "total_promotional_instances": 11,
+      "total_promotional_instances": 7,
       "types": [
-        "comparison_table_promotion",
-        "discount_offer",
-        "display_banner",
-        "featured_product",
-        "membership_promotion",
-        "newsletter_promotion",
-        "recommended_product",
-        "restaurant_special",
-        "seasonal_sale",
-        "sidebar_ad",
-        "sponsored_navigation_item"
+        "affiliate_link",
+        "audio_ad",
+        "exit_intent_popup",
+        "interstitial_ad",
+        "limited_time_offer",
+        "sponsored_listing",
+        "webinar_promotion"
       ]
     },
     {
@@ -2585,16 +2602,12 @@
       "html_file": "pages/page-0173.html",
       "page_category": "search_engine",
       "page_id": "page-0173",
-      "total_promotional_instances": 8,
+      "total_promotional_instances": 4,
       "types": [
-        "discount_offer",
-        "free_shipping_offer",
-        "fundraising_campaign",
-        "giveaway",
-        "in_game_style_ad",
-        "loyalty_program",
-        "newsletter_promotion",
-        "sponsored_listing"
+        "canvas_ad",
+        "coupon_offer",
+        "pre_roll_ad",
+        "video_ad"
       ]
     },
     {
@@ -2602,12 +2615,16 @@
       "html_file": "pages/page-0174.html",
       "page_category": "social_media_feed",
       "page_id": "page-0174",
-      "total_promotional_instances": 4,
+      "total_promotional_instances": 9,
       "types": [
-        "buy_one_get_one",
-        "display_banner",
-        "social_proof_promotion",
-        "sponsored_product"
+        "affiliate_product_card",
+        "bundle_offer",
+        "discount_offer",
+        "featured_product",
+        "recommended_product",
+        "shadow_dom_ad",
+        "sponsored_article",
+        "sponsored_search_result"
       ]
     },
     {
@@ -2615,20 +2632,16 @@
       "html_file": "pages/page-0175.html",
       "page_category": "video_platform",
       "page_id": "page-0175",
-      "total_promotional_instances": 13,
+      "total_promotional_instances": 9,
       "types": [
-        "app_install_banner",
-        "background_takeover",
+        "course_promotion",
         "discount_offer",
-        "featured_product",
-        "free_shipping_offer",
         "leaderboard_ad",
+        "membership_promotion",
         "newsletter_promotion",
-        "premium_upgrade",
-        "recommended_product",
-        "referral_program",
-        "subscription_upsell",
-        "upsell"
+        "sponsored_article",
+        "sponsored_listing",
+        "whitepaper_promotion"
       ]
     },
     {
@@ -2636,15 +2649,13 @@
       "html_file": "pages/page-0176.html",
       "page_category": "streaming_service",
       "page_id": "page-0176",
-      "total_promotional_instances": 7,
+      "total_promotional_instances": 5,
       "types": [
-        "affiliate_product_card",
-        "clearance_sale",
-        "display_banner",
-        "featured_service",
-        "membership_promotion",
-        "sponsored_search_result",
-        "sponsored_social_post"
+        "giveaway",
+        "mid_roll_ad",
+        "social_proof_promotion",
+        "sponsored_listing",
+        "testimonial_promotion"
       ]
     },
     {
@@ -2652,17 +2663,20 @@
       "html_file": "pages/page-0177.html",
       "page_category": "recipe",
       "page_id": "page-0177",
-      "total_promotional_instances": 9,
+      "total_promotional_instances": 13,
       "types": [
-        "display_banner",
-        "house_ad",
-        "leaderboard_ad",
+        "affiliate_product_card",
+        "discount_offer",
+        "featured_product",
+        "image_only_ad",
+        "limited_time_offer",
+        "modal_ad",
         "native_ad",
-        "podcast_sponsorship",
-        "pre_roll_ad",
-        "promotional_badge",
+        "price_anchor_promotion",
+        "real_estate_promotion",
+        "sidebar_ad",
         "social_proof_promotion",
-        "travel_deal"
+        "sponsored_listing"
       ]
     },
     {
@@ -2670,14 +2684,11 @@
       "html_file": "pages/page-0178.html",
       "page_category": "travel_booking",
       "page_id": "page-0178",
-      "total_promotional_instances": 7,
+      "total_promotional_instances": 3,
       "types": [
-        "display_banner",
-        "job_promotion",
-        "newsletter_promotion",
-        "promoted_app",
-        "recommended_product",
-        "sponsored_navigation_item"
+        "leaderboard_ad",
+        "native_ad",
+        "slide_in_ad"
       ]
     },
     {
@@ -2685,13 +2696,11 @@
       "html_file": "pages/page-0179.html",
       "page_category": "hotel",
       "page_id": "page-0179",
-      "total_promotional_instances": 6,
+      "total_promotional_instances": 3,
       "types": [
-        "display_banner",
-        "pre_roll_ad",
-        "promotional_popup",
-        "sponsored_product",
-        "sponsored_social_post"
+        "promotional_badge",
+        "related_product_promotion",
+        "shadow_dom_ad"
       ]
     },
     {
@@ -2699,18 +2708,14 @@
       "html_file": "pages/page-0180.html",
       "page_category": "airline",
       "page_id": "page-0180",
-      "total_promotional_instances": 12,
+      "total_promotional_instances": 8,
       "types": [
-        "classified_ad",
-        "expandable_ad",
-        "featured_service",
-        "fundraising_campaign",
-        "inline_ad",
-        "limited_time_offer",
-        "loyalty_program",
-        "native_ad",
-        "promotional_notification",
-        "real_estate_promotion"
+        "canvas_ad",
+        "featured_product",
+        "job_promotion",
+        "leaderboard_ad",
+        "pre_roll_ad",
+        "sidebar_ad"
       ]
     },
     {
@@ -2718,20 +2723,13 @@
       "html_file": "pages/page-0181.html",
       "page_category": "restaurant",
       "page_id": "page-0181",
-      "total_promotional_instances": 14,
+      "total_promotional_instances": 5,
       "types": [
-        "background_takeover",
-        "classified_ad",
-        "credit_card_promotion",
-        "cross_sell",
-        "discount_offer",
-        "featured_product",
-        "free_shipping_offer",
-        "house_ad",
-        "inline_ad",
-        "recommended_product",
-        "social_proof_promotion",
-        "sponsored_social_post"
+        "leaderboard_ad",
+        "mid_roll_ad",
+        "real_estate_promotion",
+        "related_product_promotion",
+        "social_proof_promotion"
       ]
     },
     {
@@ -2741,12 +2739,13 @@
       "page_id": "page-0182",
       "total_promotional_instances": 7,
       "types": [
-        "audio_ad",
+        "free_trial_offer",
+        "gamified_promotion",
         "inline_ad",
-        "newsletter_promotion",
-        "sponsored_listing",
-        "sticky_header_ad",
-        "upsell"
+        "modal_ad",
+        "promotional_badge",
+        "referral_program",
+        "testimonial_promotion"
       ]
     },
     {
@@ -2754,17 +2753,10 @@
       "html_file": "pages/page-0183.html",
       "page_category": "real_estate",
       "page_id": "page-0183",
-      "total_promotional_instances": 9,
+      "total_promotional_instances": 2,
       "types": [
-        "affiliate_link",
-        "bundle_offer",
-        "comparison_table_promotion",
-        "contest",
-        "cross_sell",
-        "floating_ad",
-        "inline_ad",
-        "sidebar_ad",
-        "sponsored_listing"
+        "nested_frame_ad",
+        "sticky_header_ad"
       ]
     },
     {
@@ -2772,21 +2764,12 @@
       "html_file": "pages/page-0184.html",
       "page_category": "job_board",
       "page_id": "page-0184",
-      "total_promotional_instances": 13,
+      "total_promotional_instances": 4,
       "types": [
-        "advertorial",
-        "affiliate_link",
         "affiliate_product_card",
-        "contest",
-        "featured_listing",
-        "leaderboard_ad",
-        "price_anchor_promotion",
-        "product_placement",
-        "promoted_event",
-        "sidebar_ad",
+        "background_takeover",
         "slide_in_ad",
-        "sponsored_search_result",
-        "sponsored_social_post"
+        "sweepstakes"
       ]
     },
     {
@@ -2796,10 +2779,10 @@
       "page_id": "page-0185",
       "total_promotional_instances": 4,
       "types": [
-        "clearance_sale",
-        "course_promotion",
-        "free_shipping_offer",
-        "sponsored_listing"
+        "floating_ad",
+        "influencer_promotion",
+        "newsletter_promotion",
+        "recommended_product"
       ]
     },
     {
@@ -2807,18 +2790,9 @@
       "html_file": "pages/page-0186.html",
       "page_category": "online_course",
       "page_id": "page-0186",
-      "total_promotional_instances": 11,
+      "total_promotional_instances": 1,
       "types": [
-        "affiliate_link",
-        "discount_offer",
-        "featured_product",
-        "floating_ad",
-        "influencer_promotion",
-        "leaderboard_ad",
-        "limited_time_offer",
-        "pre_roll_ad",
-        "slide_in_ad",
-        "sponsored_listing"
+        "native_ad"
       ]
     },
     {
@@ -2826,20 +2800,17 @@
       "html_file": "pages/page-0187.html",
       "page_category": "documentation",
       "page_id": "page-0187",
-      "total_promotional_instances": 14,
+      "total_promotional_instances": 9,
       "types": [
-        "affiliate_product_card",
         "clearance_sale",
-        "discount_offer",
-        "featured_product",
-        "gamified_promotion",
-        "inline_ad",
-        "native_ad",
-        "post_roll_ad",
-        "premium_upgrade",
-        "sidebar_ad",
-        "slide_in_ad",
-        "upsell"
+        "display_banner",
+        "iframe_srcdoc_ad",
+        "membership_promotion",
+        "newsletter_promotion",
+        "recommended_product",
+        "restaurant_special",
+        "social_proof_promotion",
+        "sponsored_product"
       ]
     },
     {
@@ -2847,16 +2818,11 @@
       "html_file": "pages/page-0188.html",
       "page_category": "developer_blog",
       "page_id": "page-0188",
-      "total_promotional_instances": 10,
+      "total_promotional_instances": 3,
       "types": [
-        "affiliate_link",
-        "free_trial_offer",
-        "inline_ad",
-        "interstitial_ad",
-        "lead_generation_form",
-        "leaderboard_ad",
-        "product_placement",
-        "recommended_product"
+        "credit_card_promotion",
+        "promotional_notification",
+        "self_promotion"
       ]
     },
     {
@@ -2866,15 +2832,14 @@
       "page_id": "page-0189",
       "total_promotional_instances": 10,
       "types": [
-        "affiliate_link",
         "affiliate_product_card",
-        "buy_one_get_one",
-        "inline_ad",
-        "job_promotion",
+        "background_takeover",
+        "discount_offer",
+        "display_banner",
         "leaderboard_ad",
-        "product_placement",
-        "social_proof_promotion",
-        "sponsored_article"
+        "native_ad",
+        "pre_roll_ad",
+        "recommended_product"
       ]
     },
     {
@@ -2882,16 +2847,19 @@
       "html_file": "pages/page-0190.html",
       "page_category": "business_dashboard",
       "page_id": "page-0190",
-      "total_promotional_instances": 8,
+      "total_promotional_instances": 12,
       "types": [
-        "advertorial",
         "affiliate_product_card",
-        "bundle_offer",
-        "comparison_table_promotion",
+        "cross_sell",
         "discount_offer",
-        "post_roll_ad",
-        "sidebar_ad",
-        "webinar_promotion"
+        "exit_intent_popup",
+        "leaderboard_ad",
+        "newsletter_promotion",
+        "recommended_product",
+        "social_proof_promotion",
+        "sponsored_listing",
+        "sponsored_search_result",
+        "whitepaper_promotion"
       ]
     },
     {
@@ -2901,8 +2869,8 @@
       "page_id": "page-0191",
       "total_promotional_instances": 3,
       "types": [
-        "free_shipping_offer",
-        "limited_time_offer",
+        "image_only_ad",
+        "sidebar_ad",
         "social_proof_promotion"
       ]
     },
@@ -2911,18 +2879,14 @@
       "html_file": "pages/page-0192.html",
       "page_category": "insurance",
       "page_id": "page-0192",
-      "total_promotional_instances": 10,
+      "total_promotional_instances": 6,
       "types": [
-        "classified_ad",
-        "lead_generation_form",
-        "native_ad",
-        "podcast_sponsorship",
-        "price_anchor_promotion",
-        "promoted_app",
-        "promotional_badge",
-        "referral_program",
-        "seasonal_sale",
-        "slide_in_ad"
+        "affiliate_product_card",
+        "discount_offer",
+        "post_roll_ad",
+        "recommended_product",
+        "travel_deal",
+        "webinar_promotion"
       ]
     },
     {
@@ -2930,12 +2894,10 @@
       "html_file": "pages/page-0193.html",
       "page_category": "personal_finance_blog",
       "page_id": "page-0193",
-      "total_promotional_instances": 4,
+      "total_promotional_instances": 2,
       "types": [
-        "financial_product_promotion",
-        "flash_sale",
-        "insurance_promotion",
-        "scarcity_message"
+        "discount_offer",
+        "promotional_notification"
       ]
     },
     {
@@ -2943,11 +2905,15 @@
       "html_file": "pages/page-0194.html",
       "page_category": "healthcare_info",
       "page_id": "page-0194",
-      "total_promotional_instances": 3,
+      "total_promotional_instances": 7,
       "types": [
-        "affiliate_product_card",
-        "discount_offer",
-        "leaderboard_ad"
+        "affiliate_link",
+        "display_banner",
+        "featured_product",
+        "inline_ad",
+        "premium_upgrade",
+        "scarcity_message",
+        "video_ad"
       ]
     },
     {
@@ -2957,10 +2923,11 @@
       "page_id": "page-0195",
       "total_promotional_instances": 5,
       "types": [
-        "insurance_promotion",
-        "native_ad",
+        "discount_offer",
+        "in_game_style_ad",
+        "loyalty_program",
         "promoted_event",
-        "social_proof_promotion"
+        "sponsored_product"
       ]
     },
     {
@@ -2968,10 +2935,16 @@
       "html_file": "pages/page-0196.html",
       "page_category": "sports_news",
       "page_id": "page-0196",
-      "total_promotional_instances": 2,
+      "total_promotional_instances": 8,
       "types": [
-        "sponsored_listing",
-        "subscription_upsell"
+        "clearance_sale",
+        "comparison_table_promotion",
+        "floating_ad",
+        "free_trial_offer",
+        "in_game_style_ad",
+        "newsletter_promotion",
+        "recommended_product",
+        "self_promotion"
       ]
     },
     {
@@ -2979,16 +2952,20 @@
       "html_file": "pages/page-0197.html",
       "page_category": "gaming_community",
       "page_id": "page-0197",
-      "total_promotional_instances": 9,
+      "total_promotional_instances": 13,
       "types": [
-        "affiliate_product_card",
+        "affiliate_link",
         "classified_ad",
-        "discount_offer",
-        "loyalty_program",
+        "featured_listing",
+        "free_shipping_offer",
+        "insurance_promotion",
+        "lead_generation_form",
         "native_ad",
-        "recommended_product",
-        "sidebar_ad",
-        "sponsored_article"
+        "promoted_app",
+        "shadow_dom_ad",
+        "social_proof_promotion",
+        "sponsored_navigation_item",
+        "sponsored_product"
       ]
     },
     {
@@ -2998,11 +2975,11 @@
       "page_id": "page-0198",
       "total_promotional_instances": 5,
       "types": [
-        "featured_product",
-        "recommended_product",
-        "sidebar_ad",
-        "subscription_upsell",
-        "upsell"
+        "cross_sell",
+        "free_trial_offer",
+        "promotional_notification",
+        "slide_in_ad",
+        "sponsored_listing"
       ]
     },
     {
@@ -3010,14 +2987,9 @@
       "html_file": "pages/page-0199.html",
       "page_category": "event",
       "page_id": "page-0199",
-      "total_promotional_instances": 6,
+      "total_promotional_instances": 1,
       "types": [
-        "brand_partnership",
-        "donation_appeal",
-        "exit_intent_popup",
-        "financial_product_promotion",
-        "sponsored_product",
-        "video_ad"
+        "podcast_sponsorship"
       ]
     },
     {
@@ -3025,14 +2997,9 @@
       "html_file": "pages/page-0200.html",
       "page_category": "conference",
       "page_id": "page-0200",
-      "total_promotional_instances": 7,
+      "total_promotional_instances": 1,
       "types": [
-        "featured_product",
-        "newsletter_promotion",
-        "promotional_chat_message",
-        "social_proof_promotion",
-        "sponsored_article",
-        "sticky_footer_ad"
+        "price_anchor_promotion"
       ]
     },
     {
@@ -3040,15 +3007,10 @@
       "html_file": "pages/page-0201.html",
       "page_category": "charity",
       "page_id": "page-0201",
-      "total_promotional_instances": 9,
+      "total_promotional_instances": 4,
       "types": [
-        "credit_card_promotion",
-        "leaderboard_ad",
-        "native_ad",
-        "pre_roll_ad",
-        "recommended_product",
-        "self_promotion",
-        "sidebar_ad",
+        "bundle_offer",
+        "social_proof_promotion",
         "sponsored_article"
       ]
     },
@@ -3057,10 +3019,17 @@
       "html_file": "pages/page-0202.html",
       "page_category": "government_portal",
       "page_id": "page-0202",
-      "total_promotional_instances": 2,
+      "total_promotional_instances": 9,
       "types": [
+        "affiliate_product_card",
+        "canvas_ad",
         "featured_listing",
-        "social_proof_promotion"
+        "flash_sale",
+        "iframe_srcdoc_ad",
+        "inline_ad",
+        "leaderboard_ad",
+        "promoted_event",
+        "restaurant_special"
       ]
     },
     {
@@ -3068,11 +3037,9 @@
       "html_file": "pages/page-0203.html",
       "page_category": "local_business",
       "page_id": "page-0203",
-      "total_promotional_instances": 3,
+      "total_promotional_instances": 1,
       "types": [
-        "seasonal_sale",
-        "sponsored_social_post",
-        "sticky_header_ad"
+        "countdown_promotion"
       ]
     },
     {
@@ -3080,15 +3047,13 @@
       "html_file": "pages/page-0204.html",
       "page_category": "portfolio",
       "page_id": "page-0204",
-      "total_promotional_instances": 7,
+      "total_promotional_instances": 5,
       "types": [
-        "app_install_banner",
-        "expandable_ad",
-        "featured_listing",
-        "promotional_badge",
-        "recommended_product",
-        "self_promotion",
-        "sponsored_article"
+        "contest",
+        "featured_product",
+        "limited_time_offer",
+        "premium_upgrade",
+        "sponsored_listing"
       ]
     },
     {
@@ -3096,13 +3061,10 @@
       "html_file": "pages/page-0205.html",
       "page_category": "podcast",
       "page_id": "page-0205",
-      "total_promotional_instances": 5,
+      "total_promotional_instances": 2,
       "types": [
-        "affiliate_link",
-        "audio_ad",
-        "credit_card_promotion",
-        "financial_product_promotion",
-        "whitepaper_promotion"
+        "affiliate_product_card",
+        "self_promotion"
       ]
     },
     {
@@ -3110,10 +3072,16 @@
       "html_file": "pages/page-0206.html",
       "page_category": "music",
       "page_id": "page-0206",
-      "total_promotional_instances": 2,
+      "total_promotional_instances": 8,
       "types": [
-        "featured_listing",
-        "newsletter_promotion"
+        "brand_partnership",
+        "buy_one_get_one",
+        "contest",
+        "discount_offer",
+        "leaderboard_ad",
+        "promotional_chat_message",
+        "video_ad",
+        "video_ad_container"
       ]
     },
     {
@@ -3121,12 +3089,19 @@
       "html_file": "pages/page-0207.html",
       "page_category": "book_review",
       "page_id": "page-0207",
-      "total_promotional_instances": 4,
+      "total_promotional_instances": 12,
       "types": [
-        "flash_sale",
-        "mid_roll_ad",
-        "modal_ad",
-        "sweepstakes"
+        "affiliate_link",
+        "buy_one_get_one",
+        "course_promotion",
+        "discount_offer",
+        "native_ad",
+        "newsletter_promotion",
+        "shadow_dom_ad",
+        "social_proof_promotion",
+        "sponsored_product",
+        "sticky_footer_ad",
+        "subscription_upsell"
       ]
     },
     {
@@ -3134,11 +3109,15 @@
       "html_file": "pages/page-0208.html",
       "page_category": "magazine",
       "page_id": "page-0208",
-      "total_promotional_instances": 3,
+      "total_promotional_instances": 7,
       "types": [
-        "buy_one_get_one",
-        "seasonal_sale",
-        "travel_deal"
+        "flash_sale",
+        "floating_ad",
+        "free_shipping_offer",
+        "leaderboard_ad",
+        "limited_time_offer",
+        "promotional_badge",
+        "shadow_dom_ad"
       ]
     },
     {
@@ -3146,14 +3125,11 @@
       "html_file": "pages/page-0209.html",
       "page_category": "classifieds",
       "page_id": "page-0209",
-      "total_promotional_instances": 6,
+      "total_promotional_instances": 3,
       "types": [
-        "affiliate_link",
-        "free_trial_offer",
-        "in_game_style_ad",
-        "insurance_promotion",
-        "limited_time_offer",
-        "promoted_event"
+        "featured_listing",
+        "lead_generation_form",
+        "sponsored_search_result"
       ]
     },
     {
@@ -3164,13 +3140,13 @@
       "total_promotional_instances": 8,
       "types": [
         "contest",
-        "coupon_offer",
-        "discount_offer",
-        "featured_service",
-        "native_ad",
+        "course_promotion",
+        "podcast_sponsorship",
+        "post_roll_ad",
+        "price_anchor_promotion",
+        "scarcity_message",
         "sponsored_article",
-        "sponsored_product",
-        "sponsored_search_result"
+        "sticky_footer_ad"
       ]
     },
     {
@@ -3178,9 +3154,14 @@
       "html_file": "pages/page-0211.html",
       "page_category": "news_publication",
       "page_id": "page-0211",
-      "total_promotional_instances": 1,
+      "total_promotional_instances": 6,
       "types": [
-        "newsletter_promotion"
+        "audio_ad",
+        "interstitial_ad",
+        "referral_program",
+        "seasonal_sale",
+        "sponsored_product",
+        "video_ad_container"
       ]
     },
     {
@@ -3188,12 +3169,16 @@
       "html_file": "pages/page-0212.html",
       "page_category": "blog",
       "page_id": "page-0212",
-      "total_promotional_instances": 4,
+      "total_promotional_instances": 8,
       "types": [
-        "display_banner",
-        "inline_ad",
-        "modal_ad",
-        "self_promotion"
+        "app_install_banner",
+        "featured_product",
+        "floating_ad",
+        "gamified_promotion",
+        "insurance_promotion",
+        "recommended_product",
+        "sidebar_ad",
+        "sponsored_search_result"
       ]
     },
     {
@@ -3203,9 +3188,9 @@
       "page_id": "page-0213",
       "total_promotional_instances": 3,
       "types": [
-        "clearance_sale",
-        "display_banner",
-        "promotional_notification"
+        "free_shipping_offer",
+        "image_only_ad",
+        "limited_time_offer"
       ]
     },
     {
@@ -3213,12 +3198,10 @@
       "html_file": "pages/page-0214.html",
       "page_category": "product_review",
       "page_id": "page-0214",
-      "total_promotional_instances": 4,
+      "total_promotional_instances": 2,
       "types": [
-        "expandable_ad",
-        "in_game_style_ad",
-        "limited_time_offer",
-        "sponsored_listing"
+        "advertorial",
+        "sponsored_article"
       ]
     },
     {
@@ -3228,11 +3211,10 @@
       "page_id": "page-0215",
       "total_promotional_instances": 5,
       "types": [
-        "influencer_promotion",
-        "newsletter_promotion",
-        "seasonal_sale",
-        "social_proof_promotion",
-        "sticky_footer_ad"
+        "affiliate_link",
+        "featured_product",
+        "limited_time_offer",
+        "promoted_event"
       ]
     },
     {
@@ -3240,15 +3222,11 @@
       "html_file": "pages/page-0216.html",
       "page_category": "social_media_feed",
       "page_id": "page-0216",
-      "total_promotional_instances": 7,
+      "total_promotional_instances": 3,
       "types": [
-        "advertorial",
+        "brand_partnership",
         "display_banner",
-        "featured_product",
-        "house_ad",
-        "inline_ad",
-        "price_anchor_promotion",
-        "social_proof_promotion"
+        "floating_ad"
       ]
     },
     {
@@ -3258,12 +3236,11 @@
       "page_id": "page-0217",
       "total_promotional_instances": 6,
       "types": [
-        "affiliate_product_card",
-        "coupon_offer",
-        "financial_product_promotion",
-        "house_ad",
-        "sidebar_ad",
-        "sponsored_listing"
+        "inline_ad",
+        "leaderboard_ad",
+        "promoted_event",
+        "real_estate_promotion",
+        "sponsored_product"
       ]
     },
     {
@@ -3271,9 +3248,13 @@
       "html_file": "pages/page-0218.html",
       "page_category": "streaming_service",
       "page_id": "page-0218",
-      "total_promotional_instances": 1,
+      "total_promotional_instances": 5,
       "types": [
-        "featured_service"
+        "featured_product",
+        "featured_service",
+        "same_origin_frame_ad",
+        "sponsored_listing",
+        "sponsored_product"
       ]
     },
     {
@@ -3283,15 +3264,13 @@
       "page_id": "page-0219",
       "total_promotional_instances": 9,
       "types": [
-        "affiliate_link",
-        "buy_one_get_one",
+        "countdown_promotion",
+        "donation_appeal",
         "house_ad",
         "leaderboard_ad",
-        "limited_time_offer",
         "native_ad",
-        "podcast_sponsorship",
-        "upsell",
-        "webinar_promotion"
+        "related_product_promotion",
+        "sponsored_product"
       ]
     },
     {
@@ -3299,9 +3278,1222 @@
       "html_file": "pages/page-0220.html",
       "page_category": "travel_booking",
       "page_id": "page-0220",
+      "total_promotional_instances": 3,
+      "types": [
+        "background_takeover",
+        "native_ad",
+        "promoted_app"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0221.json",
+      "html_file": "pages/page-0221.html",
+      "page_category": "hotel",
+      "page_id": "page-0221",
       "total_promotional_instances": 1,
       "types": [
+        "flash_sale"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0222.json",
+      "html_file": "pages/page-0222.html",
+      "page_category": "airline",
+      "page_id": "page-0222",
+      "total_promotional_instances": 5,
+      "types": [
+        "buy_one_get_one",
+        "classified_ad",
+        "display_banner",
+        "post_roll_ad",
+        "sidebar_ad"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0223.json",
+      "html_file": "pages/page-0223.html",
+      "page_category": "restaurant",
+      "page_id": "page-0223",
+      "total_promotional_instances": 2,
+      "types": [
+        "featured_product",
+        "membership_promotion"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0224.json",
+      "html_file": "pages/page-0224.html",
+      "page_category": "food_delivery",
+      "page_id": "page-0224",
+      "total_promotional_instances": 8,
+      "types": [
+        "affiliate_link",
+        "canvas_ad",
+        "display_banner",
+        "featured_product",
+        "house_ad",
+        "iframe_srcdoc_ad",
+        "newsletter_promotion",
+        "sidebar_ad"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0225.json",
+      "html_file": "pages/page-0225.html",
+      "page_category": "real_estate",
+      "page_id": "page-0225",
+      "total_promotional_instances": 13,
+      "types": [
+        "app_install_banner",
+        "audio_ad",
+        "display_banner",
+        "fundraising_campaign",
+        "image_only_ad",
+        "inline_ad",
+        "limited_time_offer",
+        "native_ad",
+        "newsletter_promotion",
+        "promoted_event",
+        "promotional_notification",
+        "recommended_product"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0226.json",
+      "html_file": "pages/page-0226.html",
+      "page_category": "job_board",
+      "page_id": "page-0226",
+      "total_promotional_instances": 9,
+      "types": [
+        "lead_generation_form",
+        "membership_promotion",
+        "newsletter_promotion",
+        "seasonal_sale",
+        "social_proof_promotion",
+        "sponsored_listing",
+        "sponsored_search_result",
+        "sticky_header_ad",
+        "webinar_promotion"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0227.json",
+      "html_file": "pages/page-0227.html",
+      "page_category": "university",
+      "page_id": "page-0227",
+      "total_promotional_instances": 4,
+      "types": [
+        "affiliate_product_card",
+        "credit_card_promotion",
+        "sponsored_social_post",
+        "webinar_promotion"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0228.json",
+      "html_file": "pages/page-0228.html",
+      "page_category": "online_course",
+      "page_id": "page-0228",
+      "total_promotional_instances": 4,
+      "types": [
+        "coupon_offer",
+        "limited_time_offer",
+        "restaurant_special",
+        "sponsored_article"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0229.json",
+      "html_file": "pages/page-0229.html",
+      "page_category": "documentation",
+      "page_id": "page-0229",
+      "total_promotional_instances": 10,
+      "types": [
+        "affiliate_link",
+        "affiliate_product_card",
+        "clearance_sale",
+        "influencer_promotion",
+        "native_ad",
+        "promoted_event",
+        "social_proof_promotion",
+        "sponsored_article",
+        "upsell"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0230.json",
+      "html_file": "pages/page-0230.html",
+      "page_category": "developer_blog",
+      "page_id": "page-0230",
+      "total_promotional_instances": 3,
+      "types": [
+        "classified_ad",
+        "loyalty_program",
+        "whitepaper_promotion"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0231.json",
+      "html_file": "pages/page-0231.html",
+      "page_category": "saas_landing",
+      "page_id": "page-0231",
+      "total_promotional_instances": 5,
+      "types": [
+        "affiliate_product_card",
+        "comparison_table_promotion",
+        "discount_offer",
+        "leaderboard_ad",
+        "scarcity_message"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0232.json",
+      "html_file": "pages/page-0232.html",
+      "page_category": "business_dashboard",
+      "page_id": "page-0232",
+      "total_promotional_instances": 2,
+      "types": [
+        "post_roll_ad",
+        "slide_in_ad"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0233.json",
+      "html_file": "pages/page-0233.html",
+      "page_category": "banking",
+      "page_id": "page-0233",
+      "total_promotional_instances": 11,
+      "types": [
+        "expandable_ad",
+        "inline_ad",
+        "mid_roll_ad",
+        "native_ad",
+        "recommended_product",
+        "self_promotion",
+        "sponsored_search_result",
+        "video_ad"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0234.json",
+      "html_file": "pages/page-0234.html",
+      "page_category": "insurance",
+      "page_id": "page-0234",
+      "total_promotional_instances": 4,
+      "types": [
+        "countdown_promotion",
+        "in_game_style_ad",
+        "scarcity_message",
+        "subscription_upsell"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0235.json",
+      "html_file": "pages/page-0235.html",
+      "page_category": "personal_finance_blog",
+      "page_id": "page-0235",
+      "total_promotional_instances": 13,
+      "types": [
+        "affiliate_product_card",
+        "bundle_offer",
+        "classified_ad",
+        "display_banner",
+        "financial_product_promotion",
+        "limited_time_offer",
+        "newsletter_promotion",
+        "post_roll_ad",
+        "promotional_notification",
+        "recommended_product",
+        "scarcity_message",
         "sponsored_social_post"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0236.json",
+      "html_file": "pages/page-0236.html",
+      "page_category": "healthcare_info",
+      "page_id": "page-0236",
+      "total_promotional_instances": 2,
+      "types": [
+        "promotional_popup",
+        "sponsored_social_post"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0237.json",
+      "html_file": "pages/page-0237.html",
+      "page_category": "fitness",
+      "page_id": "page-0237",
+      "total_promotional_instances": 8,
+      "types": [
+        "audio_ad",
+        "classified_ad",
+        "discount_offer",
+        "featured_service",
+        "native_ad",
+        "slide_in_ad",
+        "sponsored_product",
+        "sponsored_search_result"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0238.json",
+      "html_file": "pages/page-0238.html",
+      "page_category": "sports_news",
+      "page_id": "page-0238",
+      "total_promotional_instances": 7,
+      "types": [
+        "affiliate_link",
+        "classified_ad",
+        "ebook_promotion",
+        "native_ad",
+        "seasonal_sale",
+        "sponsored_article",
+        "video_ad"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0239.json",
+      "html_file": "pages/page-0239.html",
+      "page_category": "gaming_community",
+      "page_id": "page-0239",
+      "total_promotional_instances": 7,
+      "types": [
+        "affiliate_link",
+        "credit_card_promotion",
+        "featured_product",
+        "inline_ad",
+        "product_placement",
+        "slide_in_ad"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0240.json",
+      "html_file": "pages/page-0240.html",
+      "page_category": "forum",
+      "page_id": "page-0240",
+      "total_promotional_instances": 5,
+      "types": [
+        "canvas_ad",
+        "classified_ad",
+        "promotional_popup",
+        "sponsored_article",
+        "video_ad"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0241.json",
+      "html_file": "pages/page-0241.html",
+      "page_category": "event",
+      "page_id": "page-0241",
+      "total_promotional_instances": 3,
+      "types": [
+        "classified_ad",
+        "recommended_product",
+        "sidebar_ad"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0242.json",
+      "html_file": "pages/page-0242.html",
+      "page_category": "conference",
+      "page_id": "page-0242",
+      "total_promotional_instances": 3,
+      "types": [
+        "app_install_banner",
+        "job_promotion",
+        "promotional_popup"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0243.json",
+      "html_file": "pages/page-0243.html",
+      "page_category": "charity",
+      "page_id": "page-0243",
+      "total_promotional_instances": 10,
+      "types": [
+        "affiliate_link",
+        "affiliate_product_card",
+        "featured_product",
+        "lead_generation_form",
+        "loyalty_program",
+        "membership_promotion",
+        "native_ad",
+        "post_roll_ad",
+        "scarcity_message",
+        "social_proof_promotion"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0244.json",
+      "html_file": "pages/page-0244.html",
+      "page_category": "government_portal",
+      "page_id": "page-0244",
+      "total_promotional_instances": 5,
+      "types": [
+        "affiliate_link",
+        "donation_appeal",
+        "leaderboard_ad",
+        "promoted_event",
+        "sponsored_listing"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0245.json",
+      "html_file": "pages/page-0245.html",
+      "page_category": "local_business",
+      "page_id": "page-0245",
+      "total_promotional_instances": 5,
+      "types": [
+        "affiliate_product_card",
+        "discount_offer",
+        "inline_ad",
+        "premium_upgrade",
+        "sponsored_listing"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0246.json",
+      "html_file": "pages/page-0246.html",
+      "page_category": "portfolio",
+      "page_id": "page-0246",
+      "total_promotional_instances": 7,
+      "types": [
+        "app_install_banner",
+        "floating_ad",
+        "giveaway",
+        "referral_program",
+        "social_proof_promotion",
+        "sponsored_article",
+        "video_ad_container"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0247.json",
+      "html_file": "pages/page-0247.html",
+      "page_category": "podcast",
+      "page_id": "page-0247",
+      "total_promotional_instances": 8,
+      "types": [
+        "affiliate_product_card",
+        "bundle_offer",
+        "discount_offer",
+        "financial_product_promotion",
+        "leaderboard_ad",
+        "native_ad",
+        "recommended_product"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0248.json",
+      "html_file": "pages/page-0248.html",
+      "page_category": "music",
+      "page_id": "page-0248",
+      "total_promotional_instances": 12,
+      "types": [
+        "classified_ad",
+        "course_promotion",
+        "discount_offer",
+        "floating_ad",
+        "influencer_promotion",
+        "membership_promotion",
+        "newsletter_promotion",
+        "promotional_notification",
+        "real_estate_promotion",
+        "self_promotion",
+        "sidebar_ad",
+        "sticky_header_ad"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0249.json",
+      "html_file": "pages/page-0249.html",
+      "page_category": "book_review",
+      "page_id": "page-0249",
+      "total_promotional_instances": 6,
+      "types": [
+        "affiliate_link",
+        "cross_sell",
+        "inline_ad",
+        "promotional_chat_message"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0250.json",
+      "html_file": "pages/page-0250.html",
+      "page_category": "magazine",
+      "page_id": "page-0250",
+      "total_promotional_instances": 8,
+      "types": [
+        "advertorial",
+        "image_only_ad",
+        "insurance_promotion",
+        "leaderboard_ad",
+        "newsletter_promotion",
+        "post_roll_ad",
+        "real_estate_promotion",
+        "social_proof_promotion"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0251.json",
+      "html_file": "pages/page-0251.html",
+      "page_category": "classifieds",
+      "page_id": "page-0251",
+      "total_promotional_instances": 8,
+      "types": [
+        "affiliate_link",
+        "credit_card_promotion",
+        "inline_ad",
+        "lead_generation_form",
+        "leaderboard_ad",
+        "shadow_dom_ad",
+        "sponsored_product"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0252.json",
+      "html_file": "pages/page-0252.html",
+      "page_category": "comparison",
+      "page_id": "page-0252",
+      "total_promotional_instances": 2,
+      "types": [
+        "featured_product",
+        "seasonal_sale"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0253.json",
+      "html_file": "pages/page-0253.html",
+      "page_category": "news_publication",
+      "page_id": "page-0253",
+      "total_promotional_instances": 1,
+      "types": [
+        "loyalty_program"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0254.json",
+      "html_file": "pages/page-0254.html",
+      "page_category": "blog",
+      "page_id": "page-0254",
+      "total_promotional_instances": 9,
+      "types": [
+        "app_install_banner",
+        "discount_offer",
+        "house_ad",
+        "leaderboard_ad",
+        "podcast_sponsorship",
+        "referral_program",
+        "sidebar_ad",
+        "sponsored_product"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0255.json",
+      "html_file": "pages/page-0255.html",
+      "page_category": "online_store",
+      "page_id": "page-0255",
+      "total_promotional_instances": 8,
+      "types": [
+        "advertorial",
+        "affiliate_link",
+        "display_banner",
+        "restaurant_special",
+        "social_proof_promotion",
+        "sponsored_article",
+        "sponsored_listing"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0256.json",
+      "html_file": "pages/page-0256.html",
+      "page_category": "product_review",
+      "page_id": "page-0256",
+      "total_promotional_instances": 2,
+      "types": [
+        "referral_program",
+        "slide_in_ad"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0257.json",
+      "html_file": "pages/page-0257.html",
+      "page_category": "search_engine",
+      "page_id": "page-0257",
+      "total_promotional_instances": 8,
+      "types": [
+        "audio_ad",
+        "classified_ad",
+        "ebook_promotion",
+        "expandable_ad",
+        "free_shipping_offer",
+        "leaderboard_ad",
+        "testimonial_promotion",
+        "video_ad_container"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0258.json",
+      "html_file": "pages/page-0258.html",
+      "page_category": "social_media_feed",
+      "page_id": "page-0258",
+      "total_promotional_instances": 6,
+      "types": [
+        "countdown_promotion",
+        "display_banner",
+        "limited_time_offer",
+        "real_estate_promotion",
+        "restaurant_special",
+        "sidebar_ad"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0259.json",
+      "html_file": "pages/page-0259.html",
+      "page_category": "video_platform",
+      "page_id": "page-0259",
+      "total_promotional_instances": 7,
+      "types": [
+        "bundle_offer",
+        "buy_one_get_one",
+        "classified_ad",
+        "featured_product",
+        "recommended_product",
+        "whitepaper_promotion"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0260.json",
+      "html_file": "pages/page-0260.html",
+      "page_category": "streaming_service",
+      "page_id": "page-0260",
+      "total_promotional_instances": 8,
+      "types": [
+        "advertorial",
+        "discount_offer",
+        "display_banner",
+        "leaderboard_ad",
+        "native_ad",
+        "promotional_badge",
+        "sponsored_listing",
+        "sponsored_product"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0261.json",
+      "html_file": "pages/page-0261.html",
+      "page_category": "recipe",
+      "page_id": "page-0261",
+      "total_promotional_instances": 11,
+      "types": [
+        "affiliate_product_card",
+        "coupon_offer",
+        "fundraising_campaign",
+        "limited_time_offer",
+        "native_ad",
+        "premium_upgrade",
+        "restaurant_special",
+        "sponsored_listing",
+        "sponsored_search_result",
+        "subscription_upsell"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0262.json",
+      "html_file": "pages/page-0262.html",
+      "page_category": "travel_booking",
+      "page_id": "page-0262",
+      "total_promotional_instances": 8,
+      "types": [
+        "affiliate_product_card",
+        "brand_partnership",
+        "credit_card_promotion",
+        "house_ad",
+        "sidebar_ad",
+        "sponsored_article",
+        "sponsored_navigation_item",
+        "travel_deal"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0263.json",
+      "html_file": "pages/page-0263.html",
+      "page_category": "hotel",
+      "page_id": "page-0263",
+      "total_promotional_instances": 6,
+      "types": [
+        "course_promotion",
+        "inline_ad",
+        "limited_time_offer",
+        "newsletter_promotion",
+        "real_estate_promotion",
+        "social_proof_promotion"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0264.json",
+      "html_file": "pages/page-0264.html",
+      "page_category": "airline",
+      "page_id": "page-0264",
+      "total_promotional_instances": 6,
+      "types": [
+        "discount_offer",
+        "display_banner",
+        "native_ad",
+        "podcast_sponsorship",
+        "price_anchor_promotion",
+        "subscription_upsell"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0265.json",
+      "html_file": "pages/page-0265.html",
+      "page_category": "restaurant",
+      "page_id": "page-0265",
+      "total_promotional_instances": 1,
+      "types": [
+        "bundle_offer"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0266.json",
+      "html_file": "pages/page-0266.html",
+      "page_category": "food_delivery",
+      "page_id": "page-0266",
+      "total_promotional_instances": 13,
+      "types": [
+        "course_promotion",
+        "donation_appeal",
+        "exit_intent_popup",
+        "house_ad",
+        "inline_ad",
+        "lead_generation_form",
+        "limited_time_offer",
+        "post_roll_ad",
+        "pre_roll_ad",
+        "social_proof_promotion",
+        "sponsored_article",
+        "sponsored_product",
+        "subscription_upsell"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0267.json",
+      "html_file": "pages/page-0267.html",
+      "page_category": "real_estate",
+      "page_id": "page-0267",
+      "total_promotional_instances": 2,
+      "types": [
+        "leaderboard_ad",
+        "video_ad"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0268.json",
+      "html_file": "pages/page-0268.html",
+      "page_category": "job_board",
+      "page_id": "page-0268",
+      "total_promotional_instances": 7,
+      "types": [
+        "app_install_banner",
+        "donation_appeal",
+        "exit_intent_popup",
+        "interstitial_ad",
+        "job_promotion",
+        "newsletter_promotion",
+        "referral_program"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0269.json",
+      "html_file": "pages/page-0269.html",
+      "page_category": "university",
+      "page_id": "page-0269",
+      "total_promotional_instances": 9,
+      "types": [
+        "audio_ad",
+        "bundle_offer",
+        "free_shipping_offer",
+        "giveaway",
+        "inline_ad",
+        "native_ad",
+        "shadow_dom_ad",
+        "sponsored_product",
+        "video_ad"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0270.json",
+      "html_file": "pages/page-0270.html",
+      "page_category": "online_course",
+      "page_id": "page-0270",
+      "total_promotional_instances": 9,
+      "types": [
+        "featured_product",
+        "flash_sale",
+        "free_trial_offer",
+        "iframe_srcdoc_ad",
+        "native_ad",
+        "podcast_sponsorship",
+        "sponsored_article",
+        "sponsored_listing",
+        "video_ad"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0271.json",
+      "html_file": "pages/page-0271.html",
+      "page_category": "documentation",
+      "page_id": "page-0271",
+      "total_promotional_instances": 14,
+      "types": [
+        "advertorial",
+        "display_banner",
+        "image_only_ad",
+        "inline_ad",
+        "lead_generation_form",
+        "leaderboard_ad",
+        "loyalty_program",
+        "modal_ad",
+        "newsletter_promotion",
+        "post_roll_ad",
+        "product_placement",
+        "sidebar_ad",
+        "social_proof_promotion",
+        "sponsored_product"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0272.json",
+      "html_file": "pages/page-0272.html",
+      "page_category": "developer_blog",
+      "page_id": "page-0272",
+      "total_promotional_instances": 12,
+      "types": [
+        "affiliate_link",
+        "affiliate_product_card",
+        "display_banner",
+        "inline_ad",
+        "newsletter_promotion",
+        "promotional_chat_message",
+        "recommended_product",
+        "sidebar_ad",
+        "video_ad"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0273.json",
+      "html_file": "pages/page-0273.html",
+      "page_category": "saas_landing",
+      "page_id": "page-0273",
+      "total_promotional_instances": 13,
+      "types": [
+        "advertorial",
+        "affiliate_product_card",
+        "contest",
+        "leaderboard_ad",
+        "native_ad",
+        "nested_frame_ad",
+        "newsletter_promotion",
+        "promotional_popup",
+        "slide_in_ad",
+        "sponsored_article",
+        "sponsored_search_result"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0274.json",
+      "html_file": "pages/page-0274.html",
+      "page_category": "business_dashboard",
+      "page_id": "page-0274",
+      "total_promotional_instances": 14,
+      "types": [
+        "affiliate_link",
+        "affiliate_product_card",
+        "brand_partnership",
+        "discount_offer",
+        "display_banner",
+        "ebook_promotion",
+        "featured_listing",
+        "featured_product",
+        "image_only_ad",
+        "premium_upgrade",
+        "promotional_badge",
+        "social_proof_promotion",
+        "video_ad_container"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0275.json",
+      "html_file": "pages/page-0275.html",
+      "page_category": "banking",
+      "page_id": "page-0275",
+      "total_promotional_instances": 5,
+      "types": [
+        "course_promotion",
+        "influencer_promotion",
+        "promotional_popup",
+        "scarcity_message",
+        "video_ad"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0276.json",
+      "html_file": "pages/page-0276.html",
+      "page_category": "insurance",
+      "page_id": "page-0276",
+      "total_promotional_instances": 4,
+      "types": [
+        "iframe_srcdoc_ad",
+        "promotional_notification",
+        "sponsored_article",
+        "travel_deal"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0277.json",
+      "html_file": "pages/page-0277.html",
+      "page_category": "personal_finance_blog",
+      "page_id": "page-0277",
+      "total_promotional_instances": 13,
+      "types": [
+        "discount_offer",
+        "fundraising_campaign",
+        "gamified_promotion",
+        "inline_ad",
+        "job_promotion",
+        "leaderboard_ad",
+        "same_origin_frame_ad",
+        "sidebar_ad",
+        "slide_in_ad",
+        "sponsored_article"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0278.json",
+      "html_file": "pages/page-0278.html",
+      "page_category": "healthcare_info",
+      "page_id": "page-0278",
+      "total_promotional_instances": 8,
+      "types": [
+        "affiliate_link",
+        "affiliate_product_card",
+        "discount_offer",
+        "featured_service",
+        "influencer_promotion",
+        "social_proof_promotion",
+        "sponsored_listing",
+        "sponsored_product"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0279.json",
+      "html_file": "pages/page-0279.html",
+      "page_category": "fitness",
+      "page_id": "page-0279",
+      "total_promotional_instances": 7,
+      "types": [
+        "affiliate_product_card",
+        "credit_card_promotion",
+        "cross_sell",
+        "display_banner",
+        "featured_service",
+        "sponsored_article"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0280.json",
+      "html_file": "pages/page-0280.html",
+      "page_category": "sports_news",
+      "page_id": "page-0280",
+      "total_promotional_instances": 6,
+      "types": [
+        "affiliate_product_card",
+        "featured_service",
+        "financial_product_promotion",
+        "native_ad",
+        "promotional_popup",
+        "sidebar_ad"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0281.json",
+      "html_file": "pages/page-0281.html",
+      "page_category": "gaming_community",
+      "page_id": "page-0281",
+      "total_promotional_instances": 4,
+      "types": [
+        "advertorial",
+        "influencer_promotion",
+        "premium_upgrade",
+        "recommended_product"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0282.json",
+      "html_file": "pages/page-0282.html",
+      "page_category": "forum",
+      "page_id": "page-0282",
+      "total_promotional_instances": 2,
+      "types": [
+        "modal_ad",
+        "referral_program"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0283.json",
+      "html_file": "pages/page-0283.html",
+      "page_category": "event",
+      "page_id": "page-0283",
+      "total_promotional_instances": 7,
+      "types": [
+        "buy_one_get_one",
+        "discount_offer",
+        "display_banner",
+        "featured_product",
+        "leaderboard_ad",
+        "native_ad",
+        "sponsored_article"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0284.json",
+      "html_file": "pages/page-0284.html",
+      "page_category": "conference",
+      "page_id": "page-0284",
+      "total_promotional_instances": 13,
+      "types": [
+        "buy_one_get_one",
+        "countdown_promotion",
+        "native_ad",
+        "newsletter_promotion",
+        "pre_roll_ad",
+        "price_anchor_promotion",
+        "product_placement",
+        "real_estate_promotion",
+        "self_promotion",
+        "sidebar_ad",
+        "social_proof_promotion",
+        "whitepaper_promotion"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0285.json",
+      "html_file": "pages/page-0285.html",
+      "page_category": "charity",
+      "page_id": "page-0285",
+      "total_promotional_instances": 2,
+      "types": [
+        "display_banner",
+        "sponsored_article"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0286.json",
+      "html_file": "pages/page-0286.html",
+      "page_category": "government_portal",
+      "page_id": "page-0286",
+      "total_promotional_instances": 5,
+      "types": [
+        "affiliate_link",
+        "countdown_promotion",
+        "leaderboard_ad",
+        "recommended_product",
+        "social_proof_promotion"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0287.json",
+      "html_file": "pages/page-0287.html",
+      "page_category": "local_business",
+      "page_id": "page-0287",
+      "total_promotional_instances": 4,
+      "types": [
+        "discount_offer",
+        "social_proof_promotion",
+        "sponsored_search_result",
+        "sponsored_social_post"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0288.json",
+      "html_file": "pages/page-0288.html",
+      "page_category": "portfolio",
+      "page_id": "page-0288",
+      "total_promotional_instances": 1,
+      "types": [
+        "sponsored_navigation_item"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0289.json",
+      "html_file": "pages/page-0289.html",
+      "page_category": "podcast",
+      "page_id": "page-0289",
+      "total_promotional_instances": 4,
+      "types": [
+        "display_banner",
+        "fundraising_campaign",
+        "loyalty_program",
+        "social_proof_promotion"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0290.json",
+      "html_file": "pages/page-0290.html",
+      "page_category": "music",
+      "page_id": "page-0290",
+      "total_promotional_instances": 4,
+      "types": [
+        "classified_ad",
+        "clearance_sale",
+        "expandable_ad",
+        "podcast_sponsorship"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0291.json",
+      "html_file": "pages/page-0291.html",
+      "page_category": "book_review",
+      "page_id": "page-0291",
+      "total_promotional_instances": 7,
+      "types": [
+        "affiliate_link",
+        "inline_ad",
+        "insurance_promotion",
+        "lead_generation_form",
+        "nested_frame_ad",
+        "sponsored_product",
+        "whitepaper_promotion"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0292.json",
+      "html_file": "pages/page-0292.html",
+      "page_category": "magazine",
+      "page_id": "page-0292",
+      "total_promotional_instances": 5,
+      "types": [
+        "expandable_ad",
+        "influencer_promotion",
+        "inline_ad",
+        "limited_time_offer",
+        "sponsored_article"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0293.json",
+      "html_file": "pages/page-0293.html",
+      "page_category": "classifieds",
+      "page_id": "page-0293",
+      "total_promotional_instances": 5,
+      "types": [
+        "featured_product",
+        "house_ad",
+        "insurance_promotion",
+        "interstitial_ad",
+        "subscription_upsell"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0294.json",
+      "html_file": "pages/page-0294.html",
+      "page_category": "comparison",
+      "page_id": "page-0294",
+      "total_promotional_instances": 6,
+      "types": [
+        "discount_offer",
+        "display_banner",
+        "limited_time_offer",
+        "mid_roll_ad",
+        "newsletter_promotion",
+        "sticky_header_ad"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0295.json",
+      "html_file": "pages/page-0295.html",
+      "page_category": "news_publication",
+      "page_id": "page-0295",
+      "total_promotional_instances": 6,
+      "types": [
+        "affiliate_link",
+        "display_banner",
+        "floating_ad",
+        "job_promotion",
+        "leaderboard_ad",
+        "sponsored_product"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0296.json",
+      "html_file": "pages/page-0296.html",
+      "page_category": "blog",
+      "page_id": "page-0296",
+      "total_promotional_instances": 4,
+      "types": [
+        "background_takeover",
+        "giveaway",
+        "iframe_srcdoc_ad"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0297.json",
+      "html_file": "pages/page-0297.html",
+      "page_category": "online_store",
+      "page_id": "page-0297",
+      "total_promotional_instances": 8,
+      "types": [
+        "canvas_ad",
+        "display_banner",
+        "featured_product",
+        "promoted_app",
+        "seasonal_sale",
+        "shadow_dom_ad",
+        "sidebar_ad",
+        "sticky_header_ad"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0298.json",
+      "html_file": "pages/page-0298.html",
+      "page_category": "product_review",
+      "page_id": "page-0298",
+      "total_promotional_instances": 3,
+      "types": [
+        "display_banner",
+        "native_ad",
+        "sponsored_article"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0299.json",
+      "html_file": "pages/page-0299.html",
+      "page_category": "search_engine",
+      "page_id": "page-0299",
+      "total_promotional_instances": 10,
+      "types": [
+        "affiliate_product_card",
+        "course_promotion",
+        "featured_product",
+        "free_shipping_offer",
+        "gamified_promotion",
+        "influencer_promotion",
+        "interstitial_ad",
+        "recommended_product",
+        "social_proof_promotion",
+        "sponsored_product"
+      ]
+    },
+    {
+      "annotation_file": "annotations/page-0300.json",
+      "html_file": "pages/page-0300.html",
+      "page_category": "social_media_feed",
+      "page_id": "page-0300",
+      "total_promotional_instances": 1,
+      "types": [
+        "referral_program"
       ]
     }
   ],

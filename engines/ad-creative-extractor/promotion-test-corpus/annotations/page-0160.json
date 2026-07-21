@@ -1,63 +1,68 @@
 {
   "counts_by_type": {
-    "native_ad": 1,
-    "newsletter_promotion": 1,
-    "related_product_promotion": 1,
-    "sponsored_listing": 1
+    "display_banner": 1,
+    "floating_ad": 1,
+    "subscription_upsell": 1,
+    "sweepstakes": 1
   },
   "html_file": "pages/page-0160.html",
   "instances": [
     {
-      "brief_description": "related-product strip",
+      "brief_description": "floating corner ad",
       "css_selector": "#promo-001",
-      "disclosure_text": "Recommended",
+      "disclosure_text": "Sponsored",
       "id": "promo-001",
       "inserted_dynamically": false,
-      "location": "main_feed",
-      "tag_name": "section",
-      "type": "related_product_promotion",
+      "location": "floating",
+      "tag_name": "div",
+      "type": "floating_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled native ad for Everly",
+      "brief_description": "Sweepstakes entry",
       "css_selector": "#promo-002",
-      "disclosure_text": "Presented by",
+      "disclosure_text": "Sweepstakes",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "article",
-      "type": "native_ad",
+      "tag_name": "section",
+      "type": "sweepstakes",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "newsletter signup (promotional)",
+      "brief_description": "300x250 display banner for fictional Kestrel & Co",
       "css_selector": "#promo-003",
-      "disclosure_text": "Subscribe",
+      "disclosure_text": "Advertisement",
       "id": "promo-003",
       "inserted_dynamically": false,
       "location": "main_feed",
-      "tag_name": "section",
-      "type": "newsletter_promotion",
+      "tag_name": "aside",
+      "type": "display_banner",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "sponsored listing resembling an organic result",
+      "brief_description": "subscription upsell for Cindercup",
       "css_selector": "#promo-004",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Start free trial",
       "id": "promo-004",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "div",
-      "type": "sponsored_listing",
+      "tag_name": "section",
+      "type": "subscription_upsell",
       "visible_on_initial_load": true
     }
   ],
   "layout": "feed",
   "negative_distractors": [
     {
-      "css_selector": "#author-bio",
-      "kind": "author_bio",
-      "reason_not_promotional": "Describes the author; not a promotion"
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
+    },
+    {
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
     },
     {
       "css_selector": "#cookie-notice",
@@ -65,19 +70,14 @@
       "reason_not_promotional": "Requests consent but does not market a product or offer"
     },
     {
-      "css_selector": "#comments",
-      "kind": "user_comments",
-      "reason_not_promotional": "Reader discussion; contains no marketing"
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
     },
     {
-      "css_selector": "#toc",
-      "kind": "table_of_contents",
-      "reason_not_promotional": "In-page anchors to sections; not promotional"
-    },
-    {
-      "css_selector": "#pager",
-      "kind": "pagination",
-      "reason_not_promotional": "Navigation between pages of content; not promotional"
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
     }
   ],
   "page_category": "government_portal",

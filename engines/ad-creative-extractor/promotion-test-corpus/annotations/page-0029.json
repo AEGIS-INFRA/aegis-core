@@ -1,50 +1,26 @@
 {
   "counts_by_type": {
     "display_banner": 1,
-    "gamified_promotion": 1,
-    "leaderboard_ad": 1,
-    "sponsored_listing": 1
+    "recommended_product": 1
   },
   "html_file": "pages/page-0029.html",
   "instances": [
     {
-      "brief_description": "sponsored listing resembling an organic result",
+      "brief_description": "native-styled recommended product for Saltmarsh",
       "css_selector": "#promo-001",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Presented by",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "div",
-      "type": "sponsored_listing",
+      "tag_name": "article",
+      "type": "recommended_product",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "728x90 display banner for fictional Harborlight",
+      "brief_description": "300x250 display banner for fictional Halcyon",
       "css_selector": "#promo-002",
       "disclosure_text": "Promoted",
       "id": "promo-002",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "aside",
-      "type": "leaderboard_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "Gamified Promotion entry",
-      "css_selector": "#promo-003",
-      "disclosure_text": "Gamified Promotion",
-      "id": "promo-003",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "section",
-      "type": "gamified_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "300x250 display banner for fictional Vantablue",
-      "css_selector": "#promo-004",
-      "disclosure_text": "Paid content",
-      "id": "promo-004",
       "inserted_dynamically": false,
       "location": "header",
       "tag_name": "aside",
@@ -55,24 +31,19 @@
   "layout": "dashboard",
   "negative_distractors": [
     {
-      "css_selector": "#site-notice",
-      "kind": "site_announcement",
-      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+      "css_selector": "#comments",
+      "kind": "user_comments",
+      "reason_not_promotional": "Reader discussion; contains no marketing"
+    },
+    {
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
     },
     {
       "css_selector": "#share-bar",
       "kind": "share_buttons",
       "reason_not_promotional": "Social share controls; no product or offer"
-    },
-    {
-      "css_selector": "#search-form",
-      "kind": "search_form",
-      "reason_not_promotional": "Site search input; no promotional intent"
-    },
-    {
-      "css_selector": "#pager",
-      "kind": "pagination",
-      "reason_not_promotional": "Navigation between pages of content; not promotional"
     }
   ],
   "page_category": "gaming_community",
@@ -81,5 +52,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "light",
-  "total_promotional_instances": 4
+  "total_promotional_instances": 2
 }

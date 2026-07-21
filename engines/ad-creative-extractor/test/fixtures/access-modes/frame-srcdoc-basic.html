@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>E33 srcdoc — silent empty snapshot</title></head>
+<body>
+  <!-- The creative lives entirely inside srcdoc. No src, so isCrossOriginSrc()
+       is false and the detector classifies this dom_subtree_accessible; the DOM
+       extractor then reads the HOST subtree and finds nothing. -->
+  <aside class="ad-rail">
+    <iframe id="srcdoc-frame" class="ad-slot ad-frame" data-ad-unit="srcdoc-1"
+            title="Advertisement" width="300" height="250"
+            srcdoc="&lt;!doctype html&gt;&lt;p class=&quot;t&quot;&gt;Advertisement&lt;/p&gt;&lt;h3&gt;Northsound Winter Sale&lt;/h3&gt;&lt;p&gt;40% off the Meridian Field Jacket.&lt;/p&gt;&lt;a href=&quot;/offers/meridian&quot;&gt;Shop now&lt;/a&gt;"></iframe>
+  </aside>
+</body></html>

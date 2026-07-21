@@ -1,0 +1,138 @@
+{
+  "counts_by_type": {
+    "advertorial": 1,
+    "image_only_ad": 1,
+    "insurance_promotion": 1,
+    "leaderboard_ad": 1,
+    "newsletter_promotion": 1,
+    "post_roll_ad": 1,
+    "real_estate_promotion": 1,
+    "social_proof_promotion": 1
+  },
+  "html_file": "pages/page-0250.html",
+  "instances": [
+    {
+      "brief_description": "video ad spot for Coppertone Roasters",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Ad",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "figure",
+      "type": "post_roll_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "insurance promotion",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Ad",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "article",
+      "type": "insurance_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "social-proof promotional line",
+      "css_selector": "#promo-003",
+      "disclosure_text": "",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "div",
+      "type": "social_proof_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "real estate promotion",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Featured listing",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "article",
+      "type": "real_estate_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "728x90 display banner for fictional Delta Meridian",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Paid partnership",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "aside",
+      "type": "leaderboard_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "newsletter signup (promotional)",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Subscribe",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "newsletter_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "single-image 300x250 creative for Lumenary",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Advertisement",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "img",
+      "type": "image_only_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled advertorial for Halcyon",
+      "css_selector": "#promo-008",
+      "disclosure_text": "Sponsored content",
+      "id": "promo-008",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "article",
+      "type": "advertorial",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "two_column",
+  "negative_distractors": [
+    {
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
+    },
+    {
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
+    },
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
+    },
+    {
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
+    },
+    {
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+    }
+  ],
+  "page_category": "magazine",
+  "page_id": "page-0250",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "retro",
+  "total_promotional_instances": 8
+}

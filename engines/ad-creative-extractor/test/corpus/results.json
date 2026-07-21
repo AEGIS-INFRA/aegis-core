@@ -1,0 +1,611 @@
+{
+  "pagesScanned": 300,
+  "totalAnnotated": 1722,
+  "totalMatched": 578,
+  "instanceRecall": 0.3356562137049942,
+  "totalDetections": 614,
+  "kindTotals": {
+    "exact": 510,
+    "container": 21,
+    "distractor": 0,
+    "spurious": 83
+  },
+  "precision": 0.8306188925081434,
+  "undetectableTypes": [
+    "promotional_notification",
+    "countdown_promotion",
+    "free_shipping_offer",
+    "subscription_upsell",
+    "course_promotion",
+    "featured_listing",
+    "insurance_promotion",
+    "loyalty_program",
+    "upsell",
+    "same_origin_frame_ad",
+    "sponsored_navigation_item"
+  ],
+  "byType": [
+    {
+      "type": "promotional_notification",
+      "annotated": 14,
+      "detected": 0,
+      "recall": 0
+    },
+    {
+      "type": "countdown_promotion",
+      "annotated": 12,
+      "detected": 0,
+      "recall": 0
+    },
+    {
+      "type": "free_shipping_offer",
+      "annotated": 11,
+      "detected": 0,
+      "recall": 0
+    },
+    {
+      "type": "subscription_upsell",
+      "annotated": 11,
+      "detected": 0,
+      "recall": 0
+    },
+    {
+      "type": "course_promotion",
+      "annotated": 10,
+      "detected": 0,
+      "recall": 0
+    },
+    {
+      "type": "featured_listing",
+      "annotated": 9,
+      "detected": 0,
+      "recall": 0
+    },
+    {
+      "type": "insurance_promotion",
+      "annotated": 9,
+      "detected": 0,
+      "recall": 0
+    },
+    {
+      "type": "loyalty_program",
+      "annotated": 8,
+      "detected": 0,
+      "recall": 0
+    },
+    {
+      "type": "upsell",
+      "annotated": 7,
+      "detected": 0,
+      "recall": 0
+    },
+    {
+      "type": "same_origin_frame_ad",
+      "annotated": 5,
+      "detected": 0,
+      "recall": 0
+    },
+    {
+      "type": "sponsored_navigation_item",
+      "annotated": 4,
+      "detected": 0,
+      "recall": 0
+    },
+    {
+      "type": "limited_time_offer",
+      "annotated": 34,
+      "detected": 2,
+      "recall": 0.058823529411764705
+    },
+    {
+      "type": "lead_generation_form",
+      "annotated": 17,
+      "detected": 1,
+      "recall": 0.058823529411764705
+    },
+    {
+      "type": "real_estate_promotion",
+      "annotated": 16,
+      "detected": 1,
+      "recall": 0.0625
+    },
+    {
+      "type": "coupon_offer",
+      "annotated": 14,
+      "detected": 1,
+      "recall": 0.07142857142857142
+    },
+    {
+      "type": "referral_program",
+      "annotated": 14,
+      "detected": 1,
+      "recall": 0.07142857142857142
+    },
+    {
+      "type": "fundraising_campaign",
+      "annotated": 12,
+      "detected": 1,
+      "recall": 0.08333333333333333
+    },
+    {
+      "type": "premium_upgrade",
+      "annotated": 12,
+      "detected": 1,
+      "recall": 0.08333333333333333
+    },
+    {
+      "type": "whitepaper_promotion",
+      "annotated": 12,
+      "detected": 1,
+      "recall": 0.08333333333333333
+    },
+    {
+      "type": "social_proof_promotion",
+      "annotated": 47,
+      "detected": 4,
+      "recall": 0.0851063829787234
+    },
+    {
+      "type": "contest",
+      "annotated": 11,
+      "detected": 1,
+      "recall": 0.09090909090909091
+    },
+    {
+      "type": "cross_sell",
+      "annotated": 11,
+      "detected": 1,
+      "recall": 0.09090909090909091
+    },
+    {
+      "type": "free_trial_offer",
+      "annotated": 11,
+      "detected": 1,
+      "recall": 0.09090909090909091
+    },
+    {
+      "type": "promoted_app",
+      "annotated": 11,
+      "detected": 1,
+      "recall": 0.09090909090909091
+    },
+    {
+      "type": "sticky_footer_ad",
+      "annotated": 11,
+      "detected": 1,
+      "recall": 0.09090909090909091
+    },
+    {
+      "type": "flash_sale",
+      "annotated": 10,
+      "detected": 1,
+      "recall": 0.1
+    },
+    {
+      "type": "influencer_promotion",
+      "annotated": 10,
+      "detected": 1,
+      "recall": 0.1
+    },
+    {
+      "type": "job_promotion",
+      "annotated": 10,
+      "detected": 1,
+      "recall": 0.1
+    },
+    {
+      "type": "scarcity_message",
+      "annotated": 10,
+      "detected": 1,
+      "recall": 0.1
+    },
+    {
+      "type": "sticky_header_ad",
+      "annotated": 10,
+      "detected": 1,
+      "recall": 0.1
+    },
+    {
+      "type": "app_install_banner",
+      "annotated": 19,
+      "detected": 2,
+      "recall": 0.10526315789473684
+    },
+    {
+      "type": "newsletter_promotion",
+      "annotated": 56,
+      "detected": 6,
+      "recall": 0.10714285714285714
+    },
+    {
+      "type": "comparison_table_promotion",
+      "annotated": 9,
+      "detected": 1,
+      "recall": 0.1111111111111111
+    },
+    {
+      "type": "promotional_badge",
+      "annotated": 9,
+      "detected": 1,
+      "recall": 0.1111111111111111
+    },
+    {
+      "type": "affiliate_link",
+      "annotated": 53,
+      "detected": 6,
+      "recall": 0.11320754716981132
+    },
+    {
+      "type": "iframe_srcdoc_ad",
+      "annotated": 17,
+      "detected": 2,
+      "recall": 0.11764705882352941
+    },
+    {
+      "type": "restaurant_special",
+      "annotated": 17,
+      "detected": 2,
+      "recall": 0.11764705882352941
+    },
+    {
+      "type": "ebook_promotion",
+      "annotated": 8,
+      "detected": 1,
+      "recall": 0.125
+    },
+    {
+      "type": "classified_ad",
+      "annotated": 22,
+      "detected": 3,
+      "recall": 0.13636363636363635
+    },
+    {
+      "type": "giveaway",
+      "annotated": 14,
+      "detected": 2,
+      "recall": 0.14285714285714285
+    },
+    {
+      "type": "donation_appeal",
+      "annotated": 7,
+      "detected": 1,
+      "recall": 0.14285714285714285
+    },
+    {
+      "type": "discount_offer",
+      "annotated": 54,
+      "detected": 8,
+      "recall": 0.14814814814814814
+    },
+    {
+      "type": "bundle_offer",
+      "annotated": 13,
+      "detected": 2,
+      "recall": 0.15384615384615385
+    },
+    {
+      "type": "seasonal_sale",
+      "annotated": 13,
+      "detected": 2,
+      "recall": 0.15384615384615385
+    },
+    {
+      "type": "credit_card_promotion",
+      "annotated": 12,
+      "detected": 2,
+      "recall": 0.16666666666666666
+    },
+    {
+      "type": "membership_promotion",
+      "annotated": 12,
+      "detected": 2,
+      "recall": 0.16666666666666666
+    },
+    {
+      "type": "travel_deal",
+      "annotated": 6,
+      "detected": 1,
+      "recall": 0.16666666666666666
+    },
+    {
+      "type": "price_anchor_promotion",
+      "annotated": 11,
+      "detected": 2,
+      "recall": 0.18181818181818182
+    },
+    {
+      "type": "buy_one_get_one",
+      "annotated": 16,
+      "detected": 3,
+      "recall": 0.1875
+    },
+    {
+      "type": "affiliate_product_card",
+      "annotated": 53,
+      "detected": 10,
+      "recall": 0.18867924528301888
+    },
+    {
+      "type": "nested_frame_ad",
+      "annotated": 10,
+      "detected": 2,
+      "recall": 0.2
+    },
+    {
+      "type": "sweepstakes",
+      "annotated": 10,
+      "detected": 2,
+      "recall": 0.2
+    },
+    {
+      "type": "featured_product",
+      "annotated": 53,
+      "detected": 12,
+      "recall": 0.22641509433962265
+    },
+    {
+      "type": "featured_service",
+      "annotated": 13,
+      "detected": 3,
+      "recall": 0.23076923076923078
+    },
+    {
+      "type": "recommended_product",
+      "annotated": 46,
+      "detected": 11,
+      "recall": 0.2391304347826087
+    },
+    {
+      "type": "house_ad",
+      "annotated": 12,
+      "detected": 3,
+      "recall": 0.25
+    },
+    {
+      "type": "related_product_promotion",
+      "annotated": 12,
+      "detected": 3,
+      "recall": 0.25
+    },
+    {
+      "type": "slide_in_ad",
+      "annotated": 12,
+      "detected": 3,
+      "recall": 0.25
+    },
+    {
+      "type": "in_game_style_ad",
+      "annotated": 8,
+      "detected": 2,
+      "recall": 0.25
+    },
+    {
+      "type": "webinar_promotion",
+      "annotated": 8,
+      "detected": 2,
+      "recall": 0.25
+    },
+    {
+      "type": "native_ad",
+      "annotated": 59,
+      "detected": 15,
+      "recall": 0.2542372881355932
+    },
+    {
+      "type": "image_only_ad",
+      "annotated": 15,
+      "detected": 4,
+      "recall": 0.26666666666666666
+    },
+    {
+      "type": "background_takeover",
+      "annotated": 10,
+      "detected": 3,
+      "recall": 0.3
+    },
+    {
+      "type": "gamified_promotion",
+      "annotated": 10,
+      "detected": 3,
+      "recall": 0.3
+    },
+    {
+      "type": "clearance_sale",
+      "annotated": 10,
+      "detected": 4,
+      "recall": 0.4
+    },
+    {
+      "type": "sponsored_social_post",
+      "annotated": 14,
+      "detected": 6,
+      "recall": 0.42857142857142855
+    },
+    {
+      "type": "interstitial_ad",
+      "annotated": 9,
+      "detected": 4,
+      "recall": 0.4444444444444444
+    },
+    {
+      "type": "pre_roll_ad",
+      "annotated": 12,
+      "detected": 6,
+      "recall": 0.5
+    },
+    {
+      "type": "mid_roll_ad",
+      "annotated": 10,
+      "detected": 5,
+      "recall": 0.5
+    },
+    {
+      "type": "modal_ad",
+      "annotated": 8,
+      "detected": 4,
+      "recall": 0.5
+    },
+    {
+      "type": "inline_ad",
+      "annotated": 47,
+      "detected": 24,
+      "recall": 0.5106382978723404
+    },
+    {
+      "type": "expandable_ad",
+      "annotated": 11,
+      "detected": 6,
+      "recall": 0.5454545454545454
+    },
+    {
+      "type": "video_ad",
+      "annotated": 20,
+      "detected": 11,
+      "recall": 0.55
+    },
+    {
+      "type": "promotional_popup",
+      "annotated": 9,
+      "detected": 5,
+      "recall": 0.5555555555555556
+    },
+    {
+      "type": "leaderboard_ad",
+      "annotated": 59,
+      "detected": 33,
+      "recall": 0.559322033898305
+    },
+    {
+      "type": "display_banner",
+      "annotated": 55,
+      "detected": 32,
+      "recall": 0.5818181818181818
+    },
+    {
+      "type": "sponsored_article",
+      "annotated": 47,
+      "detected": 28,
+      "recall": 0.5957446808510638
+    },
+    {
+      "type": "sidebar_ad",
+      "annotated": 51,
+      "detected": 31,
+      "recall": 0.6078431372549019
+    },
+    {
+      "type": "advertorial",
+      "annotated": 14,
+      "detected": 9,
+      "recall": 0.6428571428571429
+    },
+    {
+      "type": "sponsored_listing",
+      "annotated": 36,
+      "detected": 24,
+      "recall": 0.6666666666666666
+    },
+    {
+      "type": "canvas_ad",
+      "annotated": 9,
+      "detected": 6,
+      "recall": 0.6666666666666666
+    },
+    {
+      "type": "sponsored_product",
+      "annotated": 44,
+      "detected": 30,
+      "recall": 0.6818181818181818
+    },
+    {
+      "type": "product_placement",
+      "annotated": 13,
+      "detected": 9,
+      "recall": 0.6923076923076923
+    },
+    {
+      "type": "self_promotion",
+      "annotated": 7,
+      "detected": 5,
+      "recall": 0.7142857142857143
+    },
+    {
+      "type": "brand_partnership",
+      "annotated": 11,
+      "detected": 8,
+      "recall": 0.7272727272727273
+    },
+    {
+      "type": "sponsored_search_result",
+      "annotated": 15,
+      "detected": 11,
+      "recall": 0.7333333333333333
+    },
+    {
+      "type": "exit_intent_popup",
+      "annotated": 5,
+      "detected": 4,
+      "recall": 0.8
+    },
+    {
+      "type": "post_roll_ad",
+      "annotated": 13,
+      "detected": 12,
+      "recall": 0.9230769230769231
+    },
+    {
+      "type": "shadow_dom_ad",
+      "annotated": 22,
+      "detected": 22,
+      "recall": 1
+    },
+    {
+      "type": "floating_ad",
+      "annotated": 20,
+      "detected": 20,
+      "recall": 1
+    },
+    {
+      "type": "audio_ad",
+      "annotated": 16,
+      "detected": 16,
+      "recall": 1
+    },
+    {
+      "type": "promoted_event",
+      "annotated": 11,
+      "detected": 11,
+      "recall": 1
+    },
+    {
+      "type": "testimonial_promotion",
+      "annotated": 10,
+      "detected": 10,
+      "recall": 1
+    },
+    {
+      "type": "video_ad_container",
+      "annotated": 10,
+      "detected": 10,
+      "recall": 1
+    },
+    {
+      "type": "podcast_sponsorship",
+      "annotated": 8,
+      "detected": 8,
+      "recall": 1
+    },
+    {
+      "type": "financial_product_promotion",
+      "annotated": 7,
+      "detected": 7,
+      "recall": 1
+    },
+    {
+      "type": "promotional_chat_message",
+      "annotated": 7,
+      "detected": 7,
+      "recall": 1
+    }
+  ]
+}

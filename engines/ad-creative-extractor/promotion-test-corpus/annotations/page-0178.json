@@ -1,113 +1,61 @@
 {
   "counts_by_type": {
-    "display_banner": 1,
-    "job_promotion": 2,
-    "newsletter_promotion": 1,
-    "promoted_app": 1,
-    "recommended_product": 1,
-    "sponsored_navigation_item": 1
+    "leaderboard_ad": 1,
+    "native_ad": 1,
+    "slide_in_ad": 1
   },
   "html_file": "pages/page-0178.html",
   "instances": [
     {
-      "brief_description": "sponsored navigation item",
+      "brief_description": "native-styled native ad for Halcyon",
       "css_selector": "#promo-001",
-      "disclosure_text": "Ad",
+      "disclosure_text": "In collaboration with",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "main_feed",
-      "tag_name": "a",
-      "type": "sponsored_navigation_item",
+      "tag_name": "article",
+      "type": "native_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "300x250 display banner for fictional Harborlight",
+      "brief_description": "slide in ad revealed by local script",
       "css_selector": "#promo-002",
-      "disclosure_text": "Sponsored",
+      "disclosure_text": "Ad",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "main_feed",
-      "tag_name": "aside",
-      "type": "display_banner",
-      "visible_on_initial_load": true
+      "location": "overlay",
+      "tag_name": "div",
+      "type": "slide_in_ad",
+      "visible_on_initial_load": false
     },
     {
-      "brief_description": "native-styled recommended product for Thornbury",
+      "brief_description": "728x90 display banner for fictional Coppertone Roasters",
       "css_selector": "#promo-003",
-      "disclosure_text": "Our pick",
+      "disclosure_text": "Promoted",
       "id": "promo-003",
       "inserted_dynamically": false,
       "location": "main_feed",
-      "tag_name": "article",
-      "type": "recommended_product",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "job promotion",
-      "css_selector": "#promo-004",
-      "disclosure_text": "Featured job",
-      "id": "promo-004",
-      "inserted_dynamically": false,
-      "location": "main_feed",
-      "tag_name": "article",
-      "type": "job_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "newsletter signup (promotional)",
-      "css_selector": "#promo-005",
-      "disclosure_text": "Subscribe",
-      "id": "promo-005",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "section",
-      "type": "newsletter_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "app install promo for Foxglove",
-      "css_selector": "#promo-006",
-      "disclosure_text": "Ad",
-      "id": "promo-006",
-      "inserted_dynamically": false,
-      "location": "main_feed",
-      "tag_name": "div",
-      "type": "promoted_app",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "job promotion",
-      "css_selector": "#promo-007",
-      "disclosure_text": "Featured job",
-      "id": "promo-007",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "article",
-      "type": "job_promotion",
+      "tag_name": "aside",
+      "type": "leaderboard_ad",
       "visible_on_initial_load": true
     }
   ],
   "layout": "feed",
   "negative_distractors": [
     {
-      "css_selector": "#legal-notice",
-      "kind": "legal_notice",
-      "reason_not_promotional": "Legal/terms text; informational only"
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
     },
     {
-      "css_selector": "#author-bio",
-      "kind": "author_bio",
-      "reason_not_promotional": "Describes the author; not a promotion"
+      "css_selector": "#comments",
+      "kind": "user_comments",
+      "reason_not_promotional": "Reader discussion; contains no marketing"
     },
     {
-      "css_selector": "#search-form",
-      "kind": "search_form",
-      "reason_not_promotional": "Site search input; no promotional intent"
-    },
-    {
-      "css_selector": "#contact-form",
-      "kind": "contact_form",
-      "reason_not_promotional": "Lets readers get in touch; no marketing"
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
     }
   ],
   "page_category": "travel_booking",
@@ -116,5 +64,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "editorial",
-  "total_promotional_instances": 7
+  "total_promotional_instances": 3
 }

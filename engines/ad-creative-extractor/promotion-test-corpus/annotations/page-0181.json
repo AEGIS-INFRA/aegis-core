@@ -1,196 +1,85 @@
 {
   "counts_by_type": {
-    "background_takeover": 1,
-    "classified_ad": 1,
-    "credit_card_promotion": 1,
-    "cross_sell": 1,
-    "discount_offer": 2,
-    "featured_product": 1,
-    "free_shipping_offer": 1,
-    "house_ad": 1,
-    "inline_ad": 1,
-    "recommended_product": 1,
-    "social_proof_promotion": 2,
-    "sponsored_social_post": 1
+    "leaderboard_ad": 1,
+    "mid_roll_ad": 1,
+    "real_estate_promotion": 1,
+    "related_product_promotion": 1,
+    "social_proof_promotion": 1
   },
   "html_file": "pages/page-0181.html",
   "instances": [
     {
-      "brief_description": "468x60 display banner for fictional Fernwood Goods",
+      "brief_description": "social-proof promotional line",
       "css_selector": "#promo-001",
-      "disclosure_text": "Promoted",
+      "disclosure_text": "",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "article_body",
-      "tag_name": "aside",
-      "type": "inline_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "social-proof promotional line",
-      "css_selector": "#promo-002",
-      "disclosure_text": "",
-      "id": "promo-002",
-      "inserted_dynamically": false,
-      "location": "header",
       "tag_name": "div",
       "type": "social_proof_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "classified ad",
-      "css_selector": "#promo-003",
-      "disclosure_text": "Classified",
-      "id": "promo-003",
+      "brief_description": "related-product strip",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Recommended",
+      "id": "promo-002",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "article",
-      "type": "classified_ad",
+      "tag_name": "section",
+      "type": "related_product_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "cross sell for Tidewater Co",
+      "brief_description": "video ad spot for Vantablue",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Ad",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "figure",
+      "type": "mid_roll_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "728x90 display banner for fictional Harborlight",
       "css_selector": "#promo-004",
-      "disclosure_text": "Special offer",
+      "disclosure_text": "Sponsored content",
       "id": "promo-004",
       "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "section",
-      "type": "cross_sell",
+      "location": "sidebar",
+      "tag_name": "aside",
+      "type": "leaderboard_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled sponsored social post for Glasshouse",
+      "brief_description": "real estate promotion",
       "css_selector": "#promo-005",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Featured listing",
       "id": "promo-005",
       "inserted_dynamically": false,
       "location": "sidebar",
       "tag_name": "article",
-      "type": "sponsored_social_post",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "house ad for another section for fictional Pinewax",
-      "css_selector": "#promo-006",
-      "disclosure_text": "From our newsroom",
-      "id": "promo-006",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "aside",
-      "type": "house_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled recommended product for Vantablue",
-      "css_selector": "#promo-007",
-      "disclosure_text": "Presented by",
-      "id": "promo-007",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "article",
-      "type": "recommended_product",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "discount offer for Brightwell",
-      "css_selector": "#promo-008",
-      "disclosure_text": "Limited-time offer",
-      "id": "promo-008",
-      "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "section",
-      "type": "discount_offer",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "discount offer for Brightwell",
-      "css_selector": "#promo-009",
-      "disclosure_text": "Save today",
-      "id": "promo-009",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "section",
-      "type": "discount_offer",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled featured product for Wildcard Studios",
-      "css_selector": "#promo-010",
-      "disclosure_text": "Featured",
-      "id": "promo-010",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "article",
-      "type": "featured_product",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "Free shipping for Sundial",
-      "css_selector": "#promo-011",
-      "disclosure_text": "Free shipping",
-      "id": "promo-011",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "section",
-      "type": "free_shipping_offer",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "background takeover revealed by local script",
-      "css_selector": "#promo-012",
-      "disclosure_text": "Sponsored",
-      "id": "promo-012",
-      "inserted_dynamically": false,
-      "location": "overlay",
-      "tag_name": "div",
-      "type": "background_takeover",
-      "visible_on_initial_load": false
-    },
-    {
-      "brief_description": "credit card promotion",
-      "css_selector": "#promo-013",
-      "disclosure_text": "Ad",
-      "id": "promo-013",
-      "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "article",
-      "type": "credit_card_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "social-proof promotional line",
-      "css_selector": "#promo-014",
-      "disclosure_text": "",
-      "id": "promo-014",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "div",
-      "type": "social_proof_promotion",
+      "type": "real_estate_promotion",
       "visible_on_initial_load": true
     }
   ],
   "layout": "two_column",
   "negative_distractors": [
     {
-      "css_selector": "#search-form",
-      "kind": "search_form",
-      "reason_not_promotional": "Site search input; no promotional intent"
-    },
-    {
       "css_selector": "#contact-form",
       "kind": "contact_form",
       "reason_not_promotional": "Lets readers get in touch; no marketing"
     },
     {
-      "css_selector": "#pager",
-      "kind": "pagination",
-      "reason_not_promotional": "Navigation between pages of content; not promotional"
+      "css_selector": "#comments",
+      "kind": "user_comments",
+      "reason_not_promotional": "Reader discussion; contains no marketing"
     },
     {
-      "css_selector": "#share-bar",
-      "kind": "share_buttons",
-      "reason_not_promotional": "Social share controls; no product or offer"
+      "css_selector": "#legal-notice",
+      "kind": "legal_notice",
+      "reason_not_promotional": "Legal/terms text; informational only"
     }
   ],
   "page_category": "restaurant",
@@ -199,5 +88,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "corporate",
-  "total_promotional_instances": 14
+  "total_promotional_instances": 5
 }

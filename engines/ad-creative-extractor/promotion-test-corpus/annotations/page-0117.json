@@ -1,103 +1,67 @@
 {
   "counts_by_type": {
-    "background_takeover": 1,
-    "financial_product_promotion": 1,
-    "inline_ad": 1,
-    "membership_promotion": 1,
-    "newsletter_promotion": 1,
-    "promotional_badge": 1,
-    "social_proof_promotion": 1,
+    "recommended_product": 1,
+    "same_origin_frame_ad": 1,
+    "self_promotion": 1,
+    "sidebar_ad": 1,
     "sponsored_listing": 1
   },
   "html_file": "pages/page-0117.html",
   "instances": [
     {
-      "brief_description": "financial product promotion",
+      "brief_description": "160x600 display banner for fictional Pinewax",
       "css_selector": "#promo-001",
-      "disclosure_text": "Sponsored",
+      "disclosure_text": "Paid content",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "sidebar",
-      "tag_name": "article",
-      "type": "financial_product_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "468x60 display banner for fictional Amberton",
-      "css_selector": "#promo-002",
-      "disclosure_text": "Sponsored content",
-      "id": "promo-002",
-      "inserted_dynamically": false,
-      "location": "article_body",
       "tag_name": "aside",
-      "type": "inline_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "newsletter signup (promotional)",
-      "css_selector": "#promo-003",
-      "disclosure_text": "Subscribe",
-      "id": "promo-003",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "section",
-      "type": "newsletter_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "promotional badge on an item",
-      "css_selector": "#promo-004",
-      "disclosure_text": "",
-      "id": "promo-004",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "span",
-      "type": "promotional_badge",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "membership promotion",
-      "css_selector": "#promo-005",
-      "disclosure_text": "Members save",
-      "id": "promo-005",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "section",
-      "type": "membership_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "social-proof promotional line",
-      "css_selector": "#promo-006",
-      "disclosure_text": "",
-      "id": "promo-006",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "div",
-      "type": "social_proof_promotion",
+      "type": "sidebar_ad",
       "visible_on_initial_load": true
     },
     {
       "brief_description": "sponsored listing resembling an organic result",
-      "css_selector": "#promo-007",
-      "disclosure_text": "Ad",
-      "id": "promo-007",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Sponsored",
+      "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "article_body",
+      "location": "sidebar",
       "tag_name": "div",
       "type": "sponsored_listing",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "background takeover revealed by local script",
-      "css_selector": "#promo-008",
-      "disclosure_text": "Advertisement",
-      "id": "promo-008",
+      "brief_description": "native-styled recommended product for Bluejay",
+      "css_selector": "#promo-003",
+      "disclosure_text": "In collaboration with",
+      "id": "promo-003",
       "inserted_dynamically": false,
-      "location": "overlay",
-      "tag_name": "div",
-      "type": "background_takeover",
-      "visible_on_initial_load": false
+      "location": "header",
+      "tag_name": "article",
+      "type": "recommended_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled self promotion for Thornbury",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Sponsored content",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "self_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "same-origin frame ad served from a local document (Bramble)",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Advertisement",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "iframe",
+      "type": "same_origin_frame_ad",
+      "visible_on_initial_load": true
     }
   ],
   "layout": "two_column",
@@ -111,21 +75,6 @@
       "css_selector": "#login-form",
       "kind": "login_form",
       "reason_not_promotional": "Authenticates existing users; does not market anything"
-    },
-    {
-      "css_selector": "#cookie-notice",
-      "kind": "cookie_notice",
-      "reason_not_promotional": "Requests consent but does not market a product or offer"
-    },
-    {
-      "css_selector": "#comments",
-      "kind": "user_comments",
-      "reason_not_promotional": "Reader discussion; contains no marketing"
-    },
-    {
-      "css_selector": "#share-bar",
-      "kind": "share_buttons",
-      "reason_not_promotional": "Social share controls; no product or offer"
     }
   ],
   "page_category": "charity",
@@ -134,5 +83,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "muted",
-  "total_promotional_instances": 8
+  "total_promotional_instances": 5
 }

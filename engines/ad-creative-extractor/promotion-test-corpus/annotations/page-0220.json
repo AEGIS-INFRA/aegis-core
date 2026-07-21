@@ -1,37 +1,56 @@
 {
   "counts_by_type": {
-    "sponsored_social_post": 1
+    "background_takeover": 1,
+    "native_ad": 1,
+    "promoted_app": 1
   },
   "html_file": "pages/page-0220.html",
   "instances": [
     {
-      "brief_description": "native-styled sponsored social post for PaleBlue",
+      "brief_description": "background takeover revealed by local script",
       "css_selector": "#promo-001",
-      "disclosure_text": "Sponsored",
+      "disclosure_text": "Don't miss out",
       "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "overlay",
+      "tag_name": "div",
+      "type": "background_takeover",
+      "visible_on_initial_load": false
+    },
+    {
+      "brief_description": "native-styled native ad for Glasshouse",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Featured",
+      "id": "promo-002",
       "inserted_dynamically": false,
       "location": "header",
       "tag_name": "article",
-      "type": "sponsored_social_post",
+      "type": "native_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "app install promo for Cedarline",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Ad",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "div",
+      "type": "promoted_app",
       "visible_on_initial_load": true
     }
   ],
   "layout": "feed",
   "negative_distractors": [
     {
-      "css_selector": "#pager",
-      "kind": "pagination",
-      "reason_not_promotional": "Navigation between pages of content; not promotional"
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
     },
     {
-      "css_selector": "#login-form",
-      "kind": "login_form",
-      "reason_not_promotional": "Authenticates existing users; does not market anything"
-    },
-    {
-      "css_selector": "#author-bio",
-      "kind": "author_bio",
-      "reason_not_promotional": "Describes the author; not a promotion"
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
     }
   ],
   "page_category": "travel_booking",
@@ -40,5 +59,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "dark",
-  "total_promotional_instances": 1
+  "total_promotional_instances": 3
 }

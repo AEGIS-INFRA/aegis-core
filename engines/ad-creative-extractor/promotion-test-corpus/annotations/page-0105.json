@@ -1,68 +1,116 @@
 {
   "counts_by_type": {
-    "affiliate_link": 1,
-    "inline_ad": 1,
-    "leaderboard_ad": 1,
-    "product_placement": 1
+    "cross_sell": 1,
+    "discount_offer": 1,
+    "pre_roll_ad": 1,
+    "referral_program": 1,
+    "sponsored_article": 1,
+    "sponsored_product": 1,
+    "subscription_upsell": 1,
+    "sweepstakes": 1
   },
   "html_file": "pages/page-0105.html",
   "instances": [
     {
-      "brief_description": "native-styled product placement for Everly",
+      "brief_description": "native-styled sponsored article for Everly",
       "css_selector": "#promo-001",
       "disclosure_text": "Paid content",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
       "tag_name": "article",
-      "type": "product_placement",
+      "type": "sponsored_article",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "468x60 display banner for fictional Meadowbyte",
+      "brief_description": "discount offer for Meadowbyte",
       "css_selector": "#promo-002",
-      "disclosure_text": "Paid partnership",
+      "disclosure_text": "Save today",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "sidebar",
-      "tag_name": "aside",
-      "type": "inline_ad",
+      "tag_name": "section",
+      "type": "discount_offer",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "728x90 display banner for fictional Tanglewood",
+      "brief_description": "subscription upsell for Lumenary",
       "css_selector": "#promo-003",
-      "disclosure_text": "Sponsored content",
+      "disclosure_text": "Members save",
       "id": "promo-003",
       "inserted_dynamically": false,
-      "location": "main_feed",
-      "tag_name": "aside",
-      "type": "leaderboard_ad",
+      "location": "header",
+      "tag_name": "section",
+      "type": "subscription_upsell",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "affiliate link to a yoga mat inside body text",
+      "brief_description": "native-styled sponsored product for Petalworks",
       "css_selector": "#promo-004",
-      "disclosure_text": "Contains affiliate links",
+      "disclosure_text": "Ad",
       "id": "promo-004",
       "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "article",
+      "type": "sponsored_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "Sweepstakes entry",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Sweepstakes",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "sweepstakes",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "video ad spot for Cobalt Row",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Advertisement",
+      "id": "promo-006",
+      "inserted_dynamically": false,
       "location": "main_feed",
-      "tag_name": "a",
-      "type": "affiliate_link",
+      "tag_name": "figure",
+      "type": "pre_roll_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "cross sell for Cindercup",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Save today",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "section",
+      "type": "cross_sell",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "referral program",
+      "css_selector": "#promo-008",
+      "disclosure_text": "Members save",
+      "id": "promo-008",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "section",
+      "type": "referral_program",
       "visible_on_initial_load": true
     }
   ],
   "layout": "dashboard",
   "negative_distractors": [
     {
-      "css_selector": "#search-form",
-      "kind": "search_form",
-      "reason_not_promotional": "Site search input; no promotional intent"
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
     },
     {
-      "css_selector": "#pager",
-      "kind": "pagination",
-      "reason_not_promotional": "Navigation between pages of content; not promotional"
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
     },
     {
       "css_selector": "#share-bar",
@@ -70,14 +118,9 @@
       "reason_not_promotional": "Social share controls; no product or offer"
     },
     {
-      "css_selector": "#cookie-notice",
-      "kind": "cookie_notice",
-      "reason_not_promotional": "Requests consent but does not market a product or offer"
-    },
-    {
-      "css_selector": "#login-form",
-      "kind": "login_form",
-      "reason_not_promotional": "Authenticates existing users; does not market anything"
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
     }
   ],
   "page_category": "saas_landing",
@@ -86,5 +129,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "light",
-  "total_promotional_instances": 4
+  "total_promotional_instances": 8
 }

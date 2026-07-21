@@ -1,125 +1,121 @@
 {
   "counts_by_type": {
-    "audio_ad": 1,
-    "brand_partnership": 1,
-    "exit_intent_popup": 1,
-    "featured_product": 2,
-    "featured_service": 1,
-    "promotional_badge": 1,
-    "social_proof_promotion": 1
+    "advertorial": 1,
+    "countdown_promotion": 1,
+    "coupon_offer": 1,
+    "discount_offer": 1,
+    "featured_listing": 1,
+    "pre_roll_ad": 1,
+    "slide_in_ad": 1,
+    "sponsored_article": 1
   },
   "html_file": "pages/page-0102.html",
   "instances": [
     {
-      "brief_description": "native-styled featured product for Vantablue",
+      "brief_description": "featured listing",
       "css_selector": "#promo-001",
-      "disclosure_text": "In collaboration with",
+      "disclosure_text": "Featured",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "sidebar",
       "tag_name": "article",
-      "type": "featured_product",
+      "type": "featured_listing",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "promotional badge on an item",
+      "brief_description": "native-styled advertorial for Delta Meridian",
       "css_selector": "#promo-002",
-      "disclosure_text": "",
+      "disclosure_text": "Advertisement",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "span",
-      "type": "promotional_badge",
+      "location": "sidebar",
+      "tag_name": "article",
+      "type": "advertorial",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "audio ad for Vantablue",
+      "brief_description": "video ad spot for Brightwell",
       "css_selector": "#promo-003",
-      "disclosure_text": "Advertisement",
+      "disclosure_text": "Ad",
       "id": "promo-003",
       "inserted_dynamically": false,
-      "location": "main_feed",
+      "location": "sidebar",
       "tag_name": "figure",
-      "type": "audio_ad",
+      "type": "pre_roll_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "exit intent popup revealed by local script",
+      "brief_description": "countdown timer promotion",
       "css_selector": "#promo-004",
-      "disclosure_text": "Paid partnership",
+      "disclosure_text": "",
       "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "div",
+      "type": "countdown_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "slide in ad revealed by local script",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Paid partnership",
+      "id": "promo-005",
       "inserted_dynamically": false,
       "location": "overlay",
       "tag_name": "div",
-      "type": "exit_intent_popup",
+      "type": "slide_in_ad",
       "visible_on_initial_load": false
     },
     {
-      "brief_description": "native-styled brand partnership for PaleBlue",
-      "css_selector": "#promo-005",
-      "disclosure_text": "Paid content",
-      "id": "promo-005",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "article",
-      "type": "brand_partnership",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "featured service",
+      "brief_description": "coupon offer for Veraline",
       "css_selector": "#promo-006",
-      "disclosure_text": "Featured",
+      "disclosure_text": "Save today",
       "id": "promo-006",
       "inserted_dynamically": false,
       "location": "sidebar",
-      "tag_name": "article",
-      "type": "featured_service",
+      "tag_name": "section",
+      "type": "coupon_offer",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "social-proof promotional line",
+      "brief_description": "discount offer for Northpeak",
       "css_selector": "#promo-007",
-      "disclosure_text": "",
+      "disclosure_text": "Limited-time offer",
       "id": "promo-007",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "div",
-      "type": "social_proof_promotion",
+      "tag_name": "section",
+      "type": "discount_offer",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled featured product for Glasshouse",
+      "brief_description": "native-styled sponsored article for Tidewater Co",
       "css_selector": "#promo-008",
-      "disclosure_text": "Sponsored by",
+      "disclosure_text": "Advertisement",
       "id": "promo-008",
       "inserted_dynamically": false,
-      "location": "sidebar",
+      "location": "main_feed",
       "tag_name": "article",
-      "type": "featured_product",
+      "type": "sponsored_article",
       "visible_on_initial_load": true
     }
   ],
   "layout": "dashboard",
   "negative_distractors": [
     {
-      "css_selector": "#share-bar",
-      "kind": "share_buttons",
-      "reason_not_promotional": "Social share controls; no product or offer"
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
     },
     {
-      "css_selector": "#comments",
-      "kind": "user_comments",
-      "reason_not_promotional": "Reader discussion; contains no marketing"
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
     },
     {
-      "css_selector": "#search-form",
-      "kind": "search_form",
-      "reason_not_promotional": "Site search input; no promotional intent"
-    },
-    {
-      "css_selector": "#legal-notice",
-      "kind": "legal_notice",
-      "reason_not_promotional": "Legal/terms text; informational only"
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
     }
   ],
   "page_category": "online_course",

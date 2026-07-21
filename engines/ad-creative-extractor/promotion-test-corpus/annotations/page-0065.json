@@ -1,90 +1,66 @@
 {
   "counts_by_type": {
-    "countdown_promotion": 1,
-    "donation_appeal": 1,
-    "free_shipping_offer": 1,
-    "podcast_sponsorship": 1,
-    "recommended_product": 1,
-    "sponsored_product": 1,
-    "testimonial_promotion": 1
+    "affiliate_product_card": 1,
+    "flash_sale": 1,
+    "native_ad": 1,
+    "promoted_event": 1,
+    "webinar_promotion": 1
   },
   "html_file": "pages/page-0065.html",
   "instances": [
     {
-      "brief_description": "native-styled sponsored product for Coppertone Roasters",
+      "brief_description": "native-styled native ad for Coppertone Roasters",
       "css_selector": "#promo-001",
-      "disclosure_text": "Sponsored",
+      "disclosure_text": "Featured",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
       "tag_name": "article",
-      "type": "sponsored_product",
+      "type": "native_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "testimonial promotion from Tomas Vale",
+      "brief_description": "promoted event in Elmridge",
       "css_selector": "#promo-002",
-      "disclosure_text": "Sponsored",
+      "disclosure_text": "Promoted",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "sidebar",
-      "tag_name": "figure",
-      "type": "testimonial_promotion",
+      "tag_name": "article",
+      "type": "promoted_event",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "Free shipping for Wildcard Studios",
+      "brief_description": "affiliate product card for Sundial",
       "css_selector": "#promo-003",
-      "disclosure_text": "Free shipping",
+      "disclosure_text": "Contains affiliate links",
       "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "div",
+      "type": "affiliate_product_card",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "webinar lead-gen promo",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Free webinar",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "webinar_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "flash sale for NimbusCloud",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Save today",
+      "id": "promo-005",
       "inserted_dynamically": false,
       "location": "sidebar",
       "tag_name": "section",
-      "type": "free_shipping_offer",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled recommended product for Bramble",
-      "css_selector": "#promo-004",
-      "disclosure_text": "Brand partner",
-      "id": "promo-004",
-      "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "article",
-      "type": "recommended_product",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "podcast sponsor read for Wildcard Studios",
-      "css_selector": "#promo-005",
-      "disclosure_text": "Sponsored",
-      "id": "promo-005",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "figure",
-      "type": "podcast_sponsorship",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "donation appeal for Thornbury Foundation",
-      "css_selector": "#promo-006",
-      "disclosure_text": "Support our work",
-      "id": "promo-006",
-      "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "section",
-      "type": "donation_appeal",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "countdown timer promotion",
-      "css_selector": "#promo-007",
-      "disclosure_text": "",
-      "id": "promo-007",
-      "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "div",
-      "type": "countdown_promotion",
+      "type": "flash_sale",
       "visible_on_initial_load": true
     }
   ],
@@ -117,5 +93,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "muted",
-  "total_promotional_instances": 7
+  "total_promotional_instances": 5
 }

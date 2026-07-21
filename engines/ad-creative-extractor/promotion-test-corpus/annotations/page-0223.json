@@ -1,0 +1,61 @@
+{
+  "counts_by_type": {
+    "featured_product": 1,
+    "membership_promotion": 1
+  },
+  "html_file": "pages/page-0223.html",
+  "instances": [
+    {
+      "brief_description": "membership promotion",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Members save",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "membership_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled featured product for Cindercup",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Partner content",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "article",
+      "type": "featured_product",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "single_column",
+  "negative_distractors": [
+    {
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
+    },
+    {
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
+    },
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
+    },
+    {
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
+    }
+  ],
+  "page_category": "restaurant",
+  "page_id": "page-0223",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "high_contrast",
+  "total_promotional_instances": 2
+}

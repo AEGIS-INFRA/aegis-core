@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>D29 shadow_host_only</title></head>
+<body>
+  <div class="ad-rail">
+    <ad-unit id="shadow-ad" class="ad-slot" data-ad-unit="wc-1"
+             aria-label="Advertisement"></ad-unit>
+  </div>
+  <script>
+    var host = document.getElementById('shadow-ad');
+    if (host && host.attachShadow) {
+      var root = host.attachShadow({ mode: 'open' });
+      root.innerHTML =
+        '<span class="disclosure">Advertisement</span>' +
+        '<h3>Harborline Travel</h3><a href="/book">Book now</a>';
+    }
+  </script>
+</body></html>

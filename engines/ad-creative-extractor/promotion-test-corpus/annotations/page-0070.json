@@ -1,54 +1,30 @@
 {
   "counts_by_type": {
-    "featured_product": 1,
-    "leaderboard_ad": 1,
-    "newsletter_promotion": 1,
-    "sponsored_listing": 1
+    "coupon_offer": 1,
+    "featured_product": 1
   },
   "html_file": "pages/page-0070.html",
   "instances": [
     {
-      "brief_description": "728x90 display banner for fictional Zephyr Air",
+      "brief_description": "coupon offer for Riverstone Bank",
       "css_selector": "#promo-001",
-      "disclosure_text": "Sponsored",
+      "disclosure_text": "Special offer",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "sidebar",
-      "tag_name": "aside",
-      "type": "leaderboard_ad",
+      "tag_name": "section",
+      "type": "coupon_offer",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled featured product for Orbita",
+      "brief_description": "native-styled featured product for Everly",
       "css_selector": "#promo-002",
-      "disclosure_text": "Presented by",
+      "disclosure_text": "Featured",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "sidebar",
+      "location": "article_body",
       "tag_name": "article",
       "type": "featured_product",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "newsletter signup (promotional)",
-      "css_selector": "#promo-003",
-      "disclosure_text": "Subscribe",
-      "id": "promo-003",
-      "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "section",
-      "type": "newsletter_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "sponsored listing resembling an organic result",
-      "css_selector": "#promo-004",
-      "disclosure_text": "Sponsored",
-      "id": "promo-004",
-      "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "div",
-      "type": "sponsored_listing",
       "visible_on_initial_load": true
     }
   ],
@@ -81,5 +57,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "minimalist",
-  "total_promotional_instances": 4
+  "total_promotional_instances": 2
 }

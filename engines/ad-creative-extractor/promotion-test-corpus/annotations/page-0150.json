@@ -1,68 +1,68 @@
 {
   "counts_by_type": {
-    "app_install_banner": 1,
-    "coupon_offer": 1,
-    "post_roll_ad": 1,
-    "sponsored_social_post": 1
+    "gamified_promotion": 1,
+    "leaderboard_ad": 1,
+    "sidebar_ad": 1,
+    "social_proof_promotion": 1
   },
   "html_file": "pages/page-0150.html",
   "instances": [
     {
-      "brief_description": "app install promo for Coppertone Roasters",
+      "brief_description": "social-proof promotional line",
       "css_selector": "#promo-001",
-      "disclosure_text": "Ad",
+      "disclosure_text": "",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "main_feed",
       "tag_name": "div",
-      "type": "app_install_banner",
+      "type": "social_proof_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "coupon offer for Coppertone Roasters",
+      "brief_description": "728x90 display banner for fictional Coppertone Roasters",
       "css_selector": "#promo-002",
-      "disclosure_text": "Save today",
+      "disclosure_text": "Sponsored",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "main_feed",
-      "tag_name": "section",
-      "type": "coupon_offer",
+      "location": "header",
+      "tag_name": "aside",
+      "type": "leaderboard_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "video ad spot for Bluejay",
+      "brief_description": "Gamified Promotion entry",
       "css_selector": "#promo-003",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Gamified Promotion",
       "id": "promo-003",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "figure",
-      "type": "post_roll_ad",
+      "tag_name": "section",
+      "type": "gamified_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled sponsored social post for Amberton",
+      "brief_description": "160x600 display banner for fictional Bluejay",
       "css_selector": "#promo-004",
-      "disclosure_text": "Sponsored",
+      "disclosure_text": "Sponsored content",
       "id": "promo-004",
       "inserted_dynamically": false,
-      "location": "main_feed",
-      "tag_name": "article",
-      "type": "sponsored_social_post",
+      "location": "header",
+      "tag_name": "aside",
+      "type": "sidebar_ad",
       "visible_on_initial_load": true
     }
   ],
   "layout": "feed",
   "negative_distractors": [
     {
-      "css_selector": "#author-bio",
-      "kind": "author_bio",
-      "reason_not_promotional": "Describes the author; not a promotion"
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
     },
     {
-      "css_selector": "#cookie-notice",
-      "kind": "cookie_notice",
-      "reason_not_promotional": "Requests consent but does not market a product or offer"
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
     },
     {
       "css_selector": "#comments",
@@ -73,6 +73,11 @@
       "css_selector": "#legal-notice",
       "kind": "legal_notice",
       "reason_not_promotional": "Legal/terms text; informational only"
+    },
+    {
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
     }
   ],
   "page_category": "insurance",

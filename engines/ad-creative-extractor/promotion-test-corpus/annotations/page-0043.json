@@ -1,161 +1,73 @@
 {
   "counts_by_type": {
-    "affiliate_link": 1,
-    "affiliate_product_card": 1,
-    "app_install_banner": 1,
-    "display_banner": 1,
-    "promotional_chat_message": 2,
-    "restaurant_special": 1,
-    "sponsored_listing": 2,
-    "sponsored_product": 2,
-    "travel_deal": 1
+    "featured_product": 1,
+    "insurance_promotion": 1,
+    "leaderboard_ad": 1,
+    "native_ad": 1
   },
   "html_file": "pages/page-0043.html",
   "instances": [
     {
-      "brief_description": "sponsored listing resembling an organic result",
+      "brief_description": "insurance promotion",
       "css_selector": "#promo-001",
-      "disclosure_text": "Sponsored",
+      "disclosure_text": "Ad",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "sidebar",
-      "tag_name": "div",
-      "type": "sponsored_listing",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "restaurant special",
-      "css_selector": "#promo-002",
-      "disclosure_text": "Today's special",
-      "id": "promo-002",
-      "inserted_dynamically": false,
-      "location": "header",
       "tag_name": "article",
-      "type": "restaurant_special",
+      "type": "insurance_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "sponsored chat message",
-      "css_selector": "#promo-003",
-      "disclosure_text": "Sponsored",
-      "id": "promo-003",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "div",
-      "type": "promotional_chat_message",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "app install promo for Kestrel & Co",
-      "css_selector": "#promo-004",
-      "disclosure_text": "Ad",
-      "id": "promo-004",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "div",
-      "type": "app_install_banner",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "affiliate product card for Delta Meridian",
-      "css_selector": "#promo-005",
-      "disclosure_text": "Affiliate link",
-      "id": "promo-005",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "div",
-      "type": "affiliate_product_card",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "sponsored chat message",
-      "css_selector": "#promo-006",
-      "disclosure_text": "Sponsored",
-      "id": "promo-006",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "div",
-      "type": "promotional_chat_message",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "sponsored listing resembling an organic result",
-      "css_selector": "#promo-007",
-      "disclosure_text": "Promoted",
-      "id": "promo-007",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "div",
-      "type": "sponsored_listing",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled sponsored product for Everly",
-      "css_selector": "#promo-008",
-      "disclosure_text": "Sponsored content",
-      "id": "promo-008",
+      "brief_description": "native-styled native ad for Bluejay",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Sponsored by",
+      "id": "promo-002",
       "inserted_dynamically": false,
       "location": "main_feed",
       "tag_name": "article",
-      "type": "sponsored_product",
+      "type": "native_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "300x250 display banner for fictional Marrow",
-      "css_selector": "#promo-009",
-      "disclosure_text": "Sponsored",
-      "id": "promo-009",
+      "brief_description": "native-styled featured product for Saltmarsh",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Brand partner",
+      "id": "promo-003",
       "inserted_dynamically": false,
       "location": "header",
+      "tag_name": "article",
+      "type": "featured_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "728x90 display banner for fictional Everly",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Paid partnership",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "main_feed",
       "tag_name": "aside",
-      "type": "display_banner",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "travel deal",
-      "css_selector": "#promo-010",
-      "disclosure_text": "Travel deal",
-      "id": "promo-010",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "article",
-      "type": "travel_deal",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled sponsored product for Glasshouse",
-      "css_selector": "#promo-011",
-      "disclosure_text": "Ad",
-      "id": "promo-011",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "article",
-      "type": "sponsored_product",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "affiliate link to a mechanical keyboard inside body text",
-      "css_selector": "#promo-012",
-      "disclosure_text": "We may earn a commission",
-      "id": "promo-012",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "a",
-      "type": "affiliate_link",
+      "type": "leaderboard_ad",
       "visible_on_initial_load": true
     }
   ],
   "layout": "dashboard",
   "negative_distractors": [
     {
-      "css_selector": "#site-notice",
-      "kind": "site_announcement",
-      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
-    },
-    {
       "css_selector": "#share-bar",
       "kind": "share_buttons",
       "reason_not_promotional": "Social share controls; no product or offer"
+    },
+    {
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
+    },
+    {
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
     }
   ],
   "page_category": "news_publication",
@@ -164,5 +76,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "dark",
-  "total_promotional_instances": 12
+  "total_promotional_instances": 4
 }

@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>E37 nested frames</title></head>
+<body>
+  <!-- Outer cross-origin frame; the inner frame is only reachable by descent.
+       Grouper note: outer and inner share a lineage, so at most one survives. -->
+  <aside class="ad-rail">
+    <iframe id="outer-frame" class="ad-slot ad-frame" data-ad-unit="outer-1"
+            title="Advertisement" width="300" height="250"
+            src="https://ads.example-network.test/outer"
+            srcdoc="&lt;!doctype html&gt;&lt;iframe id=&quot;inner-frame&quot; src=&quot;https://ads.example-network.test/inner&quot;&gt;&lt;/iframe&gt;"></iframe>
+  </aside>
+</body></html>

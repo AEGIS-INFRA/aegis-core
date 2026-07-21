@@ -1,40 +1,35 @@
 {
   "counts_by_type": {
-    "affiliate_link": 1,
-    "premium_upgrade": 1
+    "giveaway": 1,
+    "sidebar_ad": 1
   },
   "html_file": "pages/page-0153.html",
   "instances": [
     {
-      "brief_description": "affiliate link to a language course inside body text",
+      "brief_description": "Giveaway entry",
       "css_selector": "#promo-001",
-      "disclosure_text": "Affiliate link",
+      "disclosure_text": "Giveaway",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "a",
-      "type": "affiliate_link",
+      "tag_name": "section",
+      "type": "giveaway",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "premium upgrade for Northpeak",
+      "brief_description": "300x250 display banner for fictional Wildcard Studios",
       "css_selector": "#promo-002",
-      "disclosure_text": "Members save",
+      "disclosure_text": "Paid partnership",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "section",
-      "type": "premium_upgrade",
+      "location": "header",
+      "tag_name": "aside",
+      "type": "sidebar_ad",
       "visible_on_initial_load": true
     }
   ],
   "layout": "single_column",
   "negative_distractors": [
-    {
-      "css_selector": "#pager",
-      "kind": "pagination",
-      "reason_not_promotional": "Navigation between pages of content; not promotional"
-    },
     {
       "css_selector": "#comments",
       "kind": "user_comments",
@@ -51,9 +46,9 @@
       "reason_not_promotional": "Requests consent but does not market a product or offer"
     },
     {
-      "css_selector": "#search-form",
-      "kind": "search_form",
-      "reason_not_promotional": "Site search input; no promotional intent"
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
     }
   ],
   "page_category": "fitness",

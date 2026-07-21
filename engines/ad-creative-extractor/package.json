@@ -16,6 +16,7 @@
   "scripts": {
     "build": "tsup",
     "test": "vitest run",
+    "corpus:scan": "vitest run --config vitest.corpus.config.ts",
     "typecheck": "tsc --noEmit",
     "check": "npm run typecheck && npm run test",
     "demo": "vite --config vite.demo.config.ts",

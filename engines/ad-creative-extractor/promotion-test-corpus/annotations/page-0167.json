@@ -1,128 +1,180 @@
 {
   "counts_by_type": {
-    "ebook_promotion": 1,
+    "brand_partnership": 1,
+    "donation_appeal": 1,
+    "expandable_ad": 1,
     "featured_product": 1,
-    "insurance_promotion": 1,
-    "leaderboard_ad": 1,
-    "newsletter_promotion": 1,
-    "promoted_app": 1,
-    "promotional_chat_message": 1,
-    "seasonal_sale": 1,
-    "sponsored_listing": 1
+    "fundraising_campaign": 1,
+    "nested_frame_ad": 1,
+    "product_placement": 1,
+    "recommended_product": 2,
+    "shadow_dom_ad": 1,
+    "sponsored_product": 1,
+    "sticky_header_ad": 1,
+    "whitepaper_promotion": 1
   },
   "html_file": "pages/page-0167.html",
   "instances": [
     {
-      "brief_description": "app install promo for Meadowbyte",
+      "brief_description": "native-styled product placement for Marrow",
       "css_selector": "#promo-001",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Promoted",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "article_body",
-      "tag_name": "div",
-      "type": "promoted_app",
+      "tag_name": "article",
+      "type": "product_placement",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled featured product for Zephyr Air",
+      "brief_description": "native-styled recommended product for Cobalt Row",
       "css_selector": "#promo-002",
-      "disclosure_text": "Recommended",
+      "disclosure_text": "Presented by",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "article_body",
+      "tag_name": "article",
+      "type": "recommended_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "expandable ad revealed by local script",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Promoted",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "overlay",
+      "tag_name": "div",
+      "type": "expandable_ad",
+      "visible_on_initial_load": false
+    },
+    {
+      "brief_description": "donation appeal for Petalworks Foundation",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Support our work",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "section",
+      "type": "donation_appeal",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "nested frame ad chain for PaleBlue",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Advertisement",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "iframe",
+      "type": "nested_frame_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "top sticky ad bar",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Ad",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "sticky",
+      "tag_name": "div",
+      "type": "sticky_header_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "fundraising campaign for Zephyr Air Foundation",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Support our work",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "section",
+      "type": "fundraising_campaign",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled sponsored product for Glasshouse",
+      "css_selector": "#promo-008",
+      "disclosure_text": "Paid partnership",
+      "id": "promo-008",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "article",
+      "type": "sponsored_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "shadow-DOM encapsulated creative for Petalworks",
+      "css_selector": "#promo-009",
+      "disclosure_text": "Advertisement",
+      "id": "promo-009",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "ad-unit",
+      "type": "shadow_dom_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "whitepaper lead-gen promo",
+      "css_selector": "#promo-010",
+      "disclosure_text": "Free whitepaper",
+      "id": "promo-010",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "section",
+      "type": "whitepaper_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled brand partnership for Cedarline",
+      "css_selector": "#promo-011",
+      "disclosure_text": "Advertisement",
+      "id": "promo-011",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "brand_partnership",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled featured product for Foxglove",
+      "css_selector": "#promo-012",
+      "disclosure_text": "Sponsored by",
+      "id": "promo-012",
+      "inserted_dynamically": false,
+      "location": "header",
       "tag_name": "article",
       "type": "featured_product",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "sponsored chat message",
-      "css_selector": "#promo-003",
-      "disclosure_text": "Sponsored",
-      "id": "promo-003",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "div",
-      "type": "promotional_chat_message",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "Seasonal sale for Zephyr Air",
-      "css_selector": "#promo-004",
-      "disclosure_text": "Seasonal sale",
-      "id": "promo-004",
+      "brief_description": "native-styled recommended product for Driftwood Digital",
+      "css_selector": "#promo-013",
+      "disclosure_text": "Brand partner",
+      "id": "promo-013",
       "inserted_dynamically": false,
       "location": "article_body",
-      "tag_name": "section",
-      "type": "seasonal_sale",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "sponsored listing resembling an organic result",
-      "css_selector": "#promo-005",
-      "disclosure_text": "Promoted",
-      "id": "promo-005",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "div",
-      "type": "sponsored_listing",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "728x90 display banner for fictional Bluejay",
-      "css_selector": "#promo-006",
-      "disclosure_text": "Paid content",
-      "id": "promo-006",
-      "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "aside",
-      "type": "leaderboard_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "ebook lead-gen promo",
-      "css_selector": "#promo-007",
-      "disclosure_text": "Free ebook",
-      "id": "promo-007",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "section",
-      "type": "ebook_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "newsletter signup (promotional)",
-      "css_selector": "#promo-008",
-      "disclosure_text": "Subscribe",
-      "id": "promo-008",
-      "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "section",
-      "type": "newsletter_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "insurance promotion",
-      "css_selector": "#promo-009",
-      "disclosure_text": "Ad",
-      "id": "promo-009",
-      "inserted_dynamically": false,
-      "location": "header",
       "tag_name": "article",
-      "type": "insurance_promotion",
+      "type": "recommended_product",
       "visible_on_initial_load": true
     }
   ],
   "layout": "single_column",
   "negative_distractors": [
     {
-      "css_selector": "#comments",
-      "kind": "user_comments",
-      "reason_not_promotional": "Reader discussion; contains no marketing"
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
     },
     {
-      "css_selector": "#cookie-notice",
-      "kind": "cookie_notice",
-      "reason_not_promotional": "Requests consent but does not market a product or offer"
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
+    },
+    {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
     }
   ],
   "page_category": "classifieds",
@@ -131,5 +183,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "colorful",
-  "total_promotional_instances": 9
+  "total_promotional_instances": 13
 }

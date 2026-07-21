@@ -1,0 +1,63 @@
+{
+  "counts_by_type": {
+    "app_install_banner": 1,
+    "job_promotion": 1,
+    "promotional_popup": 1
+  },
+  "html_file": "pages/page-0242.html",
+  "instances": [
+    {
+      "brief_description": "job promotion",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Featured job",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "job_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "app install promo for Petalworks",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Ad",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "div",
+      "type": "app_install_banner",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "promotional popup revealed by local script",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Ad",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "overlay",
+      "tag_name": "div",
+      "type": "promotional_popup",
+      "visible_on_initial_load": false
+    }
+  ],
+  "layout": "feed",
+  "negative_distractors": [
+    {
+      "css_selector": "#legal-notice",
+      "kind": "legal_notice",
+      "reason_not_promotional": "Legal/terms text; informational only"
+    },
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
+    }
+  ],
+  "page_category": "conference",
+  "page_id": "page-0242",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "minimalist",
+  "total_promotional_instances": 3
+}

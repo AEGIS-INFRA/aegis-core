@@ -1,91 +1,85 @@
 {
   "counts_by_type": {
-    "affiliate_product_card": 1,
-    "clearance_sale": 2,
-    "modal_ad": 1,
-    "social_proof_promotion": 1,
-    "sponsored_product": 1
+    "buy_one_get_one": 1,
+    "countdown_promotion": 1,
+    "display_banner": 1,
+    "newsletter_promotion": 1,
+    "referral_program": 1
   },
   "html_file": "pages/page-0040.html",
   "instances": [
     {
-      "brief_description": "Clearance for Bluejay",
+      "brief_description": "referral program",
       "css_selector": "#promo-001",
-      "disclosure_text": "Clearance",
+      "disclosure_text": "Members save",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "sidebar",
       "tag_name": "section",
-      "type": "clearance_sale",
+      "type": "referral_program",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "social-proof promotional line",
+      "brief_description": "countdown timer promotion",
       "css_selector": "#promo-002",
       "disclosure_text": "",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "sidebar",
+      "location": "header",
       "tag_name": "div",
-      "type": "social_proof_promotion",
+      "type": "countdown_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "affiliate product card for NimbusCloud",
+      "brief_description": "newsletter signup (promotional)",
       "css_selector": "#promo-003",
-      "disclosure_text": "Affiliate link",
+      "disclosure_text": "Subscribe",
       "id": "promo-003",
       "inserted_dynamically": false,
       "location": "sidebar",
-      "tag_name": "div",
-      "type": "affiliate_product_card",
+      "tag_name": "section",
+      "type": "newsletter_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled sponsored product for Kestrel & Co",
+      "brief_description": "Buy one get one for Driftwood Digital",
       "css_selector": "#promo-004",
-      "disclosure_text": "Sponsored",
+      "disclosure_text": "Buy one get one",
       "id": "promo-004",
       "inserted_dynamically": false,
       "location": "article_body",
-      "tag_name": "article",
-      "type": "sponsored_product",
+      "tag_name": "section",
+      "type": "buy_one_get_one",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "modal ad revealed by local script",
+      "brief_description": "300x250 display banner for fictional Riverstone Bank",
       "css_selector": "#promo-005",
       "disclosure_text": "Paid partnership",
       "id": "promo-005",
       "inserted_dynamically": false,
-      "location": "overlay",
-      "tag_name": "div",
-      "type": "modal_ad",
-      "visible_on_initial_load": false
-    },
-    {
-      "brief_description": "Clearance for Meadowbyte",
-      "css_selector": "#promo-006",
-      "disclosure_text": "Clearance",
-      "id": "promo-006",
-      "inserted_dynamically": false,
       "location": "article_body",
-      "tag_name": "section",
-      "type": "clearance_sale",
+      "tag_name": "aside",
+      "type": "display_banner",
       "visible_on_initial_load": true
     }
   ],
   "layout": "two_column",
   "negative_distractors": [
     {
-      "css_selector": "#share-bar",
-      "kind": "share_buttons",
-      "reason_not_promotional": "Social share controls; no product or offer"
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
     },
     {
-      "css_selector": "#login-form",
-      "kind": "login_form",
-      "reason_not_promotional": "Authenticates existing users; does not market anything"
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
+    },
+    {
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
     }
   ],
   "page_category": "magazine",
@@ -94,5 +88,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "editorial",
-  "total_promotional_instances": 6
+  "total_promotional_instances": 5
 }

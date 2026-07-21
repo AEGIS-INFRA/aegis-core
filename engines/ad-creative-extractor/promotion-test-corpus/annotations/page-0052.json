@@ -1,49 +1,116 @@
 {
   "counts_by_type": {
-    "promotional_chat_message": 1,
-    "testimonial_promotion": 1
+    "affiliate_link": 1,
+    "brand_partnership": 1,
+    "discount_offer": 1,
+    "inline_ad": 1,
+    "lead_generation_form": 1,
+    "shadow_dom_ad": 1,
+    "sidebar_ad": 1,
+    "social_proof_promotion": 1
   },
   "html_file": "pages/page-0052.html",
   "instances": [
     {
-      "brief_description": "testimonial promotion from Cora Whitfield",
+      "brief_description": "468x60 display banner for fictional Bramble",
       "css_selector": "#promo-001",
-      "disclosure_text": "Sponsored",
+      "disclosure_text": "Paid content",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "sidebar",
-      "tag_name": "figure",
-      "type": "testimonial_promotion",
+      "tag_name": "aside",
+      "type": "inline_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "sponsored chat message",
+      "brief_description": "discount offer for Coppertone Roasters",
       "css_selector": "#promo-002",
-      "disclosure_text": "Sponsored",
+      "disclosure_text": "Limited-time offer",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "sidebar",
+      "location": "card_grid",
+      "tag_name": "section",
+      "type": "discount_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "160x600 display banner for fictional Veraline",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Ad",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "aside",
+      "type": "sidebar_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "social-proof promotional line",
+      "css_selector": "#promo-004",
+      "disclosure_text": "",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "card_grid",
       "tag_name": "div",
-      "type": "promotional_chat_message",
+      "type": "social_proof_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "lead-gen form (promotional)",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Download the guide",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "section",
+      "type": "lead_generation_form",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled brand partnership for Riverstone Bank",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Advertisement",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "article",
+      "type": "brand_partnership",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "affiliate link to a fitness tracker inside body text",
+      "css_selector": "#promo-007",
+      "disclosure_text": "As an affiliate we earn from qualifying buys",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "a",
+      "type": "affiliate_link",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "shadow-DOM encapsulated creative for Coppertone Roasters",
+      "css_selector": "#promo-008",
+      "disclosure_text": "Advertisement",
+      "id": "promo-008",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "ad-unit",
+      "type": "shadow_dom_ad",
       "visible_on_initial_load": true
     }
   ],
   "layout": "grid",
   "negative_distractors": [
     {
-      "css_selector": "#author-bio",
-      "kind": "author_bio",
-      "reason_not_promotional": "Describes the author; not a promotion"
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
     },
     {
-      "css_selector": "#cookie-notice",
-      "kind": "cookie_notice",
-      "reason_not_promotional": "Requests consent but does not market a product or offer"
-    },
-    {
-      "css_selector": "#contact-form",
-      "kind": "contact_form",
-      "reason_not_promotional": "Lets readers get in touch; no marketing"
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
     }
   ],
   "page_category": "travel_booking",
@@ -52,5 +119,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "colorful",
-  "total_promotional_instances": 2
+  "total_promotional_instances": 8
 }

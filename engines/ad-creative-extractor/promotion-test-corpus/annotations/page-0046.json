@@ -1,88 +1,16 @@
 {
   "counts_by_type": {
-    "affiliate_link": 1,
-    "classified_ad": 1,
-    "countdown_promotion": 1,
-    "in_game_style_ad": 1,
-    "influencer_promotion": 2,
-    "leaderboard_ad": 1,
-    "modal_ad": 1,
-    "referral_program": 1,
-    "sidebar_ad": 1
+    "expandable_ad": 1,
+    "featured_service": 1,
+    "leaderboard_ad": 1
   },
   "html_file": "pages/page-0046.html",
   "instances": [
     {
-      "brief_description": "in-game style banner",
+      "brief_description": "728x90 display banner for fictional Ironwood",
       "css_selector": "#promo-001",
       "disclosure_text": "Ad",
       "id": "promo-001",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "aside",
-      "type": "in_game_style_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "300x250 display banner for fictional Pinewax",
-      "css_selector": "#promo-002",
-      "disclosure_text": "Ad",
-      "id": "promo-002",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "aside",
-      "type": "sidebar_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "referral program",
-      "css_selector": "#promo-003",
-      "disclosure_text": "Members save",
-      "id": "promo-003",
-      "inserted_dynamically": false,
-      "location": "main_feed",
-      "tag_name": "section",
-      "type": "referral_program",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "classified ad",
-      "css_selector": "#promo-004",
-      "disclosure_text": "Classified",
-      "id": "promo-004",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "article",
-      "type": "classified_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "influencer promotion from Oliver Grange",
-      "css_selector": "#promo-005",
-      "disclosure_text": "Paid partnership",
-      "id": "promo-005",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "figure",
-      "type": "influencer_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "affiliate link to a e-reader inside body text",
-      "css_selector": "#promo-006",
-      "disclosure_text": "Affiliate link",
-      "id": "promo-006",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "a",
-      "type": "affiliate_link",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "728x90 display banner for fictional Veraline",
-      "css_selector": "#promo-007",
-      "disclosure_text": "Sponsored content",
-      "id": "promo-007",
       "inserted_dynamically": false,
       "location": "header",
       "tag_name": "aside",
@@ -90,55 +18,54 @@
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "influencer promotion from Elise Fontaine",
-      "css_selector": "#promo-008",
-      "disclosure_text": "Paid partnership",
-      "id": "promo-008",
+      "brief_description": "featured service",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Featured",
+      "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "main_feed",
-      "tag_name": "figure",
-      "type": "influencer_promotion",
+      "location": "sidebar",
+      "tag_name": "article",
+      "type": "featured_service",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "modal ad revealed by local script",
-      "css_selector": "#promo-009",
-      "disclosure_text": "Sponsored",
-      "id": "promo-009",
+      "brief_description": "expandable ad revealed by local script",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Special offer",
+      "id": "promo-003",
       "inserted_dynamically": false,
       "location": "overlay",
       "tag_name": "div",
-      "type": "modal_ad",
+      "type": "expandable_ad",
       "visible_on_initial_load": false
-    },
-    {
-      "brief_description": "countdown timer promotion",
-      "css_selector": "#promo-010",
-      "disclosure_text": "",
-      "id": "promo-010",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "div",
-      "type": "countdown_promotion",
-      "visible_on_initial_load": true
     }
   ],
   "layout": "dashboard",
   "negative_distractors": [
-    {
-      "css_selector": "#toc",
-      "kind": "table_of_contents",
-      "reason_not_promotional": "In-page anchors to sections; not promotional"
-    },
     {
       "css_selector": "#contact-form",
       "kind": "contact_form",
       "reason_not_promotional": "Lets readers get in touch; no marketing"
     },
     {
-      "css_selector": "#search-form",
-      "kind": "search_form",
-      "reason_not_promotional": "Site search input; no promotional intent"
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+    },
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
+    },
+    {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
+    },
+    {
+      "css_selector": "#comments",
+      "kind": "user_comments",
+      "reason_not_promotional": "Reader discussion; contains no marketing"
     }
   ],
   "page_category": "product_review",
@@ -147,5 +74,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "luxury",
-  "total_promotional_instances": 10
+  "total_promotional_instances": 3
 }

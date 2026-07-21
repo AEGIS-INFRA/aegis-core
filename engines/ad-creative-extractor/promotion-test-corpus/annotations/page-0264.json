@@ -1,0 +1,104 @@
+{
+  "counts_by_type": {
+    "discount_offer": 1,
+    "display_banner": 1,
+    "native_ad": 1,
+    "podcast_sponsorship": 1,
+    "price_anchor_promotion": 1,
+    "subscription_upsell": 1
+  },
+  "html_file": "pages/page-0264.html",
+  "instances": [
+    {
+      "brief_description": "native-styled native ad for Marrow",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Sponsored by",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "article",
+      "type": "native_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "podcast sponsor read for Cedarline",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Sponsored",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "figure",
+      "type": "podcast_sponsorship",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "subscription upsell for Foxglove",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Upgrade",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "section",
+      "type": "subscription_upsell",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "price-anchor discount framing",
+      "css_selector": "#promo-004",
+      "disclosure_text": "",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "div",
+      "type": "price_anchor_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "discount offer for Tanglewood",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Save today",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "discount_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "300x250 display banner for fictional Bramble",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Sponsored content",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "aside",
+      "type": "display_banner",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "dashboard",
+  "negative_distractors": [
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
+    },
+    {
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
+    },
+    {
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
+    }
+  ],
+  "page_category": "airline",
+  "page_id": "page-0264",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "muted",
+  "total_promotional_instances": 6
+}

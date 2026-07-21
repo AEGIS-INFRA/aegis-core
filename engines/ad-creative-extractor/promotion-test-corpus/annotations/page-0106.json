@@ -1,80 +1,192 @@
 {
   "counts_by_type": {
-    "affiliate_product_card": 1,
-    "comparison_table_promotion": 1,
-    "exit_intent_popup": 1,
-    "newsletter_promotion": 1,
-    "testimonial_promotion": 1
+    "bundle_offer": 1,
+    "display_banner": 1,
+    "ebook_promotion": 1,
+    "free_shipping_offer": 1,
+    "inline_ad": 1,
+    "insurance_promotion": 1,
+    "recommended_product": 1,
+    "related_product_promotion": 1,
+    "same_origin_frame_ad": 1,
+    "shadow_dom_ad": 1,
+    "sponsored_article": 2,
+    "travel_deal": 1,
+    "video_ad": 1
   },
   "html_file": "pages/page-0106.html",
   "instances": [
     {
-      "brief_description": "affiliate product card for Tidewater Co",
+      "brief_description": "same-origin frame ad served from a local document (Coppertone Roasters)",
       "css_selector": "#promo-001",
-      "disclosure_text": "Contains affiliate links",
+      "disclosure_text": "Advertisement",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "main_feed",
-      "tag_name": "div",
-      "type": "affiliate_product_card",
+      "tag_name": "iframe",
+      "type": "same_origin_frame_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "exit intent popup revealed by local script",
+      "brief_description": "native-styled sponsored article for Lumenary",
       "css_selector": "#promo-002",
-      "disclosure_text": "Sponsored content",
+      "disclosure_text": "Advertisement",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "overlay",
-      "tag_name": "div",
-      "type": "exit_intent_popup",
-      "visible_on_initial_load": false
-    },
-    {
-      "brief_description": "newsletter signup (promotional)",
-      "css_selector": "#promo-003",
-      "disclosure_text": "Subscribe",
-      "id": "promo-003",
-      "inserted_dynamically": false,
-      "location": "main_feed",
-      "tag_name": "section",
-      "type": "newsletter_promotion",
+      "location": "header",
+      "tag_name": "article",
+      "type": "sponsored_article",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "pricing table promoting the Starter tier",
+      "brief_description": "native-styled sponsored article for Bluejay",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Ad",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "sponsored_article",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "related-product strip",
       "css_selector": "#promo-004",
-      "disclosure_text": "Most popular",
+      "disclosure_text": "Recommended",
       "id": "promo-004",
       "inserted_dynamically": false,
       "location": "header",
       "tag_name": "section",
-      "type": "comparison_table_promotion",
+      "type": "related_product_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "testimonial promotion from Ravi Menon",
+      "brief_description": "bundle offer for Cobalt Row",
       "css_selector": "#promo-005",
-      "disclosure_text": "Sponsored",
+      "disclosure_text": "Limited-time offer",
       "id": "promo-005",
       "inserted_dynamically": false,
       "location": "main_feed",
+      "tag_name": "section",
+      "type": "bundle_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "Free shipping for Cindercup",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Free shipping",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "section",
+      "type": "free_shipping_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "300x250 display banner for fictional Cindercup",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Promoted",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "aside",
+      "type": "display_banner",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "travel deal",
+      "css_selector": "#promo-008",
+      "disclosure_text": "Travel deal",
+      "id": "promo-008",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "travel_deal",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "video ad spot for Fernwood Goods",
+      "css_selector": "#promo-009",
+      "disclosure_text": "Advertisement",
+      "id": "promo-009",
+      "inserted_dynamically": false,
+      "location": "main_feed",
       "tag_name": "figure",
-      "type": "testimonial_promotion",
+      "type": "video_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "ebook lead-gen promo",
+      "css_selector": "#promo-010",
+      "disclosure_text": "Free ebook",
+      "id": "promo-010",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "section",
+      "type": "ebook_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "468x60 display banner for fictional Lumenary",
+      "css_selector": "#promo-011",
+      "disclosure_text": "Ad",
+      "id": "promo-011",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "aside",
+      "type": "inline_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "shadow-DOM encapsulated creative for Amberton",
+      "css_selector": "#promo-012",
+      "disclosure_text": "Advertisement",
+      "id": "promo-012",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "ad-unit",
+      "type": "shadow_dom_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled recommended product for Marrow",
+      "css_selector": "#promo-013",
+      "disclosure_text": "Presented by",
+      "id": "promo-013",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "recommended_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "insurance promotion",
+      "css_selector": "#promo-014",
+      "disclosure_text": "Ad",
+      "id": "promo-014",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "article",
+      "type": "insurance_promotion",
       "visible_on_initial_load": true
     }
   ],
   "layout": "feed",
   "negative_distractors": [
     {
-      "css_selector": "#search-form",
-      "kind": "search_form",
-      "reason_not_promotional": "Site search input; no promotional intent"
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
     },
     {
-      "css_selector": "#toc",
-      "kind": "table_of_contents",
-      "reason_not_promotional": "In-page anchors to sections; not promotional"
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
+    },
+    {
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
     }
   ],
   "page_category": "business_dashboard",
@@ -83,5 +195,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "editorial",
-  "total_promotional_instances": 5
+  "total_promotional_instances": 14
 }

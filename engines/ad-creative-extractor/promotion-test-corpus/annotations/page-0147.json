@@ -1,60 +1,32 @@
 {
   "counts_by_type": {
-    "affiliate_product_card": 2,
-    "free_shipping_offer": 1
+    "iframe_srcdoc_ad": 1
   },
   "html_file": "pages/page-0147.html",
   "instances": [
     {
-      "brief_description": "affiliate product card for Kestrel & Co",
+      "brief_description": "srcdoc frame-isolated 728x90 display ad for Kestrel & Co",
       "css_selector": "#promo-001",
-      "disclosure_text": "We may earn a commission",
+      "disclosure_text": "Paid partnership",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "div",
-      "type": "affiliate_product_card",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "Free shipping for Kestrel & Co",
-      "css_selector": "#promo-002",
-      "disclosure_text": "Free shipping",
-      "id": "promo-002",
-      "inserted_dynamically": false,
-      "location": "card_grid",
-      "tag_name": "section",
-      "type": "free_shipping_offer",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "affiliate product card for Halcyon",
-      "css_selector": "#promo-003",
-      "disclosure_text": "As an affiliate we earn from qualifying buys",
-      "id": "promo-003",
-      "inserted_dynamically": false,
-      "location": "card_grid",
-      "tag_name": "div",
-      "type": "affiliate_product_card",
+      "tag_name": "iframe",
+      "type": "iframe_srcdoc_ad",
       "visible_on_initial_load": true
     }
   ],
   "layout": "magazine",
   "negative_distractors": [
     {
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
+    },
+    {
       "css_selector": "#search-form",
       "kind": "search_form",
       "reason_not_promotional": "Site search input; no promotional intent"
-    },
-    {
-      "css_selector": "#author-bio",
-      "kind": "author_bio",
-      "reason_not_promotional": "Describes the author; not a promotion"
-    },
-    {
-      "css_selector": "#legal-notice",
-      "kind": "legal_notice",
-      "reason_not_promotional": "Legal/terms text; informational only"
     }
   ],
   "page_category": "saas_landing",
@@ -63,5 +35,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "minimalist",
-  "total_promotional_instances": 3
+  "total_promotional_instances": 1
 }

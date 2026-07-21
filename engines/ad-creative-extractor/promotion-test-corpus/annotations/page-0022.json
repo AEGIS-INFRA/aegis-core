@@ -1,44 +1,73 @@
 {
   "counts_by_type": {
-    "inline_ad": 1,
-    "newsletter_promotion": 1
+    "brand_partnership": 1,
+    "leaderboard_ad": 1,
+    "sweepstakes": 1,
+    "whitepaper_promotion": 1
   },
   "html_file": "pages/page-0022.html",
   "instances": [
     {
-      "brief_description": "468x60 display banner for fictional Foxglove",
+      "brief_description": "whitepaper lead-gen promo",
       "css_selector": "#promo-001",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Free whitepaper",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "main_feed",
-      "tag_name": "aside",
-      "type": "inline_ad",
+      "tag_name": "section",
+      "type": "whitepaper_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "newsletter signup (promotional)",
+      "brief_description": "Sweepstakes entry",
       "css_selector": "#promo-002",
-      "disclosure_text": "Subscribe",
+      "disclosure_text": "Sweepstakes",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "main_feed",
       "tag_name": "section",
-      "type": "newsletter_promotion",
+      "type": "sweepstakes",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "728x90 display banner for fictional Wildcard Studios",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Sponsored content",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "aside",
+      "type": "leaderboard_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled brand partnership for Lumenary",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Promoted",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "article",
+      "type": "brand_partnership",
       "visible_on_initial_load": true
     }
   ],
   "layout": "feed",
   "negative_distractors": [
     {
-      "css_selector": "#author-bio",
-      "kind": "author_bio",
-      "reason_not_promotional": "Describes the author; not a promotion"
-    },
-    {
       "css_selector": "#pager",
       "kind": "pagination",
       "reason_not_promotional": "Navigation between pages of content; not promotional"
+    },
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
+    },
+    {
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
     }
   ],
   "page_category": "business_dashboard",
@@ -47,5 +76,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "luxury",
-  "total_promotional_instances": 2
+  "total_promotional_instances": 4
 }

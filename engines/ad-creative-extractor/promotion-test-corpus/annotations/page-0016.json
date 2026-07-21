@@ -1,54 +1,54 @@
 {
   "counts_by_type": {
-    "bundle_offer": 1,
-    "podcast_sponsorship": 1,
-    "promotional_popup": 1,
-    "subscription_upsell": 1
+    "affiliate_product_card": 1,
+    "featured_product": 1,
+    "modal_ad": 1,
+    "sponsored_social_post": 1
   },
   "html_file": "pages/page-0016.html",
   "instances": [
     {
-      "brief_description": "podcast sponsor read for Quokka Labs",
+      "brief_description": "native-styled featured product for Delta Meridian",
       "css_selector": "#promo-001",
-      "disclosure_text": "Sponsored",
+      "disclosure_text": "Partner content",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "sidebar",
-      "tag_name": "figure",
-      "type": "podcast_sponsorship",
+      "tag_name": "article",
+      "type": "featured_product",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "promotional popup revealed by local script",
+      "brief_description": "affiliate product card for Petalworks",
       "css_selector": "#promo-002",
-      "disclosure_text": "Ad",
+      "disclosure_text": "As an affiliate we earn from qualifying buys",
       "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "div",
+      "type": "affiliate_product_card",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "modal ad revealed by local script",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Don't miss out",
+      "id": "promo-003",
       "inserted_dynamically": false,
       "location": "overlay",
       "tag_name": "div",
-      "type": "promotional_popup",
+      "type": "modal_ad",
       "visible_on_initial_load": false
     },
     {
-      "brief_description": "bundle offer for Orbita",
-      "css_selector": "#promo-003",
-      "disclosure_text": "Save today",
-      "id": "promo-003",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "section",
-      "type": "bundle_offer",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "subscription upsell for Coppertone Roasters",
+      "brief_description": "native-styled sponsored social post for Ironwood",
       "css_selector": "#promo-004",
-      "disclosure_text": "Start free trial",
+      "disclosure_text": "Paid partnership",
       "id": "promo-004",
       "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "section",
-      "type": "subscription_upsell",
+      "location": "header",
+      "tag_name": "article",
+      "type": "sponsored_social_post",
       "visible_on_initial_load": true
     }
   ],
@@ -60,24 +60,14 @@
       "reason_not_promotional": "Lets readers get in touch; no marketing"
     },
     {
-      "css_selector": "#share-bar",
-      "kind": "share_buttons",
-      "reason_not_promotional": "Social share controls; no product or offer"
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
     },
     {
-      "css_selector": "#author-bio",
-      "kind": "author_bio",
-      "reason_not_promotional": "Describes the author; not a promotion"
-    },
-    {
-      "css_selector": "#login-form",
-      "kind": "login_form",
-      "reason_not_promotional": "Authenticates existing users; does not market anything"
-    },
-    {
-      "css_selector": "#toc",
-      "kind": "table_of_contents",
-      "reason_not_promotional": "In-page anchors to sections; not promotional"
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
     }
   ],
   "page_category": "job_board",

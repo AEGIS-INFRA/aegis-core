@@ -1,0 +1,187 @@
+{
+  "counts_by_type": {
+    "buy_one_get_one": 1,
+    "countdown_promotion": 1,
+    "native_ad": 1,
+    "newsletter_promotion": 2,
+    "pre_roll_ad": 1,
+    "price_anchor_promotion": 1,
+    "product_placement": 1,
+    "real_estate_promotion": 1,
+    "self_promotion": 1,
+    "sidebar_ad": 1,
+    "social_proof_promotion": 1,
+    "whitepaper_promotion": 1
+  },
+  "html_file": "pages/page-0284.html",
+  "instances": [
+    {
+      "brief_description": "newsletter signup (promotional)",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Subscribe",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "section",
+      "type": "newsletter_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "newsletter signup (promotional)",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Subscribe",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "section",
+      "type": "newsletter_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "real estate promotion",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Featured listing",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "real_estate_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled native ad for Sundial",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Our pick",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "article",
+      "type": "native_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled self promotion for Bluejay",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Paid content",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "self_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "Buy one get one for Amberton",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Buy one get one",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "section",
+      "type": "buy_one_get_one",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled product placement for Cedarline",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Advertisement",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "product_placement",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "price-anchor discount framing",
+      "css_selector": "#promo-008",
+      "disclosure_text": "",
+      "id": "promo-008",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "div",
+      "type": "price_anchor_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "social-proof promotional line",
+      "css_selector": "#promo-009",
+      "disclosure_text": "",
+      "id": "promo-009",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "div",
+      "type": "social_proof_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "whitepaper lead-gen promo",
+      "css_selector": "#promo-010",
+      "disclosure_text": "Free whitepaper",
+      "id": "promo-010",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "section",
+      "type": "whitepaper_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "video ad spot for Tanglewood",
+      "css_selector": "#promo-011",
+      "disclosure_text": "Ad",
+      "id": "promo-011",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "figure",
+      "type": "pre_roll_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "countdown timer promotion",
+      "css_selector": "#promo-012",
+      "disclosure_text": "",
+      "id": "promo-012",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "div",
+      "type": "countdown_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "300x250 display banner for fictional Zephyr Air",
+      "css_selector": "#promo-013",
+      "disclosure_text": "Ad",
+      "id": "promo-013",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "aside",
+      "type": "sidebar_ad",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "single_column",
+  "negative_distractors": [
+    {
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
+    },
+    {
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
+    },
+    {
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
+    }
+  ],
+  "page_category": "conference",
+  "page_id": "page-0284",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "muted",
+  "total_promotional_instances": 13
+}

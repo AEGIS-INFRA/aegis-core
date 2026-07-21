@@ -1,130 +1,28 @@
 {
   "counts_by_type": {
-    "affiliate_link": 1,
-    "app_install_banner": 2,
-    "featured_product": 1,
-    "inline_ad": 1,
-    "job_promotion": 1,
-    "leaderboard_ad": 1,
-    "promotional_notification": 1,
-    "sponsored_listing": 1,
-    "sticky_footer_ad": 1
+    "related_product_promotion": 1
   },
   "html_file": "pages/page-0023.html",
   "instances": [
     {
-      "brief_description": "bottom sticky ad bar",
+      "brief_description": "related-product strip",
       "css_selector": "#promo-001",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Recommended",
       "id": "promo-001",
       "inserted_dynamically": false,
-      "location": "sticky",
-      "tag_name": "div",
-      "type": "sticky_footer_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "sponsored listing resembling an organic result",
-      "css_selector": "#promo-002",
-      "disclosure_text": "Ad",
-      "id": "promo-002",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "div",
-      "type": "sponsored_listing",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "job promotion",
-      "css_selector": "#promo-003",
-      "disclosure_text": "Featured job",
-      "id": "promo-003",
-      "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "article",
-      "type": "job_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "728x90 display banner for fictional Saltmarsh",
-      "css_selector": "#promo-004",
-      "disclosure_text": "Paid partnership",
-      "id": "promo-004",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "aside",
-      "type": "leaderboard_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "promotional toast notification",
-      "css_selector": "#promo-005",
-      "disclosure_text": "Offer",
-      "id": "promo-005",
-      "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "div",
-      "type": "promotional_notification",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "affiliate link to a meal-prep containers inside body text",
-      "css_selector": "#promo-006",
-      "disclosure_text": "We may earn a commission",
-      "id": "promo-006",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "a",
-      "type": "affiliate_link",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled featured product for Coppertone Roasters",
-      "css_selector": "#promo-007",
-      "disclosure_text": "Recommended",
-      "id": "promo-007",
-      "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "article",
-      "type": "featured_product",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "app install promo for Vantablue",
-      "css_selector": "#promo-008",
-      "disclosure_text": "Ad",
-      "id": "promo-008",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "div",
-      "type": "app_install_banner",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "468x60 display banner for fictional Glasshouse",
-      "css_selector": "#promo-009",
-      "disclosure_text": "Advertisement",
-      "id": "promo-009",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "aside",
-      "type": "inline_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "app install promo for Delta Meridian",
-      "css_selector": "#promo-010",
-      "disclosure_text": "Ad",
-      "id": "promo-010",
-      "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "div",
-      "type": "app_install_banner",
+      "tag_name": "section",
+      "type": "related_product_promotion",
       "visible_on_initial_load": true
     }
   ],
   "layout": "two_column",
   "negative_distractors": [
+    {
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
+    },
     {
       "css_selector": "#comments",
       "kind": "user_comments",
@@ -136,14 +34,9 @@
       "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
     },
     {
-      "css_selector": "#share-bar",
-      "kind": "share_buttons",
-      "reason_not_promotional": "Social share controls; no product or offer"
-    },
-    {
-      "css_selector": "#author-bio",
-      "kind": "author_bio",
-      "reason_not_promotional": "Describes the author; not a promotion"
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
     }
   ],
   "page_category": "banking",
@@ -152,5 +45,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "high_contrast",
-  "total_promotional_instances": 10
+  "total_promotional_instances": 1
 }

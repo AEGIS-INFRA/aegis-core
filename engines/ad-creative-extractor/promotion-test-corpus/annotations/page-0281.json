@@ -1,0 +1,75 @@
+{
+  "counts_by_type": {
+    "advertorial": 1,
+    "influencer_promotion": 1,
+    "premium_upgrade": 1,
+    "recommended_product": 1
+  },
+  "html_file": "pages/page-0281.html",
+  "instances": [
+    {
+      "brief_description": "influencer promotion from Marcus Reid",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Paid partnership",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "figure",
+      "type": "influencer_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled recommended product for Everly",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Brand partner",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "article",
+      "type": "recommended_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled advertorial for Amberton",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Advertisement",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "advertorial",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "premium upgrade for Harborlight",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Start free trial",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "section",
+      "type": "premium_upgrade",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "grid",
+  "negative_distractors": [
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
+    },
+    {
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
+    }
+  ],
+  "page_category": "gaming_community",
+  "page_id": "page-0281",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "dark",
+  "total_promotional_instances": 4
+}

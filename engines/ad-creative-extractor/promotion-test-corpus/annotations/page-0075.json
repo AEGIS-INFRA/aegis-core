@@ -1,59 +1,68 @@
 {
   "counts_by_type": {
-    "job_promotion": 1,
-    "whitepaper_promotion": 1
+    "bundle_offer": 1,
+    "limited_time_offer": 1,
+    "related_product_promotion": 1,
+    "scarcity_message": 1
   },
   "html_file": "pages/page-0075.html",
   "instances": [
     {
-      "brief_description": "job promotion",
+      "brief_description": "limited time offer for Northpeak",
       "css_selector": "#promo-001",
-      "disclosure_text": "Featured job",
+      "disclosure_text": "Limited-time offer",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "main_feed",
-      "tag_name": "article",
-      "type": "job_promotion",
+      "tag_name": "section",
+      "type": "limited_time_offer",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "whitepaper lead-gen promo",
+      "brief_description": "related-product strip",
       "css_selector": "#promo-002",
-      "disclosure_text": "Free whitepaper",
+      "disclosure_text": "Recommended",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "sidebar",
+      "location": "main_feed",
       "tag_name": "section",
-      "type": "whitepaper_promotion",
+      "type": "related_product_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "scarcity nudge on a product",
+      "css_selector": "#promo-003",
+      "disclosure_text": "",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "div",
+      "type": "scarcity_message",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "bundle offer for Cobalt Row",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Limited-time offer",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "bundle_offer",
       "visible_on_initial_load": true
     }
   ],
   "layout": "dashboard",
   "negative_distractors": [
     {
-      "css_selector": "#login-form",
-      "kind": "login_form",
-      "reason_not_promotional": "Authenticates existing users; does not market anything"
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
     },
     {
-      "css_selector": "#toc",
-      "kind": "table_of_contents",
-      "reason_not_promotional": "In-page anchors to sections; not promotional"
-    },
-    {
-      "css_selector": "#site-notice",
-      "kind": "site_announcement",
-      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
-    },
-    {
-      "css_selector": "#pager",
-      "kind": "pagination",
-      "reason_not_promotional": "Navigation between pages of content; not promotional"
-    },
-    {
-      "css_selector": "#search-form",
-      "kind": "search_form",
-      "reason_not_promotional": "Site search input; no promotional intent"
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
     }
   ],
   "page_category": "charity",
@@ -62,5 +71,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "muted",
-  "total_promotional_instances": 2
+  "total_promotional_instances": 4
 }
