@@ -32,6 +32,11 @@ describe("SIGNAL_REGISTRY", () => {
         },
         {
           "kind": "positive",
+          "name": "weak_disclosure_label",
+          "weight": 0.25,
+        },
+        {
+          "kind": "positive",
           "name": "cta_density",
           "weight": 0.15,
         },
@@ -64,10 +69,10 @@ describe("SIGNAL_REGISTRY", () => {
     `);
   });
 
-  it("has 9 positive and 2 negative signals", () => {
+  it("has 10 positive and 2 negative signals", () => {
     const positive = SIGNAL_REGISTRY.filter((s) => s.kind === "positive");
     const negative = SIGNAL_REGISTRY.filter((s) => s.kind === "negative");
-    expect(positive).toHaveLength(9);
+    expect(positive).toHaveLength(10);
     expect(negative).toHaveLength(2);
   });
 

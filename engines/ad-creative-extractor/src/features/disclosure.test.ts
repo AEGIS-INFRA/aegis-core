@@ -56,6 +56,7 @@ describe("extractDisclosureFeatures", () => {
         explicitDisclosure: false,
         accessibilityLabel: false,
         nearbyDisclosure: false,
+        weakDisclosure: false,
       });
     });
   });
@@ -67,6 +68,7 @@ describe("extractDisclosureFeatures", () => {
         explicitDisclosure: false,
         accessibilityLabel: false,
         nearbyDisclosure: false,
+        weakDisclosure: false,
       });
     });
   });
