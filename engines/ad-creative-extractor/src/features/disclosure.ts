@@ -4,11 +4,54 @@ export interface DisclosureFeatures {
   nearbyDisclosure: boolean;    // sibling or parent carries a disclosure label
 }
 
-const DISCLOSURE_KEYWORDS = ["sponsored", "advertisement", "promoted"];
+/**
+ * Explicit paid-placement disclosures.
+ *
+ * These are drawn from real disclosure convention, not from the test corpus:
+ * "Paid partnership" is Instagram's label, "We may earn a commission" and
+ * "As an affiliate we earn from qualifying purchases" are standard FTC affiliate
+ * wording, and "Presented by" / "Brought to you by" are long-standing broadcast
+ * and publishing sponsorship formulas. The corpus verifies the list; it is not
+ * the source of it.
+ *
+ * Word-boundary matching is mandatory rather than stylistic. The single commonest
+ * disclosure in the wild is the bare word "Ad", and a substring test for it
+ * matches "re-a-d", "downlo-ad", "he-ad-line", "bro-ad-cast" and "-Ad-vice" —
+ * trading a recall win for a precision collapse. Every term is therefore anchored
+ * with \b.
+ */
+const DISCLOSURE_PATTERN = new RegExp(
+  "\\b(?:" +
+    [
+      // Direct ad labels
+      "ads?",
+      "advert(?:isement|ising)?s?",
+      "advertorial",
+      "sponsored(?:\\s+(?:by|content|post|listing))?",
+      "sponsor(?:ed)?\\s+message",
+      "promoted(?:\\s+(?:by|content|post))?",
+      // Paid-placement formulas
+      "paid\\s+(?:partnership|content|post|promotion|placement|advertisement)",
+      "presented\\s+by",
+      "brought\\s+to\\s+you\\s+by",
+      "in\\s+partnership\\s+with",
+      "brand\\s+partner",
+      "partner\\s+(?:content|post|offer)",
+      "commissioned\\s+by",
+      // Affiliate disclosure (FTC-style)
+      "affiliate\\s+links?",
+      "contains\\s+affiliate",
+      "as\\s+an\\s+affiliate",
+      "earns?\\s+from\\s+qualifying",
+      "(?:may\\s+)?earn\\s+a\\s+commission",
+      "commission\\s+from",
+    ].join("|") +
+    ")\\b",
+  "i"
+);
 
 function matchesDisclosure(text: string): boolean {
-  const lower = text.toLowerCase();
-  return DISCLOSURE_KEYWORDS.some((kw) => lower.includes(kw));
+  return DISCLOSURE_PATTERN.test(text);
 }
 
 // Disclosure labels are short inline elements, not large page sections.
