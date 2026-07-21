@@ -1,0 +1,287 @@
+{
+  "threshold": 0.4,
+  "pageCount": 2,
+  "pages": [
+    {
+      "source": "demo/pages/news-page.html",
+      "format": "html",
+      "sourceUrl": "http://localhost/",
+      "scannedNodes": 43,
+      "scanMs": 25,
+      "counters": {
+        "emitted": 3,
+        "belowThreshold": 0,
+        "extracted": 3
+      },
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.93,
+          "accessMode": "cross_origin_iframe_metadata_only",
+          "snapshotType": "iframe_region",
+          "tag": "iframe",
+          "frameOrigin": "https://ads.doubleclick.example.com/slot?sz=300x250&pos=sidebar&ord=12345",
+          "signals": [
+            {
+              "name": "explicit_disclosure_label",
+              "value": 1,
+              "weight": 0.45,
+              "contribution": 0.45
+            },
+            {
+              "name": "ad_attr_tokens",
+              "value": 1,
+              "weight": 0.2,
+              "contribution": 0.2
+            },
+            {
+              "name": "cross_origin_iframe",
+              "value": 1,
+              "weight": 0.2,
+              "contribution": 0.2
+            },
+            {
+              "name": "standard_ad_dimensions",
+              "value": 1,
+              "weight": 0.08,
+              "contribution": 0.08
+            }
+          ],
+          "domText": null,
+          "accessibleText": "Advertisement",
+          "linkUrls": [
+            "https://ads.doubleclick.example.com/slot?sz=300x250&pos=sidebar&ord=12345"
+          ],
+          "imageRefs": [],
+          "extractionNotes": [
+            "cross_origin_iframe",
+            "dom_not_accessible",
+            "capture_unavailable_cross_origin"
+          ]
+        },
+        {
+          "index": 1,
+          "score": 0.8,
+          "accessMode": "dom_subtree_accessible",
+          "snapshotType": "dom_text_and_image",
+          "tag": "div",
+          "frameOrigin": null,
+          "signals": [
+            {
+              "name": "explicit_disclosure_label",
+              "value": 1,
+              "weight": 0.45,
+              "contribution": 0.45
+            },
+            {
+              "name": "ad_attr_tokens",
+              "value": 1,
+              "weight": 0.2,
+              "contribution": 0.2
+            },
+            {
+              "name": "cta_density",
+              "value": 1,
+              "weight": 0.15,
+              "contribution": 0.15
+            }
+          ],
+          "domText": "Sponsored Cut Your Cloud Bill by 40% with CloudPro Join thousands of enterprises already saving with intelligent cloud cost optimization. Get a Free Quote",
+          "accessibleText": null,
+          "linkUrls": [
+            "https://cloudpro.example.com/landing?ref=tribune"
+          ],
+          "imageRefs": [
+            "/ads/cloudpro-banner.jpg"
+          ],
+          "extractionNotes": []
+        },
+        {
+          "index": 2,
+          "score": 0.45,
+          "accessMode": "dom_subtree_accessible",
+          "snapshotType": "dom_text_and_image",
+          "tag": "div",
+          "frameOrigin": null,
+          "signals": [
+            {
+              "name": "ad_attr_tokens",
+              "value": 1,
+              "weight": 0.2,
+              "contribution": 0.2
+            },
+            {
+              "name": "cta_density",
+              "value": 1,
+              "weight": 0.15,
+              "contribution": 0.15
+            },
+            {
+              "name": "sticky_placement",
+              "value": 1,
+              "weight": 0.1,
+              "contribution": 0.1
+            }
+          ],
+          "domText": "Limited time: Professional plan at half price Claim 50% Off",
+          "accessibleText": null,
+          "linkUrls": [
+            "https://offers.example.com/pro?src=sticky-banner"
+          ],
+          "imageRefs": [],
+          "extractionNotes": []
+        }
+      ]
+    },
+    {
+      "source": "demo/pages/sfgate.mhtml",
+      "format": "mhtml",
+      "sourceUrl": "https://www.sfgate.com/",
+      "scannedNodes": 2381,
+      "scanMs": 379,
+      "counters": {
+        "emitted": 9,
+        "belowThreshold": 0,
+        "extracted": 5
+      },
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.73,
+          "accessMode": "cross_origin_iframe_metadata_only",
+          "snapshotType": "iframe_region",
+          "tag": "iframe",
+          "frameOrigin": "cid:frame-499640FEFB9564A3748C1B9EEAC7B1F4@mhtml.blink",
+          "signals": [
+            {
+              "name": "explicit_disclosure_label",
+              "value": 1,
+              "weight": 0.45,
+              "contribution": 0.45
+            },
+            {
+              "name": "cross_origin_iframe",
+              "value": 1,
+              "weight": 0.2,
+              "contribution": 0.2
+            },
+            {
+              "name": "standard_ad_dimensions",
+              "value": 1,
+              "weight": 0.08,
+              "contribution": 0.08
+            }
+          ],
+          "domText": null,
+          "accessibleText": "Advertisement",
+          "linkUrls": [
+            "cid:frame-499640FEFB9564A3748C1B9EEAC7B1F4@mhtml.blink"
+          ],
+          "imageRefs": [],
+          "extractionNotes": [
+            "cross_origin_iframe",
+            "dom_not_accessible",
+            "capture_unavailable_cross_origin"
+          ]
+        },
+        {
+          "index": 1,
+          "score": 0.65,
+          "accessMode": "dom_subtree_accessible",
+          "snapshotType": "dom_text_and_image",
+          "tag": "div",
+          "frameOrigin": null,
+          "signals": [
+            {
+              "name": "explicit_disclosure_label",
+              "value": 1,
+              "weight": 0.45,
+              "contribution": 0.45
+            },
+            {
+              "name": "ad_attr_tokens",
+              "value": 1,
+              "weight": 0.2,
+              "contribution": 0.2
+            }
+          ],
+          "domText": null,
+          "accessibleText": null,
+          "linkUrls": [],
+          "imageRefs": [],
+          "extractionNotes": []
+        },
+        {
+          "index": 2,
+          "score": 0.45,
+          "accessMode": "dom_subtree_accessible",
+          "snapshotType": "dom_text_and_image",
+          "tag": "iframe",
+          "frameOrigin": null,
+          "signals": [
+            {
+              "name": "explicit_disclosure_label",
+              "value": 1,
+              "weight": 0.45,
+              "contribution": 0.45
+            }
+          ],
+          "domText": null,
+          "accessibleText": null,
+          "linkUrls": [],
+          "imageRefs": [],
+          "extractionNotes": []
+        },
+        {
+          "index": 3,
+          "score": 0.45,
+          "accessMode": "dom_subtree_accessible",
+          "snapshotType": "dom_text_and_image",
+          "tag": "div",
+          "frameOrigin": null,
+          "signals": [
+            {
+              "name": "explicit_disclosure_label",
+              "value": 1,
+              "weight": 0.45,
+              "contribution": 0.45
+            }
+          ],
+          "domText": "Advertisement",
+          "accessibleText": null,
+          "linkUrls": [],
+          "imageRefs": [],
+          "extractionNotes": []
+        },
+        {
+          "index": 4,
+          "score": 0.45,
+          "accessMode": "dom_subtree_accessible",
+          "snapshotType": "dom_text_and_image",
+          "tag": "div",
+          "frameOrigin": null,
+          "signals": [
+            {
+              "name": "explicit_disclosure_label",
+              "value": 1,
+              "weight": 0.45,
+              "contribution": 0.45
+            }
+          ],
+          "domText": "Sponsor ContentThree Distinctive Hawaii Resorts - Which One Fits Your Trip?Adaptive reuse and the challenge of modern plumbing in existing buildingsInsurance Solutions Built for Multifamily Housing ProvidersGolden Hours and Warm Nights in Paso Robles: A Summer 2026 GuideA Personalized Online Learning Option for Missouri FamiliesREAL ESTATESFGATE Homes: Open houses & new listings",
+          "accessibleText": null,
+          "linkUrls": [
+            "https://storystudio.sfgate.com/ritz-carlton-hawaii/?utm_source=hearst&utm_medium=native&utm_campaign=homepage",
+            "https://storystudio.sfgate.com/2026/05/13/adaptive-reuse-and-the-challenge-of-modern-plumbing-in-existing-buildings/?utm_source=hearst&utm_medium=native&utm_campaign=homepage",
+            "https://storystudio.sfgate.com/insurance-solutions-built-for-multifamily-housing-providers/?utm_source=hearst&utm_medium=native&utm_campaign=homepage",
+            "https://storystudio.sfgate.com/golden-hours-and-warm-nights-in-paso-robles-a-summer-2026-guide/?utm_source=hearst&utm_medium=native&utm_campaign=homepage",
+            "https://storystudio.sfgate.com/2026/05/21/stellar-hollow-virtual-academy-a-personalized-online-learning-option-for-missouri-families/?utm_source=hearst&utm_medium=native&utm_campaign=homepage",
+            "http://realestate.sfgate.com/"
+          ],
+          "imageRefs": [],
+          "extractionNotes": []
+        }
+      ]
+    }
+  ]
+}
