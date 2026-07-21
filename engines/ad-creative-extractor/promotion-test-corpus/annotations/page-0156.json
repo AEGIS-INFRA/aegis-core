@@ -1,0 +1,90 @@
+{
+  "counts_by_type": {
+    "clearance_sale": 1,
+    "insurance_promotion": 1,
+    "limited_time_offer": 1,
+    "newsletter_promotion": 1
+  },
+  "html_file": "pages/page-0156.html",
+  "instances": [
+    {
+      "brief_description": "limited time offer for Kestrel & Co",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Special offer",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "section",
+      "type": "limited_time_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "Clearance for Tidewater Co",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Clearance",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "clearance_sale",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "newsletter signup (promotional)",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Subscribe",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "section",
+      "type": "newsletter_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "insurance promotion",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Ad",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "insurance_promotion",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "two_column",
+  "negative_distractors": [
+    {
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+    },
+    {
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
+    },
+    {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
+    },
+    {
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
+    },
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
+    }
+  ],
+  "page_category": "forum",
+  "page_id": "page-0156",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "editorial",
+  "total_promotional_instances": 4
+}

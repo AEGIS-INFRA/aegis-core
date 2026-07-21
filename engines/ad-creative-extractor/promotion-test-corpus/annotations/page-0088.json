@@ -1,0 +1,122 @@
+{
+  "counts_by_type": {
+    "display_banner": 1,
+    "featured_product": 1,
+    "interstitial_ad": 1,
+    "mid_roll_ad": 1,
+    "social_proof_promotion": 1,
+    "sponsored_article": 1,
+    "sponsored_product": 2
+  },
+  "html_file": "pages/page-0088.html",
+  "instances": [
+    {
+      "brief_description": "native-styled sponsored product for Lumenary",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Sponsored content",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "sponsored_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "300x250 display banner for fictional Vantablue",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Paid content",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "aside",
+      "type": "display_banner",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled sponsored product for Orbita",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Paid content",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "sponsored_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "video ad spot for Cobalt Row",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Advertisement",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "figure",
+      "type": "mid_roll_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "interstitial ad revealed by local script",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Don't miss out",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "overlay",
+      "tag_name": "div",
+      "type": "interstitial_ad",
+      "visible_on_initial_load": false
+    },
+    {
+      "brief_description": "native-styled featured product for Halcyon",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Presented by",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "article",
+      "type": "featured_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled sponsored article for Riverstone Bank",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Ad",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "sponsored_article",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "social-proof promotional line",
+      "css_selector": "#promo-008",
+      "disclosure_text": "",
+      "id": "promo-008",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "div",
+      "type": "social_proof_promotion",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "single_column",
+  "negative_distractors": [
+    {
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+    },
+    {
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
+    }
+  ],
+  "page_category": "product_review",
+  "page_id": "page-0088",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "colorful",
+  "total_promotional_instances": 8
+}

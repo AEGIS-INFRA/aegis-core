@@ -1,0 +1,78 @@
+{
+  "counts_by_type": {
+    "donation_appeal": 1,
+    "premium_upgrade": 1,
+    "social_proof_promotion": 1
+  },
+  "html_file": "pages/page-0071.html",
+  "instances": [
+    {
+      "brief_description": "premium upgrade for Cedarline",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Members save",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "section",
+      "type": "premium_upgrade",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "donation appeal for Northpeak Foundation",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Support our work",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "donation_appeal",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "social-proof promotional line",
+      "css_selector": "#promo-003",
+      "disclosure_text": "",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "div",
+      "type": "social_proof_promotion",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "grid",
+  "negative_distractors": [
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
+    },
+    {
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
+    },
+    {
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+    },
+    {
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
+    },
+    {
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
+    }
+  ],
+  "page_category": "gaming_community",
+  "page_id": "page-0071",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "dark",
+  "total_promotional_instances": 3
+}

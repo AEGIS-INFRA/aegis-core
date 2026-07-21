@@ -1,0 +1,56 @@
+{
+  "counts_by_type": {
+    "discount_offer": 1,
+    "featured_product": 1
+  },
+  "html_file": "pages/page-0032.html",
+  "instances": [
+    {
+      "brief_description": "discount offer for Bramble",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Special offer",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "section",
+      "type": "discount_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled featured product for Marrow",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Brand partner",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "article",
+      "type": "featured_product",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "magazine",
+  "negative_distractors": [
+    {
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
+    },
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
+    },
+    {
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
+    }
+  ],
+  "page_category": "conference",
+  "page_id": "page-0032",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "muted",
+  "total_promotional_instances": 2
+}

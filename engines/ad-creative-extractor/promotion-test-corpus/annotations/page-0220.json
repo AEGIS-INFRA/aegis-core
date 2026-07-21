@@ -1,0 +1,44 @@
+{
+  "counts_by_type": {
+    "sponsored_social_post": 1
+  },
+  "html_file": "pages/page-0220.html",
+  "instances": [
+    {
+      "brief_description": "native-styled sponsored social post for PaleBlue",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Sponsored",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "sponsored_social_post",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "feed",
+  "negative_distractors": [
+    {
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
+    },
+    {
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
+    },
+    {
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
+    }
+  ],
+  "page_category": "travel_booking",
+  "page_id": "page-0220",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "dark",
+  "total_promotional_instances": 1
+}

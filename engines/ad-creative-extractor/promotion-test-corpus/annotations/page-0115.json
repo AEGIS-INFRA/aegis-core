@@ -1,0 +1,44 @@
+{
+  "counts_by_type": {
+    "membership_promotion": 1
+  },
+  "html_file": "pages/page-0115.html",
+  "instances": [
+    {
+      "brief_description": "membership promotion",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Members save",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "section",
+      "type": "membership_promotion",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "single_column",
+  "negative_distractors": [
+    {
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
+    },
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
+    },
+    {
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
+    }
+  ],
+  "page_category": "event",
+  "page_id": "page-0115",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "muted",
+  "total_promotional_instances": 1
+}

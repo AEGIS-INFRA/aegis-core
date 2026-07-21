@@ -1,0 +1,126 @@
+{
+  "counts_by_type": {
+    "bundle_offer": 1,
+    "clearance_sale": 1,
+    "contest": 1,
+    "display_banner": 1,
+    "ebook_promotion": 1,
+    "newsletter_promotion": 1,
+    "scarcity_message": 1
+  },
+  "html_file": "pages/page-0157.html",
+  "instances": [
+    {
+      "brief_description": "newsletter signup (promotional)",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Subscribe",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "section",
+      "type": "newsletter_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "300x250 display banner for fictional NimbusCloud",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Promoted",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "aside",
+      "type": "display_banner",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "ebook lead-gen promo",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Free ebook",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "ebook_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "bundle offer for Lumenary",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Special offer",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "section",
+      "type": "bundle_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "Clearance for Sundial",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Clearance",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "clearance_sale",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "scarcity nudge on a product",
+      "css_selector": "#promo-006",
+      "disclosure_text": "",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "div",
+      "type": "scarcity_message",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "Contest entry",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Contest",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "section",
+      "type": "contest",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "two_column",
+  "negative_distractors": [
+    {
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
+    },
+    {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
+    },
+    {
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
+    },
+    {
+      "css_selector": "#comments",
+      "kind": "user_comments",
+      "reason_not_promotional": "Reader discussion; contains no marketing"
+    },
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
+    }
+  ],
+  "page_category": "event",
+  "page_id": "page-0157",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "luxury",
+  "total_promotional_instances": 7
+}

@@ -1,0 +1,84 @@
+{
+  "counts_by_type": {
+    "sponsored_article": 2,
+    "sponsored_listing": 1,
+    "sponsored_product": 1
+  },
+  "html_file": "pages/page-0133.html",
+  "instances": [
+    {
+      "brief_description": "native-styled sponsored product for Bramble",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Ad",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "sponsored_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled sponsored article for Mossgrove",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Paid partnership",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "sponsored_article",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled sponsored article for Fernwood Goods",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Advertisement",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "article",
+      "type": "sponsored_article",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "sponsored listing resembling an organic result",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Ad",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "div",
+      "type": "sponsored_listing",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "magazine",
+  "negative_distractors": [
+    {
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
+    },
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
+    },
+    {
+      "css_selector": "#comments",
+      "kind": "user_comments",
+      "reason_not_promotional": "Reader discussion; contains no marketing"
+    },
+    {
+      "css_selector": "#legal-notice",
+      "kind": "legal_notice",
+      "reason_not_promotional": "Legal/terms text; informational only"
+    }
+  ],
+  "page_category": "video_platform",
+  "page_id": "page-0133",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "muted",
+  "total_promotional_instances": 4
+}

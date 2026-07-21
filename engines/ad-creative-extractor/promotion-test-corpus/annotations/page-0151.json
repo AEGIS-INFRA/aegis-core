@@ -1,0 +1,44 @@
+{
+  "counts_by_type": {
+    "display_banner": 1
+  },
+  "html_file": "pages/page-0151.html",
+  "instances": [
+    {
+      "brief_description": "300x250 display banner for fictional Glasshouse",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Sponsored",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "aside",
+      "type": "display_banner",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "two_column",
+  "negative_distractors": [
+    {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
+    },
+    {
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
+    },
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
+    }
+  ],
+  "page_category": "personal_finance_blog",
+  "page_id": "page-0151",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "muted",
+  "total_promotional_instances": 1
+}

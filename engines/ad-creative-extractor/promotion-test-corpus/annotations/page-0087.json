@@ -1,0 +1,133 @@
+{
+  "counts_by_type": {
+    "affiliate_product_card": 1,
+    "course_promotion": 1,
+    "cross_sell": 1,
+    "native_ad": 1,
+    "promotional_popup": 1,
+    "related_product_promotion": 1,
+    "sidebar_ad": 1,
+    "sponsored_social_post": 1
+  },
+  "html_file": "pages/page-0087.html",
+  "instances": [
+    {
+      "brief_description": "300x250 display banner for fictional Riverstone Bank",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Advertisement",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "aside",
+      "type": "sidebar_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "related-product strip",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Recommended",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "related_product_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled sponsored social post for NimbusCloud",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Advertisement",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "sponsored_social_post",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "affiliate product card for Mossgrove",
+      "css_selector": "#promo-004",
+      "disclosure_text": "As an affiliate we earn from qualifying buys",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "div",
+      "type": "affiliate_product_card",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "course lead-gen promo",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Free course",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "section",
+      "type": "course_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "promotional popup revealed by local script",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Promoted",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "overlay",
+      "tag_name": "div",
+      "type": "promotional_popup",
+      "visible_on_initial_load": false
+    },
+    {
+      "brief_description": "native-styled native ad for Bramble",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Sponsored by",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "article",
+      "type": "native_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "cross sell for Foxglove",
+      "css_selector": "#promo-008",
+      "disclosure_text": "Limited-time offer",
+      "id": "promo-008",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "section",
+      "type": "cross_sell",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "feed",
+  "negative_distractors": [
+    {
+      "css_selector": "#comments",
+      "kind": "user_comments",
+      "reason_not_promotional": "Reader discussion; contains no marketing"
+    },
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
+    },
+    {
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+    },
+    {
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
+    }
+  ],
+  "page_category": "online_store",
+  "page_id": "page-0087",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "high_contrast",
+  "total_promotional_instances": 8
+}

@@ -1,0 +1,133 @@
+{
+  "counts_by_type": {
+    "advertorial": 1,
+    "affiliate_product_card": 1,
+    "bundle_offer": 1,
+    "comparison_table_promotion": 1,
+    "discount_offer": 1,
+    "post_roll_ad": 1,
+    "sidebar_ad": 1,
+    "webinar_promotion": 1
+  },
+  "html_file": "pages/page-0190.html",
+  "instances": [
+    {
+      "brief_description": "webinar lead-gen promo",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Free webinar",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "section",
+      "type": "webinar_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "pricing table promoting the Team tier",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Most popular",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "comparison_table_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "160x600 display banner for fictional Driftwood Digital",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Advertisement",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "aside",
+      "type": "sidebar_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "bundle offer for Quokka Labs",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Limited-time offer",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "section",
+      "type": "bundle_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "discount offer for Coppertone Roasters",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Save today",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "discount_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "affiliate product card for Brightwell",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Contains affiliate links",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "div",
+      "type": "affiliate_product_card",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "video ad spot for Petalworks",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Advertisement",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "figure",
+      "type": "post_roll_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled advertorial for Kestrel & Co",
+      "css_selector": "#promo-008",
+      "disclosure_text": "Ad",
+      "id": "promo-008",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "advertorial",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "dashboard",
+  "negative_distractors": [
+    {
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
+    },
+    {
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
+    },
+    {
+      "css_selector": "#legal-notice",
+      "kind": "legal_notice",
+      "reason_not_promotional": "Legal/terms text; informational only"
+    },
+    {
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+    }
+  ],
+  "page_category": "business_dashboard",
+  "page_id": "page-0190",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "high_contrast",
+  "total_promotional_instances": 8
+}

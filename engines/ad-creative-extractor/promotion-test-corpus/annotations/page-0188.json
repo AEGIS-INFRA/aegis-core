@@ -1,0 +1,155 @@
+{
+  "counts_by_type": {
+    "affiliate_link": 1,
+    "free_trial_offer": 1,
+    "inline_ad": 1,
+    "interstitial_ad": 1,
+    "lead_generation_form": 1,
+    "leaderboard_ad": 1,
+    "product_placement": 1,
+    "recommended_product": 3
+  },
+  "html_file": "pages/page-0188.html",
+  "instances": [
+    {
+      "brief_description": "affiliate link to a electric kettle inside body text",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Affiliate link",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "a",
+      "type": "affiliate_link",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "interstitial ad revealed by local script",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Advertisement",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "overlay",
+      "tag_name": "div",
+      "type": "interstitial_ad",
+      "visible_on_initial_load": false
+    },
+    {
+      "brief_description": "native-styled recommended product for Sundial",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Featured",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "article",
+      "type": "recommended_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "728x90 display banner for fictional Everly",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Promoted",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "aside",
+      "type": "leaderboard_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled recommended product for Tidewater Co",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Presented by",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "article",
+      "type": "recommended_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled recommended product for Northpeak",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Featured",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "recommended_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "468x60 display banner for fictional NimbusCloud",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Promoted",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "aside",
+      "type": "inline_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "lead-gen form (promotional)",
+      "css_selector": "#promo-008",
+      "disclosure_text": "Download the guide",
+      "id": "promo-008",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "section",
+      "type": "lead_generation_form",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled product placement for Ironwood",
+      "css_selector": "#promo-009",
+      "disclosure_text": "Ad",
+      "id": "promo-009",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "article",
+      "type": "product_placement",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "free trial offer for PaleBlue",
+      "css_selector": "#promo-010",
+      "disclosure_text": "Upgrade",
+      "id": "promo-010",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "section",
+      "type": "free_trial_offer",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "grid",
+  "negative_distractors": [
+    {
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+    },
+    {
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
+    },
+    {
+      "css_selector": "#comments",
+      "kind": "user_comments",
+      "reason_not_promotional": "Reader discussion; contains no marketing"
+    },
+    {
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
+    }
+  ],
+  "page_category": "developer_blog",
+  "page_id": "page-0188",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "light",
+  "total_promotional_instances": 10
+}

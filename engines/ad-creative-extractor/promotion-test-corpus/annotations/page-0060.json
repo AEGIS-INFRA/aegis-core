@@ -1,0 +1,68 @@
+{
+  "counts_by_type": {
+    "clearance_sale": 1,
+    "social_proof_promotion": 1,
+    "sponsored_article": 1
+  },
+  "html_file": "pages/page-0060.html",
+  "instances": [
+    {
+      "brief_description": "social-proof promotional line",
+      "css_selector": "#promo-001",
+      "disclosure_text": "",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "div",
+      "type": "social_proof_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled sponsored article for Fernwood Goods",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Promoted",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "article",
+      "type": "sponsored_article",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "Clearance for Cobalt Row",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Clearance",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "section",
+      "type": "clearance_sale",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "single_column",
+  "negative_distractors": [
+    {
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
+    },
+    {
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
+    },
+    {
+      "css_selector": "#legal-notice",
+      "kind": "legal_notice",
+      "reason_not_promotional": "Legal/terms text; informational only"
+    }
+  ],
+  "page_category": "online_course",
+  "page_id": "page-0060",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "muted",
+  "total_promotional_instances": 3
+}

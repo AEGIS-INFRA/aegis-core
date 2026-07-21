@@ -1,0 +1,51 @@
+{
+  "counts_by_type": {
+    "inline_ad": 1,
+    "newsletter_promotion": 1
+  },
+  "html_file": "pages/page-0022.html",
+  "instances": [
+    {
+      "brief_description": "468x60 display banner for fictional Foxglove",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Ad",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "aside",
+      "type": "inline_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "newsletter signup (promotional)",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Subscribe",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "section",
+      "type": "newsletter_promotion",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "feed",
+  "negative_distractors": [
+    {
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
+    },
+    {
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
+    }
+  ],
+  "page_category": "business_dashboard",
+  "page_id": "page-0022",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "luxury",
+  "total_promotional_instances": 2
+}

@@ -1,0 +1,114 @@
+{
+  "counts_by_type": {
+    "affiliate_link": 1,
+    "bundle_offer": 1,
+    "floating_ad": 1,
+    "job_promotion": 1,
+    "sponsored_listing": 1,
+    "sponsored_navigation_item": 1
+  },
+  "html_file": "pages/page-0092.html",
+  "instances": [
+    {
+      "brief_description": "sponsored listing resembling an organic result",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Promoted",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "div",
+      "type": "sponsored_listing",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "floating corner ad",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Sponsored",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "floating",
+      "tag_name": "div",
+      "type": "floating_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "job promotion",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Featured job",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "job_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "sponsored navigation item",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Ad",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "a",
+      "type": "sponsored_navigation_item",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "bundle offer for Quokka Labs",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Save today",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "section",
+      "type": "bundle_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "affiliate link to a solar charger inside body text",
+      "css_selector": "#promo-006",
+      "disclosure_text": "We may earn a commission",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "a",
+      "type": "affiliate_link",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "grid",
+  "negative_distractors": [
+    {
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
+    },
+    {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
+    },
+    {
+      "css_selector": "#comments",
+      "kind": "user_comments",
+      "reason_not_promotional": "Reader discussion; contains no marketing"
+    },
+    {
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
+    },
+    {
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
+    }
+  ],
+  "page_category": "streaming_service",
+  "page_id": "page-0092",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "editorial",
+  "total_promotional_instances": 6
+}

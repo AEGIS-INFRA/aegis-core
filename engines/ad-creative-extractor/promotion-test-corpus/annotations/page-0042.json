@@ -1,0 +1,61 @@
+{
+  "counts_by_type": {
+    "countdown_promotion": 1,
+    "sweepstakes": 1
+  },
+  "html_file": "pages/page-0042.html",
+  "instances": [
+    {
+      "brief_description": "countdown timer promotion",
+      "css_selector": "#promo-001",
+      "disclosure_text": "",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "div",
+      "type": "countdown_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "Sweepstakes entry",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Sweepstakes",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "section",
+      "type": "sweepstakes",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "grid",
+  "negative_distractors": [
+    {
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
+    },
+    {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
+    },
+    {
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
+    },
+    {
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+    }
+  ],
+  "page_category": "comparison",
+  "page_id": "page-0042",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "retro",
+  "total_promotional_instances": 2
+}

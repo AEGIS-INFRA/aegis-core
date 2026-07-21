@@ -1,0 +1,68 @@
+{
+  "counts_by_type": {
+    "affiliate_link": 1,
+    "affiliate_product_card": 1,
+    "limited_time_offer": 1
+  },
+  "html_file": "pages/page-0139.html",
+  "instances": [
+    {
+      "brief_description": "limited time offer for Tanglewood",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Limited-time offer",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "limited_time_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "affiliate product card for Petalworks",
+      "css_selector": "#promo-002",
+      "disclosure_text": "We may earn a commission",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "div",
+      "type": "affiliate_product_card",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "affiliate link to a solar charger inside body text",
+      "css_selector": "#promo-003",
+      "disclosure_text": "As an affiliate we earn from qualifying buys",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "a",
+      "type": "affiliate_link",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "two_column",
+  "negative_distractors": [
+    {
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
+    },
+    {
+      "css_selector": "#legal-notice",
+      "kind": "legal_notice",
+      "reason_not_promotional": "Legal/terms text; informational only"
+    },
+    {
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
+    }
+  ],
+  "page_category": "restaurant",
+  "page_id": "page-0139",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "dark",
+  "total_promotional_instances": 3
+}

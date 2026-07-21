@@ -1,0 +1,75 @@
+{
+  "counts_by_type": {
+    "credit_card_promotion": 1,
+    "discount_offer": 1,
+    "influencer_promotion": 1,
+    "sponsored_listing": 1
+  },
+  "html_file": "pages/page-0136.html",
+  "instances": [
+    {
+      "brief_description": "discount offer for Bluejay",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Special offer",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "section",
+      "type": "discount_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "sponsored listing resembling an organic result",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Ad",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "div",
+      "type": "sponsored_listing",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "credit card promotion",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Ad",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "article",
+      "type": "credit_card_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "influencer promotion from Cora Whitfield",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Paid partnership",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "figure",
+      "type": "influencer_promotion",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "dashboard",
+  "negative_distractors": [
+    {
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
+    },
+    {
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
+    }
+  ],
+  "page_category": "travel_booking",
+  "page_id": "page-0136",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "minimalist",
+  "total_promotional_instances": 4
+}

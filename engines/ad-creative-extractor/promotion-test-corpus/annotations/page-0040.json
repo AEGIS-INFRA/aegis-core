@@ -1,0 +1,98 @@
+{
+  "counts_by_type": {
+    "affiliate_product_card": 1,
+    "clearance_sale": 2,
+    "modal_ad": 1,
+    "social_proof_promotion": 1,
+    "sponsored_product": 1
+  },
+  "html_file": "pages/page-0040.html",
+  "instances": [
+    {
+      "brief_description": "Clearance for Bluejay",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Clearance",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "section",
+      "type": "clearance_sale",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "social-proof promotional line",
+      "css_selector": "#promo-002",
+      "disclosure_text": "",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "div",
+      "type": "social_proof_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "affiliate product card for NimbusCloud",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Affiliate link",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "div",
+      "type": "affiliate_product_card",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled sponsored product for Kestrel & Co",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Sponsored",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "article",
+      "type": "sponsored_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "modal ad revealed by local script",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Paid partnership",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "overlay",
+      "tag_name": "div",
+      "type": "modal_ad",
+      "visible_on_initial_load": false
+    },
+    {
+      "brief_description": "Clearance for Meadowbyte",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Clearance",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "section",
+      "type": "clearance_sale",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "two_column",
+  "negative_distractors": [
+    {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
+    },
+    {
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
+    }
+  ],
+  "page_category": "magazine",
+  "page_id": "page-0040",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "editorial",
+  "total_promotional_instances": 6
+}

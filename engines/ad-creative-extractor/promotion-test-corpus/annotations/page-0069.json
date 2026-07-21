@@ -1,0 +1,114 @@
+{
+  "counts_by_type": {
+    "credit_card_promotion": 1,
+    "featured_service": 1,
+    "inline_ad": 1,
+    "referral_program": 1,
+    "social_proof_promotion": 1,
+    "sponsored_social_post": 1
+  },
+  "html_file": "pages/page-0069.html",
+  "instances": [
+    {
+      "brief_description": "social-proof promotional line",
+      "css_selector": "#promo-001",
+      "disclosure_text": "",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "div",
+      "type": "social_proof_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "referral program",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Members save",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "section",
+      "type": "referral_program",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "featured service",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Featured",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "article",
+      "type": "featured_service",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled sponsored social post for Sundial",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Paid content",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "article",
+      "type": "sponsored_social_post",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "468x60 display banner for fictional Foxglove",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Promoted",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "aside",
+      "type": "inline_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "credit card promotion",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Ad",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "article",
+      "type": "credit_card_promotion",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "grid",
+  "negative_distractors": [
+    {
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
+    },
+    {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
+    },
+    {
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
+    },
+    {
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+    },
+    {
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
+    }
+  ],
+  "page_category": "fitness",
+  "page_id": "page-0069",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "minimalist",
+  "total_promotional_instances": 6
+}

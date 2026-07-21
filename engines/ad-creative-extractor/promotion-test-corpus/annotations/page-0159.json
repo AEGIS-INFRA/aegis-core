@@ -1,0 +1,197 @@
+{
+  "counts_by_type": {
+    "affiliate_link": 1,
+    "free_shipping_offer": 1,
+    "influencer_promotion": 1,
+    "insurance_promotion": 1,
+    "leaderboard_ad": 1,
+    "limited_time_offer": 1,
+    "recommended_product": 1,
+    "sidebar_ad": 2,
+    "sponsored_article": 1,
+    "subscription_upsell": 1,
+    "video_ad": 1,
+    "webinar_promotion": 1
+  },
+  "html_file": "pages/page-0159.html",
+  "instances": [
+    {
+      "brief_description": "limited time offer for Wildcard Studios",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Limited-time offer",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "section",
+      "type": "limited_time_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "subscription upsell for Coppertone Roasters",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Upgrade",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "subscription_upsell",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled sponsored article for Harborlight",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Sponsored content",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "sponsored_article",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "affiliate link to a language course inside body text",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Contains affiliate links",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "a",
+      "type": "affiliate_link",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "Free shipping for NimbusCloud",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Free shipping",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "section",
+      "type": "free_shipping_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "160x600 display banner for fictional Mossgrove",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Sponsored",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "aside",
+      "type": "sidebar_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "webinar lead-gen promo",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Free webinar",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "webinar_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "insurance promotion",
+      "css_selector": "#promo-008",
+      "disclosure_text": "Ad",
+      "id": "promo-008",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "insurance_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled recommended product for Marrow",
+      "css_selector": "#promo-009",
+      "disclosure_text": "Featured",
+      "id": "promo-009",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "article",
+      "type": "recommended_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "160x600 display banner for fictional Foxglove",
+      "css_selector": "#promo-010",
+      "disclosure_text": "Promoted",
+      "id": "promo-010",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "aside",
+      "type": "sidebar_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "728x90 display banner for fictional Quokka Labs",
+      "css_selector": "#promo-011",
+      "disclosure_text": "Sponsored content",
+      "id": "promo-011",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "aside",
+      "type": "leaderboard_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "video ad spot for Tanglewood",
+      "css_selector": "#promo-012",
+      "disclosure_text": "Advertisement",
+      "id": "promo-012",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "figure",
+      "type": "video_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "influencer promotion from Hana Ito",
+      "css_selector": "#promo-013",
+      "disclosure_text": "Paid partnership",
+      "id": "promo-013",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "figure",
+      "type": "influencer_promotion",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "feed",
+  "negative_distractors": [
+    {
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
+    },
+    {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
+    },
+    {
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
+    },
+    {
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
+    },
+    {
+      "css_selector": "#comments",
+      "kind": "user_comments",
+      "reason_not_promotional": "Reader discussion; contains no marketing"
+    }
+  ],
+  "page_category": "charity",
+  "page_id": "page-0159",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "editorial",
+  "total_promotional_instances": 13
+}

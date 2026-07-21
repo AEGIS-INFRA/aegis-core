@@ -1,0 +1,104 @@
+{
+  "counts_by_type": {
+    "audio_ad": 1,
+    "buy_one_get_one": 1,
+    "free_shipping_offer": 1,
+    "mid_roll_ad": 1,
+    "seasonal_sale": 1,
+    "webinar_promotion": 1
+  },
+  "html_file": "pages/page-0082.html",
+  "instances": [
+    {
+      "brief_description": "Free shipping for Tidewater Co",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Free shipping",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "section",
+      "type": "free_shipping_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "video ad spot for Kestrel & Co",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Advertisement",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "figure",
+      "type": "mid_roll_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "audio ad for Driftwood Digital",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Advertisement",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "figure",
+      "type": "audio_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "Buy one get one for Everly",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Buy one get one",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "section",
+      "type": "buy_one_get_one",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "Seasonal sale for Tanglewood",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Seasonal sale",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "section",
+      "type": "seasonal_sale",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "webinar lead-gen promo",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Free webinar",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "section",
+      "type": "webinar_promotion",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "dashboard",
+  "negative_distractors": [
+    {
+      "css_selector": "#comments",
+      "kind": "user_comments",
+      "reason_not_promotional": "Reader discussion; contains no marketing"
+    },
+    {
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
+    },
+    {
+      "css_selector": "#legal-notice",
+      "kind": "legal_notice",
+      "reason_not_promotional": "Legal/terms text; informational only"
+    }
+  ],
+  "page_category": "magazine",
+  "page_id": "page-0082",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "colorful",
+  "total_promotional_instances": 6
+}

@@ -1,0 +1,63 @@
+{
+  "counts_by_type": {
+    "self_promotion": 1,
+    "slide_in_ad": 1,
+    "webinar_promotion": 1
+  },
+  "html_file": "pages/page-0012.html",
+  "instances": [
+    {
+      "brief_description": "webinar lead-gen promo",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Free webinar",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "section",
+      "type": "webinar_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled self promotion for Tanglewood",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Advertisement",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "article",
+      "type": "self_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "slide in ad revealed by local script",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Special offer",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "overlay",
+      "tag_name": "div",
+      "type": "slide_in_ad",
+      "visible_on_initial_load": false
+    }
+  ],
+  "layout": "grid",
+  "negative_distractors": [
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
+    },
+    {
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
+    }
+  ],
+  "page_category": "airline",
+  "page_id": "page-0012",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "light",
+  "total_promotional_instances": 3
+}

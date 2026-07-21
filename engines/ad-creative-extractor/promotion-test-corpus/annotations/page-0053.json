@@ -1,0 +1,102 @@
+{
+  "counts_by_type": {
+    "countdown_promotion": 1,
+    "display_banner": 1,
+    "house_ad": 1,
+    "product_placement": 1,
+    "sticky_footer_ad": 1
+  },
+  "html_file": "pages/page-0053.html",
+  "instances": [
+    {
+      "brief_description": "300x250 display banner for fictional Delta Meridian",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Advertisement",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "aside",
+      "type": "display_banner",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "countdown timer promotion",
+      "css_selector": "#promo-002",
+      "disclosure_text": "",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "div",
+      "type": "countdown_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "bottom sticky ad bar",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Ad",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "sticky",
+      "tag_name": "div",
+      "type": "sticky_footer_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "house ad for another section for fictional Bluejay",
+      "css_selector": "#promo-004",
+      "disclosure_text": "From our newsroom",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "aside",
+      "type": "house_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled product placement for Amberton",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Promoted",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "article",
+      "type": "product_placement",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "dashboard",
+  "negative_distractors": [
+    {
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
+    },
+    {
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
+    },
+    {
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
+    },
+    {
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
+    },
+    {
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
+    }
+  ],
+  "page_category": "hotel",
+  "page_id": "page-0053",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "retro",
+  "total_promotional_instances": 5
+}

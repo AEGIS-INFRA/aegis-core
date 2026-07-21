@@ -1,0 +1,114 @@
+{
+  "counts_by_type": {
+    "affiliate_link": 1,
+    "free_trial_offer": 1,
+    "in_game_style_ad": 1,
+    "insurance_promotion": 1,
+    "limited_time_offer": 1,
+    "promoted_event": 1
+  },
+  "html_file": "pages/page-0209.html",
+  "instances": [
+    {
+      "brief_description": "free trial offer for Riverstone Bank",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Members save",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "section",
+      "type": "free_trial_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "promoted event in Copperfield",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Promoted",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "promoted_event",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "insurance promotion",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Ad",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "article",
+      "type": "insurance_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "limited time offer for Sundial",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Save today",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "section",
+      "type": "limited_time_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "in-game style banner",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Ad",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "aside",
+      "type": "in_game_style_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "affiliate link to a e-reader inside body text",
+      "css_selector": "#promo-006",
+      "disclosure_text": "As an affiliate we earn from qualifying buys",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "a",
+      "type": "affiliate_link",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "dashboard",
+  "negative_distractors": [
+    {
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
+    },
+    {
+      "css_selector": "#comments",
+      "kind": "user_comments",
+      "reason_not_promotional": "Reader discussion; contains no marketing"
+    },
+    {
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+    },
+    {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
+    },
+    {
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
+    }
+  ],
+  "page_category": "classifieds",
+  "page_id": "page-0209",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "retro",
+  "total_promotional_instances": 6
+}

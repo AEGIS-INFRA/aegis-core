@@ -1,0 +1,7 @@
+# The generator writes LF. Pin the committed corpus to LF so regeneration stays
+# byte-identical to checkout on every platform (no autocrlf conversion).
+pages/*.html        text eol=lf
+annotations/*.json  text eol=lf
+manifest.json       text eol=lf
+reports/*.json      text eol=lf
+reports/*.md        text eol=lf

@@ -1,0 +1,39 @@
+{
+  "counts_by_type": {
+    "newsletter_promotion": 1
+  },
+  "html_file": "pages/page-0211.html",
+  "instances": [
+    {
+      "brief_description": "newsletter signup (promotional)",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Subscribe",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "section",
+      "type": "newsletter_promotion",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "dashboard",
+  "negative_distractors": [
+    {
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
+    },
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
+    }
+  ],
+  "page_category": "news_publication",
+  "page_id": "page-0211",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "colorful",
+  "total_promotional_instances": 1
+}

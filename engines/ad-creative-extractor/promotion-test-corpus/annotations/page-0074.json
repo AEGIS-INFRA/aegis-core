@@ -1,0 +1,116 @@
+{
+  "counts_by_type": {
+    "display_banner": 1,
+    "fundraising_campaign": 1,
+    "house_ad": 1,
+    "promotional_badge": 1,
+    "recommended_product": 1,
+    "referral_program": 1,
+    "video_ad": 1
+  },
+  "html_file": "pages/page-0074.html",
+  "instances": [
+    {
+      "brief_description": "house ad for another section for fictional NimbusCloud",
+      "css_selector": "#promo-001",
+      "disclosure_text": "From our newsroom",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "aside",
+      "type": "house_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "fundraising campaign for Tanglewood Foundation",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Support our work",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "section",
+      "type": "fundraising_campaign",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "referral program",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Members save",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "section",
+      "type": "referral_program",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "video ad spot for Quokka Labs",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Advertisement",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "figure",
+      "type": "video_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled recommended product for Lumenary",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Presented by",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "recommended_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "promotional badge on an item",
+      "css_selector": "#promo-006",
+      "disclosure_text": "",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "span",
+      "type": "promotional_badge",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "300x250 display banner for fictional Bluejay",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Advertisement",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "aside",
+      "type": "display_banner",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "feed",
+  "negative_distractors": [
+    {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
+    },
+    {
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
+    },
+    {
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
+    }
+  ],
+  "page_category": "conference",
+  "page_id": "page-0074",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "corporate",
+  "total_promotional_instances": 7
+}

@@ -1,0 +1,85 @@
+{
+  "counts_by_type": {
+    "coupon_offer": 1,
+    "gamified_promotion": 1,
+    "newsletter_promotion": 1,
+    "travel_deal": 1
+  },
+  "html_file": "pages/page-0155.html",
+  "instances": [
+    {
+      "brief_description": "Gamified Promotion entry",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Gamified Promotion",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "section",
+      "type": "gamified_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "travel deal",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Travel deal",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "article",
+      "type": "travel_deal",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "coupon offer for Kestrel & Co",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Save today",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "coupon_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "newsletter signup (promotional)",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Subscribe",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "newsletter_promotion",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "two_column",
+  "negative_distractors": [
+    {
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
+    },
+    {
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
+    },
+    {
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
+    },
+    {
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
+    }
+  ],
+  "page_category": "gaming_community",
+  "page_id": "page-0155",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "minimalist",
+  "total_promotional_instances": 4
+}
