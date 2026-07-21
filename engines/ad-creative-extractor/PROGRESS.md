@@ -91,7 +91,20 @@ leverage; run `npm run corpus:scan` after each and commit the updated `results.m
 - [x] 12.2 Tier disclosure strength — accuracy 66.3% -> **68.1%**
 - [x] 12.3 Close the 0.35 threshold gap — accuracy 68.1% -> **71.7%**
 - [x] 12.4 `promotional_language` signal — accuracy 56.3% -> **66.3%**
-- [ ] 12.5 Geometry validation in a real browser (Playwright)
+- [ ] 12.5 Geometry validation in a real browser (Playwright) — moved into Milestone H as H2
+
+**Milestone H — Closing the last 18pp (71.7% -> 90%)**
+
+Milestone G is exhausted. Every lexical lever has been pulled and the residue is
+no longer about vocabulary. See the Milestone H section for the evidence.
+
+- [ ] H0 Config-exposed signal weights (= 11.2) — **prerequisite, do first**
+- [ ] H1 Signal aggregation: let independent weak signals corroborate
+- [ ] H2 Real-browser geometry (Playwright) — unblocks 2 dead signals
+- [ ] H3 Frame descent — srcdoc, same-origin, nested
+- [ ] H4 Link-target analysis — outbound domain, affiliate parameters
+- [ ] H5 Image and alt-text analysis
+- [ ] H6 Understand the SECTION concentration
 
 ---
 
@@ -173,6 +186,98 @@ designed together. Projected **90%+**.
 `standard_ad_dimensions` cannot fire under happy-dom and are unvalidated. Needs a
 Playwright run over a corpus subset; the corpus README already flags geometry as
 separately-checkable.
+
+---
+
+## Milestone H — closing the last 18pp
+
+Measured after 12.3, at **71.7%** (1235/1722). **487 instances remain missed.**
+
+### Where they sit
+
+| band | count | note |
+|---|--:|---|
+| exactly 0.00 | 122 | nothing fires at all |
+| 0.01 - 0.39 | 362 | **near-miss — one signal short** |
+| >= 0.40 | 3 | scored, then removed by grouping |
+
+74% are near-misses, and their signal combinations are extremely concentrated:
+
+| fired signals | count | score |
+|---|--:|--:|
+| `cta_density` alone | **212** | 0.20 |
+| `ad_attr_tokens` alone | 51 | 0.20 |
+| `promotional_language` alone | 48 | 0.25 |
+| `ad_attr_tokens` + `standard_ad_dimensions` | 42 | 0.28 |
+| `weak_disclosure_label` alone | 5 | 0.25 |
+
+### The finding that reframes the milestone
+
+**Adding more signals will not close this gap.** Take the largest bucket: 212
+elements whose only trait is a call to action. Even if real-browser geometry (H2)
+gave every one of them *both* dead signals, they would reach
+`cta 0.20 + dims 0.08 + sticky 0.10 = 0.38` — still under threshold.
+
+The weight table cannot express "several independent weak signals together mean
+confidence". Every detection currently hinges on one dominant signal:
+`explicit_disclosure_label` at 0.45 is the only one that clears 0.40 unaided, and
+Milestone G's remaining wins came from hand-tuning two weights (12.4's 0.25,
+12.3's 0.20) to land exactly on the threshold when paired. That is arithmetic
+coincidence, not calibration.
+
+So the primary work is **how signals combine**, not how many exist.
+
+### Tickets
+
+**H0 — Config-exposed signal weights (= 11.2). Do this first.** Two weights are
+now compiled-in constants tuned to hit a compiled-in threshold. Any further
+tuning without this is guesswork that cannot be varied per deployment or swept
+experimentally.
+
+**H1 — Signal aggregation.** The core ticket. Replace or supplement the linear
+sum so that N independent weak signals can corroborate — a co-occurrence bonus, a
+noisy-OR combination, or an explicit "two independent families" rule. Target: the
+212 cta-only and 51 ad-attr-only elements become reachable when a second
+independent signal is present, without lowering the threshold globally (which
+would reintroduce false positives). Must be measured against precision, currently
+95.3%, on every variant.
+
+**H2 — Real-browser geometry (Playwright).** `sticky_placement` and
+`standard_ad_dimensions` cannot fire under happy-dom, so two registered signals
+are unvalidated and the 42 elements at `ad_attr + dims` are the only evidence
+either works. Also the only way to test the roadmap's viewport assumptions.
+Valuable but, per the arithmetic above, not sufficient alone.
+
+**H3 — Frame descent.** 29 missed roots are IFRAME: `iframe_srcdoc_ad` (15),
+`nested_frame_ad` (10), plus same-origin frames. This also closes the extraction
+defect recorded in `test/fixtures/access-modes/` — a srcdoc frame currently yields
+an empty snapshot with no note. Bounded, well-understood, ~29 instances.
+
+**H4 — Link-target analysis.** Ads point outward. No signal currently reads link
+destinations: outbound domain, affiliate parameters (`tag=`, `ref=`, `aff=`,
+`utm_*`), redirect shapes. **Caveat: the corpus cannot validate this.** It is
+deliberately free of external URLs, so H4 needs either a corpus extension or
+real-page validation. Scope that before building.
+
+**H5 — Image and alt-text analysis.** 13 missed roots are IMG. `image_only_ad`
+carries its message in the bitmap and the `alt` attribute, which no signal reads.
+Cheap; small.
+
+**H6 — Understand the SECTION concentration.** 279 of the 487 missed roots (57%)
+are `<section>` elements, against 81 ARTICLE and 69 DIV. That is a strong pattern
+and nobody has explained it. Possibly large containers diluting signals, possibly
+a corpus rendering artefact. **Investigate before building anything on H1** — it
+may change what aggregation rule is right, or reveal the corpus is
+over-representing one shape.
+
+### Honest note on the 90% target
+
+Milestone G projected ~90% and delivered 71.7%. That projection was built on a
+simulation that measured element scores in isolation and did not account for
+grouping or the emission path. Milestone H should not carry a projected number
+until H6 explains the SECTION concentration and H1 has a measured prototype.
+Text-poverty is **not** the obstacle it was assumed to be: only 11% of missed
+instances have under 20 characters of text.
 
 ---
 
