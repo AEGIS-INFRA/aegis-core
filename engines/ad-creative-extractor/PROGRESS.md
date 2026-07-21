@@ -9,8 +9,8 @@
 ## Current state
 
 - **Status:** **Milestone F complete.** 10.1 (orchestrator + acceptance), 10.2 (browser demo), 10.3 (perf budgets) all shipped. MVP feature-complete.
-- **Measured detection accuracy: 85.9%** (1480/1722 instances across 300 corpus pages), precision 92.4%, zero false positives on declared distractors. Was 33.6%/83.1% before Milestone G. Run `npm run corpus:scan`; report in `test/corpus/results.md`. This is the first time the corpus has been pointed at the extractor.
-- **Next: the 90% target needs work beyond the original Milestone G plan.** 12.0-12.4 are all done and land at 71.7%. The remaining residue is structural rather than lexical — see the Milestone G section. 11.1, 11.2 and 12.5 remain open.
+- **Measured detection accuracy: 93.96%** (1618/1722 instances across 300 corpus pages) — **90% target exceeded**. Precision 92.7%, zero false positives on declared distractors. Was 33.6%/83.1% before Milestone G. Run `npm run corpus:scan`; report in `test/corpus/results.md`. This is the first time the corpus has been pointed at the extractor.
+- **Next: precision, not recall.** The recall target is met. The most valuable remaining work is the container-granularity issue (90 detections land on an ancestor of the ad rather than the ad itself), which would lift precision from 92.7% back toward 95%+ without touching recall. After that: H2 real-browser geometry, H4 link-target analysis, H0/11.2 config-exposed weights.
 
 ---
 
@@ -93,19 +93,23 @@ leverage; run `npm run corpus:scan` after each and commit the updated `results.m
 - [x] 12.4 `promotional_language` signal — accuracy 56.3% -> **66.3%**
 - [ ] 12.5 Geometry validation in a real browser (Playwright) — moved into Milestone H as H2
 
-**Milestone H — Closing the last 18pp (71.7% -> 90%)**
+**Milestone H — Closing the last 18pp (71.7% -> 90%). TARGET MET at 93.96%.**
 
 Milestone G is exhausted. Every lexical lever has been pulled and the residue is
 no longer about vocabulary. See the Milestone H section for the evidence.
 
-- [ ] H0 Config-exposed signal weights (= 11.2) — **not a prerequisite; deferred**
-- [ ] H1 Signal aggregation — **re-scope: helps only ~25 instances, not ~225**
-- [ ] H2 Real-browser geometry (Playwright) — unblocks 2 dead signals
-- [x] H3 Frame descent — detection **and** extraction now frame-aware
-- [ ] H4 Link-target analysis — outbound domain, affiliate parameters
-- [ ] H5 Image and alt-text analysis
 - [x] H6 Understand the SECTION concentration — **not dilution; it is a vocabulary tier**
-- [x] H7 Offer-label vocabulary tier — accuracy 71.7% -> **76.6%**
+- [x] H7 Offer-label vocabulary tier — 71.7% -> **76.6%**
+- [x] H3 Frame descent — detection **and** extraction frame-aware; srcdoc/nested 0% -> 100%
+- [x] **Element-boundary text fix** — 77.8% -> **85.9%**, the largest single gain
+- [x] H5 Image and alt-text analysis — image_only_ad 6.7% -> **100%**
+- [x] H8 Social-proof pattern repair — social_proof_promotion 23.4% -> 87.2%
+- [x] H9 CTA verbs and prize mechanics — 89.5% -> **93.96%**
+- [ ] H10 Container granularity — 90 detections hit an ancestor, not the ad root
+- [ ] H2 Real-browser geometry (Playwright) — 2 signals still unvalidated
+- [ ] H4 Link-target analysis — corpus cannot validate; needs real pages
+- [ ] H0 Config-exposed signal weights (= 11.2) — deferred, not a prerequisite
+- [ ] H1 Signal aggregation — re-scoped; reaches ~25 instances, not ~225
 
 ---
 
@@ -243,7 +247,7 @@ largest single gain of either milestone, and it was a bug rather than a feature.
 `textContent` concatenates across element boundaries, so
 `<h3>Join our newsletter</h3><p>Editor favorite</p>` reads as
 "Join our newsletterEditor favorite". Every disclosure and promotional pattern is
-``-anchored, so a term ending one element and a word starting the next fuse
+`\b`-anchored, so a term ending one element and a word starting the next fuse
 into a token that matches nothing.
 
 This was found inside frames during H3, where it held `iframe_srcdoc_ad` at 52.9%,
@@ -388,6 +392,65 @@ grouping or the emission path. Milestone H should not carry a projected number
 until H6 explains the SECTION concentration and H1 has a measured prototype.
 Text-poverty is **not** the obstacle it was assumed to be: only 11% of missed
 instances have under 20 characters of text.
+
+---
+
+## Milestone H outcome
+
+**Target met: 93.96% accuracy, 92.7% precision** (1618/1722 over 300 pages), with
+**zero** false positives on the corpus's declared non-promotional distractors at
+every step.
+
+| stage | accuracy | precision |
+|---|--:|--:|
+| baseline | 33.6% | 83.1% |
+| Milestone G complete (12.0-12.4) | 71.7% | 95.3% |
+| H7 offer labels | 76.6% | 95.4% |
+| H3 frame-aware | 77.8% | 95.6% |
+| element-boundary fix | 85.9% | 92.4% |
+| H5 alt/title | 86.9% | 92.6% |
+| H8 social proof | 89.5% | 92.5% |
+| H9 CTA + prize | **93.96%** | **92.7%** |
+
+### What actually moved the number
+
+Almost none of it was new signal *types*. Four of the five largest gains were
+defects in reading text that already existed on the page:
+
+1. **Element-boundary concatenation (+8.1pp).** `textContent` fuses text across
+   element boundaries, so `\b`-anchored patterns stopped matching. Found in
+   frames during H3, dismissed then as cosmetic, and that judgement was wrong.
+2. **Vocabulary the detector never had** (12.1, H7): three keywords against the
+   50 publishers actually use.
+3. **Attributes never read** (H5): every missed image ad carried its disclosure
+   in `alt`.
+4. **Patterns that missed real copy by a character** (H8, H9): `best[- ]seller`
+   against "Bestseller", `[\d,]+` against "12,000+", and a CTA list without
+   "Book now".
+
+### Standing hazard: regex escaping in this codebase
+
+The same bug landed **three times** in this milestone. `src/features/promotional.ts`
+and `disclosure.ts` mix two conventions in one file: patterns assembled from
+strings need the backslash doubled to survive the string layer, while regex
+literals need it single. Each time the doubling was missed the escape collapsed
+to a backspace character, the pattern matched nothing, and the signal looked
+like it worked:
+
+- 12.2 weak-disclosure pattern — matched nothing until rewritten as a literal
+- H3 frame text — held `iframe_srcdoc_ad` at 52.9% with no visible cause
+- H9 prize mechanics — four dead patterns; fixing them added 0.46pp
+
+**Standardise on regex literals throughout before adding another pattern.** The
+failure is silent, and the only reason each was caught was a probe printing raw
+match results.
+
+### Remaining 104 misses
+
+`promotional_notification` (10) and `promotional_badge` (7) are the largest.
+`promotional_badge` instances are two-word spans reading "New", "Sale" or "Deal";
+detecting those would cost more precision than it is worth and they should
+probably be accepted as out of reach.
 
 ---
 

@@ -151,9 +151,38 @@ function ownText(node: Element): string {
   return parts.join(" ");
 }
 
+/**
+ * Author-supplied description attributes carried by the element or its images.
+ *
+ * An image-only creative has no text at all — the whole message is the bitmap,
+ * and the only readable description is `alt`. Measured over the corpus, every
+ * missed `image_only_ad` carried a disclosure in exactly that place:
+ * `alt="Advertisement - Save 60% on camera backpack from Harborlight"`, scoring
+ * 0.28 because nothing read it.
+ *
+ * `aria-label` is deliberately excluded here — it is already scored separately as
+ * `accessibilityLabel`, and including it in the general text would credit the same
+ * words twice.
+ */
+function descriptionAttributes(node: Element): string {
+  const parts: string[] = [];
+  const own = (n: Element): void => {
+    for (const attr of ["alt", "title"]) {
+      const v = n.getAttribute(attr);
+      if (v !== null && v.trim() !== "") parts.push(v.trim());
+    }
+  };
+  own(node);
+  // Descendant images: a card whose creative is an <img> keeps its description
+  // on the image rather than on the card.
+  for (const img of Array.from(node.querySelectorAll("img[alt], img[title]"))) {
+    own(img);
+  }
+  return parts.join(" ");
+}
+
 export function readableText(node: Element): string {
-  const own = ownText(node);
-  const framed = frameText(node);
-  if (framed === "") return own;
-  return own === "" ? framed : `${own} ${framed}`;
+  return [ownText(node), frameText(node), descriptionAttributes(node)]
+    .filter((s) => s !== "")
+    .join(" ");
 }

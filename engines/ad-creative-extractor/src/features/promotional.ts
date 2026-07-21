@@ -25,6 +25,21 @@ const CTA_PHRASES = [
   "learn more",
   "order now",
   "add to cart",
+  // Booking, reservation and redemption verbs. Their absence was leaving
+  // otherwise-promotional elements on a single signal: "Popular choice Book now"
+  // scored 0.25 because "Book now" was not recognised as a call to action.
+  "book now",
+  "reserve your",
+  "reserve now",
+  "redeem",
+  "see plans",
+  "get the deal",
+  "enter now",
+  "enter to win",
+  "join now",
+  "upgrade now",
+  "request a demo",
+  "get a quote",
 ];
 
 const REC_PHRASES = [
@@ -74,13 +89,38 @@ const PROMO_PATTERN = new RegExp(
     "\\blast\\s+chance\\b",
     "\\bdon'?t\\s+miss\\b",
     "\\bact\\s+(?:now|fast)\\b",
-    // Social proof
-    "\\b(?:best|top)[- ]sell(?:er|ing)\\b",
-    "\\bmost\\s+popular\\b",
+    // Social proof.
+    //
+    // Every pattern here previously missed real corpus copy by a character or
+    // two, which is why social_proof_promotion sat at 23.4% while the concepts
+    // were all nominally covered:
+    //   "Bestseller"          - the separator in best[- ]seller is not optional
+    //   "Popular choice"      - only "most popular" was listed
+    //   "Join 12,000+ members"- [\d,]+ cannot consume the "+"
+    //   "Over 1M downloads"   - "1M" is not [\d,]+, and downloads was not a noun
+    //   "Editor's favorite"   - not covered at all
+    // "selling point" is an idiom for an advantage, not a sales-volume claim —
+    // "its best selling point" must not read as social proof.
+    "\\b(?:best|top)[- ]?sell(?:er|ing)\\b(?!\\s+point)",
+    "\\b(?:most\\s+popular|popular\\s+choice)\\b",
     "\\btrusted\\s+by\\b",
-    "\\bjoin\\s+(?:over\\s+)?[\\d,]+\\s+(?:customers|subscribers|members|readers)\\b",
+    // Counts allow thousands separators, a trailing "+", and K/M suffixes.
+    "\\bjoin\\s+(?:over\\s+)?[\\d,]+[KM]?\\+?\\s+(?:customers|subscribers|members|readers|users)\\b",
+    "\\bover\\s+[\\d,]+[KM]?\\+?\\s+(?:downloads|users|installs|customers|subscribers|members|readers)\\b",
     "\\brated\\s+\\d(?:\\.\\d)?\\s*(?:\\/\\s*5|stars?|out\\s+of)\\b",
-    "\\b[\\d,]+\\+?\\s+(?:happy\\s+)?(?:customers|reviews|subscribers)\\b",
+    "\\b[\\d,]+[KM]?\\+?\\s+(?:happy\\s+)?(?:customers|reviews|subscribers|downloads|installs)\\b",
+    // Editorially-adjacent endorsement. Kept in the weak promotional tier rather
+    // than the disclosure vocabulary for the same reason the "pick" family was
+    // dropped from 12.2: a genuine editorial block uses this language too. It
+    // needs corroboration to cross, and an editorial container carries
+    // editorial_marker_penalty which cancels it.
+    "\\b(?:editors?'?s?|staff)\\s+(?:favou?rite|choice)\\b",
+    // Prize and entry mechanics. "win" is anchored to a following article,
+    // numeral or currency symbol so it cannot match "winter" or "winning bid".
+    "\\bwin\\s+(?:a|an|the|\\d|[$€£])",
+    "\\benter\\s+(?:before|to\\s+win|for\\s+a\\s+chance)",
+    "\\bprize\\s+draw\\b",
+    "\\bno\\s+purchase\\s+necessary\\b",
     // Subscription and lead capture
     "\\bnewsletter\\b",
     "\\bmailing\\s+list\\b",

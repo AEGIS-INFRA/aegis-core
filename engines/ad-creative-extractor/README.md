@@ -8,6 +8,12 @@ iframe differs from what can be read from an inline native card.
 Spec lives in `docs/project-plan/Ad_Creative_Extractor_Roadmap.md`; current ticket
 state in `PROGRESS.md`.
 
+**Evaluating this engine?** Start with
+[`test/corpus/EVALUATION.md`](test/corpus/EVALUATION.md) — a terminal-style dump of
+a real evaluation run: every command, its verbatim output, detection accuracy and
+precision over 300 corpus pages, how the numbers got there, and a blunt list of
+what they do and do not prove.
+
 ## Commands
 
 ```bash
@@ -40,8 +46,14 @@ in-process and reports pass/fail through vitest.
 
 | file | contents |
 |---|---|
+| [`test/corpus/EVALUATION.md`](test/corpus/EVALUATION.md) | **shareable evaluation dump** — full command transcript with verbatim output, headline metrics, progression, and caveats. Hand-refreshed, not generated. |
 | `test/corpus/results.md` | run summary, aggregate table, per-page table (300 rows), undetectable-type backlog, accuracy by type |
 | `test/corpus/results.json` | the same data, machine-readable for diffing runs |
+
+`EVALUATION.md` is the one to send someone assessing the extractor; `results.md`
+is the raw report the scan writes. The evaluation dump is written by hand from a
+real run rather than generated, so **re-run its commands and update it whenever
+the numbers move** — a stale dump is worse than none.
 
 Both are committed. Re-run `npm run corpus:scan` and commit the updated
 `results.md` whenever detection behaviour changes — the diff is the review

@@ -238,8 +238,9 @@
     "surfaceId": "same-origin-frame",
     "description": "Same-origin src frame — contentDocument is readable in a browser but never read",
     "expected": {
-      "score": 0.28,
+      "score": 0.73,
       "firedSignals": [
+        "explicit_disclosure_label",
         "ad_attr_tokens",
         "standard_ad_dimensions"
       ],
@@ -253,7 +254,7 @@
       "extractionNotes": [
         "frame_not_traversed"
       ],
-      "gap": "The extractor performs no frame descent of any kind: a repo-wide search for contentDocument/contentWindow/srcdoc returns nothing. Same-origin frame content is legally readable and still lost."
+      "gap": "The frame's own document is still not read here — it is served via src to a local file, and contentDocument is unavailable under happy-dom with iframe page loading disabled, so this remains the one frame case H3 could not verify. The score rose 0.28 -> 0.73 only because the iframe's title=\"Advertisement\" is now read as an author description, which is a disclosure on the host element rather than frame content. Verifying real same-origin descent belongs with H2 (Playwright)."
     }
   },
   {
@@ -262,8 +263,9 @@
     "surfaceId": "outer-frame",
     "description": "Nested frames — the inner frame is never enumerated as a candidate",
     "expected": {
-      "score": 0.48,
+      "score": 0.93,
       "firedSignals": [
+        "explicit_disclosure_label",
         "ad_attr_tokens",
         "cross_origin_iframe",
         "standard_ad_dimensions"
@@ -307,10 +309,11 @@
     "surfaceId": "srcdoc-host-disc",
     "description": "srcdoc creative with the disclosure in the host DOM — high-confidence detection, zero extracted content",
     "expected": {
-      "score": 0.73,
+      "score": 0.93,
       "firedSignals": [
         "explicit_disclosure_label",
         "ad_attr_tokens",
+        "cta_density",
         "standard_ad_dimensions"
       ],
       "accessMode": "dom_subtree_accessible",
