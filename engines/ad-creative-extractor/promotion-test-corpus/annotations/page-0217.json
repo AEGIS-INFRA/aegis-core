@@ -1,102 +1,101 @@
 {
   "counts_by_type": {
-    "affiliate_product_card": 1,
-    "coupon_offer": 1,
-    "financial_product_promotion": 1,
-    "house_ad": 1,
-    "sidebar_ad": 1,
-    "sponsored_listing": 1
+    "inline_ad": 2,
+    "leaderboard_ad": 1,
+    "promoted_event": 1,
+    "real_estate_promotion": 1,
+    "sponsored_product": 1
   },
   "html_file": "pages/page-0217.html",
   "instances": [
     {
-      "brief_description": "160x600 display banner for fictional Marrow",
+      "brief_description": "468x60 display banner for fictional Coppertone Roasters",
       "css_selector": "#promo-001",
-      "disclosure_text": "Sponsored content",
+      "disclosure_text": "Advertisement",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
       "tag_name": "aside",
-      "type": "sidebar_ad",
+      "type": "inline_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "house ad for another section for fictional Cedarline",
+      "brief_description": "728x90 display banner for fictional Halcyon",
       "css_selector": "#promo-002",
-      "disclosure_text": "From our newsroom",
+      "disclosure_text": "Sponsored content",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "article_body",
       "tag_name": "aside",
-      "type": "house_ad",
+      "type": "leaderboard_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "sponsored listing resembling an organic result",
+      "brief_description": "468x60 display banner for fictional Tidewater Co",
       "css_selector": "#promo-003",
-      "disclosure_text": "Promoted",
+      "disclosure_text": "Paid content",
       "id": "promo-003",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "div",
-      "type": "sponsored_listing",
+      "tag_name": "aside",
+      "type": "inline_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "coupon offer for Sundial",
+      "brief_description": "real estate promotion",
       "css_selector": "#promo-004",
-      "disclosure_text": "Special offer",
+      "disclosure_text": "Featured listing",
       "id": "promo-004",
       "inserted_dynamically": false,
       "location": "article_body",
-      "tag_name": "section",
-      "type": "coupon_offer",
+      "tag_name": "article",
+      "type": "real_estate_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "financial product promotion",
+      "brief_description": "native-styled sponsored product for Bramble",
       "css_selector": "#promo-005",
-      "disclosure_text": "Sponsored",
+      "disclosure_text": "Advertisement",
       "id": "promo-005",
       "inserted_dynamically": false,
-      "location": "article_body",
+      "location": "header",
       "tag_name": "article",
-      "type": "financial_product_promotion",
+      "type": "sponsored_product",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "affiliate product card for Halcyon",
+      "brief_description": "promoted event in Copperfield",
       "css_selector": "#promo-006",
-      "disclosure_text": "As an affiliate we earn from qualifying buys",
+      "disclosure_text": "Promoted",
       "id": "promo-006",
       "inserted_dynamically": false,
       "location": "article_body",
-      "tag_name": "div",
-      "type": "affiliate_product_card",
+      "tag_name": "article",
+      "type": "promoted_event",
       "visible_on_initial_load": true
     }
   ],
   "layout": "single_column",
   "negative_distractors": [
     {
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
+    },
+    {
       "css_selector": "#comments",
       "kind": "user_comments",
       "reason_not_promotional": "Reader discussion; contains no marketing"
     },
     {
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
+    },
+    {
       "css_selector": "#cookie-notice",
       "kind": "cookie_notice",
       "reason_not_promotional": "Requests consent but does not market a product or offer"
-    },
-    {
-      "css_selector": "#site-notice",
-      "kind": "site_announcement",
-      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
-    },
-    {
-      "css_selector": "#search-form",
-      "kind": "search_form",
-      "reason_not_promotional": "Site search input; no promotional intent"
     },
     {
       "css_selector": "#author-bio",

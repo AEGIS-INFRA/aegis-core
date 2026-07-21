@@ -1,126 +1,115 @@
 {
   "counts_by_type": {
-    "affiliate_product_card": 1,
-    "inline_ad": 1,
-    "leaderboard_ad": 1,
-    "recommended_product": 1,
-    "seasonal_sale": 1,
-    "sponsored_product": 1,
+    "affiliate_link": 2,
+    "audio_ad": 1,
+    "promotional_badge": 1,
+    "promotional_notification": 1,
     "sticky_header_ad": 1,
-    "webinar_promotion": 1
+    "sweepstakes": 1,
+    "video_ad": 1
   },
   "html_file": "pages/page-0158.html",
   "instances": [
     {
-      "brief_description": "468x60 display banner for fictional Orbita",
+      "brief_description": "video ad spot for Orbita",
       "css_selector": "#promo-001",
-      "disclosure_text": "Sponsored content",
+      "disclosure_text": "Ad",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "aside",
-      "type": "inline_ad",
+      "tag_name": "figure",
+      "type": "video_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "Seasonal sale for Coppertone Roasters",
+      "brief_description": "Sweepstakes entry",
       "css_selector": "#promo-002",
-      "disclosure_text": "Seasonal sale",
+      "disclosure_text": "Sweepstakes",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "header",
+      "location": "sidebar",
       "tag_name": "section",
-      "type": "seasonal_sale",
+      "type": "sweepstakes",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "webinar lead-gen promo",
+      "brief_description": "promotional toast notification",
       "css_selector": "#promo-003",
-      "disclosure_text": "Free webinar",
+      "disclosure_text": "Offer",
       "id": "promo-003",
       "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "section",
-      "type": "webinar_promotion",
+      "location": "sidebar",
+      "tag_name": "div",
+      "type": "promotional_notification",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "affiliate product card for Thornbury",
+      "brief_description": "promotional badge on an item",
       "css_selector": "#promo-004",
-      "disclosure_text": "Contains affiliate links",
+      "disclosure_text": "",
       "id": "promo-004",
       "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "div",
-      "type": "affiliate_product_card",
+      "location": "article_body",
+      "tag_name": "span",
+      "type": "promotional_badge",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled recommended product for Lumenary",
+      "brief_description": "affiliate link to a solar charger inside body text",
       "css_selector": "#promo-005",
-      "disclosure_text": "In collaboration with",
+      "disclosure_text": "As an affiliate we earn from qualifying buys",
       "id": "promo-005",
       "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "article",
-      "type": "recommended_product",
+      "location": "sidebar",
+      "tag_name": "a",
+      "type": "affiliate_link",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "728x90 display banner for fictional Veraline",
+      "brief_description": "affiliate link to a yoga mat inside body text",
       "css_selector": "#promo-006",
-      "disclosure_text": "Advertisement",
+      "disclosure_text": "Contains affiliate links",
       "id": "promo-006",
       "inserted_dynamically": false,
       "location": "sidebar",
-      "tag_name": "aside",
-      "type": "leaderboard_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled sponsored product for Mossgrove",
-      "css_selector": "#promo-007",
-      "disclosure_text": "Sponsored content",
-      "id": "promo-007",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "article",
-      "type": "sponsored_product",
+      "tag_name": "a",
+      "type": "affiliate_link",
       "visible_on_initial_load": true
     },
     {
       "brief_description": "top sticky ad bar",
-      "css_selector": "#promo-008",
+      "css_selector": "#promo-007",
       "disclosure_text": "Ad",
-      "id": "promo-008",
+      "id": "promo-007",
       "inserted_dynamically": false,
       "location": "sticky",
       "tag_name": "div",
       "type": "sticky_header_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "audio ad for Lumenary",
+      "css_selector": "#promo-008",
+      "disclosure_text": "Advertisement",
+      "id": "promo-008",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "figure",
+      "type": "audio_ad",
       "visible_on_initial_load": true
     }
   ],
   "layout": "two_column",
   "negative_distractors": [
     {
-      "css_selector": "#author-bio",
-      "kind": "author_bio",
-      "reason_not_promotional": "Describes the author; not a promotion"
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
     },
     {
-      "css_selector": "#pager",
-      "kind": "pagination",
-      "reason_not_promotional": "Navigation between pages of content; not promotional"
-    },
-    {
-      "css_selector": "#cookie-notice",
-      "kind": "cookie_notice",
-      "reason_not_promotional": "Requests consent but does not market a product or offer"
-    },
-    {
-      "css_selector": "#toc",
-      "kind": "table_of_contents",
-      "reason_not_promotional": "In-page anchors to sections; not promotional"
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
     }
   ],
   "page_category": "conference",

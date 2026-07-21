@@ -1,18 +1,173 @@
 {
   "counts_by_type": {
-    "free_shipping_offer": 1
+    "app_install_banner": 1,
+    "comparison_table_promotion": 2,
+    "discount_offer": 1,
+    "display_banner": 1,
+    "featured_product": 1,
+    "image_only_ad": 1,
+    "inline_ad": 1,
+    "lead_generation_form": 1,
+    "limited_time_offer": 1,
+    "nested_frame_ad": 1,
+    "promotional_badge": 1,
+    "testimonial_promotion": 1,
+    "webinar_promotion": 1
   },
   "html_file": "pages/page-0111.html",
   "instances": [
     {
-      "brief_description": "Free shipping for Marrow",
+      "brief_description": "webinar lead-gen promo",
       "css_selector": "#promo-001",
-      "disclosure_text": "Free shipping",
+      "disclosure_text": "Free webinar",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "sidebar",
       "tag_name": "section",
-      "type": "free_shipping_offer",
+      "type": "webinar_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "single-image 336x280 creative for Marrow",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Advertisement",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "img",
+      "type": "image_only_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled featured product for Glasshouse",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Featured",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "article",
+      "type": "featured_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "pricing table promoting the Team tier",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Most popular",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "section",
+      "type": "comparison_table_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "pricing table promoting the Starter tier",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Most popular",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "comparison_table_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "app install promo for Vantablue",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Ad",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "div",
+      "type": "app_install_banner",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "testimonial promotion from Ruben Diaz",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Sponsored",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "figure",
+      "type": "testimonial_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "promotional badge on an item",
+      "css_selector": "#promo-008",
+      "disclosure_text": "",
+      "id": "promo-008",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "span",
+      "type": "promotional_badge",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "300x250 display banner for fictional Tidewater Co",
+      "css_selector": "#promo-009",
+      "disclosure_text": "Advertisement",
+      "id": "promo-009",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "aside",
+      "type": "display_banner",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "limited time offer for Mossgrove",
+      "css_selector": "#promo-010",
+      "disclosure_text": "Save today",
+      "id": "promo-010",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "section",
+      "type": "limited_time_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "468x60 display banner for fictional Orbita",
+      "css_selector": "#promo-011",
+      "disclosure_text": "Paid partnership",
+      "id": "promo-011",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "aside",
+      "type": "inline_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "lead-gen form (promotional)",
+      "css_selector": "#promo-012",
+      "disclosure_text": "Download the guide",
+      "id": "promo-012",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "lead_generation_form",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "discount offer for Tanglewood",
+      "css_selector": "#promo-013",
+      "disclosure_text": "Limited-time offer",
+      "id": "promo-013",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "section",
+      "type": "discount_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "nested frame ad chain for Petalworks",
+      "css_selector": "#promo-014",
+      "disclosure_text": "Advertisement",
+      "id": "promo-014",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "iframe",
+      "type": "nested_frame_ad",
       "visible_on_initial_load": true
     }
   ],
@@ -22,6 +177,16 @@
       "css_selector": "#pager",
       "kind": "pagination",
       "reason_not_promotional": "Navigation between pages of content; not promotional"
+    },
+    {
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
+    },
+    {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
     },
     {
       "css_selector": "#search-form",
@@ -35,5 +200,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "dark",
-  "total_promotional_instances": 1
+  "total_promotional_instances": 14
 }

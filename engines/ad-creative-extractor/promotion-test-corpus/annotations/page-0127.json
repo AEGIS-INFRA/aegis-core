@@ -1,90 +1,79 @@
 {
   "counts_by_type": {
-    "cross_sell": 1,
-    "discount_offer": 1,
     "featured_product": 1,
-    "free_trial_offer": 1,
-    "video_ad": 1
+    "limited_time_offer": 2,
+    "social_proof_promotion": 1,
+    "sticky_footer_ad": 1
   },
   "html_file": "pages/page-0127.html",
   "instances": [
     {
-      "brief_description": "discount offer for Riverstone Bank",
+      "brief_description": "limited time offer for Riverstone Bank",
       "css_selector": "#promo-001",
       "disclosure_text": "Limited-time offer",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "article_body",
       "tag_name": "section",
-      "type": "discount_offer",
+      "type": "limited_time_offer",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "free trial offer for Tanglewood",
+      "brief_description": "bottom sticky ad bar",
       "css_selector": "#promo-002",
-      "disclosure_text": "Start free trial",
+      "disclosure_text": "Ad",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "section",
-      "type": "free_trial_offer",
+      "location": "sticky",
+      "tag_name": "div",
+      "type": "sticky_footer_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "cross sell for Northpeak",
+      "brief_description": "native-styled featured product for Ironwood",
       "css_selector": "#promo-003",
-      "disclosure_text": "Special offer",
-      "id": "promo-003",
-      "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "section",
-      "type": "cross_sell",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "video ad spot for PaleBlue",
-      "css_selector": "#promo-004",
-      "disclosure_text": "Ad",
-      "id": "promo-004",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "figure",
-      "type": "video_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled featured product for Cobalt Row",
-      "css_selector": "#promo-005",
       "disclosure_text": "Featured",
-      "id": "promo-005",
+      "id": "promo-003",
       "inserted_dynamically": false,
       "location": "article_body",
       "tag_name": "article",
       "type": "featured_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "social-proof promotional line",
+      "css_selector": "#promo-004",
+      "disclosure_text": "",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "div",
+      "type": "social_proof_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "limited time offer for Bramble",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Limited-time offer",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "section",
+      "type": "limited_time_offer",
       "visible_on_initial_load": true
     }
   ],
   "layout": "single_column",
   "negative_distractors": [
     {
-      "css_selector": "#toc",
-      "kind": "table_of_contents",
-      "reason_not_promotional": "In-page anchors to sections; not promotional"
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
     },
     {
-      "css_selector": "#contact-form",
-      "kind": "contact_form",
-      "reason_not_promotional": "Lets readers get in touch; no marketing"
-    },
-    {
-      "css_selector": "#legal-notice",
-      "kind": "legal_notice",
-      "reason_not_promotional": "Legal/terms text; informational only"
-    },
-    {
-      "css_selector": "#site-notice",
-      "kind": "site_announcement",
-      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
     }
   ],
   "page_category": "news_publication",

@@ -1,183 +1,39 @@
 {
   "counts_by_type": {
-    "background_takeover": 1,
-    "discount_offer": 1,
-    "featured_listing": 1,
     "featured_product": 1,
-    "financial_product_promotion": 1,
-    "house_ad": 1,
-    "in_game_style_ad": 1,
-    "leaderboard_ad": 1,
-    "native_ad": 1,
-    "promotional_popup": 1,
-    "social_proof_promotion": 1,
-    "testimonial_promotion": 1,
-    "travel_deal": 1,
-    "whitepaper_promotion": 1
+    "membership_promotion": 1
   },
   "html_file": "pages/page-0161.html",
   "instances": [
     {
-      "brief_description": "discount offer for Petalworks",
+      "brief_description": "native-styled featured product for Silvine",
       "css_selector": "#promo-001",
-      "disclosure_text": "Limited-time offer",
+      "disclosure_text": "Featured",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "sidebar",
-      "tag_name": "section",
-      "type": "discount_offer",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "travel deal",
-      "css_selector": "#promo-002",
-      "disclosure_text": "Travel deal",
-      "id": "promo-002",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "article",
-      "type": "travel_deal",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "featured listing",
-      "css_selector": "#promo-003",
-      "disclosure_text": "Featured",
-      "id": "promo-003",
-      "inserted_dynamically": false,
-      "location": "main_feed",
-      "tag_name": "article",
-      "type": "featured_listing",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "promotional popup revealed by local script",
-      "css_selector": "#promo-004",
-      "disclosure_text": "Paid content",
-      "id": "promo-004",
-      "inserted_dynamically": false,
-      "location": "overlay",
-      "tag_name": "div",
-      "type": "promotional_popup",
-      "visible_on_initial_load": false
-    },
-    {
-      "brief_description": "testimonial promotion from Devon Park",
-      "css_selector": "#promo-005",
-      "disclosure_text": "Sponsored",
-      "id": "promo-005",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "figure",
-      "type": "testimonial_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled native ad for Wildcard Studios",
-      "css_selector": "#promo-006",
-      "disclosure_text": "Brand partner",
-      "id": "promo-006",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "article",
-      "type": "native_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "whitepaper lead-gen promo",
-      "css_selector": "#promo-007",
-      "disclosure_text": "Free whitepaper",
-      "id": "promo-007",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "section",
-      "type": "whitepaper_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "background takeover revealed by local script",
-      "css_selector": "#promo-008",
-      "disclosure_text": "Ad",
-      "id": "promo-008",
-      "inserted_dynamically": false,
-      "location": "overlay",
-      "tag_name": "div",
-      "type": "background_takeover",
-      "visible_on_initial_load": false
-    },
-    {
-      "brief_description": "native-styled featured product for Meadowbyte",
-      "css_selector": "#promo-009",
-      "disclosure_text": "Our pick",
-      "id": "promo-009",
-      "inserted_dynamically": false,
-      "location": "main_feed",
       "tag_name": "article",
       "type": "featured_product",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "in-game style banner",
-      "css_selector": "#promo-010",
-      "disclosure_text": "Ad",
-      "id": "promo-010",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "aside",
-      "type": "in_game_style_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "financial product promotion",
-      "css_selector": "#promo-011",
-      "disclosure_text": "Sponsored",
-      "id": "promo-011",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "article",
-      "type": "financial_product_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "house ad for another section for fictional Tidewater Co",
-      "css_selector": "#promo-012",
-      "disclosure_text": "From our newsroom",
-      "id": "promo-012",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "aside",
-      "type": "house_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "social-proof promotional line",
-      "css_selector": "#promo-013",
-      "disclosure_text": "",
-      "id": "promo-013",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "div",
-      "type": "social_proof_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "728x90 display banner for fictional Foxglove",
-      "css_selector": "#promo-014",
-      "disclosure_text": "Sponsored",
-      "id": "promo-014",
+      "brief_description": "membership promotion",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Members save",
+      "id": "promo-002",
       "inserted_dynamically": false,
       "location": "main_feed",
-      "tag_name": "aside",
-      "type": "leaderboard_ad",
+      "tag_name": "section",
+      "type": "membership_promotion",
       "visible_on_initial_load": true
     }
   ],
   "layout": "dashboard",
   "negative_distractors": [
     {
-      "css_selector": "#toc",
-      "kind": "table_of_contents",
-      "reason_not_promotional": "In-page anchors to sections; not promotional"
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
     },
     {
       "css_selector": "#login-form",
@@ -201,5 +57,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "editorial",
-  "total_promotional_instances": 14
+  "total_promotional_instances": 2
 }

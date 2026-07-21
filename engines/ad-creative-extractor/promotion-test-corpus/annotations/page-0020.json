@@ -1,18 +1,18 @@
 {
   "counts_by_type": {
-    "countdown_promotion": 1
+    "video_ad": 1
   },
   "html_file": "pages/page-0020.html",
   "instances": [
     {
-      "brief_description": "countdown timer promotion",
+      "brief_description": "video ad spot for Vantablue",
       "css_selector": "#promo-001",
-      "disclosure_text": "",
+      "disclosure_text": "Ad",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "main_feed",
-      "tag_name": "div",
-      "type": "countdown_promotion",
+      "tag_name": "figure",
+      "type": "video_ad",
       "visible_on_initial_load": true
     }
   ],
@@ -24,19 +24,9 @@
       "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
     },
     {
-      "css_selector": "#contact-form",
-      "kind": "contact_form",
-      "reason_not_promotional": "Lets readers get in touch; no marketing"
-    },
-    {
       "css_selector": "#author-bio",
       "kind": "author_bio",
       "reason_not_promotional": "Describes the author; not a promotion"
-    },
-    {
-      "css_selector": "#comments",
-      "kind": "user_comments",
-      "reason_not_promotional": "Reader discussion; contains no marketing"
     }
   ],
   "page_category": "developer_blog",

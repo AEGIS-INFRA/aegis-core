@@ -1,79 +1,75 @@
 {
   "counts_by_type": {
-    "native_ad": 1,
-    "promotional_chat_message": 1,
+    "newsletter_promotion": 1,
+    "pre_roll_ad": 1,
+    "promotional_popup": 1,
     "recommended_product": 1,
-    "social_proof_promotion": 2
+    "sidebar_ad": 1
   },
   "html_file": "pages/page-0142.html",
   "instances": [
     {
-      "brief_description": "social-proof promotional line",
+      "brief_description": "video ad spot for Marrow",
       "css_selector": "#promo-001",
-      "disclosure_text": "",
+      "disclosure_text": "Advertisement",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "div",
-      "type": "social_proof_promotion",
+      "tag_name": "figure",
+      "type": "pre_roll_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled native ad for PaleBlue",
+      "brief_description": "promotional popup revealed by local script",
       "css_selector": "#promo-002",
-      "disclosure_text": "Partner content",
+      "disclosure_text": "Advertisement",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "article",
-      "type": "native_ad",
+      "location": "overlay",
+      "tag_name": "div",
+      "type": "promotional_popup",
+      "visible_on_initial_load": false
+    },
+    {
+      "brief_description": "160x600 display banner for fictional Thornbury",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Sponsored content",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "aside",
+      "type": "sidebar_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled recommended product for Thornbury",
-      "css_selector": "#promo-003",
-      "disclosure_text": "Featured",
-      "id": "promo-003",
+      "brief_description": "newsletter signup (promotional)",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Subscribe",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "section",
+      "type": "newsletter_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled recommended product for Bluejay",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Partner content",
+      "id": "promo-005",
       "inserted_dynamically": false,
       "location": "header",
       "tag_name": "article",
       "type": "recommended_product",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "sponsored chat message",
-      "css_selector": "#promo-004",
-      "disclosure_text": "Sponsored",
-      "id": "promo-004",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "div",
-      "type": "promotional_chat_message",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "social-proof promotional line",
-      "css_selector": "#promo-005",
-      "disclosure_text": "",
-      "id": "promo-005",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "div",
-      "type": "social_proof_promotion",
       "visible_on_initial_load": true
     }
   ],
   "layout": "dashboard",
   "negative_distractors": [
     {
-      "css_selector": "#toc",
-      "kind": "table_of_contents",
-      "reason_not_promotional": "In-page anchors to sections; not promotional"
-    },
-    {
-      "css_selector": "#site-notice",
-      "kind": "site_announcement",
-      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
     },
     {
       "css_selector": "#login-form",
@@ -81,9 +77,14 @@
       "reason_not_promotional": "Authenticates existing users; does not market anything"
     },
     {
-      "css_selector": "#contact-form",
-      "kind": "contact_form",
-      "reason_not_promotional": "Lets readers get in touch; no marketing"
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
+    },
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
     }
   ],
   "page_category": "job_board",

@@ -1,66 +1,113 @@
 {
   "counts_by_type": {
-    "advertorial": 1,
+    "affiliate_product_card": 1,
+    "app_install_banner": 1,
+    "clearance_sale": 1,
+    "free_trial_offer": 2,
     "leaderboard_ad": 1,
-    "seasonal_sale": 1
+    "real_estate_promotion": 1
   },
   "html_file": "pages/page-0011.html",
   "instances": [
     {
-      "brief_description": "Seasonal sale for Wildcard Studios",
+      "brief_description": "app install promo for Mossgrove",
       "css_selector": "#promo-001",
-      "disclosure_text": "Seasonal sale",
+      "disclosure_text": "Ad",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "section",
-      "type": "seasonal_sale",
+      "tag_name": "div",
+      "type": "app_install_banner",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled advertorial for Orbita",
+      "brief_description": "free trial offer for Orbita",
       "css_selector": "#promo-002",
-      "disclosure_text": "Promoted",
+      "disclosure_text": "Upgrade",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "card_grid",
-      "tag_name": "article",
-      "type": "advertorial",
+      "location": "sidebar",
+      "tag_name": "section",
+      "type": "free_trial_offer",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "728x90 display banner for fictional Quokka Labs",
+      "brief_description": "affiliate product card for Kestrel & Co",
       "css_selector": "#promo-003",
-      "disclosure_text": "Paid content",
+      "disclosure_text": "As an affiliate we earn from qualifying buys",
       "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "div",
+      "type": "affiliate_product_card",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "free trial offer for Tidewater Co",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Upgrade",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "free_trial_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "728x90 display banner for fictional Silvine",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Sponsored content",
+      "id": "promo-005",
       "inserted_dynamically": false,
       "location": "sidebar",
       "tag_name": "aside",
       "type": "leaderboard_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "Clearance for Sundial",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Clearance",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "section",
+      "type": "clearance_sale",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "real estate promotion",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Featured listing",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "real_estate_promotion",
       "visible_on_initial_load": true
     }
   ],
   "layout": "grid",
   "negative_distractors": [
     {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
+    },
+    {
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
+    },
+    {
+      "css_selector": "#legal-notice",
+      "kind": "legal_notice",
+      "reason_not_promotional": "Legal/terms text; informational only"
+    },
+    {
       "css_selector": "#site-notice",
       "kind": "site_announcement",
       "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
-    },
-    {
-      "css_selector": "#author-bio",
-      "kind": "author_bio",
-      "reason_not_promotional": "Describes the author; not a promotion"
-    },
-    {
-      "css_selector": "#login-form",
-      "kind": "login_form",
-      "reason_not_promotional": "Authenticates existing users; does not market anything"
-    },
-    {
-      "css_selector": "#cookie-notice",
-      "kind": "cookie_notice",
-      "reason_not_promotional": "Requests consent but does not market a product or offer"
     }
   ],
   "page_category": "hotel",
@@ -69,5 +116,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "colorful",
-  "total_promotional_instances": 3
+  "total_promotional_instances": 7
 }

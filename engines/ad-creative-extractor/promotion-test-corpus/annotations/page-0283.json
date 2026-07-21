@@ -1,0 +1,116 @@
+{
+  "counts_by_type": {
+    "buy_one_get_one": 1,
+    "discount_offer": 1,
+    "display_banner": 1,
+    "featured_product": 1,
+    "leaderboard_ad": 1,
+    "native_ad": 1,
+    "sponsored_article": 1
+  },
+  "html_file": "pages/page-0283.html",
+  "instances": [
+    {
+      "brief_description": "300x250 display banner for fictional Northpeak",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Promoted",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "aside",
+      "type": "display_banner",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "Buy one get one for PaleBlue",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Buy one get one",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "section",
+      "type": "buy_one_get_one",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled native ad for Tanglewood",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Presented by",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "article",
+      "type": "native_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled sponsored article for Brightwell",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Paid content",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "sponsored_article",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "728x90 display banner for fictional Northpeak",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Advertisement",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "aside",
+      "type": "leaderboard_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled featured product for Kestrel & Co",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Sponsored by",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "featured_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "discount offer for NimbusCloud",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Special offer",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "section",
+      "type": "discount_offer",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "grid",
+  "negative_distractors": [
+    {
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
+    },
+    {
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
+    },
+    {
+      "css_selector": "#legal-notice",
+      "kind": "legal_notice",
+      "reason_not_promotional": "Legal/terms text; informational only"
+    }
+  ],
+  "page_category": "event",
+  "page_id": "page-0283",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "retro",
+  "total_promotional_instances": 7
+}

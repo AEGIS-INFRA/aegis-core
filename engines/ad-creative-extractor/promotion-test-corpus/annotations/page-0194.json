@@ -1,61 +1,119 @@
 {
   "counts_by_type": {
-    "affiliate_product_card": 1,
-    "discount_offer": 1,
-    "leaderboard_ad": 1
+    "affiliate_link": 1,
+    "display_banner": 1,
+    "featured_product": 1,
+    "inline_ad": 1,
+    "premium_upgrade": 1,
+    "scarcity_message": 1,
+    "video_ad": 1
   },
   "html_file": "pages/page-0194.html",
   "instances": [
     {
-      "brief_description": "discount offer for Foxglove",
+      "brief_description": "native-styled featured product for Quokka Labs",
       "css_selector": "#promo-001",
-      "disclosure_text": "Limited-time offer",
+      "disclosure_text": "Our pick",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "card_grid",
-      "tag_name": "section",
-      "type": "discount_offer",
+      "tag_name": "article",
+      "type": "featured_product",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "affiliate product card for Everly",
+      "brief_description": "scarcity nudge on a product",
       "css_selector": "#promo-002",
-      "disclosure_text": "We may earn a commission",
+      "disclosure_text": "",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "header",
       "tag_name": "div",
-      "type": "affiliate_product_card",
+      "type": "scarcity_message",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "728x90 display banner for fictional Vantablue",
+      "brief_description": "video ad spot for Tidewater Co",
       "css_selector": "#promo-003",
-      "disclosure_text": "Promoted",
+      "disclosure_text": "Ad",
       "id": "promo-003",
       "inserted_dynamically": false,
       "location": "header",
+      "tag_name": "figure",
+      "type": "video_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "300x250 display banner for fictional Glasshouse",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Paid content",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "header",
       "tag_name": "aside",
-      "type": "leaderboard_ad",
+      "type": "display_banner",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "premium upgrade for Bramble",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Upgrade",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "section",
+      "type": "premium_upgrade",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "affiliate link to a fitness tracker inside body text",
+      "css_selector": "#promo-006",
+      "disclosure_text": "We may earn a commission",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "a",
+      "type": "affiliate_link",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "468x60 display banner for fictional Wildcard Studios",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Paid partnership",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "aside",
+      "type": "inline_ad",
       "visible_on_initial_load": true
     }
   ],
   "layout": "magazine",
   "negative_distractors": [
     {
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
+    },
+    {
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
+    },
+    {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
+    },
+    {
       "css_selector": "#cookie-notice",
       "kind": "cookie_notice",
       "reason_not_promotional": "Requests consent but does not market a product or offer"
     },
     {
-      "css_selector": "#comments",
-      "kind": "user_comments",
-      "reason_not_promotional": "Reader discussion; contains no marketing"
-    },
-    {
-      "css_selector": "#legal-notice",
-      "kind": "legal_notice",
-      "reason_not_promotional": "Legal/terms text; informational only"
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
     }
   ],
   "page_category": "healthcare_info",
@@ -64,5 +122,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "editorial",
-  "total_promotional_instances": 3
+  "total_promotional_instances": 7
 }

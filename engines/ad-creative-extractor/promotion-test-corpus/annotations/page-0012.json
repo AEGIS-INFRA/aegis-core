@@ -1,56 +1,97 @@
 {
   "counts_by_type": {
-    "self_promotion": 1,
-    "slide_in_ad": 1,
-    "webinar_promotion": 1
+    "affiliate_link": 1,
+    "display_banner": 1,
+    "inline_ad": 1,
+    "leaderboard_ad": 1,
+    "restaurant_special": 1,
+    "sidebar_ad": 1
   },
   "html_file": "pages/page-0012.html",
   "instances": [
     {
-      "brief_description": "webinar lead-gen promo",
+      "brief_description": "728x90 display banner for fictional Orbita",
       "css_selector": "#promo-001",
-      "disclosure_text": "Free webinar",
+      "disclosure_text": "Paid content",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "card_grid",
-      "tag_name": "section",
-      "type": "webinar_promotion",
+      "tag_name": "aside",
+      "type": "leaderboard_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled self promotion for Tanglewood",
+      "brief_description": "468x60 display banner for fictional Saltmarsh",
       "css_selector": "#promo-002",
       "disclosure_text": "Advertisement",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "card_grid",
-      "tag_name": "article",
-      "type": "self_promotion",
+      "location": "header",
+      "tag_name": "aside",
+      "type": "inline_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "slide in ad revealed by local script",
+      "brief_description": "restaurant special",
       "css_selector": "#promo-003",
-      "disclosure_text": "Special offer",
+      "disclosure_text": "Today's special",
       "id": "promo-003",
       "inserted_dynamically": false,
-      "location": "overlay",
-      "tag_name": "div",
-      "type": "slide_in_ad",
-      "visible_on_initial_load": false
+      "location": "sidebar",
+      "tag_name": "article",
+      "type": "restaurant_special",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "300x250 display banner for fictional Thornbury",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Paid content",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "aside",
+      "type": "display_banner",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "160x600 display banner for fictional Coppertone Roasters",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Sponsored content",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "aside",
+      "type": "sidebar_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "affiliate link to a resume builder inside body text",
+      "css_selector": "#promo-006",
+      "disclosure_text": "We may earn a commission",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "a",
+      "type": "affiliate_link",
+      "visible_on_initial_load": true
     }
   ],
   "layout": "grid",
   "negative_distractors": [
     {
-      "css_selector": "#cookie-notice",
-      "kind": "cookie_notice",
-      "reason_not_promotional": "Requests consent but does not market a product or offer"
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
     },
     {
-      "css_selector": "#contact-form",
-      "kind": "contact_form",
-      "reason_not_promotional": "Lets readers get in touch; no marketing"
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
+    },
+    {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
     }
   ],
   "page_category": "airline",
@@ -59,5 +100,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "light",
-  "total_promotional_instances": 3
+  "total_promotional_instances": 6
 }

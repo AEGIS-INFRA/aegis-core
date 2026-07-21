@@ -1,0 +1,44 @@
+{
+  "counts_by_type": {
+    "flash_sale": 1
+  },
+  "html_file": "pages/page-0221.html",
+  "instances": [
+    {
+      "brief_description": "flash sale for Saltmarsh",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Save today",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "section",
+      "type": "flash_sale",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "two_column",
+  "negative_distractors": [
+    {
+      "css_selector": "#comments",
+      "kind": "user_comments",
+      "reason_not_promotional": "Reader discussion; contains no marketing"
+    },
+    {
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
+    },
+    {
+      "css_selector": "#legal-notice",
+      "kind": "legal_notice",
+      "reason_not_promotional": "Legal/terms text; informational only"
+    }
+  ],
+  "page_category": "hotel",
+  "page_id": "page-0221",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "high_contrast",
+  "total_promotional_instances": 1
+}

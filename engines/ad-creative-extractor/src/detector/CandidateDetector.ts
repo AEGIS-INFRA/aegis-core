@@ -12,6 +12,22 @@ import type { ScoredElement } from "../grouper";
 
 export type CandidateCallback = (candidate: AdCandidate, element: Element) => void;
 
+// Elements that render nothing can never be an advertisement, whatever they
+// score. They were reaching the scorer and inheriting a neighbouring ad's
+// disclosure: 17 of the corpus's 83 false positives were <script> tags sitting
+// beside a fixed-position promo.
+const NON_RENDERED_TAGS: ReadonlySet<string> = new Set([
+  "SCRIPT",
+  "STYLE",
+  "TEMPLATE",
+  "LINK",
+  "META",
+  "NOSCRIPT",
+  "TITLE",
+  "BASE",
+  "HEAD",
+]);
+
 // Produces a stable string that identifies an ad element by its observable
 // content. Stable across re-observations of unchanged elements; changes when
 // the element's text or identity changes.
@@ -69,6 +85,7 @@ export class CandidateDetector {
 
     for (const node of elements) {
       if (this.emittedCount + raw.length >= maxCandidatesPerView) break;
+      if (NON_RENDERED_TAGS.has(node.tagName)) continue;
 
       const features = extractFeatures(node);
       const { score, signals } = scoreWithBreakdown(features);

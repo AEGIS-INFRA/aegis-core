@@ -1,80 +1,131 @@
 {
   "counts_by_type": {
-    "advertorial": 1,
-    "native_ad": 1,
-    "self_promotion": 1,
-    "sidebar_ad": 1,
-    "sponsored_listing": 1
+    "affiliate_link": 1,
+    "app_install_banner": 1,
+    "classified_ad": 1,
+    "clearance_sale": 1,
+    "giveaway": 1,
+    "inline_ad": 1,
+    "newsletter_promotion": 1,
+    "video_ad_container": 1
   },
   "html_file": "pages/page-0170.html",
   "instances": [
     {
-      "brief_description": "160x600 display banner for fictional Wildcard Studios",
+      "brief_description": "app install promo for Saltmarsh",
       "css_selector": "#promo-001",
-      "disclosure_text": "Paid partnership",
+      "disclosure_text": "Ad",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "main_feed",
-      "tag_name": "aside",
-      "type": "sidebar_ad",
+      "tag_name": "div",
+      "type": "app_install_banner",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled advertorial for Quokka Labs",
+      "brief_description": "classified ad",
       "css_selector": "#promo-002",
-      "disclosure_text": "Paid partnership",
+      "disclosure_text": "Classified",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "main_feed",
       "tag_name": "article",
-      "type": "advertorial",
+      "type": "classified_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled native ad for Petalworks",
+      "brief_description": "video ad container with poster for Coppertone Roasters",
       "css_selector": "#promo-003",
-      "disclosure_text": "Partner content",
+      "disclosure_text": "Advertisement",
       "id": "promo-003",
       "inserted_dynamically": false,
-      "location": "main_feed",
-      "tag_name": "article",
-      "type": "native_ad",
+      "location": "header",
+      "tag_name": "video",
+      "type": "video_ad_container",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "sponsored listing resembling an organic result",
+      "brief_description": "Giveaway entry",
       "css_selector": "#promo-004",
-      "disclosure_text": "Sponsored",
+      "disclosure_text": "Giveaway",
       "id": "promo-004",
       "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "div",
-      "type": "sponsored_listing",
+      "location": "main_feed",
+      "tag_name": "section",
+      "type": "giveaway",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled self promotion for Lumenary",
+      "brief_description": "Clearance for Zephyr Air",
       "css_selector": "#promo-005",
-      "disclosure_text": "Paid content",
+      "disclosure_text": "Clearance",
       "id": "promo-005",
       "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "clearance_sale",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "affiliate link to a electric kettle inside body text",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Affiliate link",
+      "id": "promo-006",
+      "inserted_dynamically": false,
       "location": "main_feed",
-      "tag_name": "article",
-      "type": "self_promotion",
+      "tag_name": "a",
+      "type": "affiliate_link",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "newsletter signup (promotional)",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Subscribe",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "newsletter_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "468x60 display banner for fictional Vantablue",
+      "css_selector": "#promo-008",
+      "disclosure_text": "Sponsored content",
+      "id": "promo-008",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "aside",
+      "type": "inline_ad",
       "visible_on_initial_load": true
     }
   ],
   "layout": "feed",
   "negative_distractors": [
     {
-      "css_selector": "#contact-form",
-      "kind": "contact_form",
-      "reason_not_promotional": "Lets readers get in touch; no marketing"
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
     },
     {
-      "css_selector": "#pager",
-      "kind": "pagination",
-      "reason_not_promotional": "Navigation between pages of content; not promotional"
+      "css_selector": "#comments",
+      "kind": "user_comments",
+      "reason_not_promotional": "Reader discussion; contains no marketing"
+    },
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
+    },
+    {
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
+    },
+    {
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
     }
   ],
   "page_category": "blog",
@@ -83,5 +134,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "light",
-  "total_promotional_instances": 5
+  "total_promotional_instances": 8
 }

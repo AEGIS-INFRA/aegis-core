@@ -1,0 +1,87 @@
+{
+  "counts_by_type": {
+    "buy_one_get_one": 1,
+    "classified_ad": 1,
+    "display_banner": 1,
+    "post_roll_ad": 1,
+    "sidebar_ad": 1
+  },
+  "html_file": "pages/page-0222.html",
+  "instances": [
+    {
+      "brief_description": "300x250 display banner for fictional Brightwell",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Paid partnership",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "aside",
+      "type": "display_banner",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "video ad spot for Harborlight",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Advertisement",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "figure",
+      "type": "post_roll_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "Buy one get one for Meadowbyte",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Buy one get one",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "buy_one_get_one",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "160x600 display banner for fictional Coppertone Roasters",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Promoted",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "aside",
+      "type": "sidebar_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "classified ad",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Classified",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "article",
+      "type": "classified_ad",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "feed",
+  "negative_distractors": [
+    {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
+    },
+    {
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
+    }
+  ],
+  "page_category": "airline",
+  "page_id": "page-0222",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "retro",
+  "total_promotional_instances": 5
+}

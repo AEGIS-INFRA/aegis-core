@@ -1,86 +1,53 @@
 {
   "counts_by_type": {
-    "display_banner": 1,
-    "featured_product": 1,
-    "interstitial_ad": 1,
+    "app_install_banner": 1,
+    "free_trial_offer": 1,
+    "gamified_promotion": 1,
     "mid_roll_ad": 1,
+    "recommended_product": 1,
     "social_proof_promotion": 1,
-    "sponsored_article": 1,
-    "sponsored_product": 2
+    "sponsored_article": 2
   },
   "html_file": "pages/page-0088.html",
   "instances": [
     {
-      "brief_description": "native-styled sponsored product for Lumenary",
+      "brief_description": "app install promo for Pinewax",
       "css_selector": "#promo-001",
-      "disclosure_text": "Sponsored content",
+      "disclosure_text": "Ad",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "article",
-      "type": "sponsored_product",
+      "tag_name": "div",
+      "type": "app_install_banner",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "300x250 display banner for fictional Vantablue",
+      "brief_description": "Gamified Promotion entry",
       "css_selector": "#promo-002",
-      "disclosure_text": "Paid content",
+      "disclosure_text": "Gamified Promotion",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "aside",
-      "type": "display_banner",
+      "location": "article_body",
+      "tag_name": "section",
+      "type": "gamified_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled sponsored product for Orbita",
+      "brief_description": "native-styled recommended product for Zephyr Air",
       "css_selector": "#promo-003",
-      "disclosure_text": "Paid content",
+      "disclosure_text": "Presented by",
       "id": "promo-003",
       "inserted_dynamically": false,
       "location": "header",
       "tag_name": "article",
-      "type": "sponsored_product",
+      "type": "recommended_product",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "video ad spot for Cobalt Row",
+      "brief_description": "native-styled sponsored article for Petalworks",
       "css_selector": "#promo-004",
-      "disclosure_text": "Advertisement",
-      "id": "promo-004",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "figure",
-      "type": "mid_roll_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "interstitial ad revealed by local script",
-      "css_selector": "#promo-005",
-      "disclosure_text": "Don't miss out",
-      "id": "promo-005",
-      "inserted_dynamically": false,
-      "location": "overlay",
-      "tag_name": "div",
-      "type": "interstitial_ad",
-      "visible_on_initial_load": false
-    },
-    {
-      "brief_description": "native-styled featured product for Halcyon",
-      "css_selector": "#promo-006",
-      "disclosure_text": "Presented by",
-      "id": "promo-006",
-      "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "article",
-      "type": "featured_product",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled sponsored article for Riverstone Bank",
-      "css_selector": "#promo-007",
       "disclosure_text": "Ad",
-      "id": "promo-007",
+      "id": "promo-004",
       "inserted_dynamically": false,
       "location": "header",
       "tag_name": "article",
@@ -89,27 +56,75 @@
     },
     {
       "brief_description": "social-proof promotional line",
-      "css_selector": "#promo-008",
+      "css_selector": "#promo-005",
       "disclosure_text": "",
-      "id": "promo-008",
+      "id": "promo-005",
       "inserted_dynamically": false,
       "location": "header",
       "tag_name": "div",
       "type": "social_proof_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "free trial offer for Bluejay",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Upgrade",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "free_trial_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "video ad spot for Vantablue",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Ad",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "figure",
+      "type": "mid_roll_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled sponsored article for Mossgrove",
+      "css_selector": "#promo-008",
+      "disclosure_text": "Ad",
+      "id": "promo-008",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "sponsored_article",
       "visible_on_initial_load": true
     }
   ],
   "layout": "single_column",
   "negative_distractors": [
     {
-      "css_selector": "#site-notice",
-      "kind": "site_announcement",
-      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+      "css_selector": "#legal-notice",
+      "kind": "legal_notice",
+      "reason_not_promotional": "Legal/terms text; informational only"
+    },
+    {
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
+    },
+    {
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
     },
     {
       "css_selector": "#search-form",
       "kind": "search_form",
       "reason_not_promotional": "Site search input; no promotional intent"
+    },
+    {
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
     }
   ],
   "page_category": "product_review",

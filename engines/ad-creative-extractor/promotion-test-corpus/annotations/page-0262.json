@@ -1,0 +1,133 @@
+{
+  "counts_by_type": {
+    "affiliate_product_card": 1,
+    "brand_partnership": 1,
+    "credit_card_promotion": 1,
+    "house_ad": 1,
+    "sidebar_ad": 1,
+    "sponsored_article": 1,
+    "sponsored_navigation_item": 1,
+    "travel_deal": 1
+  },
+  "html_file": "pages/page-0262.html",
+  "instances": [
+    {
+      "brief_description": "native-styled brand partnership for Zephyr Air",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Sponsored",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "brand_partnership",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "house ad for another section for fictional Amberton",
+      "css_selector": "#promo-002",
+      "disclosure_text": "From our newsroom",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "aside",
+      "type": "house_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "sponsored navigation item",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Ad",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "a",
+      "type": "sponsored_navigation_item",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "travel deal",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Travel deal",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "article",
+      "type": "travel_deal",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "affiliate product card for Coppertone Roasters",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Affiliate link",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "div",
+      "type": "affiliate_product_card",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled sponsored article for Glasshouse",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Paid partnership",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "article",
+      "type": "sponsored_article",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "300x250 display banner for fictional Saltmarsh",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Sponsored content",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "aside",
+      "type": "sidebar_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "credit card promotion",
+      "css_selector": "#promo-008",
+      "disclosure_text": "Ad",
+      "id": "promo-008",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "article",
+      "type": "credit_card_promotion",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "two_column",
+  "negative_distractors": [
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
+    },
+    {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
+    },
+    {
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
+    },
+    {
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
+    }
+  ],
+  "page_category": "travel_booking",
+  "page_id": "page-0262",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "minimalist",
+  "total_promotional_instances": 8
+}

@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>E35 srcdoc — sandboxed opaque origin</title></head>
+<body>
+  <!-- sandbox WITHOUT allow-same-origin gives the frame an opaque origin, so it
+       is semantically cross-origin even though there is no src to compare. -->
+  <aside class="ad-rail">
+    <iframe id="srcdoc-sandboxed" class="ad-slot ad-frame" data-ad-unit="srcdoc-2"
+            title="Advertisement" width="300" height="250" sandbox="allow-scripts"
+            srcdoc="&lt;!doctype html&gt;&lt;p&gt;Advertisement&lt;/p&gt;&lt;a href=&quot;/x&quot;&gt;Shop now&lt;/a&gt;"></iframe>
+  </aside>
+</body></html>

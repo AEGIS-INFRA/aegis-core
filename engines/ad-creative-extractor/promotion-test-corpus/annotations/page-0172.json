@@ -1,157 +1,109 @@
 {
   "counts_by_type": {
-    "comparison_table_promotion": 1,
-    "discount_offer": 1,
-    "display_banner": 1,
-    "featured_product": 1,
-    "membership_promotion": 1,
-    "newsletter_promotion": 1,
-    "recommended_product": 1,
-    "restaurant_special": 1,
-    "seasonal_sale": 1,
-    "sidebar_ad": 1,
-    "sponsored_navigation_item": 1
+    "affiliate_link": 1,
+    "audio_ad": 1,
+    "exit_intent_popup": 1,
+    "interstitial_ad": 1,
+    "limited_time_offer": 1,
+    "sponsored_listing": 1,
+    "webinar_promotion": 1
   },
   "html_file": "pages/page-0172.html",
   "instances": [
     {
-      "brief_description": "newsletter signup (promotional)",
+      "brief_description": "sponsored listing resembling an organic result",
       "css_selector": "#promo-001",
-      "disclosure_text": "Subscribe",
+      "disclosure_text": "Ad",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "article_body",
-      "tag_name": "section",
-      "type": "newsletter_promotion",
+      "tag_name": "div",
+      "type": "sponsored_listing",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "membership promotion",
+      "brief_description": "exit intent popup revealed by local script",
       "css_selector": "#promo-002",
-      "disclosure_text": "Members save",
+      "disclosure_text": "Sponsored content",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "section",
-      "type": "membership_promotion",
-      "visible_on_initial_load": true
+      "location": "overlay",
+      "tag_name": "div",
+      "type": "exit_intent_popup",
+      "visible_on_initial_load": false
     },
     {
-      "brief_description": "300x250 display banner for fictional Northpeak",
+      "brief_description": "limited time offer for Riverstone Bank",
       "css_selector": "#promo-003",
-      "disclosure_text": "Paid content",
+      "disclosure_text": "Save today",
       "id": "promo-003",
       "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "aside",
-      "type": "display_banner",
+      "location": "header",
+      "tag_name": "section",
+      "type": "limited_time_offer",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "Seasonal sale for Driftwood Digital",
+      "brief_description": "interstitial ad revealed by local script",
       "css_selector": "#promo-004",
-      "disclosure_text": "Seasonal sale",
+      "disclosure_text": "Ad",
       "id": "promo-004",
       "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "section",
-      "type": "seasonal_sale",
-      "visible_on_initial_load": true
+      "location": "overlay",
+      "tag_name": "div",
+      "type": "interstitial_ad",
+      "visible_on_initial_load": false
     },
     {
-      "brief_description": "native-styled recommended product for Wildcard Studios",
+      "brief_description": "affiliate link to a wireless earbuds inside body text",
       "css_selector": "#promo-005",
-      "disclosure_text": "Presented by",
+      "disclosure_text": "We may earn a commission",
       "id": "promo-005",
       "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "article",
-      "type": "recommended_product",
+      "location": "article_body",
+      "tag_name": "a",
+      "type": "affiliate_link",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "pricing table promoting the Starter tier",
+      "brief_description": "audio ad for Lumenary",
       "css_selector": "#promo-006",
-      "disclosure_text": "Most popular",
+      "disclosure_text": "Advertisement",
       "id": "promo-006",
       "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "section",
-      "type": "comparison_table_promotion",
+      "location": "header",
+      "tag_name": "figure",
+      "type": "audio_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "160x600 display banner for fictional Bramble",
+      "brief_description": "webinar lead-gen promo",
       "css_selector": "#promo-007",
-      "disclosure_text": "Advertisement",
+      "disclosure_text": "Free webinar",
       "id": "promo-007",
       "inserted_dynamically": false,
       "location": "article_body",
-      "tag_name": "aside",
-      "type": "sidebar_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "restaurant special",
-      "css_selector": "#promo-008",
-      "disclosure_text": "Today's special",
-      "id": "promo-008",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "article",
-      "type": "restaurant_special",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "sponsored navigation item",
-      "css_selector": "#promo-009",
-      "disclosure_text": "Ad",
-      "id": "promo-009",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "a",
-      "type": "sponsored_navigation_item",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled featured product for Lumenary",
-      "css_selector": "#promo-010",
-      "disclosure_text": "Partner content",
-      "id": "promo-010",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "article",
-      "type": "featured_product",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "discount offer for Silvine",
-      "css_selector": "#promo-011",
-      "disclosure_text": "Special offer",
-      "id": "promo-011",
-      "inserted_dynamically": false,
-      "location": "header",
       "tag_name": "section",
-      "type": "discount_offer",
+      "type": "webinar_promotion",
       "visible_on_initial_load": true
     }
   ],
   "layout": "single_column",
   "negative_distractors": [
     {
-      "css_selector": "#toc",
-      "kind": "table_of_contents",
-      "reason_not_promotional": "In-page anchors to sections; not promotional"
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
     },
     {
-      "css_selector": "#search-form",
-      "kind": "search_form",
-      "reason_not_promotional": "Site search input; no promotional intent"
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
     },
     {
-      "css_selector": "#share-bar",
-      "kind": "share_buttons",
-      "reason_not_promotional": "Social share controls; no product or offer"
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
     }
   ],
   "page_category": "product_review",
@@ -160,5 +112,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "luxury",
-  "total_promotional_instances": 11
+  "total_promotional_instances": 7
 }

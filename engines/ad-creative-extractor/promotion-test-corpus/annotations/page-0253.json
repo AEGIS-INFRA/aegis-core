@@ -1,0 +1,44 @@
+{
+  "counts_by_type": {
+    "loyalty_program": 1
+  },
+  "html_file": "pages/page-0253.html",
+  "instances": [
+    {
+      "brief_description": "loyalty program",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Members save",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "loyalty_program",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "two_column",
+  "negative_distractors": [
+    {
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
+    },
+    {
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
+    },
+    {
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
+    }
+  ],
+  "page_category": "news_publication",
+  "page_id": "page-0253",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "editorial",
+  "total_promotional_instances": 1
+}

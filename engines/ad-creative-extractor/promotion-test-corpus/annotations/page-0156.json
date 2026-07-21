@@ -1,83 +1,116 @@
 {
   "counts_by_type": {
-    "clearance_sale": 1,
-    "insurance_promotion": 1,
-    "limited_time_offer": 1,
-    "newsletter_promotion": 1
+    "affiliate_link": 1,
+    "buy_one_get_one": 1,
+    "comparison_table_promotion": 1,
+    "display_banner": 1,
+    "native_ad": 1,
+    "product_placement": 1,
+    "promoted_event": 1,
+    "video_ad_container": 1
   },
   "html_file": "pages/page-0156.html",
   "instances": [
     {
-      "brief_description": "limited time offer for Kestrel & Co",
+      "brief_description": "Buy one get one for Veraline",
       "css_selector": "#promo-001",
-      "disclosure_text": "Special offer",
+      "disclosure_text": "Buy one get one",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "sidebar",
       "tag_name": "section",
-      "type": "limited_time_offer",
+      "type": "buy_one_get_one",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "Clearance for Tidewater Co",
+      "brief_description": "native-styled product placement for PaleBlue",
       "css_selector": "#promo-002",
-      "disclosure_text": "Clearance",
+      "disclosure_text": "Ad",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "section",
-      "type": "clearance_sale",
+      "location": "sidebar",
+      "tag_name": "article",
+      "type": "product_placement",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "newsletter signup (promotional)",
+      "brief_description": "affiliate link to a budgeting app inside body text",
       "css_selector": "#promo-003",
-      "disclosure_text": "Subscribe",
+      "disclosure_text": "We may earn a commission",
       "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "a",
+      "type": "affiliate_link",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "pricing table promoting the Starter tier",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Most popular",
+      "id": "promo-004",
       "inserted_dynamically": false,
       "location": "article_body",
       "tag_name": "section",
-      "type": "newsletter_promotion",
+      "type": "comparison_table_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "insurance promotion",
-      "css_selector": "#promo-004",
-      "disclosure_text": "Ad",
-      "id": "promo-004",
+      "brief_description": "300x250 display banner for fictional Riverstone Bank",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Paid content",
+      "id": "promo-005",
       "inserted_dynamically": false,
       "location": "header",
+      "tag_name": "aside",
+      "type": "display_banner",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled native ad for Silvine",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Our pick",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "sidebar",
       "tag_name": "article",
-      "type": "insurance_promotion",
+      "type": "native_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "video ad container with poster for Zephyr Air",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Advertisement",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "video",
+      "type": "video_ad_container",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "promoted event in Halden Cross",
+      "css_selector": "#promo-008",
+      "disclosure_text": "Promoted",
+      "id": "promo-008",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "article",
+      "type": "promoted_event",
       "visible_on_initial_load": true
     }
   ],
   "layout": "two_column",
   "negative_distractors": [
     {
-      "css_selector": "#site-notice",
-      "kind": "site_announcement",
-      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
-    },
-    {
-      "css_selector": "#contact-form",
-      "kind": "contact_form",
-      "reason_not_promotional": "Lets readers get in touch; no marketing"
-    },
-    {
       "css_selector": "#share-bar",
       "kind": "share_buttons",
       "reason_not_promotional": "Social share controls; no product or offer"
     },
     {
-      "css_selector": "#search-form",
-      "kind": "search_form",
-      "reason_not_promotional": "Site search input; no promotional intent"
-    },
-    {
-      "css_selector": "#cookie-notice",
-      "kind": "cookie_notice",
-      "reason_not_promotional": "Requests consent but does not market a product or offer"
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
     }
   ],
   "page_category": "forum",
@@ -86,5 +119,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "editorial",
-  "total_promotional_instances": 4
+  "total_promotional_instances": 8
 }

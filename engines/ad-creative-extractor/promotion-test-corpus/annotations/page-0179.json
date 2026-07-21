@@ -1,91 +1,66 @@
 {
   "counts_by_type": {
-    "display_banner": 1,
-    "pre_roll_ad": 1,
-    "promotional_popup": 2,
-    "sponsored_product": 1,
-    "sponsored_social_post": 1
+    "promotional_badge": 1,
+    "related_product_promotion": 1,
+    "shadow_dom_ad": 1
   },
   "html_file": "pages/page-0179.html",
   "instances": [
     {
-      "brief_description": "300x250 display banner for fictional NimbusCloud",
+      "brief_description": "promotional badge on an item",
       "css_selector": "#promo-001",
-      "disclosure_text": "Sponsored",
+      "disclosure_text": "",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "article_body",
-      "tag_name": "aside",
-      "type": "display_banner",
+      "tag_name": "span",
+      "type": "promotional_badge",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled sponsored social post for Zephyr Air",
+      "brief_description": "related-product strip",
       "css_selector": "#promo-002",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Recommended",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "article",
-      "type": "sponsored_social_post",
+      "location": "header",
+      "tag_name": "section",
+      "type": "related_product_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "promotional popup revealed by local script",
+      "brief_description": "shadow-DOM encapsulated creative for Vantablue",
       "css_selector": "#promo-003",
-      "disclosure_text": "Paid partnership",
+      "disclosure_text": "Advertisement",
       "id": "promo-003",
       "inserted_dynamically": false,
-      "location": "overlay",
-      "tag_name": "div",
-      "type": "promotional_popup",
-      "visible_on_initial_load": false
-    },
-    {
-      "brief_description": "video ad spot for Pinewax",
-      "css_selector": "#promo-004",
-      "disclosure_text": "Advertisement",
-      "id": "promo-004",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "figure",
-      "type": "pre_roll_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "promotional popup revealed by local script",
-      "css_selector": "#promo-005",
-      "disclosure_text": "Sponsored content",
-      "id": "promo-005",
-      "inserted_dynamically": false,
-      "location": "overlay",
-      "tag_name": "div",
-      "type": "promotional_popup",
-      "visible_on_initial_load": false
-    },
-    {
-      "brief_description": "native-styled sponsored product for Pinewax",
-      "css_selector": "#promo-006",
-      "disclosure_text": "Paid partnership",
-      "id": "promo-006",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "article",
-      "type": "sponsored_product",
+      "location": "header",
+      "tag_name": "ad-unit",
+      "type": "shadow_dom_ad",
       "visible_on_initial_load": true
     }
   ],
   "layout": "two_column",
   "negative_distractors": [
     {
-      "css_selector": "#share-bar",
-      "kind": "share_buttons",
-      "reason_not_promotional": "Social share controls; no product or offer"
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
+    },
+    {
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
     },
     {
       "css_selector": "#legal-notice",
       "kind": "legal_notice",
       "reason_not_promotional": "Legal/terms text; informational only"
+    },
+    {
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
     }
   ],
   "page_category": "hotel",
@@ -94,5 +69,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "retro",
-  "total_promotional_instances": 6
+  "total_promotional_instances": 3
 }

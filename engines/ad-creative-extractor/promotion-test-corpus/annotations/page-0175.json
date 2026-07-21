@@ -1,73 +1,69 @@
 {
   "counts_by_type": {
-    "app_install_banner": 1,
-    "background_takeover": 1,
+    "course_promotion": 1,
     "discount_offer": 1,
-    "featured_product": 1,
-    "free_shipping_offer": 1,
     "leaderboard_ad": 1,
-    "newsletter_promotion": 1,
-    "premium_upgrade": 1,
-    "recommended_product": 2,
-    "referral_program": 1,
-    "subscription_upsell": 1,
-    "upsell": 1
+    "membership_promotion": 1,
+    "newsletter_promotion": 2,
+    "sponsored_article": 1,
+    "sponsored_listing": 1,
+    "whitepaper_promotion": 1
   },
   "html_file": "pages/page-0175.html",
   "instances": [
     {
-      "brief_description": "discount offer for Foxglove",
+      "brief_description": "sponsored listing resembling an organic result",
       "css_selector": "#promo-001",
-      "disclosure_text": "Save today",
+      "disclosure_text": "Sponsored",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
+      "tag_name": "div",
+      "type": "sponsored_listing",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "728x90 display banner for fictional Brightwell",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Ad",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "aside",
+      "type": "leaderboard_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "whitepaper lead-gen promo",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Free whitepaper",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "section",
+      "type": "whitepaper_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "discount offer for Coppertone Roasters",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Limited-time offer",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "card_grid",
       "tag_name": "section",
       "type": "discount_offer",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "background takeover revealed by local script",
-      "css_selector": "#promo-002",
-      "disclosure_text": "Paid content",
-      "id": "promo-002",
-      "inserted_dynamically": false,
-      "location": "overlay",
-      "tag_name": "div",
-      "type": "background_takeover",
-      "visible_on_initial_load": false
-    },
-    {
-      "brief_description": "subscription upsell for Cindercup",
-      "css_selector": "#promo-003",
-      "disclosure_text": "Members save",
-      "id": "promo-003",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "section",
-      "type": "subscription_upsell",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled recommended product for Ironwood",
-      "css_selector": "#promo-004",
-      "disclosure_text": "In collaboration with",
-      "id": "promo-004",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "article",
-      "type": "recommended_product",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "app install promo for NimbusCloud",
+      "brief_description": "native-styled sponsored article for Ironwood",
       "css_selector": "#promo-005",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Sponsored",
       "id": "promo-005",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "div",
-      "type": "app_install_banner",
+      "tag_name": "article",
+      "type": "sponsored_article",
       "visible_on_initial_load": true
     },
     {
@@ -82,99 +78,65 @@
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "Free shipping for Driftwood Digital",
+      "brief_description": "newsletter signup (promotional)",
       "css_selector": "#promo-007",
-      "disclosure_text": "Free shipping",
+      "disclosure_text": "Subscribe",
       "id": "promo-007",
       "inserted_dynamically": false,
       "location": "header",
       "tag_name": "section",
-      "type": "free_shipping_offer",
+      "type": "newsletter_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled featured product for Ironwood",
+      "brief_description": "course lead-gen promo",
       "css_selector": "#promo-008",
-      "disclosure_text": "In collaboration with",
+      "disclosure_text": "Free course",
       "id": "promo-008",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "article",
-      "type": "featured_product",
+      "tag_name": "section",
+      "type": "course_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "premium upgrade for Fernwood Goods",
+      "brief_description": "membership promotion",
       "css_selector": "#promo-009",
-      "disclosure_text": "Start free trial",
+      "disclosure_text": "Members save",
       "id": "promo-009",
       "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "section",
-      "type": "premium_upgrade",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "referral program",
-      "css_selector": "#promo-010",
-      "disclosure_text": "Members save",
-      "id": "promo-010",
-      "inserted_dynamically": false,
       "location": "card_grid",
       "tag_name": "section",
-      "type": "referral_program",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "728x90 display banner for fictional Kestrel & Co",
-      "css_selector": "#promo-011",
-      "disclosure_text": "Sponsored",
-      "id": "promo-011",
-      "inserted_dynamically": false,
-      "location": "card_grid",
-      "tag_name": "aside",
-      "type": "leaderboard_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "upsell for Amberton",
-      "css_selector": "#promo-012",
-      "disclosure_text": "Special offer",
-      "id": "promo-012",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "section",
-      "type": "upsell",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled recommended product for Sundial",
-      "css_selector": "#promo-013",
-      "disclosure_text": "Sponsored by",
-      "id": "promo-013",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "article",
-      "type": "recommended_product",
+      "type": "membership_promotion",
       "visible_on_initial_load": true
     }
   ],
   "layout": "magazine",
   "negative_distractors": [
     {
-      "css_selector": "#toc",
-      "kind": "table_of_contents",
-      "reason_not_promotional": "In-page anchors to sections; not promotional"
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
     },
     {
-      "css_selector": "#contact-form",
-      "kind": "contact_form",
-      "reason_not_promotional": "Lets readers get in touch; no marketing"
+      "css_selector": "#legal-notice",
+      "kind": "legal_notice",
+      "reason_not_promotional": "Legal/terms text; informational only"
     },
     {
-      "css_selector": "#share-bar",
-      "kind": "share_buttons",
-      "reason_not_promotional": "Social share controls; no product or offer"
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
+    },
+    {
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
+    },
+    {
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
     }
   ],
   "page_category": "video_platform",
@@ -183,5 +145,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "luxury",
-  "total_promotional_instances": 13
+  "total_promotional_instances": 9
 }

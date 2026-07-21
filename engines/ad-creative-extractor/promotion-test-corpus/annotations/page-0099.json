@@ -1,56 +1,37 @@
 {
   "counts_by_type": {
-    "course_promotion": 1,
-    "social_proof_promotion": 1,
-    "sponsored_article": 1
+    "buy_one_get_one": 1
   },
   "html_file": "pages/page-0099.html",
   "instances": [
     {
-      "brief_description": "social-proof promotional line",
+      "brief_description": "Buy one get one for Riverstone Bank",
       "css_selector": "#promo-001",
-      "disclosure_text": "",
+      "disclosure_text": "Buy one get one",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "div",
-      "type": "social_proof_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "course lead-gen promo",
-      "css_selector": "#promo-002",
-      "disclosure_text": "Free course",
-      "id": "promo-002",
-      "inserted_dynamically": false,
-      "location": "article_body",
       "tag_name": "section",
-      "type": "course_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled sponsored article for Coppertone Roasters",
-      "css_selector": "#promo-003",
-      "disclosure_text": "Ad",
-      "id": "promo-003",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "article",
-      "type": "sponsored_article",
+      "type": "buy_one_get_one",
       "visible_on_initial_load": true
     }
   ],
   "layout": "two_column",
   "negative_distractors": [
     {
-      "css_selector": "#comments",
-      "kind": "user_comments",
-      "reason_not_promotional": "Reader discussion; contains no marketing"
+      "css_selector": "#legal-notice",
+      "kind": "legal_notice",
+      "reason_not_promotional": "Legal/terms text; informational only"
     },
     {
-      "css_selector": "#site-notice",
-      "kind": "site_announcement",
-      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
+    },
+    {
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
     }
   ],
   "page_category": "real_estate",
@@ -59,5 +40,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "colorful",
-  "total_promotional_instances": 3
+  "total_promotional_instances": 1
 }

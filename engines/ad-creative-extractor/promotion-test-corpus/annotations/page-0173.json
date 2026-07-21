@@ -1,126 +1,68 @@
 {
   "counts_by_type": {
-    "discount_offer": 1,
-    "free_shipping_offer": 1,
-    "fundraising_campaign": 1,
-    "giveaway": 1,
-    "in_game_style_ad": 1,
-    "loyalty_program": 1,
-    "newsletter_promotion": 1,
-    "sponsored_listing": 1
+    "canvas_ad": 1,
+    "coupon_offer": 1,
+    "pre_roll_ad": 1,
+    "video_ad": 1
   },
   "html_file": "pages/page-0173.html",
   "instances": [
     {
-      "brief_description": "in-game style banner",
+      "brief_description": "video ad spot for Saltmarsh",
       "css_selector": "#promo-001",
       "disclosure_text": "Ad",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "article_body",
-      "tag_name": "aside",
-      "type": "in_game_style_ad",
+      "tag_name": "figure",
+      "type": "pre_roll_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "discount offer for Marrow",
+      "brief_description": "video ad spot for Lumenary",
       "css_selector": "#promo-002",
-      "disclosure_text": "Save today",
+      "disclosure_text": "Ad",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "article_body",
-      "tag_name": "section",
-      "type": "discount_offer",
+      "tag_name": "figure",
+      "type": "video_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "loyalty program",
+      "brief_description": "coupon offer for Vantablue",
       "css_selector": "#promo-003",
-      "disclosure_text": "Members save",
+      "disclosure_text": "Save today",
       "id": "promo-003",
       "inserted_dynamically": false,
       "location": "header",
       "tag_name": "section",
-      "type": "loyalty_program",
+      "type": "coupon_offer",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "Free shipping for Saltmarsh",
+      "brief_description": "canvas-rendered 300x250 creative for Everly",
       "css_selector": "#promo-004",
-      "disclosure_text": "Free shipping",
+      "disclosure_text": "Advertisement",
       "id": "promo-004",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "section",
-      "type": "free_shipping_offer",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "sponsored listing resembling an organic result",
-      "css_selector": "#promo-005",
-      "disclosure_text": "Promoted",
-      "id": "promo-005",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "div",
-      "type": "sponsored_listing",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "Giveaway entry",
-      "css_selector": "#promo-006",
-      "disclosure_text": "Giveaway",
-      "id": "promo-006",
-      "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "section",
-      "type": "giveaway",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "newsletter signup (promotional)",
-      "css_selector": "#promo-007",
-      "disclosure_text": "Subscribe",
-      "id": "promo-007",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "section",
-      "type": "newsletter_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "fundraising campaign for Halcyon Foundation",
-      "css_selector": "#promo-008",
-      "disclosure_text": "Support our work",
-      "id": "promo-008",
-      "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "section",
-      "type": "fundraising_campaign",
+      "tag_name": "canvas",
+      "type": "canvas_ad",
       "visible_on_initial_load": true
     }
   ],
   "layout": "single_column",
   "negative_distractors": [
     {
-      "css_selector": "#contact-form",
-      "kind": "contact_form",
-      "reason_not_promotional": "Lets readers get in touch; no marketing"
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
     },
     {
       "css_selector": "#pager",
       "kind": "pagination",
       "reason_not_promotional": "Navigation between pages of content; not promotional"
-    },
-    {
-      "css_selector": "#cookie-notice",
-      "kind": "cookie_notice",
-      "reason_not_promotional": "Requests consent but does not market a product or offer"
-    },
-    {
-      "css_selector": "#toc",
-      "kind": "table_of_contents",
-      "reason_not_promotional": "In-page anchors to sections; not promotional"
     },
     {
       "css_selector": "#search-form",
@@ -134,5 +76,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "high_contrast",
-  "total_promotional_instances": 8
+  "total_promotional_instances": 4
 }

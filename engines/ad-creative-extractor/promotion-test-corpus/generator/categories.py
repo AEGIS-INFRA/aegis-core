@@ -23,6 +23,13 @@ PROMO_TAXONOMY: tuple[str, ...] = (
     "sidebar_ad",
     "inline_ad",
     "native_ad",
+    "iframe_srcdoc_ad",
+    "same_origin_frame_ad",
+    "nested_frame_ad",
+    "canvas_ad",
+    "video_ad_container",
+    "shadow_dom_ad",
+    "image_only_ad",
     # Sponsored / paid editorial and commerce
     "sponsored_article",
     "sponsored_product",

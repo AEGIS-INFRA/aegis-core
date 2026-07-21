@@ -1,0 +1,120 @@
+{
+  "counts_by_type": {
+    "bundle_offer": 1,
+    "buy_one_get_one": 1,
+    "classified_ad": 1,
+    "featured_product": 1,
+    "recommended_product": 2,
+    "whitepaper_promotion": 1
+  },
+  "html_file": "pages/page-0259.html",
+  "instances": [
+    {
+      "brief_description": "native-styled recommended product for Sundial",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Brand partner",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "recommended_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "bundle offer for Vantablue",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Save today",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "bundle_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "whitepaper lead-gen promo",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Free whitepaper",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "whitepaper_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "classified ad",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Classified",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "classified_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "Buy one get one for Bramble",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Buy one get one",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "section",
+      "type": "buy_one_get_one",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled featured product for Zephyr Air",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Sponsored by",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "featured_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled recommended product for Riverstone Bank",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Featured",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "recommended_product",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "magazine",
+  "negative_distractors": [
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
+    },
+    {
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
+    },
+    {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
+    },
+    {
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+    }
+  ],
+  "page_category": "video_platform",
+  "page_id": "page-0259",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "high_contrast",
+  "total_promotional_instances": 7
+}

@@ -1,68 +1,35 @@
 {
   "counts_by_type": {
-    "audio_ad": 1,
-    "inline_ad": 1,
-    "social_proof_promotion": 2
+    "modal_ad": 1,
+    "recommended_product": 1
   },
   "html_file": "pages/page-0063.html",
   "instances": [
     {
-      "brief_description": "468x60 display banner for fictional Driftwood Digital",
+      "brief_description": "native-styled recommended product for Halcyon",
       "css_selector": "#promo-001",
-      "disclosure_text": "Paid content",
+      "disclosure_text": "Presented by",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "main_feed",
-      "tag_name": "aside",
-      "type": "inline_ad",
+      "tag_name": "article",
+      "type": "recommended_product",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "social-proof promotional line",
+      "brief_description": "modal ad revealed by local script",
       "css_selector": "#promo-002",
-      "disclosure_text": "",
+      "disclosure_text": "Promoted",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "sidebar",
+      "location": "overlay",
       "tag_name": "div",
-      "type": "social_proof_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "audio ad for Vantablue",
-      "css_selector": "#promo-003",
-      "disclosure_text": "Advertisement",
-      "id": "promo-003",
-      "inserted_dynamically": false,
-      "location": "main_feed",
-      "tag_name": "figure",
-      "type": "audio_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "social-proof promotional line",
-      "css_selector": "#promo-004",
-      "disclosure_text": "",
-      "id": "promo-004",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "div",
-      "type": "social_proof_promotion",
-      "visible_on_initial_load": true
+      "type": "modal_ad",
+      "visible_on_initial_load": false
     }
   ],
   "layout": "dashboard",
   "negative_distractors": [
-    {
-      "css_selector": "#cookie-notice",
-      "kind": "cookie_notice",
-      "reason_not_promotional": "Requests consent but does not market a product or offer"
-    },
-    {
-      "css_selector": "#author-bio",
-      "kind": "author_bio",
-      "reason_not_promotional": "Describes the author; not a promotion"
-    },
     {
       "css_selector": "#search-form",
       "kind": "search_form",
@@ -72,11 +39,6 @@
       "css_selector": "#pager",
       "kind": "pagination",
       "reason_not_promotional": "Navigation between pages of content; not promotional"
-    },
-    {
-      "css_selector": "#legal-notice",
-      "kind": "legal_notice",
-      "reason_not_promotional": "Legal/terms text; informational only"
     }
   ],
   "page_category": "saas_landing",
@@ -85,5 +47,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "retro",
-  "total_promotional_instances": 4
+  "total_promotional_instances": 2
 }

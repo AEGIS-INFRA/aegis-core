@@ -1,27 +1,51 @@
 {
   "counts_by_type": {
-    "sponsored_listing": 1
+    "featured_product": 1,
+    "in_game_style_ad": 1,
+    "upsell": 1
   },
   "html_file": "pages/page-0168.html",
   "instances": [
     {
-      "brief_description": "sponsored listing resembling an organic result",
+      "brief_description": "in-game style banner",
       "css_selector": "#promo-001",
-      "disclosure_text": "Sponsored",
+      "disclosure_text": "Ad",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "div",
-      "type": "sponsored_listing",
+      "tag_name": "aside",
+      "type": "in_game_style_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "upsell for PaleBlue",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Special offer",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "upsell",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled featured product for Foxglove",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Partner content",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "article",
+      "type": "featured_product",
       "visible_on_initial_load": true
     }
   ],
   "layout": "feed",
   "negative_distractors": [
     {
-      "css_selector": "#author-bio",
-      "kind": "author_bio",
-      "reason_not_promotional": "Describes the author; not a promotion"
+      "css_selector": "#legal-notice",
+      "kind": "legal_notice",
+      "reason_not_promotional": "Legal/terms text; informational only"
     },
     {
       "css_selector": "#toc",
@@ -32,6 +56,16 @@
       "css_selector": "#site-notice",
       "kind": "site_announcement",
       "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+    },
+    {
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
+    },
+    {
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
     }
   ],
   "page_category": "comparison",
@@ -40,5 +74,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "luxury",
-  "total_promotional_instances": 1
+  "total_promotional_instances": 3
 }

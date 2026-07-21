@@ -1,54 +1,126 @@
 {
   "counts_by_type": {
-    "sponsored_listing": 1,
-    "subscription_upsell": 1
+    "clearance_sale": 1,
+    "comparison_table_promotion": 1,
+    "floating_ad": 1,
+    "free_trial_offer": 1,
+    "in_game_style_ad": 1,
+    "newsletter_promotion": 1,
+    "recommended_product": 1,
+    "self_promotion": 1
   },
   "html_file": "pages/page-0196.html",
   "instances": [
     {
-      "brief_description": "subscription upsell for Tanglewood",
+      "brief_description": "pricing table promoting the Starter tier",
       "css_selector": "#promo-001",
-      "disclosure_text": "Upgrade",
+      "disclosure_text": "Most popular",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "main_feed",
       "tag_name": "section",
-      "type": "subscription_upsell",
+      "type": "comparison_table_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "sponsored listing resembling an organic result",
+      "brief_description": "free trial offer for Marrow",
       "css_selector": "#promo-002",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Start free trial",
       "id": "promo-002",
       "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "free_trial_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled recommended product for Riverstone Bank",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Recommended",
+      "id": "promo-003",
+      "inserted_dynamically": false,
       "location": "main_feed",
+      "tag_name": "article",
+      "type": "recommended_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "Clearance for Kestrel & Co",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Clearance",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "section",
+      "type": "clearance_sale",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled self promotion for Veraline",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Ad",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "self_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "in-game style banner",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Ad",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "aside",
+      "type": "in_game_style_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "newsletter signup (promotional)",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Subscribe",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "section",
+      "type": "newsletter_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "floating corner ad",
+      "css_selector": "#promo-008",
+      "disclosure_text": "Sponsored",
+      "id": "promo-008",
+      "inserted_dynamically": false,
+      "location": "floating",
       "tag_name": "div",
-      "type": "sponsored_listing",
+      "type": "floating_ad",
       "visible_on_initial_load": true
     }
   ],
   "layout": "feed",
   "negative_distractors": [
     {
-      "css_selector": "#share-bar",
-      "kind": "share_buttons",
-      "reason_not_promotional": "Social share controls; no product or offer"
-    },
-    {
-      "css_selector": "#legal-notice",
-      "kind": "legal_notice",
-      "reason_not_promotional": "Legal/terms text; informational only"
-    },
-    {
       "css_selector": "#toc",
       "kind": "table_of_contents",
       "reason_not_promotional": "In-page anchors to sections; not promotional"
     },
     {
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
+    },
+    {
       "css_selector": "#contact-form",
       "kind": "contact_form",
       "reason_not_promotional": "Lets readers get in touch; no marketing"
+    },
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
     }
   ],
   "page_category": "sports_news",
@@ -57,5 +129,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "colorful",
-  "total_promotional_instances": 2
+  "total_promotional_instances": 8
 }

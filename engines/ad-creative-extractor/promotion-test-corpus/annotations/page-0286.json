@@ -1,0 +1,87 @@
+{
+  "counts_by_type": {
+    "affiliate_link": 1,
+    "countdown_promotion": 1,
+    "leaderboard_ad": 1,
+    "recommended_product": 1,
+    "social_proof_promotion": 1
+  },
+  "html_file": "pages/page-0286.html",
+  "instances": [
+    {
+      "brief_description": "728x90 display banner for fictional NimbusCloud",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Sponsored content",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "aside",
+      "type": "leaderboard_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "countdown timer promotion",
+      "css_selector": "#promo-002",
+      "disclosure_text": "",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "div",
+      "type": "countdown_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "social-proof promotional line",
+      "css_selector": "#promo-003",
+      "disclosure_text": "",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "div",
+      "type": "social_proof_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled recommended product for Thornbury",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Featured",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "article",
+      "type": "recommended_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "affiliate link to a mechanical keyboard inside body text",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Affiliate link",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "a",
+      "type": "affiliate_link",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "single_column",
+  "negative_distractors": [
+    {
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+    },
+    {
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
+    }
+  ],
+  "page_category": "government_portal",
+  "page_id": "page-0286",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "muted",
+  "total_promotional_instances": 5
+}

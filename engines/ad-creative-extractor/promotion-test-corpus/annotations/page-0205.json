@@ -1,80 +1,44 @@
 {
   "counts_by_type": {
-    "affiliate_link": 1,
-    "audio_ad": 1,
-    "credit_card_promotion": 1,
-    "financial_product_promotion": 1,
-    "whitepaper_promotion": 1
+    "affiliate_product_card": 1,
+    "self_promotion": 1
   },
   "html_file": "pages/page-0205.html",
   "instances": [
     {
-      "brief_description": "affiliate link to a office chair inside body text",
+      "brief_description": "native-styled self promotion for Everly",
       "css_selector": "#promo-001",
-      "disclosure_text": "Contains affiliate links",
+      "disclosure_text": "Paid content",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "article_body",
-      "tag_name": "a",
-      "type": "affiliate_link",
+      "tag_name": "article",
+      "type": "self_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "whitepaper lead-gen promo",
+      "brief_description": "affiliate product card for Kestrel & Co",
       "css_selector": "#promo-002",
-      "disclosure_text": "Free whitepaper",
+      "disclosure_text": "Affiliate link",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "section",
-      "type": "whitepaper_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "financial product promotion",
-      "css_selector": "#promo-003",
-      "disclosure_text": "Sponsored",
-      "id": "promo-003",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "article",
-      "type": "financial_product_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "credit card promotion",
-      "css_selector": "#promo-004",
-      "disclosure_text": "Ad",
-      "id": "promo-004",
-      "inserted_dynamically": false,
       "location": "article_body",
-      "tag_name": "article",
-      "type": "credit_card_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "audio ad for Amberton",
-      "css_selector": "#promo-005",
-      "disclosure_text": "Advertisement",
-      "id": "promo-005",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "figure",
-      "type": "audio_ad",
+      "tag_name": "div",
+      "type": "affiliate_product_card",
       "visible_on_initial_load": true
     }
   ],
   "layout": "single_column",
   "negative_distractors": [
     {
-      "css_selector": "#share-bar",
-      "kind": "share_buttons",
-      "reason_not_promotional": "Social share controls; no product or offer"
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
     },
     {
-      "css_selector": "#author-bio",
-      "kind": "author_bio",
-      "reason_not_promotional": "Describes the author; not a promotion"
+      "css_selector": "#comments",
+      "kind": "user_comments",
+      "reason_not_promotional": "Reader discussion; contains no marketing"
     }
   ],
   "page_category": "podcast",
@@ -83,5 +47,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "minimalist",
-  "total_promotional_instances": 5
+  "total_promotional_instances": 2
 }

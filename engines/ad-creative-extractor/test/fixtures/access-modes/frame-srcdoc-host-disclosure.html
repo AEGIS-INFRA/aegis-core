@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>E39 srcdoc with host-level disclosure</title></head>
+<body>
+  <!-- The creative is unreadable (srcdoc), but the publisher's disclosure label
+       sits in the HOST DOM as a sibling. Detection should still fire from the
+       host label even though extraction yields nothing. This is the realistic
+       publisher pattern and the strongest argument for a frame_not_traversed note. -->
+  <aside class="ad-rail">
+    <span class="disclosure">Advertisement</span>
+    <iframe id="srcdoc-host-disc" class="ad-frame" data-ad-unit="srcdoc-3"
+            width="300" height="250"
+            srcdoc="&lt;!doctype html&gt;&lt;h3&gt;Harborline Travel&lt;/h3&gt;&lt;a href=&quot;/book&quot;&gt;Book now&lt;/a&gt;"></iframe>
+  </aside>
+</body></html>

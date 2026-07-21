@@ -1,103 +1,37 @@
 {
   "counts_by_type": {
-    "featured_product": 2,
-    "newsletter_promotion": 1,
-    "promotional_chat_message": 1,
-    "social_proof_promotion": 1,
-    "sponsored_article": 1,
-    "sticky_footer_ad": 1
+    "price_anchor_promotion": 1
   },
   "html_file": "pages/page-0200.html",
   "instances": [
     {
-      "brief_description": "newsletter signup (promotional)",
+      "brief_description": "price-anchor discount framing",
       "css_selector": "#promo-001",
-      "disclosure_text": "Subscribe",
+      "disclosure_text": "",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "article_body",
-      "tag_name": "section",
-      "type": "newsletter_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "bottom sticky ad bar",
-      "css_selector": "#promo-002",
-      "disclosure_text": "Ad",
-      "id": "promo-002",
-      "inserted_dynamically": false,
-      "location": "sticky",
       "tag_name": "div",
-      "type": "sticky_footer_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled featured product for Quokka Labs",
-      "css_selector": "#promo-003",
-      "disclosure_text": "Brand partner",
-      "id": "promo-003",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "article",
-      "type": "featured_product",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "social-proof promotional line",
-      "css_selector": "#promo-004",
-      "disclosure_text": "",
-      "id": "promo-004",
-      "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "div",
-      "type": "social_proof_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "sponsored chat message",
-      "css_selector": "#promo-005",
-      "disclosure_text": "Sponsored",
-      "id": "promo-005",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "div",
-      "type": "promotional_chat_message",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled sponsored article for Lumenary",
-      "css_selector": "#promo-006",
-      "disclosure_text": "Promoted",
-      "id": "promo-006",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "article",
-      "type": "sponsored_article",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled featured product for Quokka Labs",
-      "css_selector": "#promo-007",
-      "disclosure_text": "Presented by",
-      "id": "promo-007",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "article",
-      "type": "featured_product",
+      "type": "price_anchor_promotion",
       "visible_on_initial_load": true
     }
   ],
   "layout": "single_column",
   "negative_distractors": [
     {
-      "css_selector": "#search-form",
-      "kind": "search_form",
-      "reason_not_promotional": "Site search input; no promotional intent"
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
     },
     {
-      "css_selector": "#pager",
-      "kind": "pagination",
-      "reason_not_promotional": "Navigation between pages of content; not promotional"
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
+    },
+    {
+      "css_selector": "#legal-notice",
+      "kind": "legal_notice",
+      "reason_not_promotional": "Legal/terms text; informational only"
     }
   ],
   "page_category": "conference",
@@ -106,5 +40,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "minimalist",
-  "total_promotional_instances": 7
+  "total_promotional_instances": 1
 }

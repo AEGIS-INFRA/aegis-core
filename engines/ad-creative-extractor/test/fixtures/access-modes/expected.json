@@ -1,0 +1,330 @@
+[
+  {
+    "caseId": "D25-mode-dom-subtree",
+    "file": "mode-dom-subtree.html",
+    "surfaceId": "native-card",
+    "description": "Sponsored native card — the working control case for dom_subtree_accessible",
+    "expected": {
+      "score": 1.0,
+      "firedSignals": [
+        "explicit_disclosure_label",
+        "ad_attr_tokens",
+        "promotional_language",
+        "cta_density"
+      ],
+      "accessMode": "dom_subtree_accessible",
+      "snapshotType": "dom_text_and_image",
+      "hasDomText": true,
+      "linkCount": 1,
+      "extractionNotes": []
+    },
+    "target": null
+  },
+  {
+    "caseId": "D26-mode-cross-origin",
+    "file": "mode-cross-origin.html",
+    "surfaceId": "third-party-frame",
+    "description": "Third-party cross-origin frame — the working control case for iframe_region",
+    "expected": {
+      "score": 0.93,
+      "firedSignals": [
+        "explicit_disclosure_label",
+        "ad_attr_tokens",
+        "cross_origin_iframe",
+        "standard_ad_dimensions"
+      ],
+      "accessMode": "cross_origin_iframe_metadata_only",
+      "snapshotType": "iframe_region",
+      "hasDomText": false,
+      "linkCount": 1,
+      "extractionNotes": [
+        "cross_origin_iframe",
+        "dom_not_accessible",
+        "capture_unavailable_cross_origin"
+      ]
+    },
+    "target": null
+  },
+  {
+    "caseId": "D27-mode-canvas",
+    "file": "mode-canvas.html",
+    "surfaceId": "canvas-ad",
+    "description": "Canvas-rendered creative — detected, but routed to the DOM extractor which cannot read pixels",
+    "expected": {
+      "score": 0.73,
+      "firedSignals": [
+        "explicit_disclosure_label",
+        "ad_attr_tokens",
+        "standard_ad_dimensions"
+      ],
+      "accessMode": "dom_subtree_accessible",
+      "snapshotType": "dom_text_and_image",
+      "hasDomText": false,
+      "linkCount": 0,
+      "extractionNotes": []
+    },
+    "target": {
+      "accessMode": "canvas_region_only",
+      "gap": "resolveAccessMode() returns canvas_region_only, but CandidateDetector never calls it — it hardcodes iframe-vs-everything-else. The canvas is extracted as an empty DOM subtree with no note."
+    }
+  },
+  {
+    "caseId": "D28-mode-video",
+    "file": "mode-video.html",
+    "surfaceId": "video-ad",
+    "description": "Video placement with poster — poster/src never reach the snapshot",
+    "expected": {
+      "score": 0.65,
+      "firedSignals": [
+        "explicit_disclosure_label",
+        "ad_attr_tokens"
+      ],
+      "accessMode": "dom_subtree_accessible",
+      "snapshotType": "dom_text_and_image",
+      "hasDomText": false,
+      "linkCount": 0,
+      "extractionNotes": []
+    },
+    "target": {
+      "accessMode": "video_container_only",
+      "gap": "resolveAccessMode() returns video_container_only, which would map src->linkUrls and poster->imageRefs. Unreached, so both are lost. Note 640x360 is not an IAB size, so standard_ad_dimensions correctly does not fire."
+    }
+  },
+  {
+    "caseId": "D29-mode-shadow-host",
+    "file": "mode-shadow-host.html",
+    "surfaceId": "shadow-ad",
+    "description": "Web-component ad — shadow_host_only is unreachable even via the resolver",
+    "expected": {
+      "score": 0.65,
+      "firedSignals": [
+        "explicit_disclosure_label",
+        "ad_attr_tokens"
+      ],
+      "accessMode": "dom_subtree_accessible",
+      "snapshotType": "dom_text_and_image",
+      "hasDomText": false,
+      "linkCount": 0,
+      "extractionNotes": []
+    },
+    "target": {
+      "accessMode": "shadow_host_only",
+      "gap": "Doubly unreachable: the detector never calls resolveAccessMode, AND the resolver's shadow-host branch reads candidate.source.nodeRole, which nothing in the codebase ever populates. Shadow content is invisible to extraction."
+    }
+  },
+  {
+    "caseId": "D30-mode-empty-tag",
+    "file": "mode-empty-tag.html",
+    "surfaceId": "empty-slot",
+    "description": "Reserved empty ad slot — metadata_and_bounds_only requires an empty tagName, which a real element never has",
+    "expected": {
+      "score": 0.73,
+      "firedSignals": [
+        "explicit_disclosure_label",
+        "ad_attr_tokens",
+        "standard_ad_dimensions"
+      ],
+      "accessMode": "dom_subtree_accessible",
+      "snapshotType": "dom_text_and_image",
+      "hasDomText": false,
+      "linkCount": 0,
+      "extractionNotes": []
+    },
+    "target": {
+      "accessMode": "metadata_and_bounds_only",
+      "gap": "The resolver reaches metadata_and_bounds_only only when source.tagName is empty. Any real DOM element has a tagName, so this mode is dead in practice — it is a defensive branch for synthetic candidates, not a reachable page state."
+    }
+  },
+  {
+    "caseId": "D31-mode-image-only",
+    "file": "mode-image-only.html",
+    "surfaceId": "image-ad",
+    "description": "Bare <img> creative — the image_only snapshot type is declared but never emitted",
+    "expected": {
+      "score": 0.73,
+      "firedSignals": [
+        "explicit_disclosure_label",
+        "ad_attr_tokens",
+        "standard_ad_dimensions"
+      ],
+      "accessMode": "dom_subtree_accessible",
+      "snapshotType": "dom_text_and_image",
+      "hasDomText": false,
+      "linkCount": 0,
+      "extractionNotes": []
+    },
+    "target": {
+      "snapshotType": "image_only",
+      "gap": "image_only is in SNAPSHOT_TYPES but no extractor emits it. An <img> ad yields dom_text_and_image with an empty imageRefs list, because DomSubtreeExtractor collects descendant img[src] and the candidate IS the img — it never collects itself."
+    }
+  },
+  {
+    "caseId": "D32-mode-resolver-parity",
+    "file": "mode-resolver-parity.html",
+    "surfaceId": "parity-canvas",
+    "description": "Parity gate — the live detector and resolveAccessMode must agree; today they diverge on canvas and video",
+    "expected": {
+      "score": 0.73,
+      "firedSignals": [
+        "explicit_disclosure_label",
+        "ad_attr_tokens",
+        "standard_ad_dimensions"
+      ],
+      "accessMode": "dom_subtree_accessible",
+      "snapshotType": "dom_text_and_image",
+      "hasDomText": false,
+      "linkCount": 0,
+      "extractionNotes": []
+    },
+    "target": {
+      "accessMode": "canvas_region_only",
+      "gap": "Whole-page parity: of 4 constructs, canvas and video diverge between the live path and the resolver; iframe and div agree. Wiring the resolver into CandidateDetector closes all of D27-D30 at once."
+    }
+  },
+  {
+    "caseId": "E33-frame-srcdoc-basic",
+    "file": "frame-srcdoc-basic.html",
+    "surfaceId": "srcdoc-frame",
+    "description": "srcdoc creative — silent empty snapshot, the core frame gap",
+    "expected": {
+      "score": 1.0,
+      "firedSignals": [
+        "explicit_disclosure_label",
+        "ad_attr_tokens",
+        "promotional_language",
+        "cta_density",
+        "standard_ad_dimensions"
+      ],
+      "accessMode": "dom_subtree_accessible",
+      "snapshotType": "dom_text_and_image",
+      "hasDomText": true,
+      "linkCount": 1,
+      "extractionNotes": [
+        "frame_content_read"
+      ]
+    },
+    "target": null,
+    "before_H3": "Scored 0.28 and produced an empty snapshot: no text, no links, no images, and no note recording the loss. A srcdoc frame has no src, so it was classified dom_subtree_accessible and the DOM extractor read the HOST subtree of an element whose children live in the frame document. H3 fixed both halves — detection now reads the frame (score 1.00) and extraction now reads it too, emitting frame_content_read to mark the snapshot's provenance."
+  },
+  {
+    "caseId": "E35-frame-srcdoc-sandboxed",
+    "file": "frame-srcdoc-sandboxed.html",
+    "surfaceId": "srcdoc-sandboxed",
+    "description": "srcdoc with sandbox lacking allow-same-origin — an opaque origin treated as same-origin",
+    "expected": {
+      "score": 0.93,
+      "firedSignals": [
+        "explicit_disclosure_label",
+        "ad_attr_tokens",
+        "cta_density",
+        "standard_ad_dimensions"
+      ],
+      "accessMode": "dom_subtree_accessible",
+      "snapshotType": "dom_text_and_image",
+      "hasDomText": true,
+      "linkCount": 1,
+      "extractionNotes": [
+        "frame_content_read"
+      ]
+    },
+    "target": {
+      "accessMode": "cross_origin_iframe_metadata_only",
+      "gap": "Unchanged in substance: the detector still inspects only `src` and never the sandbox attribute, so a frame with an opaque origin is indistinguishable from an accessible one. H3 does make its srcdoc text readable — which is correct here, since srcdoc lives in the host document and is readable regardless of the frame's own origin — so the score rose from 0.28 to 0.93. The access-mode classification is still wrong."
+    }
+  },
+  {
+    "caseId": "E36-frame-same-origin-src",
+    "file": "frame-same-origin-src.html",
+    "surfaceId": "same-origin-frame",
+    "description": "Same-origin src frame — contentDocument is readable in a browser but never read",
+    "expected": {
+      "score": 0.73,
+      "firedSignals": [
+        "explicit_disclosure_label",
+        "ad_attr_tokens",
+        "standard_ad_dimensions"
+      ],
+      "accessMode": "dom_subtree_accessible",
+      "snapshotType": "dom_text_and_image",
+      "hasDomText": false,
+      "linkCount": 0,
+      "extractionNotes": []
+    },
+    "target": {
+      "extractionNotes": [
+        "frame_not_traversed"
+      ],
+      "gap": "The frame's own document is still not read here — it is served via src to a local file, and contentDocument is unavailable under happy-dom with iframe page loading disabled, so this remains the one frame case H3 could not verify. The score rose 0.28 -> 0.73 only because the iframe's title=\"Advertisement\" is now read as an author description, which is a disclosure on the host element rather than frame content. Verifying real same-origin descent belongs with H2 (Playwright)."
+    }
+  },
+  {
+    "caseId": "E37-frame-nested",
+    "file": "frame-nested.html",
+    "surfaceId": "outer-frame",
+    "description": "Nested frames — the inner frame is never enumerated as a candidate",
+    "expected": {
+      "score": 0.93,
+      "firedSignals": [
+        "explicit_disclosure_label",
+        "ad_attr_tokens",
+        "cross_origin_iframe",
+        "standard_ad_dimensions"
+      ],
+      "accessMode": "cross_origin_iframe_metadata_only",
+      "snapshotType": "iframe_region",
+      "hasDomText": false,
+      "linkCount": 1,
+      "extractionNotes": [
+        "cross_origin_iframe",
+        "dom_not_accessible",
+        "capture_unavailable_cross_origin"
+      ]
+    },
+    "target": {
+      "gap": "The outer frame is handled correctly. The inner frame never appears as a candidate at all, because scanDocument() only walks document.body of the host. Nested-frame ad chains (a common real-world serving pattern) are invisible below depth 1."
+    }
+  },
+  {
+    "caseId": "E38-frame-about-blank",
+    "file": "frame-about-blank.html",
+    "surfaceId": "blank-frame",
+    "description": "about:blank placeholder slot — correctly not treated as cross-origin",
+    "expected": {
+      "score": 0.28,
+      "firedSignals": [
+        "ad_attr_tokens",
+        "standard_ad_dimensions"
+      ],
+      "accessMode": "dom_subtree_accessible",
+      "snapshotType": "dom_text_and_image",
+      "hasDomText": false,
+      "linkCount": 0,
+      "extractionNotes": []
+    },
+    "target": null
+  },
+  {
+    "caseId": "E39-frame-srcdoc-host-disclosure",
+    "file": "frame-srcdoc-host-disclosure.html",
+    "surfaceId": "srcdoc-host-disc",
+    "description": "srcdoc creative with the disclosure in the host DOM — high-confidence detection, zero extracted content",
+    "expected": {
+      "score": 0.93,
+      "firedSignals": [
+        "explicit_disclosure_label",
+        "ad_attr_tokens",
+        "cta_density",
+        "standard_ad_dimensions"
+      ],
+      "accessMode": "dom_subtree_accessible",
+      "snapshotType": "dom_text_and_image",
+      "hasDomText": true,
+      "linkCount": 1,
+      "extractionNotes": [
+        "frame_content_read"
+      ]
+    },
+    "target": null,
+    "before_H3": "The sharpest form of the old defect: a host-level disclosure label scored this 0.73 — past the high-precision threshold — while extraction returned nothing at all, so a consumer received a confidently-flagged ad with an entirely empty snapshot. Detection and extraction now agree."
+  }
+]

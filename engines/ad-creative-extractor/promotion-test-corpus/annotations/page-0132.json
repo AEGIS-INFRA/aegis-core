@@ -1,75 +1,87 @@
 {
   "counts_by_type": {
-    "discount_offer": 1,
-    "financial_product_promotion": 1,
-    "floating_ad": 1,
-    "mid_roll_ad": 1,
-    "promoted_event": 1
+    "audio_ad": 1,
+    "countdown_promotion": 1,
+    "display_banner": 1,
+    "job_promotion": 1,
+    "leaderboard_ad": 1,
+    "sidebar_ad": 1
   },
   "html_file": "pages/page-0132.html",
   "instances": [
     {
-      "brief_description": "discount offer for Halcyon",
+      "brief_description": "audio ad for Driftwood Digital",
       "css_selector": "#promo-001",
-      "disclosure_text": "Save today",
+      "disclosure_text": "Advertisement",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "main_feed",
-      "tag_name": "section",
-      "type": "discount_offer",
+      "tag_name": "figure",
+      "type": "audio_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "promoted event in Fairstead",
+      "brief_description": "300x250 display banner for fictional Veraline",
       "css_selector": "#promo-002",
-      "disclosure_text": "Promoted",
+      "disclosure_text": "Sponsored",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "article",
-      "type": "promoted_event",
+      "location": "main_feed",
+      "tag_name": "aside",
+      "type": "display_banner",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "floating corner ad",
+      "brief_description": "job promotion",
       "css_selector": "#promo-003",
-      "disclosure_text": "Sponsored",
+      "disclosure_text": "Featured job",
       "id": "promo-003",
-      "inserted_dynamically": false,
-      "location": "floating",
-      "tag_name": "div",
-      "type": "floating_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "financial product promotion",
-      "css_selector": "#promo-004",
-      "disclosure_text": "Sponsored",
-      "id": "promo-004",
       "inserted_dynamically": false,
       "location": "main_feed",
       "tag_name": "article",
-      "type": "financial_product_promotion",
+      "type": "job_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "video ad spot for Mossgrove",
+      "brief_description": "300x250 display banner for fictional Coppertone Roasters",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Paid partnership",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "aside",
+      "type": "sidebar_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "countdown timer promotion",
       "css_selector": "#promo-005",
-      "disclosure_text": "Advertisement",
+      "disclosure_text": "",
       "id": "promo-005",
       "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "div",
+      "type": "countdown_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "728x90 display banner for fictional Mossgrove",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Paid partnership",
+      "id": "promo-006",
+      "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "figure",
-      "type": "mid_roll_ad",
+      "tag_name": "aside",
+      "type": "leaderboard_ad",
       "visible_on_initial_load": true
     }
   ],
   "layout": "dashboard",
   "negative_distractors": [
     {
-      "css_selector": "#author-bio",
-      "kind": "author_bio",
-      "reason_not_promotional": "Describes the author; not a promotion"
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
     },
     {
       "css_selector": "#comments",
@@ -77,9 +89,9 @@
       "reason_not_promotional": "Reader discussion; contains no marketing"
     },
     {
-      "css_selector": "#pager",
-      "kind": "pagination",
-      "reason_not_promotional": "Navigation between pages of content; not promotional"
+      "css_selector": "#legal-notice",
+      "kind": "legal_notice",
+      "reason_not_promotional": "Legal/terms text; informational only"
     }
   ],
   "page_category": "social_media_feed",
@@ -88,5 +100,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "luxury",
-  "total_promotional_instances": 5
+  "total_promotional_instances": 6
 }

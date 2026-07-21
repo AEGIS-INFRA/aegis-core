@@ -1,80 +1,39 @@
 {
   "counts_by_type": {
-    "donation_appeal": 1,
-    "financial_product_promotion": 1,
-    "insurance_promotion": 1,
-    "lead_generation_form": 1,
-    "leaderboard_ad": 1,
-    "limited_time_offer": 1,
-    "native_ad": 1,
     "newsletter_promotion": 1,
+    "price_anchor_promotion": 1,
     "recommended_product": 1,
-    "self_promotion": 1,
-    "sponsored_article": 1,
-    "sponsored_listing": 1
+    "video_ad": 1
   },
   "html_file": "pages/page-0044.html",
   "instances": [
     {
-      "brief_description": "728x90 display banner for fictional Halcyon",
+      "brief_description": "video ad spot for Halcyon",
       "css_selector": "#promo-001",
-      "disclosure_text": "Sponsored",
+      "disclosure_text": "Ad",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "main_feed",
-      "tag_name": "aside",
-      "type": "leaderboard_ad",
+      "tag_name": "figure",
+      "type": "video_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "donation appeal for Ironwood Foundation",
+      "brief_description": "native-styled recommended product for Brightwell",
       "css_selector": "#promo-002",
-      "disclosure_text": "Support our work",
+      "disclosure_text": "Our pick",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "section",
-      "type": "donation_appeal",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "limited time offer for Bluejay",
-      "css_selector": "#promo-003",
-      "disclosure_text": "Limited-time offer",
-      "id": "promo-003",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "section",
-      "type": "limited_time_offer",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled native ad for Veraline",
-      "css_selector": "#promo-004",
-      "disclosure_text": "Brand partner",
-      "id": "promo-004",
-      "inserted_dynamically": false,
-      "location": "sidebar",
+      "location": "main_feed",
       "tag_name": "article",
-      "type": "native_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "insurance promotion",
-      "css_selector": "#promo-005",
-      "disclosure_text": "Ad",
-      "id": "promo-005",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "article",
-      "type": "insurance_promotion",
+      "type": "recommended_product",
       "visible_on_initial_load": true
     },
     {
       "brief_description": "newsletter signup (promotional)",
-      "css_selector": "#promo-006",
+      "css_selector": "#promo-003",
       "disclosure_text": "Subscribe",
-      "id": "promo-006",
+      "id": "promo-003",
       "inserted_dynamically": false,
       "location": "sidebar",
       "tag_name": "section",
@@ -82,98 +41,28 @@
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "sponsored listing resembling an organic result",
-      "css_selector": "#promo-007",
-      "disclosure_text": "Sponsored",
-      "id": "promo-007",
+      "brief_description": "price-anchor discount framing",
+      "css_selector": "#promo-004",
+      "disclosure_text": "",
+      "id": "promo-004",
       "inserted_dynamically": false,
-      "location": "header",
+      "location": "sidebar",
       "tag_name": "div",
-      "type": "sponsored_listing",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "financial product promotion",
-      "css_selector": "#promo-008",
-      "disclosure_text": "Sponsored",
-      "id": "promo-008",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "article",
-      "type": "financial_product_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled sponsored article for Quokka Labs",
-      "css_selector": "#promo-009",
-      "disclosure_text": "Paid content",
-      "id": "promo-009",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "article",
-      "type": "sponsored_article",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled self promotion for Marrow",
-      "css_selector": "#promo-010",
-      "disclosure_text": "Ad",
-      "id": "promo-010",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "article",
-      "type": "self_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "lead-gen form (promotional)",
-      "css_selector": "#promo-011",
-      "disclosure_text": "Get the report",
-      "id": "promo-011",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "section",
-      "type": "lead_generation_form",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled recommended product for Thornbury",
-      "css_selector": "#promo-012",
-      "disclosure_text": "Presented by",
-      "id": "promo-012",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "article",
-      "type": "recommended_product",
+      "type": "price_anchor_promotion",
       "visible_on_initial_load": true
     }
   ],
   "layout": "dashboard",
   "negative_distractors": [
     {
+      "css_selector": "#legal-notice",
+      "kind": "legal_notice",
+      "reason_not_promotional": "Legal/terms text; informational only"
+    },
+    {
       "css_selector": "#author-bio",
       "kind": "author_bio",
       "reason_not_promotional": "Describes the author; not a promotion"
-    },
-    {
-      "css_selector": "#toc",
-      "kind": "table_of_contents",
-      "reason_not_promotional": "In-page anchors to sections; not promotional"
-    },
-    {
-      "css_selector": "#share-bar",
-      "kind": "share_buttons",
-      "reason_not_promotional": "Social share controls; no product or offer"
-    },
-    {
-      "css_selector": "#site-notice",
-      "kind": "site_announcement",
-      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
-    },
-    {
-      "css_selector": "#cookie-notice",
-      "kind": "cookie_notice",
-      "reason_not_promotional": "Requests consent but does not market a product or offer"
     }
   ],
   "page_category": "blog",
@@ -182,5 +71,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "light",
-  "total_promotional_instances": 12
+  "total_promotional_instances": 4
 }

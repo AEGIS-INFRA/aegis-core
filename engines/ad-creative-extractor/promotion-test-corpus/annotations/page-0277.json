@@ -1,0 +1,190 @@
+{
+  "counts_by_type": {
+    "discount_offer": 3,
+    "fundraising_campaign": 1,
+    "gamified_promotion": 1,
+    "inline_ad": 1,
+    "job_promotion": 1,
+    "leaderboard_ad": 1,
+    "same_origin_frame_ad": 1,
+    "sidebar_ad": 1,
+    "slide_in_ad": 1,
+    "sponsored_article": 2
+  },
+  "html_file": "pages/page-0277.html",
+  "instances": [
+    {
+      "brief_description": "728x90 display banner for fictional PaleBlue",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Paid partnership",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "aside",
+      "type": "leaderboard_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "300x250 display banner for fictional Silvine",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Sponsored",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "aside",
+      "type": "sidebar_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "fundraising campaign for Foxglove Foundation",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Support our work",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "section",
+      "type": "fundraising_campaign",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled sponsored article for Petalworks",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Advertisement",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "article",
+      "type": "sponsored_article",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "discount offer for Coppertone Roasters",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Limited-time offer",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "section",
+      "type": "discount_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "job promotion",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Featured job",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "article",
+      "type": "job_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "slide in ad revealed by local script",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Special offer",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "overlay",
+      "tag_name": "div",
+      "type": "slide_in_ad",
+      "visible_on_initial_load": false
+    },
+    {
+      "brief_description": "same-origin frame ad served from a local document (Meadowbyte)",
+      "css_selector": "#promo-008",
+      "disclosure_text": "Advertisement",
+      "id": "promo-008",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "iframe",
+      "type": "same_origin_frame_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled sponsored article for Everly",
+      "css_selector": "#promo-009",
+      "disclosure_text": "Sponsored content",
+      "id": "promo-009",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "article",
+      "type": "sponsored_article",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "468x60 display banner for fictional Cindercup",
+      "css_selector": "#promo-010",
+      "disclosure_text": "Ad",
+      "id": "promo-010",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "aside",
+      "type": "inline_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "discount offer for Sundial",
+      "css_selector": "#promo-011",
+      "disclosure_text": "Save today",
+      "id": "promo-011",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "discount_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "Gamified Promotion entry",
+      "css_selector": "#promo-012",
+      "disclosure_text": "Gamified Promotion",
+      "id": "promo-012",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "section",
+      "type": "gamified_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "discount offer for Petalworks",
+      "css_selector": "#promo-013",
+      "disclosure_text": "Save today",
+      "id": "promo-013",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "section",
+      "type": "discount_offer",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "dashboard",
+  "negative_distractors": [
+    {
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
+    },
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
+    },
+    {
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
+    },
+    {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
+    }
+  ],
+  "page_category": "personal_finance_blog",
+  "page_id": "page-0277",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "high_contrast",
+  "total_promotional_instances": 13
+}

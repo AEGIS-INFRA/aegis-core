@@ -1,81 +1,88 @@
 {
   "counts_by_type": {
-    "display_banner": 3,
-    "donation_appeal": 1,
-    "native_ad": 1,
-    "social_proof_promotion": 1
+    "audio_ad": 1,
+    "buy_one_get_one": 1,
+    "cross_sell": 1,
+    "featured_service": 1,
+    "newsletter_promotion": 1,
+    "sticky_header_ad": 1
   },
   "html_file": "pages/page-0049.html",
   "instances": [
     {
-      "brief_description": "300x250 display banner for fictional Vantablue",
+      "brief_description": "featured service",
       "css_selector": "#promo-001",
-      "disclosure_text": "Sponsored content",
+      "disclosure_text": "Featured",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "sidebar",
-      "tag_name": "aside",
-      "type": "display_banner",
+      "tag_name": "article",
+      "type": "featured_service",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "300x250 display banner for fictional Bluejay",
+      "brief_description": "newsletter signup (promotional)",
       "css_selector": "#promo-002",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Subscribe",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "aside",
-      "type": "display_banner",
+      "tag_name": "section",
+      "type": "newsletter_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "social-proof promotional line",
+      "brief_description": "top sticky ad bar",
       "css_selector": "#promo-003",
-      "disclosure_text": "",
+      "disclosure_text": "Ad",
       "id": "promo-003",
       "inserted_dynamically": false,
-      "location": "header",
+      "location": "sticky",
       "tag_name": "div",
-      "type": "social_proof_promotion",
+      "type": "sticky_header_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "donation appeal for Cindercup Foundation",
+      "brief_description": "cross sell for Cindercup",
       "css_selector": "#promo-004",
-      "disclosure_text": "Support our work",
+      "disclosure_text": "Save today",
       "id": "promo-004",
       "inserted_dynamically": false,
-      "location": "article_body",
+      "location": "header",
       "tag_name": "section",
-      "type": "donation_appeal",
+      "type": "cross_sell",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "300x250 display banner for fictional Quokka Labs",
+      "brief_description": "Buy one get one for Delta Meridian",
       "css_selector": "#promo-005",
-      "disclosure_text": "Paid partnership",
+      "disclosure_text": "Buy one get one",
       "id": "promo-005",
       "inserted_dynamically": false,
       "location": "article_body",
-      "tag_name": "aside",
-      "type": "display_banner",
+      "tag_name": "section",
+      "type": "buy_one_get_one",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled native ad for Halcyon",
+      "brief_description": "audio ad for Fernwood Goods",
       "css_selector": "#promo-006",
-      "disclosure_text": "Partner content",
+      "disclosure_text": "Advertisement",
       "id": "promo-006",
       "inserted_dynamically": false,
       "location": "sidebar",
-      "tag_name": "article",
-      "type": "native_ad",
+      "tag_name": "figure",
+      "type": "audio_ad",
       "visible_on_initial_load": true
     }
   ],
   "layout": "two_column",
   "negative_distractors": [
+    {
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
+    },
     {
       "css_selector": "#toc",
       "kind": "table_of_contents",
@@ -87,19 +94,9 @@
       "reason_not_promotional": "Lets readers get in touch; no marketing"
     },
     {
-      "css_selector": "#search-form",
-      "kind": "search_form",
-      "reason_not_promotional": "Site search input; no promotional intent"
-    },
-    {
-      "css_selector": "#pager",
-      "kind": "pagination",
-      "reason_not_promotional": "Navigation between pages of content; not promotional"
-    },
-    {
-      "css_selector": "#legal-notice",
-      "kind": "legal_notice",
-      "reason_not_promotional": "Legal/terms text; informational only"
+      "css_selector": "#comments",
+      "kind": "user_comments",
+      "reason_not_promotional": "Reader discussion; contains no marketing"
     }
   ],
   "page_category": "video_platform",

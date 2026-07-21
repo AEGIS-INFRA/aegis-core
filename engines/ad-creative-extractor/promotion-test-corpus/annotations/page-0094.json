@@ -1,68 +1,78 @@
 {
   "counts_by_type": {
-    "classified_ad": 1,
     "featured_product": 1,
-    "in_game_style_ad": 1,
-    "leaderboard_ad": 1
+    "leaderboard_ad": 1,
+    "newsletter_promotion": 1,
+    "sponsored_product": 1
   },
   "html_file": "pages/page-0094.html",
   "instances": [
     {
-      "brief_description": "classified ad",
+      "brief_description": "newsletter signup (promotional)",
       "css_selector": "#promo-001",
-      "disclosure_text": "Classified",
+      "disclosure_text": "Subscribe",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "article",
-      "type": "classified_ad",
+      "tag_name": "section",
+      "type": "newsletter_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "in-game style banner",
+      "brief_description": "native-styled featured product for Harborlight",
       "css_selector": "#promo-002",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Our pick",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "main_feed",
-      "tag_name": "aside",
-      "type": "in_game_style_ad",
+      "tag_name": "article",
+      "type": "featured_product",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "728x90 display banner for fictional Bluejay",
+      "brief_description": "728x90 display banner for fictional Meadowbyte",
       "css_selector": "#promo-003",
-      "disclosure_text": "Paid content",
+      "disclosure_text": "Paid partnership",
       "id": "promo-003",
       "inserted_dynamically": false,
-      "location": "main_feed",
+      "location": "header",
       "tag_name": "aside",
       "type": "leaderboard_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled featured product for Amberton",
+      "brief_description": "native-styled sponsored product for Fernwood Goods",
       "css_selector": "#promo-004",
-      "disclosure_text": "Featured",
+      "disclosure_text": "Sponsored",
       "id": "promo-004",
       "inserted_dynamically": false,
       "location": "main_feed",
       "tag_name": "article",
-      "type": "featured_product",
+      "type": "sponsored_product",
       "visible_on_initial_load": true
     }
   ],
   "layout": "feed",
   "negative_distractors": [
     {
-      "css_selector": "#legal-notice",
-      "kind": "legal_notice",
-      "reason_not_promotional": "Legal/terms text; informational only"
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
+    },
+    {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
     },
     {
       "css_selector": "#toc",
       "kind": "table_of_contents",
       "reason_not_promotional": "In-page anchors to sections; not promotional"
+    },
+    {
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
     }
   ],
   "page_category": "travel_booking",

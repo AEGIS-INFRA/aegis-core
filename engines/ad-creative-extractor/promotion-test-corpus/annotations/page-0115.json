@@ -1,27 +1,27 @@
 {
   "counts_by_type": {
-    "membership_promotion": 1
+    "classified_ad": 1
   },
   "html_file": "pages/page-0115.html",
   "instances": [
     {
-      "brief_description": "membership promotion",
+      "brief_description": "classified ad",
       "css_selector": "#promo-001",
-      "disclosure_text": "Members save",
+      "disclosure_text": "Classified",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "article_body",
-      "tag_name": "section",
-      "type": "membership_promotion",
+      "tag_name": "article",
+      "type": "classified_ad",
       "visible_on_initial_load": true
     }
   ],
   "layout": "single_column",
   "negative_distractors": [
     {
-      "css_selector": "#author-bio",
-      "kind": "author_bio",
-      "reason_not_promotional": "Describes the author; not a promotion"
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
     },
     {
       "css_selector": "#cookie-notice",
@@ -29,9 +29,9 @@
       "reason_not_promotional": "Requests consent but does not market a product or offer"
     },
     {
-      "css_selector": "#pager",
-      "kind": "pagination",
-      "reason_not_promotional": "Navigation between pages of content; not promotional"
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
     }
   ],
   "page_category": "event",

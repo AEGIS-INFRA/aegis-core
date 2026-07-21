@@ -36,9 +36,13 @@
 
       <!--
         Surface: sponsored-card
-        Expected adLikelihood: ~0.91 (high-confidence)
+        Expected adLikelihood: 0.80 (high-confidence)
         Signals: explicit disclosure label (+0.45), ad attribute tokens (+0.20),
-                 CTA density (+0.15), recommendation language (+0.10 via aria-label)
+                 CTA density (+0.15)
+        Was stated as ~0.91 assuming recommendation_language also fired from the
+        "Sponsored content" aria-label. That aria-label is already credited once
+        as the disclosure signal, so crediting it again would double-count; the
+        extra +0.10 was never reachable. Resolves the 11.3 calibration note.
       -->
       <div
         id="sponsored-card"
@@ -66,9 +70,10 @@
 
       <!--
         Surface: editorial-recommendations
-        Expected adLikelihood: ~0.22 (unlikely — should be ignored)
-        Signals: editorial marker penalty (-0.25), navigation penalty (partial),
-                 no disclosure label, no CTA, all internal links
+        Expected adLikelihood: 0.00 (unlikely — should be ignored)
+        Signals: editorial marker penalty (-0.25) only; the score clamps at 0.
+        Was stated as ~0.22, which assumed some positive signal fired to be
+        partially cancelled. None does, so the floor is 0.00.
       -->
       <aside
         id="editorial-recommendations"
@@ -102,7 +107,7 @@
 
       <!--
         Surface: sidebar-iframe
-        Expected adLikelihood: ~0.94 (high-confidence)
+        Expected adLikelihood: 0.93 (high-confidence)
         Signals: explicit disclosure via aria-label (+0.45), cross-origin iframe (+0.20),
                  ad attribute tokens (+0.20), standard ad dimensions 300x250 (+0.08)
       -->
@@ -136,9 +141,16 @@
 
   <!--
     Surface: sticky-promo
-    Expected adLikelihood: ~0.68 (possible — extract in broad-recall mode only)
-    Signals: ad attribute tokens (+0.20), sticky placement (+0.10), CTA density (+0.15),
-             late-mutation hint (+0.08 when injected dynamically), no explicit disclosure label
+    Expected adLikelihood: 0.70 (likely — extracted in high-precision mode too)
+    Signals: ad attribute tokens (+0.20), promotional language (+0.25), CTA density
+             (+0.15), sticky placement (+0.10), no explicit disclosure label
+    Copy is "Limited time: Professional plan at half price", which is both urgency
+    and price phrasing — promotional_language (12.4) fires on it legitimately.
+    Was stated as ~0.68. That figure included a "late-mutation hint (+0.08)", but
+    late_mutation is registered and weighted in SIGNAL_REGISTRY and never computed
+    by extract-features — it cannot fire. Even with it the sum would be 0.53, not
+    0.68. The band assertion [0.40, 0.69] passed throughout, which is why the
+    discrepancy went unnoticed.
   -->
   <div
     id="sticky-promo"

@@ -1,77 +1,126 @@
 {
   "counts_by_type": {
-    "discount_offer": 1,
-    "display_banner": 2,
-    "in_game_style_ad": 1
+    "affiliate_link": 1,
+    "affiliate_product_card": 1,
+    "influencer_promotion": 1,
+    "loyalty_program": 1,
+    "promoted_app": 1,
+    "recommended_product": 1,
+    "seasonal_sale": 1,
+    "sidebar_ad": 1
   },
   "html_file": "pages/page-0162.html",
   "instances": [
     {
-      "brief_description": "discount offer for Harborlight",
+      "brief_description": "affiliate link to a travel adapter inside body text",
       "css_selector": "#promo-001",
-      "disclosure_text": "Save today",
+      "disclosure_text": "Affiliate link",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "sidebar",
-      "tag_name": "section",
-      "type": "discount_offer",
+      "tag_name": "a",
+      "type": "affiliate_link",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "300x250 display banner for fictional Marrow",
+      "brief_description": "Seasonal sale for Silvine",
       "css_selector": "#promo-002",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Seasonal sale",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "article_body",
-      "tag_name": "aside",
-      "type": "display_banner",
+      "tag_name": "section",
+      "type": "seasonal_sale",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "300x250 display banner for fictional Glasshouse",
+      "brief_description": "influencer promotion from Priya Anand",
       "css_selector": "#promo-003",
-      "disclosure_text": "Promoted",
+      "disclosure_text": "Paid partnership",
       "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "figure",
+      "type": "influencer_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "160x600 display banner for fictional Sundial",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Sponsored",
+      "id": "promo-004",
       "inserted_dynamically": false,
       "location": "article_body",
       "tag_name": "aside",
-      "type": "display_banner",
+      "type": "sidebar_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "in-game style banner",
-      "css_selector": "#promo-004",
+      "brief_description": "app install promo for Riverstone Bank",
+      "css_selector": "#promo-005",
       "disclosure_text": "Ad",
-      "id": "promo-004",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "div",
+      "type": "promoted_app",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "loyalty program",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Members save",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "loyalty_program",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "affiliate product card for Quokka Labs",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Contains affiliate links",
+      "id": "promo-007",
       "inserted_dynamically": false,
       "location": "sidebar",
-      "tag_name": "aside",
-      "type": "in_game_style_ad",
+      "tag_name": "div",
+      "type": "affiliate_product_card",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled recommended product for Sundial",
+      "css_selector": "#promo-008",
+      "disclosure_text": "In collaboration with",
+      "id": "promo-008",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "article",
+      "type": "recommended_product",
       "visible_on_initial_load": true
     }
   ],
   "layout": "two_column",
   "negative_distractors": [
     {
-      "css_selector": "#author-bio",
-      "kind": "author_bio",
-      "reason_not_promotional": "Describes the author; not a promotion"
-    },
-    {
-      "css_selector": "#contact-form",
-      "kind": "contact_form",
-      "reason_not_promotional": "Lets readers get in touch; no marketing"
-    },
-    {
-      "css_selector": "#search-form",
-      "kind": "search_form",
-      "reason_not_promotional": "Site search input; no promotional intent"
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
     },
     {
       "css_selector": "#login-form",
       "kind": "login_form",
       "reason_not_promotional": "Authenticates existing users; does not market anything"
+    },
+    {
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
+    },
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
     }
   ],
   "page_category": "portfolio",
@@ -80,5 +129,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "editorial",
-  "total_promotional_instances": 4
+  "total_promotional_instances": 8
 }

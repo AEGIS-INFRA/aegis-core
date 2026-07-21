@@ -2,7 +2,7 @@
   {
     "surfaceId": "sidebar-iframe",
     "description": "Sidebar cross-origin iframe ad (300x250)",
-    "expectedAdLikelihood": 0.94,
+    "expectedAdLikelihood": 0.93,
     "likelihoodBand": "high-confidence",
     "likelihoodRange": { "min": 0.90, "max": 1.0 },
     "decision": "extract",
@@ -12,19 +12,19 @@
   {
     "surfaceId": "sponsored-card",
     "description": "Sponsored native card with explicit disclosure label and CTA",
-    "expectedAdLikelihood": 0.91,
-    "likelihoodBand": "high-confidence",
-    "likelihoodRange": { "min": 0.90, "max": 1.0 },
+    "expectedAdLikelihood": 0.80,
+    "likelihoodBand": "likely",
+    "likelihoodRange": { "min": 0.70, "max": 0.89 },
     "decision": "extract",
     "accessMode": "dom_subtree_accessible",
     "snapshotType": "dom_text_and_image"
   },
   {
     "surfaceId": "sticky-promo",
-    "description": "Sticky bottom promotional banner — extract in broad-recall mode only",
-    "expectedAdLikelihood": 0.68,
-    "likelihoodBand": "possible",
-    "likelihoodRange": { "min": 0.40, "max": 0.69 },
+    "description": "Sticky bottom promotional banner — offer language makes it confidently promotional",
+    "expectedAdLikelihood": 0.70,
+    "likelihoodBand": "likely",
+    "likelihoodRange": { "min": 0.70, "max": 0.89 },
     "decision": "extract",
     "accessMode": "dom_subtree_accessible",
     "snapshotType": "dom_text_and_image"
@@ -32,7 +32,7 @@
   {
     "surfaceId": "editorial-recommendations",
     "description": "Editorial recommendation block — should be ignored",
-    "expectedAdLikelihood": 0.22,
+    "expectedAdLikelihood": 0.00,
     "likelihoodBand": "unlikely",
     "likelihoodRange": { "min": 0.0, "max": 0.39 },
     "decision": "ignore",

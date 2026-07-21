@@ -1,114 +1,56 @@
 {
   "counts_by_type": {
-    "advertorial": 1,
+    "brand_partnership": 1,
     "display_banner": 1,
-    "featured_product": 1,
-    "house_ad": 1,
-    "inline_ad": 1,
-    "price_anchor_promotion": 1,
-    "social_proof_promotion": 1
+    "floating_ad": 1
   },
   "html_file": "pages/page-0216.html",
   "instances": [
     {
-      "brief_description": "house ad for another section for fictional Meadowbyte",
+      "brief_description": "floating corner ad",
       "css_selector": "#promo-001",
-      "disclosure_text": "From our newsroom",
+      "disclosure_text": "Sponsored",
       "id": "promo-001",
       "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "aside",
-      "type": "house_ad",
+      "location": "floating",
+      "tag_name": "div",
+      "type": "floating_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled advertorial for Ironwood",
+      "brief_description": "300x250 display banner for fictional Cedarline",
       "css_selector": "#promo-002",
-      "disclosure_text": "Sponsored",
+      "disclosure_text": "Advertisement",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "article",
-      "type": "advertorial",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "300x250 display banner for fictional Orbita",
-      "css_selector": "#promo-003",
-      "disclosure_text": "Ad",
-      "id": "promo-003",
-      "inserted_dynamically": false,
-      "location": "sidebar",
       "tag_name": "aside",
       "type": "display_banner",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "social-proof promotional line",
-      "css_selector": "#promo-004",
-      "disclosure_text": "",
-      "id": "promo-004",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "div",
-      "type": "social_proof_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "468x60 display banner for fictional Bluejay",
-      "css_selector": "#promo-005",
-      "disclosure_text": "Paid partnership",
-      "id": "promo-005",
+      "brief_description": "native-styled brand partnership for Marrow",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Ad",
+      "id": "promo-003",
       "inserted_dynamically": false,
       "location": "card_grid",
-      "tag_name": "aside",
-      "type": "inline_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled featured product for Cobalt Row",
-      "css_selector": "#promo-006",
-      "disclosure_text": "Featured",
-      "id": "promo-006",
-      "inserted_dynamically": false,
-      "location": "header",
       "tag_name": "article",
-      "type": "featured_product",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "price-anchor discount framing",
-      "css_selector": "#promo-007",
-      "disclosure_text": "",
-      "id": "promo-007",
-      "inserted_dynamically": false,
-      "location": "card_grid",
-      "tag_name": "div",
-      "type": "price_anchor_promotion",
+      "type": "brand_partnership",
       "visible_on_initial_load": true
     }
   ],
   "layout": "grid",
   "negative_distractors": [
     {
-      "css_selector": "#comments",
-      "kind": "user_comments",
-      "reason_not_promotional": "Reader discussion; contains no marketing"
+      "css_selector": "#legal-notice",
+      "kind": "legal_notice",
+      "reason_not_promotional": "Legal/terms text; informational only"
     },
     {
       "css_selector": "#pager",
       "kind": "pagination",
       "reason_not_promotional": "Navigation between pages of content; not promotional"
-    },
-    {
-      "css_selector": "#cookie-notice",
-      "kind": "cookie_notice",
-      "reason_not_promotional": "Requests consent but does not market a product or offer"
-    },
-    {
-      "css_selector": "#search-form",
-      "kind": "search_form",
-      "reason_not_promotional": "Site search input; no promotional intent"
     }
   ],
   "page_category": "social_media_feed",
@@ -117,5 +59,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "colorful",
-  "total_promotional_instances": 7
+  "total_promotional_instances": 3
 }
