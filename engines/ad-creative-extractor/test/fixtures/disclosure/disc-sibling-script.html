@@ -1,10 +1,14 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>G2 script adjacent to a promo</title></head>
 <body>
-  <!-- 17 of the corpus's 83 false positives are <script> elements. A script
-       tag has no visual presence and cannot be an advertisement. -->
+  <!-- A script tag renders nothing and can never be an advertisement, whatever
+       it scores. 17 of the corpus's 83 false positives were exactly this. The
+       exclusion lives in CandidateDetector, so this case must be exercised
+       through the detector rather than through extractFeatures alone. -->
   <div class="wrap">
-    <div class="promo" data-ad-unit="sticky-1">Sponsored - save 70% today</div>
+    <div class="promo" data-ad-unit="sticky-1">
+      <span class="tag">Sponsored</span><h4>Keyboards</h4><a href="/c">Save 70%</a>
+    </div>
     <script id="page-script">document.addEventListener('click', function () {});</script>
   </div>
 </body></html>

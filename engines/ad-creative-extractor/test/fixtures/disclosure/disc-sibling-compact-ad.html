@@ -1,13 +1,19 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>G1 compact ad sibling</title></head>
 <body>
-  <!-- The neighbour is a whole ad, not a label — but its text is under 80
-       chars, so isLabelLike() cannot tell the two apart. -->
+  <!-- The neighbour is a whole ad: block container, structured children, and a
+       CTA. Its text is still under 80 chars, so a length-only guard cannot tell
+       it apart from a disclosure label. Profile matches the corpus: 83/83 of the
+       real offenders carried an interactive descendant. -->
   <div class="feed">
     <div id="innocent-post" class="post">
       <h3>Quarterly figures released</h3>
-      <p>Analysts reported steady growth across the region this quarter.</p>
+      <p>Analysts reported steady growth this quarter.</p>
     </div>
-    <aside class="promo" data-ad-unit="compact-1">Sponsored - Halcyon, 40% off</aside>
+    <aside class="promo" data-ad-unit="compact-1">
+      <span class="tag">Sponsored</span>
+      <h4>Halcyon</h4>
+      <a href="/offers/halcyon">Shop now</a>
+    </aside>
   </div>
 </body></html>

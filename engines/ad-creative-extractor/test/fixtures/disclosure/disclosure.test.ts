@@ -13,13 +13,18 @@
  * under 80 characters of text, and is then indistinguishable from a label — so the
  * ad's innocent neighbour inherits +0.45, which clears the 0.40 threshold alone.
  *
- * Same convention as test/fixtures/access-modes/: `expected` is measured from the
- * current implementation so the suite is green; `target` records intended
- * behaviour, and a `documents gap:` test asserts the divergence still exists so
- * fixing the defect fails the test and forces the expectation to be updated.
+ * **Ticket 12.0 fixed this.** These fixtures have therefore changed role: they no
+ * longer document an open gap, they defend the fix. Each record carries a
+ * `before12_0` field describing what it used to do, so the regression they guard
+ * against stays legible. G1, G2, G7 and G8 all scored 0.45 before; they now score
+ * 0.00. G3 — the case the rule exists for — still fires at 0.65 and must keep
+ * doing so.
  *
- * The G5/G6 pair is the load-bearing evidence: structurally identical fixtures
- * differing by one character of sibling text score 0.45 and 0.00.
+ * The discriminator is structural, taken from the corpus rather than invented:
+ * the 83 guilty siblings were block containers with 2-4 child elements and, in
+ * 83 cases out of 83, a call to action. The 575 genuine labels were childless
+ * <span>s of 2-17 characters with no interactive descendant. An advertisement,
+ * however compact, offers the user somewhere to go; a label does not.
  */
 import { describe, it, expect, beforeAll } from "vitest";
 import { readFileSync } from "fs";
@@ -28,6 +33,7 @@ import { extractFeatures } from "../../../src/features";
 import { scoreWithBreakdown } from "../../../src/scoring";
 import { extractDisclosureFeatures } from "../../../src/features/disclosure";
 import { resolveConfig } from "../../../src/config";
+import { CandidateDetector } from "../../../src/detector/CandidateDetector";
 
 interface DisclosureFlags {
   own: boolean;
@@ -49,6 +55,7 @@ interface DisclosureCase {
   description: string;
   expected: Expectation;
   target: { detected?: boolean; gap: string } | null;
+  before12_0: string;
 }
 
 const dir = join(__dirname);
@@ -88,10 +95,16 @@ describe("disclosure fixtures — manifest integrity", () => {
     expect(new Set(cases.map((c) => c.caseId)).size).toBe(8);
   });
 
-  it("every target documents its gap", () => {
+  it("every case records what it did before 12.0", () => {
     for (const c of cases) {
-      if (c.target) expect(c.target.gap.length).toBeGreaterThan(40);
+      expect(c.before12_0.length).toBeGreaterThan(40);
     }
+  });
+
+  it("no case still documents an open gap", () => {
+    // 12.0 closed all of them. A non-null target here means a regression was
+    // recorded but never fixed.
+    for (const c of cases) expect(c.target).toBeNull();
   });
 
   it("uses the configured threshold rather than a hardcoded 0.40", () => {
@@ -137,7 +150,7 @@ describe.each(cases)("$caseId — $description", (c) => {
   }
 });
 
-describe("G5/G6 — the 80-character guard is the sole discriminator", () => {
+describe("G5/G6 — length remains a necessary but no longer sufficient condition", () => {
   it("identical structure, one character of sibling text apart, scores 0.45 vs 0.00", () => {
     mount("disc-boundary-79.html");
     const at79 = observe(document.getElementById("neighbour-79") as Element);
@@ -156,14 +169,42 @@ describe("G5/G6 — the 80-character guard is the sole discriminator", () => {
   });
 });
 
-describe("G7 — the parent aria-label path has no length guard", () => {
-  it("every child of a disclosed container inherits the score", () => {
+describe("G7 — a multi-child container does not pass its aria-label down", () => {
+  it("no child of the labelled section inherits", () => {
     mount("disc-parent-aria.html");
     for (const id of ["child-a", "child-b"]) {
       const o = observe(document.getElementById(id) as Element);
-      expect(o.disclosure.nearby, `${id} should inherit`).toBe(true);
-      expect(o.detected, `${id} should cross the threshold`).toBe(true);
+      expect(o.disclosure.nearby, `${id} must not inherit`).toBe(false);
+      expect(o.detected, `${id} must not be detected`).toBe(false);
     }
+  });
+
+  it("a single-element wrapper still passes its aria-label down", () => {
+    // The pattern worth preserving: <div aria-label="Sponsored"><iframe/></div>.
+    document.body.innerHTML =
+      '<div aria-label="Sponsored content"><iframe id="only-child"></iframe></div>';
+    const o = observe(document.getElementById("only-child") as Element);
+    expect(o.disclosure.nearby).toBe(true);
+  });
+});
+
+describe("non-rendered elements are refused by the detector", () => {
+  it("a <script> beside a promo never becomes a candidate", () => {
+    // The feature layer alone is not the whole defence — the exclusion lives in
+    // CandidateDetector, so this must go through the detector to be meaningful.
+    const html = readFileSync(join(dir, "disc-sibling-script.html"), "utf-8");
+    document.body.innerHTML =
+      html.match(/<body[^>]*>([\s\S]*)<\/body>/i)?.[1] ?? "";
+
+    const seen: Element[] = [];
+    const det = new CandidateDetector(undefined, { observeMutations: false });
+    det.reset();
+    det.onCandidate((_c, el) => seen.push(el));
+    det.start();
+    det.stop();
+
+    expect(seen.some((e) => e.tagName === "SCRIPT")).toBe(false);
+    expect(document.getElementById("page-script")).not.toBeNull();
   });
 });
 
