@@ -9,7 +9,7 @@
 ## Current state
 
 - **Status:** **Milestone F complete.** 10.1 (orchestrator + acceptance), 10.2 (browser demo), 10.3 (perf budgets) all shipped. MVP feature-complete.
-- **Measured detection accuracy: 85.9%** (1480/1722 instances across 300 corpus pages), precision 92.4%, zero false positives on declared distractors. Was 33.6%/83.1% before Milestone G. Run `npm run corpus:scan`; report in `test/corpus/results.md`. This is the first time the corpus has been pointed at the extractor.
+- **Measured detection accuracy: 89.5%** (1542/1722 instances across 300 corpus pages), precision 92.5%, zero false positives on declared distractors. Was 33.6%/83.1% before Milestone G. Run `npm run corpus:scan`; report in `test/corpus/results.md`. This is the first time the corpus has been pointed at the extractor.
 - **Next: the 90% target needs work beyond the original Milestone G plan.** 12.0-12.4 are all done and land at 71.7%. The remaining residue is structural rather than lexical — see the Milestone G section. 11.1, 11.2 and 12.5 remain open.
 
 ---
@@ -103,7 +103,8 @@ no longer about vocabulary. See the Milestone H section for the evidence.
 - [ ] H2 Real-browser geometry (Playwright) — unblocks 2 dead signals
 - [x] H3 Frame descent — detection **and** extraction now frame-aware
 - [ ] H4 Link-target analysis — outbound domain, affiliate parameters
-- [ ] H5 Image and alt-text analysis
+- [x] H5 Image and alt-text analysis — image_only_ad 6.7% -> **100%**
+- [x] H8 Social-proof pattern repair — social_proof_promotion 23.4% -> **63.8%**
 - [x] H6 Understand the SECTION concentration — **not dilution; it is a vocabulary tier**
 - [x] H7 Offer-label vocabulary tier — accuracy 71.7% -> **76.6%**
 
