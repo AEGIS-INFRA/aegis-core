@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>D32 resolver parity</title></head>
+<body>
+  <!-- One of each construct resolveAccessMode() branches on. The parity case
+       asserts the live detector and the resolver agree; today they do not. -->
+  <div class="ad-rail">
+    <canvas id="parity-canvas" class="ad-slot" width="300" height="250" aria-label="Advertisement"></canvas>
+    <video  id="parity-video"  class="ad-slot" width="640" height="360" poster="./assets/poster.png" aria-label="Advertisement"></video>
+    <div    id="parity-empty"  class="ad-slot" aria-label="Advertisement"></div>
+    <iframe id="parity-frame"  class="ad-slot" title="Advertisement" width="300" height="250"
+            src="https://ads.example-network.test/slot"></iframe>
+  </div>
+</body></html>
