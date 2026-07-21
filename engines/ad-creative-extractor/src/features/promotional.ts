@@ -25,6 +25,21 @@ const CTA_PHRASES = [
   "learn more",
   "order now",
   "add to cart",
+  // Booking, reservation and redemption verbs. Their absence was leaving
+  // otherwise-promotional elements on a single signal: "Popular choice Book now"
+  // scored 0.25 because "Book now" was not recognised as a call to action.
+  "book now",
+  "reserve your",
+  "reserve now",
+  "redeem",
+  "see plans",
+  "get the deal",
+  "enter now",
+  "enter to win",
+  "join now",
+  "upgrade now",
+  "request a demo",
+  "get a quote",
 ];
 
 const REC_PHRASES = [
@@ -100,6 +115,12 @@ const PROMO_PATTERN = new RegExp(
     // needs corroboration to cross, and an editorial container carries
     // editorial_marker_penalty which cancels it.
     "\\b(?:editors?'?s?|staff)\\s+(?:favou?rite|choice)\\b",
+    // Prize and entry mechanics. "win" is anchored to a following article,
+    // numeral or currency symbol so it cannot match "winter" or "winning bid".
+    "\\bwin\\s+(?:a|an|the|\\d|[$€£])",
+    "\\benter\\s+(?:before|to\\s+win|for\\s+a\\s+chance)",
+    "\\bprize\\s+draw\\b",
+    "\\bno\\s+purchase\\s+necessary\\b",
     // Subscription and lead capture
     "\\bnewsletter\\b",
     "\\bmailing\\s+list\\b",

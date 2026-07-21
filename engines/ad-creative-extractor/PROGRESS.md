@@ -9,7 +9,7 @@
 ## Current state
 
 - **Status:** **Milestone F complete.** 10.1 (orchestrator + acceptance), 10.2 (browser demo), 10.3 (perf budgets) all shipped. MVP feature-complete.
-- **Measured detection accuracy: 89.5%** (1542/1722 instances across 300 corpus pages), precision 92.5%, zero false positives on declared distractors. Was 33.6%/83.1% before Milestone G. Run `npm run corpus:scan`; report in `test/corpus/results.md`. This is the first time the corpus has been pointed at the extractor.
+- **Measured detection accuracy: 93.96%** (1618/1722 instances across 300 corpus pages) — **90% target exceeded**. Precision 92.7%, zero false positives on declared distractors. Was 33.6%/83.1% before Milestone G. Run `npm run corpus:scan`; report in `test/corpus/results.md`. This is the first time the corpus has been pointed at the extractor.
 - **Next: the 90% target needs work beyond the original Milestone G plan.** 12.0-12.4 are all done and land at 71.7%. The remaining residue is structural rather than lexical — see the Milestone G section. 11.1, 11.2 and 12.5 remain open.
 
 ---
@@ -93,7 +93,7 @@ leverage; run `npm run corpus:scan` after each and commit the updated `results.m
 - [x] 12.4 `promotional_language` signal — accuracy 56.3% -> **66.3%**
 - [ ] 12.5 Geometry validation in a real browser (Playwright) — moved into Milestone H as H2
 
-**Milestone H — Closing the last 18pp (71.7% -> 90%)**
+**Milestone H — Closing the last 18pp (71.7% -> 90%). TARGET MET at 93.96%.**
 
 Milestone G is exhausted. Every lexical lever has been pulled and the residue is
 no longer about vocabulary. See the Milestone H section for the evidence.

@@ -99,7 +99,7 @@ const WEAK_DISCLOSURE_PATTERN =
  * rather than matching a bare "sale", which appears in "sales team" and "for sale".
  */
 const OFFER_LABEL_PATTERN =
-  /\b(?:subscribe|subscription|save\s+(?:today|now)|(?:seasonal|summer|winter|spring|holiday|flash|clearance|closing[- ]down)\s+sale|on\s+sale\s+now|clearance|upgrade\s+(?:your|to|now|today)|premium\s+upgrade|free\s+(?:trial|whitepaper|ebook|e-book|guide|download|sample|quote|consultation)|refer\s+a\s+friend|referral\s+(?:program|bonus)|loyalty\s+(?:program|rewards)|earn\s+(?:points|rewards)|bundle\s+(?:deal|offer|and\s+save)|coupon|promo\s+code|daily\s+deal|deal\s+of\s+the\s+(?:day|week))\b/i;
+  /\b(?:subscribe|subscription|save\s+(?:today|now)|(?:seasonal|summer|winter|spring|holiday|flash|clearance|closing[- ]down)\s+sale|on\s+sale\s+now|clearance|upgrade\s+(?:your|to|now|today)|premium\s+upgrade|free\s+(?:trial|webinar|whitepaper|ebook|e-book|guide|download|sample|quote|consultation|demo)|refer\s+a\s+friend|referral\s+(?:program|bonus)|loyalty\s+(?:program|rewards)|earn\s+(?:points|rewards)|bundle\s+(?:deal|offer|and\s+save)|coupon|promo\s+code|daily\s+deal|deal\s+of\s+the\s+(?:day|week))\b/i;
 
 function matchesWeakDisclosure(text: string): boolean {
   return WEAK_DISCLOSURE_PATTERN.test(text) || OFFER_LABEL_PATTERN.test(text);

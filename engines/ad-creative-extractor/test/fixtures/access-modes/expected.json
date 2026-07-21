@@ -309,10 +309,11 @@
     "surfaceId": "srcdoc-host-disc",
     "description": "srcdoc creative with the disclosure in the host DOM — high-confidence detection, zero extracted content",
     "expected": {
-      "score": 0.73,
+      "score": 0.93,
       "firedSignals": [
         "explicit_disclosure_label",
         "ad_attr_tokens",
+        "cta_density",
         "standard_ad_dimensions"
       ],
       "accessMode": "dom_subtree_accessible",
