@@ -1,54 +1,54 @@
 {
   "counts_by_type": {
-    "app_install_banner": 1,
-    "display_banner": 1,
-    "sticky_footer_ad": 1,
-    "subscription_upsell": 1
+    "affiliate_link": 1,
+    "post_roll_ad": 1,
+    "recommended_product": 1,
+    "sidebar_ad": 1
   },
   "html_file": "pages/page-0051.html",
   "instances": [
     {
-      "brief_description": "300x250 display banner for fictional Pinewax",
+      "brief_description": "native-styled recommended product for Halcyon",
       "css_selector": "#promo-001",
-      "disclosure_text": "Paid content",
+      "disclosure_text": "Featured",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "main_feed",
-      "tag_name": "aside",
-      "type": "display_banner",
+      "tag_name": "article",
+      "type": "recommended_product",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "app install promo for Everly",
+      "brief_description": "300x250 display banner for fictional Vantablue",
       "css_selector": "#promo-002",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Paid content",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "main_feed",
-      "tag_name": "div",
-      "type": "app_install_banner",
+      "tag_name": "aside",
+      "type": "sidebar_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "subscription upsell for Wildcard Studios",
+      "brief_description": "affiliate link to a mechanical keyboard inside body text",
       "css_selector": "#promo-003",
-      "disclosure_text": "Start free trial",
+      "disclosure_text": "As an affiliate we earn from qualifying buys",
       "id": "promo-003",
       "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "section",
-      "type": "subscription_upsell",
+      "location": "main_feed",
+      "tag_name": "a",
+      "type": "affiliate_link",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "bottom sticky ad bar",
+      "brief_description": "video ad spot for Driftwood Digital",
       "css_selector": "#promo-004",
       "disclosure_text": "Ad",
       "id": "promo-004",
       "inserted_dynamically": false,
-      "location": "sticky",
-      "tag_name": "div",
-      "type": "sticky_footer_ad",
+      "location": "main_feed",
+      "tag_name": "figure",
+      "type": "post_roll_ad",
       "visible_on_initial_load": true
     }
   ],

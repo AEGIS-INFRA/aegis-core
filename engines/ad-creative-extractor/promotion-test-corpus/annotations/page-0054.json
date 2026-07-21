@@ -1,9 +1,9 @@
 {
   "counts_by_type": {
-    "background_takeover": 1,
-    "coupon_offer": 1,
+    "affiliate_product_card": 1,
     "financial_product_promotion": 1,
-    "newsletter_promotion": 1
+    "interstitial_ad": 1,
+    "limited_time_offer": 1
   },
   "html_file": "pages/page-0054.html",
   "instances": [
@@ -19,65 +19,50 @@
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "background takeover revealed by local script",
+      "brief_description": "interstitial ad revealed by local script",
       "css_selector": "#promo-002",
       "disclosure_text": "Sponsored",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "overlay",
       "tag_name": "div",
-      "type": "background_takeover",
+      "type": "interstitial_ad",
       "visible_on_initial_load": false
     },
     {
-      "brief_description": "coupon offer for Cindercup",
+      "brief_description": "limited time offer for Cindercup",
       "css_selector": "#promo-003",
       "disclosure_text": "Save today",
       "id": "promo-003",
       "inserted_dynamically": false,
       "location": "article_body",
       "tag_name": "section",
-      "type": "coupon_offer",
+      "type": "limited_time_offer",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "newsletter signup (promotional)",
+      "brief_description": "affiliate product card for Ironwood",
       "css_selector": "#promo-004",
-      "disclosure_text": "Subscribe",
+      "disclosure_text": "Affiliate link",
       "id": "promo-004",
       "inserted_dynamically": false,
       "location": "sidebar",
-      "tag_name": "section",
-      "type": "newsletter_promotion",
+      "tag_name": "div",
+      "type": "affiliate_product_card",
       "visible_on_initial_load": true
     }
   ],
   "layout": "two_column",
   "negative_distractors": [
     {
-      "css_selector": "#pager",
-      "kind": "pagination",
-      "reason_not_promotional": "Navigation between pages of content; not promotional"
-    },
-    {
-      "css_selector": "#toc",
-      "kind": "table_of_contents",
-      "reason_not_promotional": "In-page anchors to sections; not promotional"
-    },
-    {
       "css_selector": "#author-bio",
       "kind": "author_bio",
       "reason_not_promotional": "Describes the author; not a promotion"
     },
     {
-      "css_selector": "#share-bar",
-      "kind": "share_buttons",
-      "reason_not_promotional": "Social share controls; no product or offer"
-    },
-    {
-      "css_selector": "#cookie-notice",
-      "kind": "cookie_notice",
-      "reason_not_promotional": "Requests consent but does not market a product or offer"
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
     }
   ],
   "page_category": "airline",

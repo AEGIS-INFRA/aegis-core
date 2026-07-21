@@ -1,53 +1,32 @@
 {
   "counts_by_type": {
-    "affiliate_product_card": 1,
-    "display_banner": 1,
+    "discount_offer": 1,
     "donation_appeal": 1,
     "limited_time_offer": 1,
-    "promotional_badge": 1,
-    "promotional_notification": 2,
-    "sidebar_ad": 1
+    "promoted_event": 1,
+    "recommended_product": 1,
+    "referral_program": 1,
+    "sponsored_listing": 1,
+    "sponsored_social_post": 1
   },
   "html_file": "pages/page-0026.html",
   "instances": [
     {
-      "brief_description": "300x250 display banner for fictional Orbita",
+      "brief_description": "promoted event in Copperfield",
       "css_selector": "#promo-001",
       "disclosure_text": "Promoted",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "article_body",
-      "tag_name": "aside",
-      "type": "display_banner",
+      "tag_name": "article",
+      "type": "promoted_event",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "300x250 display banner for fictional Orbita",
+      "brief_description": "limited time offer for Coppertone Roasters",
       "css_selector": "#promo-002",
-      "disclosure_text": "Sponsored content",
+      "disclosure_text": "Special offer",
       "id": "promo-002",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "aside",
-      "type": "sidebar_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "promotional toast notification",
-      "css_selector": "#promo-003",
-      "disclosure_text": "Offer",
-      "id": "promo-003",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "div",
-      "type": "promotional_notification",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "limited time offer for Mossgrove",
-      "css_selector": "#promo-004",
-      "disclosure_text": "Save today",
-      "id": "promo-004",
       "inserted_dynamically": false,
       "location": "sidebar",
       "tag_name": "section",
@@ -55,66 +34,98 @@
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "promotional toast notification",
+      "brief_description": "native-styled sponsored social post for Vantablue",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Paid content",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "article",
+      "type": "sponsored_social_post",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled recommended product for Mossgrove",
+      "css_selector": "#promo-004",
+      "disclosure_text": "In collaboration with",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "recommended_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "sponsored listing resembling an organic result",
       "css_selector": "#promo-005",
-      "disclosure_text": "Offer",
+      "disclosure_text": "Sponsored",
       "id": "promo-005",
       "inserted_dynamically": false,
       "location": "header",
       "tag_name": "div",
-      "type": "promotional_notification",
+      "type": "sponsored_listing",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "promotional badge on an item",
+      "brief_description": "discount offer for Meadowbyte",
       "css_selector": "#promo-006",
-      "disclosure_text": "",
+      "disclosure_text": "Limited-time offer",
       "id": "promo-006",
       "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "span",
-      "type": "promotional_badge",
+      "location": "sidebar",
+      "tag_name": "section",
+      "type": "discount_offer",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "affiliate product card for Ironwood",
+      "brief_description": "donation appeal for Meadowbyte Foundation",
       "css_selector": "#promo-007",
-      "disclosure_text": "We may earn a commission",
-      "id": "promo-007",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "div",
-      "type": "affiliate_product_card",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "donation appeal for Cindercup Foundation",
-      "css_selector": "#promo-008",
       "disclosure_text": "Support our work",
-      "id": "promo-008",
+      "id": "promo-007",
       "inserted_dynamically": false,
       "location": "article_body",
       "tag_name": "section",
       "type": "donation_appeal",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "referral program",
+      "css_selector": "#promo-008",
+      "disclosure_text": "Members save",
+      "id": "promo-008",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "referral_program",
       "visible_on_initial_load": true
     }
   ],
   "layout": "two_column",
   "negative_distractors": [
     {
-      "css_selector": "#share-bar",
-      "kind": "share_buttons",
-      "reason_not_promotional": "Social share controls; no product or offer"
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
     },
     {
-      "css_selector": "#site-notice",
-      "kind": "site_announcement",
-      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+      "css_selector": "#comments",
+      "kind": "user_comments",
+      "reason_not_promotional": "Reader discussion; contains no marketing"
+    },
+    {
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
     },
     {
       "css_selector": "#toc",
       "kind": "table_of_contents",
       "reason_not_promotional": "In-page anchors to sections; not promotional"
+    },
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
     }
   ],
   "page_category": "healthcare_info",

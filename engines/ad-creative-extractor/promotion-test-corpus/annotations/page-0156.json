@@ -1,54 +1,54 @@
 {
   "counts_by_type": {
-    "clearance_sale": 1,
-    "insurance_promotion": 1,
-    "limited_time_offer": 1,
-    "newsletter_promotion": 1
+    "affiliate_product_card": 1,
+    "mid_roll_ad": 1,
+    "sponsored_article": 1,
+    "sponsored_listing": 1
   },
   "html_file": "pages/page-0156.html",
   "instances": [
     {
-      "brief_description": "limited time offer for Kestrel & Co",
+      "brief_description": "video ad spot for Meadowbyte",
       "css_selector": "#promo-001",
-      "disclosure_text": "Special offer",
+      "disclosure_text": "Advertisement",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "sidebar",
-      "tag_name": "section",
-      "type": "limited_time_offer",
+      "tag_name": "figure",
+      "type": "mid_roll_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "Clearance for Tidewater Co",
+      "brief_description": "native-styled sponsored article for Lumenary",
       "css_selector": "#promo-002",
-      "disclosure_text": "Clearance",
+      "disclosure_text": "Sponsored",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "section",
-      "type": "clearance_sale",
+      "location": "sidebar",
+      "tag_name": "article",
+      "type": "sponsored_article",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "newsletter signup (promotional)",
+      "brief_description": "affiliate product card for Kestrel & Co",
       "css_selector": "#promo-003",
-      "disclosure_text": "Subscribe",
+      "disclosure_text": "Contains affiliate links",
       "id": "promo-003",
       "inserted_dynamically": false,
       "location": "article_body",
-      "tag_name": "section",
-      "type": "newsletter_promotion",
+      "tag_name": "div",
+      "type": "affiliate_product_card",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "insurance promotion",
+      "brief_description": "sponsored listing resembling an organic result",
       "css_selector": "#promo-004",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Sponsored",
       "id": "promo-004",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "article",
-      "type": "insurance_promotion",
+      "tag_name": "div",
+      "type": "sponsored_listing",
       "visible_on_initial_load": true
     }
   ],
@@ -60,24 +60,14 @@
       "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
     },
     {
-      "css_selector": "#contact-form",
-      "kind": "contact_form",
-      "reason_not_promotional": "Lets readers get in touch; no marketing"
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
     },
     {
-      "css_selector": "#share-bar",
-      "kind": "share_buttons",
-      "reason_not_promotional": "Social share controls; no product or offer"
-    },
-    {
-      "css_selector": "#search-form",
-      "kind": "search_form",
-      "reason_not_promotional": "Site search input; no promotional intent"
-    },
-    {
-      "css_selector": "#cookie-notice",
-      "kind": "cookie_notice",
-      "reason_not_promotional": "Requests consent but does not market a product or offer"
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
     }
   ],
   "page_category": "forum",

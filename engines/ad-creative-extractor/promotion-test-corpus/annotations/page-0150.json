@@ -1,68 +1,62 @@
 {
   "counts_by_type": {
-    "app_install_banner": 1,
-    "coupon_offer": 1,
-    "post_roll_ad": 1,
-    "sponsored_social_post": 1
+    "featured_product": 2,
+    "promotional_chat_message": 1,
+    "testimonial_promotion": 1
   },
   "html_file": "pages/page-0150.html",
   "instances": [
     {
-      "brief_description": "app install promo for Coppertone Roasters",
+      "brief_description": "sponsored chat message",
       "css_selector": "#promo-001",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Sponsored",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "main_feed",
       "tag_name": "div",
-      "type": "app_install_banner",
+      "type": "promotional_chat_message",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "coupon offer for Coppertone Roasters",
+      "brief_description": "native-styled featured product for Tanglewood",
       "css_selector": "#promo-002",
-      "disclosure_text": "Save today",
+      "disclosure_text": "In collaboration with",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "main_feed",
-      "tag_name": "section",
-      "type": "coupon_offer",
+      "tag_name": "article",
+      "type": "featured_product",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "video ad spot for Bluejay",
+      "brief_description": "testimonial promotion from Priya Anand",
       "css_selector": "#promo-003",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Sponsored",
       "id": "promo-003",
       "inserted_dynamically": false,
-      "location": "header",
+      "location": "main_feed",
       "tag_name": "figure",
-      "type": "post_roll_ad",
+      "type": "testimonial_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled sponsored social post for Amberton",
+      "brief_description": "native-styled featured product for Kestrel & Co",
       "css_selector": "#promo-004",
-      "disclosure_text": "Sponsored",
+      "disclosure_text": "Sponsored by",
       "id": "promo-004",
       "inserted_dynamically": false,
-      "location": "main_feed",
+      "location": "header",
       "tag_name": "article",
-      "type": "sponsored_social_post",
+      "type": "featured_product",
       "visible_on_initial_load": true
     }
   ],
   "layout": "feed",
   "negative_distractors": [
     {
-      "css_selector": "#author-bio",
-      "kind": "author_bio",
-      "reason_not_promotional": "Describes the author; not a promotion"
-    },
-    {
-      "css_selector": "#cookie-notice",
-      "kind": "cookie_notice",
-      "reason_not_promotional": "Requests consent but does not market a product or offer"
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
     },
     {
       "css_selector": "#comments",
@@ -70,9 +64,19 @@
       "reason_not_promotional": "Reader discussion; contains no marketing"
     },
     {
-      "css_selector": "#legal-notice",
-      "kind": "legal_notice",
-      "reason_not_promotional": "Legal/terms text; informational only"
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
+    },
+    {
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
+    },
+    {
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
     }
   ],
   "page_category": "insurance",

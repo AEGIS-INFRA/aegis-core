@@ -1,83 +1,73 @@
 {
   "counts_by_type": {
-    "native_ad": 1,
-    "newsletter_promotion": 1,
-    "related_product_promotion": 1,
-    "sponsored_listing": 1
+    "clearance_sale": 1,
+    "scarcity_message": 1,
+    "sponsored_listing": 1,
+    "sweepstakes": 1
   },
   "html_file": "pages/page-0160.html",
   "instances": [
     {
-      "brief_description": "related-product strip",
+      "brief_description": "Sweepstakes entry",
       "css_selector": "#promo-001",
-      "disclosure_text": "Recommended",
+      "disclosure_text": "Sweepstakes",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "main_feed",
       "tag_name": "section",
-      "type": "related_product_promotion",
+      "type": "sweepstakes",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled native ad for Everly",
+      "brief_description": "Clearance for NimbusCloud",
       "css_selector": "#promo-002",
-      "disclosure_text": "Presented by",
+      "disclosure_text": "Clearance",
       "id": "promo-002",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "article",
-      "type": "native_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "newsletter signup (promotional)",
-      "css_selector": "#promo-003",
-      "disclosure_text": "Subscribe",
-      "id": "promo-003",
       "inserted_dynamically": false,
       "location": "main_feed",
       "tag_name": "section",
-      "type": "newsletter_promotion",
+      "type": "clearance_sale",
       "visible_on_initial_load": true
     },
     {
       "brief_description": "sponsored listing resembling an organic result",
-      "css_selector": "#promo-004",
-      "disclosure_text": "Ad",
-      "id": "promo-004",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Sponsored",
+      "id": "promo-003",
       "inserted_dynamically": false,
       "location": "header",
       "tag_name": "div",
       "type": "sponsored_listing",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "scarcity nudge on a product",
+      "css_selector": "#promo-004",
+      "disclosure_text": "",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "div",
+      "type": "scarcity_message",
       "visible_on_initial_load": true
     }
   ],
   "layout": "feed",
   "negative_distractors": [
     {
-      "css_selector": "#author-bio",
-      "kind": "author_bio",
-      "reason_not_promotional": "Describes the author; not a promotion"
-    },
-    {
-      "css_selector": "#cookie-notice",
-      "kind": "cookie_notice",
-      "reason_not_promotional": "Requests consent but does not market a product or offer"
-    },
-    {
       "css_selector": "#comments",
       "kind": "user_comments",
       "reason_not_promotional": "Reader discussion; contains no marketing"
     },
     {
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+    },
+    {
       "css_selector": "#toc",
       "kind": "table_of_contents",
       "reason_not_promotional": "In-page anchors to sections; not promotional"
-    },
-    {
-      "css_selector": "#pager",
-      "kind": "pagination",
-      "reason_not_promotional": "Navigation between pages of content; not promotional"
     }
   ],
   "page_category": "government_portal",

@@ -1,63 +1,63 @@
 {
   "counts_by_type": {
-    "featured_product": 1,
-    "leaderboard_ad": 1,
-    "newsletter_promotion": 1,
-    "sponsored_listing": 1
+    "clearance_sale": 1,
+    "display_banner": 1,
+    "iframe_srcdoc_ad": 1,
+    "referral_program": 1
   },
   "html_file": "pages/page-0070.html",
   "instances": [
     {
-      "brief_description": "728x90 display banner for fictional Zephyr Air",
+      "brief_description": "300x250 display banner for fictional Zephyr Air",
       "css_selector": "#promo-001",
       "disclosure_text": "Sponsored",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "sidebar",
       "tag_name": "aside",
-      "type": "leaderboard_ad",
+      "type": "display_banner",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled featured product for Orbita",
+      "brief_description": "referral program",
       "css_selector": "#promo-002",
-      "disclosure_text": "Presented by",
+      "disclosure_text": "Members save",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "sidebar",
-      "tag_name": "article",
-      "type": "featured_product",
+      "tag_name": "section",
+      "type": "referral_program",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "newsletter signup (promotional)",
+      "brief_description": "Clearance for Everly",
       "css_selector": "#promo-003",
-      "disclosure_text": "Subscribe",
+      "disclosure_text": "Clearance",
       "id": "promo-003",
       "inserted_dynamically": false,
       "location": "article_body",
       "tag_name": "section",
-      "type": "newsletter_promotion",
+      "type": "clearance_sale",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "sponsored listing resembling an organic result",
+      "brief_description": "srcdoc frame-isolated 336x280 display ad for Meadowbyte",
       "css_selector": "#promo-004",
-      "disclosure_text": "Sponsored",
+      "disclosure_text": "Paid partnership",
       "id": "promo-004",
       "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "div",
-      "type": "sponsored_listing",
+      "location": "sidebar",
+      "tag_name": "iframe",
+      "type": "iframe_srcdoc_ad",
       "visible_on_initial_load": true
     }
   ],
   "layout": "two_column",
   "negative_distractors": [
     {
-      "css_selector": "#contact-form",
-      "kind": "contact_form",
-      "reason_not_promotional": "Lets readers get in touch; no marketing"
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
     },
     {
       "css_selector": "#legal-notice",
@@ -65,14 +65,9 @@
       "reason_not_promotional": "Legal/terms text; informational only"
     },
     {
-      "css_selector": "#author-bio",
-      "kind": "author_bio",
-      "reason_not_promotional": "Describes the author; not a promotion"
-    },
-    {
-      "css_selector": "#toc",
-      "kind": "table_of_contents",
-      "reason_not_promotional": "In-page anchors to sections; not promotional"
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
     }
   ],
   "page_category": "sports_news",

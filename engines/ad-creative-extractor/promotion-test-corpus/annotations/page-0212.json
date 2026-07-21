@@ -1,73 +1,73 @@
 {
   "counts_by_type": {
-    "display_banner": 1,
-    "inline_ad": 1,
-    "modal_ad": 1,
-    "self_promotion": 1
+    "audio_ad": 1,
+    "discount_offer": 1,
+    "sponsored_social_post": 1,
+    "sticky_header_ad": 1
   },
   "html_file": "pages/page-0212.html",
   "instances": [
     {
-      "brief_description": "300x250 display banner for fictional Kestrel & Co",
+      "brief_description": "audio ad for Kestrel & Co",
       "css_selector": "#promo-001",
-      "disclosure_text": "Sponsored content",
+      "disclosure_text": "Advertisement",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "aside",
-      "type": "display_banner",
+      "tag_name": "figure",
+      "type": "audio_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "468x60 display banner for fictional Veraline",
+      "brief_description": "top sticky ad bar",
       "css_selector": "#promo-002",
-      "disclosure_text": "Sponsored content",
+      "disclosure_text": "Ad",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "aside",
-      "type": "inline_ad",
+      "location": "sticky",
+      "tag_name": "div",
+      "type": "sticky_header_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "modal ad revealed by local script",
+      "brief_description": "discount offer for Wildcard Studios",
       "css_selector": "#promo-003",
-      "disclosure_text": "Don't miss out",
+      "disclosure_text": "Special offer",
       "id": "promo-003",
       "inserted_dynamically": false,
-      "location": "overlay",
-      "tag_name": "div",
-      "type": "modal_ad",
-      "visible_on_initial_load": false
+      "location": "article_body",
+      "tag_name": "section",
+      "type": "discount_offer",
+      "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled self promotion for Coppertone Roasters",
+      "brief_description": "native-styled sponsored social post for Mossgrove",
       "css_selector": "#promo-004",
-      "disclosure_text": "Paid content",
+      "disclosure_text": "Sponsored content",
       "id": "promo-004",
       "inserted_dynamically": false,
-      "location": "sidebar",
+      "location": "header",
       "tag_name": "article",
-      "type": "self_promotion",
+      "type": "sponsored_social_post",
       "visible_on_initial_load": true
     }
   ],
   "layout": "two_column",
   "negative_distractors": [
     {
-      "css_selector": "#cookie-notice",
-      "kind": "cookie_notice",
-      "reason_not_promotional": "Requests consent but does not market a product or offer"
-    },
-    {
       "css_selector": "#comments",
       "kind": "user_comments",
       "reason_not_promotional": "Reader discussion; contains no marketing"
     },
     {
-      "css_selector": "#share-bar",
-      "kind": "share_buttons",
-      "reason_not_promotional": "Social share controls; no product or offer"
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+    },
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
     }
   ],
   "page_category": "blog",

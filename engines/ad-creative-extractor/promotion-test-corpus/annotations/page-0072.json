@@ -1,56 +1,66 @@
 {
   "counts_by_type": {
-    "coupon_offer": 1,
-    "limited_time_offer": 1,
-    "social_proof_promotion": 1
+    "featured_product": 1,
+    "sponsored_article": 1,
+    "sponsored_search_result": 1
   },
   "html_file": "pages/page-0072.html",
   "instances": [
     {
-      "brief_description": "coupon offer for Lumenary",
+      "brief_description": "native-styled sponsored article for Lumenary",
       "css_selector": "#promo-001",
-      "disclosure_text": "Limited-time offer",
+      "disclosure_text": "Paid partnership",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "card_grid",
-      "tag_name": "section",
-      "type": "coupon_offer",
+      "tag_name": "article",
+      "type": "sponsored_article",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "social-proof promotional line",
+      "brief_description": "native-styled featured product for Driftwood Digital",
       "css_selector": "#promo-002",
-      "disclosure_text": "",
+      "disclosure_text": "Presented by",
       "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "featured_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "sponsored search result resembling an organic result",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Promoted",
+      "id": "promo-003",
       "inserted_dynamically": false,
       "location": "card_grid",
       "tag_name": "div",
-      "type": "social_proof_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "limited time offer for Pinewax",
-      "css_selector": "#promo-003",
-      "disclosure_text": "Limited-time offer",
-      "id": "promo-003",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "section",
-      "type": "limited_time_offer",
+      "type": "sponsored_search_result",
       "visible_on_initial_load": true
     }
   ],
   "layout": "magazine",
   "negative_distractors": [
     {
-      "css_selector": "#share-bar",
-      "kind": "share_buttons",
-      "reason_not_promotional": "Social share controls; no product or offer"
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
     },
     {
-      "css_selector": "#pager",
-      "kind": "pagination",
-      "reason_not_promotional": "Navigation between pages of content; not promotional"
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
+    },
+    {
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
+    },
+    {
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
     }
   ],
   "page_category": "forum",

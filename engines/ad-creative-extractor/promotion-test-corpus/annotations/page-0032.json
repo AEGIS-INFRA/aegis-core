@@ -1,39 +1,39 @@
 {
   "counts_by_type": {
-    "discount_offer": 1,
-    "featured_product": 1
+    "display_banner": 1,
+    "social_proof_promotion": 1
   },
   "html_file": "pages/page-0032.html",
   "instances": [
     {
-      "brief_description": "discount offer for Bramble",
+      "brief_description": "300x250 display banner for fictional Ironwood",
       "css_selector": "#promo-001",
-      "disclosure_text": "Special offer",
+      "disclosure_text": "Sponsored",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "card_grid",
-      "tag_name": "section",
-      "type": "discount_offer",
+      "tag_name": "aside",
+      "type": "display_banner",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled featured product for Marrow",
+      "brief_description": "social-proof promotional line",
       "css_selector": "#promo-002",
-      "disclosure_text": "Brand partner",
+      "disclosure_text": "",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "card_grid",
-      "tag_name": "article",
-      "type": "featured_product",
+      "tag_name": "div",
+      "type": "social_proof_promotion",
       "visible_on_initial_load": true
     }
   ],
   "layout": "magazine",
   "negative_distractors": [
     {
-      "css_selector": "#toc",
-      "kind": "table_of_contents",
-      "reason_not_promotional": "In-page anchors to sections; not promotional"
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
     },
     {
       "css_selector": "#cookie-notice",
@@ -41,9 +41,9 @@
       "reason_not_promotional": "Requests consent but does not market a product or offer"
     },
     {
-      "css_selector": "#author-bio",
-      "kind": "author_bio",
-      "reason_not_promotional": "Describes the author; not a promotion"
+      "css_selector": "#legal-notice",
+      "kind": "legal_notice",
+      "reason_not_promotional": "Legal/terms text; informational only"
     }
   ],
   "page_category": "conference",

@@ -1,85 +1,90 @@
 {
   "counts_by_type": {
-    "buy_one_get_one": 1,
-    "credit_card_promotion": 1,
-    "flash_sale": 1,
-    "inline_ad": 1,
-    "sponsored_listing": 1
+    "affiliate_product_card": 1,
+    "interstitial_ad": 1,
+    "leaderboard_ad": 1,
+    "limited_time_offer": 1,
+    "social_proof_promotion": 1
   },
   "html_file": "pages/page-0135.html",
   "instances": [
     {
-      "brief_description": "flash sale for Cindercup",
+      "brief_description": "728x90 display banner for fictional Cindercup",
       "css_selector": "#promo-001",
-      "disclosure_text": "Limited-time offer",
+      "disclosure_text": "Promoted",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "section",
-      "type": "flash_sale",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "credit card promotion",
-      "css_selector": "#promo-002",
-      "disclosure_text": "Ad",
-      "id": "promo-002",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "article",
-      "type": "credit_card_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "468x60 display banner for fictional Ironwood",
-      "css_selector": "#promo-003",
-      "disclosure_text": "Promoted",
-      "id": "promo-003",
-      "inserted_dynamically": false,
-      "location": "article_body",
       "tag_name": "aside",
-      "type": "inline_ad",
+      "type": "leaderboard_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "Buy one get one for Silvine",
-      "css_selector": "#promo-004",
-      "disclosure_text": "Buy one get one",
-      "id": "promo-004",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "section",
-      "type": "buy_one_get_one",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "sponsored listing resembling an organic result",
-      "css_selector": "#promo-005",
-      "disclosure_text": "Promoted",
-      "id": "promo-005",
+      "brief_description": "social-proof promotional line",
+      "css_selector": "#promo-002",
+      "disclosure_text": "",
+      "id": "promo-002",
       "inserted_dynamically": false,
       "location": "article_body",
       "tag_name": "div",
-      "type": "sponsored_listing",
+      "type": "social_proof_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "affiliate product card for Sundial",
+      "css_selector": "#promo-003",
+      "disclosure_text": "We may earn a commission",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "div",
+      "type": "affiliate_product_card",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "interstitial ad revealed by local script",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Ad",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "overlay",
+      "tag_name": "div",
+      "type": "interstitial_ad",
+      "visible_on_initial_load": false
+    },
+    {
+      "brief_description": "limited time offer for Tidewater Co",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Save today",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "section",
+      "type": "limited_time_offer",
       "visible_on_initial_load": true
     }
   ],
   "layout": "single_column",
   "negative_distractors": [
     {
-      "css_selector": "#author-bio",
-      "kind": "author_bio",
-      "reason_not_promotional": "Describes the author; not a promotion"
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
     },
     {
-      "css_selector": "#comments",
-      "kind": "user_comments",
-      "reason_not_promotional": "Reader discussion; contains no marketing"
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
     },
     {
-      "css_selector": "#cookie-notice",
-      "kind": "cookie_notice",
-      "reason_not_promotional": "Requests consent but does not market a product or offer"
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
+    },
+    {
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
     }
   ],
   "page_category": "recipe",

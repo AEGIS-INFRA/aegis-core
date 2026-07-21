@@ -1,87 +1,95 @@
 {
   "counts_by_type": {
-    "app_install_banner": 1,
-    "brand_partnership": 1,
-    "buy_one_get_one": 1,
-    "promotional_chat_message": 1,
-    "sponsored_listing": 1,
-    "sponsored_product": 1
+    "featured_product": 1,
+    "self_promotion": 2,
+    "sponsored_article": 2,
+    "sponsored_listing": 1
   },
   "html_file": "pages/page-0027.html",
   "instances": [
     {
-      "brief_description": "sponsored listing resembling an organic result",
+      "brief_description": "native-styled sponsored article for Marrow",
       "css_selector": "#promo-001",
       "disclosure_text": "Sponsored",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "main_feed",
-      "tag_name": "div",
-      "type": "sponsored_listing",
+      "tag_name": "article",
+      "type": "sponsored_article",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "sponsored chat message",
+      "brief_description": "native-styled sponsored article for Tanglewood",
       "css_selector": "#promo-002",
-      "disclosure_text": "Sponsored",
+      "disclosure_text": "Advertisement",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "main_feed",
-      "tag_name": "div",
-      "type": "promotional_chat_message",
+      "tag_name": "article",
+      "type": "sponsored_article",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled brand partnership for Sundial",
+      "brief_description": "native-styled self promotion for Driftwood Digital",
       "css_selector": "#promo-003",
-      "disclosure_text": "Sponsored content",
+      "disclosure_text": "Paid partnership",
       "id": "promo-003",
       "inserted_dynamically": false,
-      "location": "sidebar",
+      "location": "main_feed",
       "tag_name": "article",
-      "type": "brand_partnership",
+      "type": "self_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "app install promo for Wildcard Studios",
+      "brief_description": "native-styled self promotion for Wildcard Studios",
       "css_selector": "#promo-004",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Sponsored",
       "id": "promo-004",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "div",
-      "type": "app_install_banner",
+      "tag_name": "article",
+      "type": "self_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled sponsored product for Saltmarsh",
+      "brief_description": "native-styled featured product for Thornbury",
       "css_selector": "#promo-005",
-      "disclosure_text": "Paid content",
+      "disclosure_text": "Partner content",
       "id": "promo-005",
       "inserted_dynamically": false,
       "location": "sidebar",
       "tag_name": "article",
-      "type": "sponsored_product",
+      "type": "featured_product",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "Buy one get one for Harborlight",
+      "brief_description": "sponsored listing resembling an organic result",
       "css_selector": "#promo-006",
-      "disclosure_text": "Buy one get one",
+      "disclosure_text": "Sponsored",
       "id": "promo-006",
       "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "section",
-      "type": "buy_one_get_one",
+      "location": "sidebar",
+      "tag_name": "div",
+      "type": "sponsored_listing",
       "visible_on_initial_load": true
     }
   ],
   "layout": "dashboard",
   "negative_distractors": [
     {
-      "css_selector": "#login-form",
-      "kind": "login_form",
-      "reason_not_promotional": "Authenticates existing users; does not market anything"
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
+    },
+    {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
+    },
+    {
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
     },
     {
       "css_selector": "#comments",

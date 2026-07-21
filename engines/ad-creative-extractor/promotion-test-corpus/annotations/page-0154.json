@@ -1,61 +1,56 @@
 {
   "counts_by_type": {
-    "app_install_banner": 1,
-    "influencer_promotion": 1,
-    "sponsored_listing": 1
+    "discount_offer": 1,
+    "newsletter_promotion": 1,
+    "recommended_product": 1
   },
   "html_file": "pages/page-0154.html",
   "instances": [
     {
-      "brief_description": "app install promo for Ironwood",
+      "brief_description": "discount offer for Northpeak",
       "css_selector": "#promo-001",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Save today",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "article_body",
-      "tag_name": "div",
-      "type": "app_install_banner",
+      "tag_name": "section",
+      "type": "discount_offer",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "sponsored listing resembling an organic result",
+      "brief_description": "newsletter signup (promotional)",
       "css_selector": "#promo-002",
-      "disclosure_text": "Sponsored",
+      "disclosure_text": "Subscribe",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "div",
-      "type": "sponsored_listing",
+      "tag_name": "section",
+      "type": "newsletter_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "influencer promotion from Kwame Asante",
+      "brief_description": "native-styled recommended product for Harborlight",
       "css_selector": "#promo-003",
-      "disclosure_text": "Paid partnership",
+      "disclosure_text": "Recommended",
       "id": "promo-003",
       "inserted_dynamically": false,
       "location": "sidebar",
-      "tag_name": "figure",
-      "type": "influencer_promotion",
+      "tag_name": "article",
+      "type": "recommended_product",
       "visible_on_initial_load": true
     }
   ],
   "layout": "two_column",
   "negative_distractors": [
     {
-      "css_selector": "#search-form",
-      "kind": "search_form",
-      "reason_not_promotional": "Site search input; no promotional intent"
-    },
-    {
-      "css_selector": "#contact-form",
-      "kind": "contact_form",
-      "reason_not_promotional": "Lets readers get in touch; no marketing"
-    },
-    {
       "css_selector": "#toc",
       "kind": "table_of_contents",
       "reason_not_promotional": "In-page anchors to sections; not promotional"
+    },
+    {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
     },
     {
       "css_selector": "#login-form",
@@ -63,9 +58,14 @@
       "reason_not_promotional": "Authenticates existing users; does not market anything"
     },
     {
-      "css_selector": "#share-bar",
-      "kind": "share_buttons",
-      "reason_not_promotional": "Social share controls; no product or offer"
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
+    },
+    {
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
     }
   ],
   "page_category": "sports_news",

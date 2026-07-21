@@ -1,18 +1,52 @@
 {
   "counts_by_type": {
-    "buy_one_get_one": 2,
+    "buy_one_get_one": 1,
     "discount_offer": 1,
-    "featured_service": 1,
+    "lead_generation_form": 1,
+    "newsletter_promotion": 1,
     "sponsored_listing": 1,
-    "sponsored_social_post": 1
+    "testimonial_promotion": 1
   },
   "html_file": "pages/page-0064.html",
   "instances": [
     {
-      "brief_description": "sponsored listing resembling an organic result",
+      "brief_description": "newsletter signup (promotional)",
       "css_selector": "#promo-001",
-      "disclosure_text": "Sponsored",
+      "disclosure_text": "Subscribe",
       "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "newsletter_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "discount offer for Mossgrove",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Special offer",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "section",
+      "type": "discount_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "lead-gen form (promotional)",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Download the guide",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "section",
+      "type": "lead_generation_form",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "sponsored listing resembling an organic result",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Sponsored",
+      "id": "promo-004",
       "inserted_dynamically": false,
       "location": "header",
       "tag_name": "div",
@@ -20,67 +54,39 @@
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled sponsored social post for Vantablue",
-      "css_selector": "#promo-002",
-      "disclosure_text": "Promoted",
-      "id": "promo-002",
-      "inserted_dynamically": false,
-      "location": "main_feed",
-      "tag_name": "article",
-      "type": "sponsored_social_post",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "Buy one get one for Foxglove",
-      "css_selector": "#promo-003",
-      "disclosure_text": "Buy one get one",
-      "id": "promo-003",
-      "inserted_dynamically": false,
-      "location": "main_feed",
-      "tag_name": "section",
-      "type": "buy_one_get_one",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "discount offer for Cobalt Row",
-      "css_selector": "#promo-004",
-      "disclosure_text": "Limited-time offer",
-      "id": "promo-004",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "section",
-      "type": "discount_offer",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "featured service",
+      "brief_description": "Buy one get one for Lumenary",
       "css_selector": "#promo-005",
-      "disclosure_text": "Featured",
+      "disclosure_text": "Buy one get one",
       "id": "promo-005",
       "inserted_dynamically": false,
       "location": "main_feed",
-      "tag_name": "article",
-      "type": "featured_service",
+      "tag_name": "section",
+      "type": "buy_one_get_one",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "Buy one get one for Halcyon",
+      "brief_description": "testimonial promotion from Marcus Reid",
       "css_selector": "#promo-006",
-      "disclosure_text": "Buy one get one",
+      "disclosure_text": "Sponsored",
       "id": "promo-006",
       "inserted_dynamically": false,
-      "location": "main_feed",
-      "tag_name": "section",
-      "type": "buy_one_get_one",
+      "location": "header",
+      "tag_name": "figure",
+      "type": "testimonial_promotion",
       "visible_on_initial_load": true
     }
   ],
   "layout": "feed",
   "negative_distractors": [
     {
-      "css_selector": "#share-bar",
-      "kind": "share_buttons",
-      "reason_not_promotional": "Social share controls; no product or offer"
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
+    },
+    {
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
     },
     {
       "css_selector": "#toc",
@@ -88,14 +94,9 @@
       "reason_not_promotional": "In-page anchors to sections; not promotional"
     },
     {
-      "css_selector": "#site-notice",
-      "kind": "site_announcement",
-      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
-    },
-    {
-      "css_selector": "#pager",
-      "kind": "pagination",
-      "reason_not_promotional": "Navigation between pages of content; not promotional"
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
     }
   ],
   "page_category": "business_dashboard",

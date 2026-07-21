@@ -1,52 +1,47 @@
 {
   "counts_by_type": {
-    "donation_appeal": 1,
-    "premium_upgrade": 1,
-    "social_proof_promotion": 1
+    "buy_one_get_one": 1,
+    "inline_ad": 1,
+    "promoted_app": 1
   },
   "html_file": "pages/page-0071.html",
   "instances": [
     {
-      "brief_description": "premium upgrade for Cedarline",
+      "brief_description": "468x60 display banner for fictional Harborlight",
       "css_selector": "#promo-001",
-      "disclosure_text": "Members save",
+      "disclosure_text": "Advertisement",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "sidebar",
-      "tag_name": "section",
-      "type": "premium_upgrade",
+      "tag_name": "aside",
+      "type": "inline_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "donation appeal for Northpeak Foundation",
+      "brief_description": "Buy one get one for Silvine",
       "css_selector": "#promo-002",
-      "disclosure_text": "Support our work",
+      "disclosure_text": "Buy one get one",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "header",
+      "location": "sidebar",
       "tag_name": "section",
-      "type": "donation_appeal",
+      "type": "buy_one_get_one",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "social-proof promotional line",
+      "brief_description": "app install promo for Ironwood",
       "css_selector": "#promo-003",
-      "disclosure_text": "",
+      "disclosure_text": "Ad",
       "id": "promo-003",
       "inserted_dynamically": false,
       "location": "header",
       "tag_name": "div",
-      "type": "social_proof_promotion",
+      "type": "promoted_app",
       "visible_on_initial_load": true
     }
   ],
   "layout": "grid",
   "negative_distractors": [
-    {
-      "css_selector": "#cookie-notice",
-      "kind": "cookie_notice",
-      "reason_not_promotional": "Requests consent but does not market a product or offer"
-    },
     {
       "css_selector": "#toc",
       "kind": "table_of_contents",
@@ -61,11 +56,6 @@
       "css_selector": "#author-bio",
       "kind": "author_bio",
       "reason_not_promotional": "Describes the author; not a promotion"
-    },
-    {
-      "css_selector": "#search-form",
-      "kind": "search_form",
-      "reason_not_promotional": "Site search input; no promotional intent"
     }
   ],
   "page_category": "gaming_community",

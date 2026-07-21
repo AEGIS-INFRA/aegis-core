@@ -1,54 +1,44 @@
 {
   "counts_by_type": {
-    "discount_offer": 1,
-    "modal_ad": 1
+    "newsletter_promotion": 1,
+    "social_proof_promotion": 1
   },
   "html_file": "pages/page-0129.html",
   "instances": [
     {
-      "brief_description": "discount offer for Pinewax",
+      "brief_description": "newsletter signup (promotional)",
       "css_selector": "#promo-001",
-      "disclosure_text": "Save today",
+      "disclosure_text": "Subscribe",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "article_body",
       "tag_name": "section",
-      "type": "discount_offer",
+      "type": "newsletter_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "modal ad revealed by local script",
+      "brief_description": "social-proof promotional line",
       "css_selector": "#promo-002",
-      "disclosure_text": "Sponsored content",
+      "disclosure_text": "",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "overlay",
+      "location": "header",
       "tag_name": "div",
-      "type": "modal_ad",
-      "visible_on_initial_load": false
+      "type": "social_proof_promotion",
+      "visible_on_initial_load": true
     }
   ],
   "layout": "single_column",
   "negative_distractors": [
     {
-      "css_selector": "#author-bio",
-      "kind": "author_bio",
-      "reason_not_promotional": "Describes the author; not a promotion"
-    },
-    {
-      "css_selector": "#share-bar",
-      "kind": "share_buttons",
-      "reason_not_promotional": "Social share controls; no product or offer"
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
     },
     {
       "css_selector": "#pager",
       "kind": "pagination",
       "reason_not_promotional": "Navigation between pages of content; not promotional"
-    },
-    {
-      "css_selector": "#login-form",
-      "kind": "login_form",
-      "reason_not_promotional": "Authenticates existing users; does not market anything"
     }
   ],
   "page_category": "online_store",

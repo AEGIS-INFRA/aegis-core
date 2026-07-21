@@ -1,18 +1,18 @@
 {
   "counts_by_type": {
-    "native_ad": 1
+    "affiliate_product_card": 1
   },
   "html_file": "pages/page-0080.html",
   "instances": [
     {
-      "brief_description": "native-styled native ad for Silvine",
+      "brief_description": "affiliate product card for Silvine",
       "css_selector": "#promo-001",
-      "disclosure_text": "In collaboration with",
+      "disclosure_text": "Contains affiliate links",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "article",
-      "type": "native_ad",
+      "tag_name": "div",
+      "type": "affiliate_product_card",
       "visible_on_initial_load": true
     }
   ],

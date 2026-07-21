@@ -1,135 +1,46 @@
 {
   "counts_by_type": {
     "affiliate_link": 1,
-    "free_shipping_offer": 1,
-    "influencer_promotion": 1,
-    "insurance_promotion": 1,
+    "audio_ad": 1,
+    "contest": 1,
+    "discount_offer": 2,
+    "expandable_ad": 1,
+    "giveaway": 1,
+    "house_ad": 1,
     "leaderboard_ad": 1,
-    "limited_time_offer": 1,
-    "recommended_product": 1,
-    "sidebar_ad": 2,
-    "sponsored_article": 1,
-    "subscription_upsell": 1,
-    "video_ad": 1,
-    "webinar_promotion": 1
+    "newsletter_promotion": 2,
+    "scarcity_message": 1,
+    "video_ad": 1
   },
   "html_file": "pages/page-0159.html",
   "instances": [
     {
-      "brief_description": "limited time offer for Wildcard Studios",
+      "brief_description": "discount offer for Wildcard Studios",
       "css_selector": "#promo-001",
       "disclosure_text": "Limited-time offer",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "main_feed",
       "tag_name": "section",
-      "type": "limited_time_offer",
+      "type": "discount_offer",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "subscription upsell for Coppertone Roasters",
+      "brief_description": "expandable ad revealed by local script",
       "css_selector": "#promo-002",
-      "disclosure_text": "Upgrade",
+      "disclosure_text": "Don't miss out",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "section",
-      "type": "subscription_upsell",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled sponsored article for Harborlight",
-      "css_selector": "#promo-003",
-      "disclosure_text": "Sponsored content",
-      "id": "promo-003",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "article",
-      "type": "sponsored_article",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "affiliate link to a language course inside body text",
-      "css_selector": "#promo-004",
-      "disclosure_text": "Contains affiliate links",
-      "id": "promo-004",
-      "inserted_dynamically": false,
-      "location": "main_feed",
-      "tag_name": "a",
-      "type": "affiliate_link",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "Free shipping for NimbusCloud",
-      "css_selector": "#promo-005",
-      "disclosure_text": "Free shipping",
-      "id": "promo-005",
-      "inserted_dynamically": false,
-      "location": "main_feed",
-      "tag_name": "section",
-      "type": "free_shipping_offer",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "160x600 display banner for fictional Mossgrove",
-      "css_selector": "#promo-006",
-      "disclosure_text": "Sponsored",
-      "id": "promo-006",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "aside",
-      "type": "sidebar_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "webinar lead-gen promo",
-      "css_selector": "#promo-007",
-      "disclosure_text": "Free webinar",
-      "id": "promo-007",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "section",
-      "type": "webinar_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "insurance promotion",
-      "css_selector": "#promo-008",
-      "disclosure_text": "Ad",
-      "id": "promo-008",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "article",
-      "type": "insurance_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled recommended product for Marrow",
-      "css_selector": "#promo-009",
-      "disclosure_text": "Featured",
-      "id": "promo-009",
-      "inserted_dynamically": false,
-      "location": "main_feed",
-      "tag_name": "article",
-      "type": "recommended_product",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "160x600 display banner for fictional Foxglove",
-      "css_selector": "#promo-010",
-      "disclosure_text": "Promoted",
-      "id": "promo-010",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "aside",
-      "type": "sidebar_ad",
-      "visible_on_initial_load": true
+      "location": "overlay",
+      "tag_name": "div",
+      "type": "expandable_ad",
+      "visible_on_initial_load": false
     },
     {
       "brief_description": "728x90 display banner for fictional Quokka Labs",
-      "css_selector": "#promo-011",
-      "disclosure_text": "Sponsored content",
-      "id": "promo-011",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Ad",
+      "id": "promo-003",
       "inserted_dynamically": false,
       "location": "header",
       "tag_name": "aside",
@@ -137,10 +48,65 @@
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "video ad spot for Tanglewood",
-      "css_selector": "#promo-012",
-      "disclosure_text": "Advertisement",
-      "id": "promo-012",
+      "brief_description": "Contest entry",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Contest",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "contest",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "scarcity nudge on a product",
+      "css_selector": "#promo-005",
+      "disclosure_text": "",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "div",
+      "type": "scarcity_message",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "Giveaway entry",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Giveaway",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "giveaway",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "discount offer for Riverstone Bank",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Save today",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "section",
+      "type": "discount_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "newsletter signup (promotional)",
+      "css_selector": "#promo-008",
+      "disclosure_text": "Subscribe",
+      "id": "promo-008",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "section",
+      "type": "newsletter_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "video ad spot for Driftwood Digital",
+      "css_selector": "#promo-009",
+      "disclosure_text": "Ad",
+      "id": "promo-009",
       "inserted_dynamically": false,
       "location": "header",
       "tag_name": "figure",
@@ -148,38 +114,71 @@
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "influencer promotion from Hana Ito",
+      "brief_description": "audio ad for Silvine",
+      "css_selector": "#promo-010",
+      "disclosure_text": "Advertisement",
+      "id": "promo-010",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "figure",
+      "type": "audio_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "newsletter signup (promotional)",
+      "css_selector": "#promo-011",
+      "disclosure_text": "Subscribe",
+      "id": "promo-011",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "newsletter_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "affiliate link to a project tracker inside body text",
+      "css_selector": "#promo-012",
+      "disclosure_text": "We may earn a commission",
+      "id": "promo-012",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "a",
+      "type": "affiliate_link",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "house ad for another section for fictional Fernwood Goods",
       "css_selector": "#promo-013",
-      "disclosure_text": "Paid partnership",
+      "disclosure_text": "From our newsroom",
       "id": "promo-013",
       "inserted_dynamically": false,
       "location": "main_feed",
-      "tag_name": "figure",
-      "type": "influencer_promotion",
+      "tag_name": "aside",
+      "type": "house_ad",
       "visible_on_initial_load": true
     }
   ],
   "layout": "feed",
   "negative_distractors": [
     {
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
+    },
+    {
       "css_selector": "#pager",
       "kind": "pagination",
       "reason_not_promotional": "Navigation between pages of content; not promotional"
     },
     {
-      "css_selector": "#share-bar",
-      "kind": "share_buttons",
-      "reason_not_promotional": "Social share controls; no product or offer"
-    },
-    {
-      "css_selector": "#search-form",
-      "kind": "search_form",
-      "reason_not_promotional": "Site search input; no promotional intent"
-    },
-    {
       "css_selector": "#contact-form",
       "kind": "contact_form",
       "reason_not_promotional": "Lets readers get in touch; no marketing"
+    },
+    {
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
     },
     {
       "css_selector": "#comments",

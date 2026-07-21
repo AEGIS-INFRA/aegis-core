@@ -1,49 +1,49 @@
 {
   "counts_by_type": {
-    "restaurant_special": 1,
-    "sponsored_listing": 1
+    "discount_offer": 1,
+    "iframe_srcdoc_ad": 1
   },
   "html_file": "pages/page-0034.html",
   "instances": [
     {
-      "brief_description": "sponsored listing resembling an organic result",
+      "brief_description": "srcdoc frame-isolated 160x600 display ad for Ironwood",
       "css_selector": "#promo-001",
-      "disclosure_text": "Promoted",
+      "disclosure_text": "Sponsored",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "div",
-      "type": "sponsored_listing",
+      "tag_name": "iframe",
+      "type": "iframe_srcdoc_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "restaurant special",
+      "brief_description": "discount offer for Cedarline",
       "css_selector": "#promo-002",
-      "disclosure_text": "Today's special",
+      "disclosure_text": "Limited-time offer",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "card_grid",
-      "tag_name": "article",
-      "type": "restaurant_special",
+      "tag_name": "section",
+      "type": "discount_offer",
       "visible_on_initial_load": true
     }
   ],
   "layout": "magazine",
   "negative_distractors": [
     {
-      "css_selector": "#share-bar",
-      "kind": "share_buttons",
-      "reason_not_promotional": "Social share controls; no product or offer"
-    },
-    {
-      "css_selector": "#comments",
-      "kind": "user_comments",
-      "reason_not_promotional": "Reader discussion; contains no marketing"
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
     },
     {
       "css_selector": "#author-bio",
       "kind": "author_bio",
       "reason_not_promotional": "Describes the author; not a promotion"
+    },
+    {
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
     }
   ],
   "page_category": "government_portal",

@@ -1,138 +1,127 @@
 {
   "counts_by_type": {
-    "affiliate_link": 1,
-    "bundle_offer": 1,
+    "affiliate_product_card": 1,
     "comparison_table_promotion": 1,
-    "contest": 1,
-    "cross_sell": 1,
-    "floating_ad": 1,
-    "inline_ad": 1,
-    "sidebar_ad": 1,
-    "sponsored_listing": 1
+    "featured_listing": 1,
+    "featured_product": 1,
+    "leaderboard_ad": 1,
+    "post_roll_ad": 1,
+    "product_placement": 1,
+    "sponsored_article": 2
   },
   "html_file": "pages/page-0183.html",
   "instances": [
     {
-      "brief_description": "300x250 display banner for fictional Meadowbyte",
+      "brief_description": "affiliate product card for PaleBlue",
       "css_selector": "#promo-001",
-      "disclosure_text": "Sponsored",
+      "disclosure_text": "As an affiliate we earn from qualifying buys",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "article_body",
-      "tag_name": "aside",
-      "type": "sidebar_ad",
+      "tag_name": "div",
+      "type": "affiliate_product_card",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "468x60 display banner for fictional NimbusCloud",
+      "brief_description": "featured listing",
       "css_selector": "#promo-002",
-      "disclosure_text": "Promoted",
+      "disclosure_text": "Featured",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "article_body",
-      "tag_name": "aside",
-      "type": "inline_ad",
+      "tag_name": "article",
+      "type": "featured_listing",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "floating corner ad",
+      "brief_description": "native-styled sponsored article for Saltmarsh",
       "css_selector": "#promo-003",
-      "disclosure_text": "Sponsored",
+      "disclosure_text": "Sponsored content",
       "id": "promo-003",
       "inserted_dynamically": false,
-      "location": "floating",
-      "tag_name": "div",
-      "type": "floating_ad",
+      "location": "header",
+      "tag_name": "article",
+      "type": "sponsored_article",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "cross sell for Saltmarsh",
+      "brief_description": "native-styled featured product for Riverstone Bank",
       "css_selector": "#promo-004",
-      "disclosure_text": "Limited-time offer",
+      "disclosure_text": "Featured",
       "id": "promo-004",
       "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "featured_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "video ad spot for Ironwood",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Advertisement",
+      "id": "promo-005",
+      "inserted_dynamically": false,
       "location": "article_body",
-      "tag_name": "section",
-      "type": "cross_sell",
+      "tag_name": "figure",
+      "type": "post_roll_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled product placement for Mossgrove",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Paid content",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "product_placement",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled sponsored article for Petalworks",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Sponsored content",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "article",
+      "type": "sponsored_article",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "728x90 display banner for fictional Northpeak",
+      "css_selector": "#promo-008",
+      "disclosure_text": "Paid content",
+      "id": "promo-008",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "aside",
+      "type": "leaderboard_ad",
       "visible_on_initial_load": true
     },
     {
       "brief_description": "pricing table promoting the Team tier",
-      "css_selector": "#promo-005",
-      "disclosure_text": "Most popular",
-      "id": "promo-005",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "section",
-      "type": "comparison_table_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "sponsored listing resembling an organic result",
-      "css_selector": "#promo-006",
-      "disclosure_text": "Ad",
-      "id": "promo-006",
-      "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "div",
-      "type": "sponsored_listing",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "affiliate link to a running shoes inside body text",
-      "css_selector": "#promo-007",
-      "disclosure_text": "Contains affiliate links",
-      "id": "promo-007",
-      "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "a",
-      "type": "affiliate_link",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "bundle offer for Delta Meridian",
-      "css_selector": "#promo-008",
-      "disclosure_text": "Save today",
-      "id": "promo-008",
-      "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "section",
-      "type": "bundle_offer",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "Contest entry",
       "css_selector": "#promo-009",
-      "disclosure_text": "Contest",
+      "disclosure_text": "Most popular",
       "id": "promo-009",
       "inserted_dynamically": false,
       "location": "header",
       "tag_name": "section",
-      "type": "contest",
+      "type": "comparison_table_promotion",
       "visible_on_initial_load": true
     }
   ],
   "layout": "single_column",
   "negative_distractors": [
     {
-      "css_selector": "#contact-form",
-      "kind": "contact_form",
-      "reason_not_promotional": "Lets readers get in touch; no marketing"
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
     },
     {
-      "css_selector": "#toc",
-      "kind": "table_of_contents",
-      "reason_not_promotional": "In-page anchors to sections; not promotional"
-    },
-    {
-      "css_selector": "#site-notice",
-      "kind": "site_announcement",
-      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
-    },
-    {
-      "css_selector": "#comments",
-      "kind": "user_comments",
-      "reason_not_promotional": "Reader discussion; contains no marketing"
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
     }
   ],
   "page_category": "real_estate",

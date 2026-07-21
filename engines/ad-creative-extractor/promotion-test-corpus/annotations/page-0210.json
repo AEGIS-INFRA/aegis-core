@@ -1,116 +1,121 @@
 {
   "counts_by_type": {
-    "contest": 1,
-    "coupon_offer": 1,
-    "discount_offer": 1,
-    "featured_service": 1,
-    "native_ad": 1,
-    "sponsored_article": 1,
-    "sponsored_product": 1,
-    "sponsored_search_result": 1
+    "buy_one_get_one": 1,
+    "featured_listing": 1,
+    "free_shipping_offer": 1,
+    "leaderboard_ad": 1,
+    "promotional_chat_message": 1,
+    "promotional_popup": 1,
+    "seasonal_sale": 1,
+    "sidebar_ad": 1
   },
   "html_file": "pages/page-0210.html",
   "instances": [
     {
-      "brief_description": "native-styled native ad for Thornbury",
+      "brief_description": "160x600 display banner for fictional Thornbury",
       "css_selector": "#promo-001",
-      "disclosure_text": "Sponsored by",
+      "disclosure_text": "Paid partnership",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "article",
-      "type": "native_ad",
+      "tag_name": "aside",
+      "type": "sidebar_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "Contest entry",
+      "brief_description": "Free shipping for Ironwood",
       "css_selector": "#promo-002",
-      "disclosure_text": "Contest",
+      "disclosure_text": "Free shipping",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "header",
       "tag_name": "section",
-      "type": "contest",
+      "type": "free_shipping_offer",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled sponsored article for Coppertone Roasters",
+      "brief_description": "Buy one get one for Coppertone Roasters",
       "css_selector": "#promo-003",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Buy one get one",
       "id": "promo-003",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "article",
-      "type": "sponsored_article",
+      "tag_name": "section",
+      "type": "buy_one_get_one",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "featured service",
+      "brief_description": "Seasonal sale for PaleBlue",
       "css_selector": "#promo-004",
-      "disclosure_text": "Featured",
+      "disclosure_text": "Seasonal sale",
       "id": "promo-004",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "article",
-      "type": "featured_service",
+      "tag_name": "section",
+      "type": "seasonal_sale",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled sponsored product for Northpeak",
+      "brief_description": "featured listing",
       "css_selector": "#promo-005",
-      "disclosure_text": "Promoted",
+      "disclosure_text": "Featured",
       "id": "promo-005",
       "inserted_dynamically": false,
-      "location": "article_body",
+      "location": "header",
       "tag_name": "article",
-      "type": "sponsored_product",
+      "type": "featured_listing",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "discount offer for Marrow",
+      "brief_description": "728x90 display banner for fictional Northpeak",
       "css_selector": "#promo-006",
-      "disclosure_text": "Limited-time offer",
+      "disclosure_text": "Promoted",
       "id": "promo-006",
       "inserted_dynamically": false,
       "location": "article_body",
-      "tag_name": "section",
-      "type": "discount_offer",
+      "tag_name": "aside",
+      "type": "leaderboard_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "sponsored search result resembling an organic result",
+      "brief_description": "sponsored chat message",
       "css_selector": "#promo-007",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Sponsored",
       "id": "promo-007",
       "inserted_dynamically": false,
-      "location": "article_body",
+      "location": "header",
       "tag_name": "div",
-      "type": "sponsored_search_result",
+      "type": "promotional_chat_message",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "coupon offer for Saltmarsh",
+      "brief_description": "promotional popup revealed by local script",
       "css_selector": "#promo-008",
-      "disclosure_text": "Limited-time offer",
+      "disclosure_text": "Promoted",
       "id": "promo-008",
       "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "section",
-      "type": "coupon_offer",
-      "visible_on_initial_load": true
+      "location": "overlay",
+      "tag_name": "div",
+      "type": "promotional_popup",
+      "visible_on_initial_load": false
     }
   ],
   "layout": "single_column",
   "negative_distractors": [
     {
-      "css_selector": "#pager",
-      "kind": "pagination",
-      "reason_not_promotional": "Navigation between pages of content; not promotional"
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
     },
     {
-      "css_selector": "#comments",
-      "kind": "user_comments",
-      "reason_not_promotional": "Reader discussion; contains no marketing"
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
+    },
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
     }
   ],
   "page_category": "comparison",

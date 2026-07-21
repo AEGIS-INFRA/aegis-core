@@ -108,7 +108,15 @@ like:
 
 ## Promotional taxonomy
 
-There are **90 canonical types** (see `generator/categories.py`, `PROMO_TAXONOMY`).
+There are **91 canonical types** (see `generator/categories.py`, `PROMO_TAXONOMY`).
+
+One type, `iframe_srcdoc_ad`, is frame-isolated: the creative is a complete HTML
+document carried in the root element's `srcdoc` attribute rather than in the host
+DOM. A consumer that reads only the host subtree sees an empty element, so this
+type is the corpus's probe for whether an extractor descends into frames. Two
+constraints keep it inside the corpus invariants — the inner document must never
+contain the literal `data-promo-type` (the count check regexes the raw file), and
+it carries no `src` (the validator resolves every `src` against `pages/` on disk).
 The root element of every promotional instance carries the canonical value in a
 `data-promo-type` attribute and a unique `id="promo-NNN"`. Annotations may use
 **only** these canonical values.

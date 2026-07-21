@@ -1,18 +1,18 @@
 {
   "counts_by_type": {
-    "featured_service": 1
+    "subscription_upsell": 1
   },
   "html_file": "pages/page-0218.html",
   "instances": [
     {
-      "brief_description": "featured service",
+      "brief_description": "subscription upsell for Marrow",
       "css_selector": "#promo-001",
-      "disclosure_text": "Featured",
+      "disclosure_text": "Upgrade",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "card_grid",
-      "tag_name": "article",
-      "type": "featured_service",
+      "tag_name": "section",
+      "type": "subscription_upsell",
       "visible_on_initial_load": true
     }
   ],
@@ -24,14 +24,24 @@
       "reason_not_promotional": "Social share controls; no product or offer"
     },
     {
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
+    },
+    {
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
+    },
+    {
       "css_selector": "#comments",
       "kind": "user_comments",
       "reason_not_promotional": "Reader discussion; contains no marketing"
     },
     {
-      "css_selector": "#login-form",
-      "kind": "login_form",
-      "reason_not_promotional": "Authenticates existing users; does not market anything"
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
     }
   ],
   "page_category": "streaming_service",

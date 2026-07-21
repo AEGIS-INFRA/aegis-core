@@ -1,37 +1,37 @@
 {
   "counts_by_type": {
-    "influencer_promotion": 1
+    "seasonal_sale": 1
   },
   "html_file": "pages/page-0073.html",
   "instances": [
     {
-      "brief_description": "influencer promotion from Hana Ito",
+      "brief_description": "Seasonal sale for Pinewax",
       "css_selector": "#promo-001",
-      "disclosure_text": "Paid partnership",
+      "disclosure_text": "Seasonal sale",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "main_feed",
-      "tag_name": "figure",
-      "type": "influencer_promotion",
+      "tag_name": "section",
+      "type": "seasonal_sale",
       "visible_on_initial_load": true
     }
   ],
   "layout": "dashboard",
   "negative_distractors": [
     {
-      "css_selector": "#site-notice",
-      "kind": "site_announcement",
-      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
-    },
-    {
-      "css_selector": "#cookie-notice",
-      "kind": "cookie_notice",
-      "reason_not_promotional": "Requests consent but does not market a product or offer"
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
     },
     {
       "css_selector": "#author-bio",
       "kind": "author_bio",
       "reason_not_promotional": "Describes the author; not a promotion"
+    },
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
     }
   ],
   "page_category": "event",

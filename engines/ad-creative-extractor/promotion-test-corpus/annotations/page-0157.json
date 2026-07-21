@@ -1,99 +1,103 @@
 {
   "counts_by_type": {
-    "bundle_offer": 1,
-    "clearance_sale": 1,
-    "contest": 1,
     "display_banner": 1,
-    "ebook_promotion": 1,
-    "newsletter_promotion": 1,
-    "scarcity_message": 1
+    "featured_product": 1,
+    "inline_ad": 1,
+    "interstitial_ad": 1,
+    "promotional_chat_message": 1,
+    "social_proof_promotion": 2
   },
   "html_file": "pages/page-0157.html",
   "instances": [
     {
-      "brief_description": "newsletter signup (promotional)",
+      "brief_description": "social-proof promotional line",
       "css_selector": "#promo-001",
-      "disclosure_text": "Subscribe",
+      "disclosure_text": "",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "article_body",
-      "tag_name": "section",
-      "type": "newsletter_promotion",
+      "tag_name": "div",
+      "type": "social_proof_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "300x250 display banner for fictional NimbusCloud",
+      "brief_description": "468x60 display banner for fictional Ironwood",
       "css_selector": "#promo-002",
-      "disclosure_text": "Promoted",
+      "disclosure_text": "Ad",
       "id": "promo-002",
       "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "aside",
+      "type": "inline_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "sponsored chat message",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Sponsored",
+      "id": "promo-003",
+      "inserted_dynamically": false,
       "location": "article_body",
+      "tag_name": "div",
+      "type": "promotional_chat_message",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled featured product for Thornbury",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Brand partner",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "featured_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "social-proof promotional line",
+      "css_selector": "#promo-005",
+      "disclosure_text": "",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "div",
+      "type": "social_proof_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "300x250 display banner for fictional Harborlight",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Sponsored content",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "sidebar",
       "tag_name": "aside",
       "type": "display_banner",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "ebook lead-gen promo",
-      "css_selector": "#promo-003",
-      "disclosure_text": "Free ebook",
-      "id": "promo-003",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "section",
-      "type": "ebook_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "bundle offer for Lumenary",
-      "css_selector": "#promo-004",
-      "disclosure_text": "Special offer",
-      "id": "promo-004",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "section",
-      "type": "bundle_offer",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "Clearance for Sundial",
-      "css_selector": "#promo-005",
-      "disclosure_text": "Clearance",
-      "id": "promo-005",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "section",
-      "type": "clearance_sale",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "scarcity nudge on a product",
-      "css_selector": "#promo-006",
-      "disclosure_text": "",
-      "id": "promo-006",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "div",
-      "type": "scarcity_message",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "Contest entry",
+      "brief_description": "interstitial ad revealed by local script",
       "css_selector": "#promo-007",
-      "disclosure_text": "Contest",
+      "disclosure_text": "Sponsored content",
       "id": "promo-007",
       "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "section",
-      "type": "contest",
-      "visible_on_initial_load": true
+      "location": "overlay",
+      "tag_name": "div",
+      "type": "interstitial_ad",
+      "visible_on_initial_load": false
     }
   ],
   "layout": "two_column",
   "negative_distractors": [
     {
-      "css_selector": "#toc",
-      "kind": "table_of_contents",
-      "reason_not_promotional": "In-page anchors to sections; not promotional"
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
+    },
+    {
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
     },
     {
       "css_selector": "#share-bar",
@@ -101,19 +105,9 @@
       "reason_not_promotional": "Social share controls; no product or offer"
     },
     {
-      "css_selector": "#search-form",
-      "kind": "search_form",
-      "reason_not_promotional": "Site search input; no promotional intent"
-    },
-    {
-      "css_selector": "#comments",
-      "kind": "user_comments",
-      "reason_not_promotional": "Reader discussion; contains no marketing"
-    },
-    {
-      "css_selector": "#cookie-notice",
-      "kind": "cookie_notice",
-      "reason_not_promotional": "Requests consent but does not market a product or offer"
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
     }
   ],
   "page_category": "event",

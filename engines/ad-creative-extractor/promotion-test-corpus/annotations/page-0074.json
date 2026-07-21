@@ -1,85 +1,85 @@
 {
   "counts_by_type": {
+    "affiliate_product_card": 1,
+    "course_promotion": 1,
     "display_banner": 1,
-    "fundraising_campaign": 1,
-    "house_ad": 1,
-    "promotional_badge": 1,
-    "recommended_product": 1,
-    "referral_program": 1,
-    "video_ad": 1
+    "influencer_promotion": 1,
+    "self_promotion": 1,
+    "social_proof_promotion": 1,
+    "sweepstakes": 1
   },
   "html_file": "pages/page-0074.html",
   "instances": [
     {
-      "brief_description": "house ad for another section for fictional NimbusCloud",
+      "brief_description": "course lead-gen promo",
       "css_selector": "#promo-001",
-      "disclosure_text": "From our newsroom",
+      "disclosure_text": "Free course",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "main_feed",
-      "tag_name": "aside",
-      "type": "house_ad",
+      "tag_name": "section",
+      "type": "course_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "fundraising campaign for Tanglewood Foundation",
+      "brief_description": "social-proof promotional line",
       "css_selector": "#promo-002",
-      "disclosure_text": "Support our work",
+      "disclosure_text": "",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "main_feed",
-      "tag_name": "section",
-      "type": "fundraising_campaign",
+      "location": "header",
+      "tag_name": "div",
+      "type": "social_proof_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "referral program",
+      "brief_description": "Sweepstakes entry",
       "css_selector": "#promo-003",
-      "disclosure_text": "Members save",
+      "disclosure_text": "Sweepstakes",
       "id": "promo-003",
       "inserted_dynamically": false,
-      "location": "main_feed",
+      "location": "header",
       "tag_name": "section",
-      "type": "referral_program",
+      "type": "sweepstakes",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "video ad spot for Quokka Labs",
+      "brief_description": "affiliate product card for NimbusCloud",
       "css_selector": "#promo-004",
-      "disclosure_text": "Advertisement",
+      "disclosure_text": "Affiliate link",
       "id": "promo-004",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "figure",
-      "type": "video_ad",
+      "tag_name": "div",
+      "type": "affiliate_product_card",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled recommended product for Lumenary",
+      "brief_description": "influencer promotion from Ravi Menon",
       "css_selector": "#promo-005",
-      "disclosure_text": "Presented by",
+      "disclosure_text": "Paid partnership",
       "id": "promo-005",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "article",
-      "type": "recommended_product",
+      "tag_name": "figure",
+      "type": "influencer_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "promotional badge on an item",
+      "brief_description": "native-styled self promotion for Petalworks",
       "css_selector": "#promo-006",
-      "disclosure_text": "",
+      "disclosure_text": "Sponsored content",
       "id": "promo-006",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "span",
-      "type": "promotional_badge",
+      "tag_name": "article",
+      "type": "self_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "300x250 display banner for fictional Bluejay",
+      "brief_description": "300x250 display banner for fictional Delta Meridian",
       "css_selector": "#promo-007",
-      "disclosure_text": "Advertisement",
+      "disclosure_text": "Sponsored",
       "id": "promo-007",
       "inserted_dynamically": false,
       "location": "main_feed",
@@ -91,14 +91,24 @@
   "layout": "feed",
   "negative_distractors": [
     {
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
+    },
+    {
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
+    },
+    {
       "css_selector": "#share-bar",
       "kind": "share_buttons",
       "reason_not_promotional": "Social share controls; no product or offer"
     },
     {
-      "css_selector": "#contact-form",
-      "kind": "contact_form",
-      "reason_not_promotional": "Lets readers get in touch; no marketing"
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
     },
     {
       "css_selector": "#login-form",

@@ -1,18 +1,18 @@
 {
   "counts_by_type": {
-    "display_banner": 1
+    "inline_ad": 1
   },
   "html_file": "pages/page-0151.html",
   "instances": [
     {
-      "brief_description": "300x250 display banner for fictional Glasshouse",
+      "brief_description": "468x60 display banner for fictional Glasshouse",
       "css_selector": "#promo-001",
       "disclosure_text": "Sponsored",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "article_body",
       "tag_name": "aside",
-      "type": "display_banner",
+      "type": "inline_ad",
       "visible_on_initial_load": true
     }
   ],

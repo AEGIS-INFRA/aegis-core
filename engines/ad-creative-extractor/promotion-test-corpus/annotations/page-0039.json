@@ -1,32 +1,32 @@
 {
   "counts_by_type": {
+    "audio_ad": 1,
     "gamified_promotion": 1,
-    "influencer_promotion": 1,
-    "recommended_product": 1,
-    "sidebar_ad": 1
+    "promoted_app": 1,
+    "sponsored_listing": 1
   },
   "html_file": "pages/page-0039.html",
   "instances": [
     {
-      "brief_description": "native-styled recommended product for Amberton",
+      "brief_description": "app install promo for Tanglewood",
       "css_selector": "#promo-001",
-      "disclosure_text": "Our pick",
+      "disclosure_text": "Ad",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "sidebar",
-      "tag_name": "article",
-      "type": "recommended_product",
+      "tag_name": "div",
+      "type": "promoted_app",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "influencer promotion from Oliver Grange",
+      "brief_description": "sponsored listing resembling an organic result",
       "css_selector": "#promo-002",
-      "disclosure_text": "Paid partnership",
+      "disclosure_text": "Ad",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "figure",
-      "type": "influencer_promotion",
+      "tag_name": "div",
+      "type": "sponsored_listing",
       "visible_on_initial_load": true
     },
     {
@@ -35,49 +35,34 @@
       "disclosure_text": "Gamified Promotion",
       "id": "promo-003",
       "inserted_dynamically": false,
-      "location": "header",
+      "location": "card_grid",
       "tag_name": "section",
       "type": "gamified_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "300x250 display banner for fictional Saltmarsh",
+      "brief_description": "audio ad for Saltmarsh",
       "css_selector": "#promo-004",
-      "disclosure_text": "Paid partnership",
+      "disclosure_text": "Advertisement",
       "id": "promo-004",
       "inserted_dynamically": false,
       "location": "sidebar",
-      "tag_name": "aside",
-      "type": "sidebar_ad",
+      "tag_name": "figure",
+      "type": "audio_ad",
       "visible_on_initial_load": true
     }
   ],
   "layout": "grid",
   "negative_distractors": [
     {
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
+    },
+    {
       "css_selector": "#contact-form",
       "kind": "contact_form",
       "reason_not_promotional": "Lets readers get in touch; no marketing"
-    },
-    {
-      "css_selector": "#toc",
-      "kind": "table_of_contents",
-      "reason_not_promotional": "In-page anchors to sections; not promotional"
-    },
-    {
-      "css_selector": "#pager",
-      "kind": "pagination",
-      "reason_not_promotional": "Navigation between pages of content; not promotional"
-    },
-    {
-      "css_selector": "#login-form",
-      "kind": "login_form",
-      "reason_not_promotional": "Authenticates existing users; does not market anything"
-    },
-    {
-      "css_selector": "#site-notice",
-      "kind": "site_announcement",
-      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
     }
   ],
   "page_category": "book_review",

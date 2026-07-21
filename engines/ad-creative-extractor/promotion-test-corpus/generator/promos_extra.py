@@ -326,3 +326,60 @@ def family_chat(rng, ptype, location):
         f'{_button(rng, "chat-cta")}</div>'
     )
     return Fragment("div", "promo-chat", inner, "sponsored chat message", "Sponsored")
+
+
+# --------------------------------------------------------------------------- #
+# Frame-isolated advertising
+# --------------------------------------------------------------------------- #
+#: IAB sizes mirrored into the iframe's width/height *attributes*. The extractor's
+#: `standard_ad_dimensions` signal falls back to these attributes when layout
+#: reports 0x0, which is exactly what a headless/static parse sees.
+_SRCDOC_SIZES: tuple[tuple[int, int], ...] = ((300, 250), (728, 90), (160, 600), (336, 280))
+
+
+@register("iframe_srcdoc_ad")
+def family_iframe_srcdoc(rng, ptype, location):
+    """A display ad whose creative lives in an ``srcdoc`` iframe document.
+
+    The creative is a complete, self-contained HTML document carried in the
+    ``srcdoc`` attribute: same-origin and fully readable, but only via the
+    frame's own document — a consumer that reads the host DOM subtree sees an
+    empty element. That gap is the point of this type.
+
+    Two hard constraints hold the corpus invariants:
+      * the inner document must never contain the literal ``data-promo-type``;
+        the count check regexes the raw file, so a second occurrence would read
+        as a second instance.
+      * no ``src`` attribute — the validator resolves every ``src`` against
+        ``pages/`` on disk, and ``srcdoc`` is deliberately not in that list.
+    """
+    width, height = pick(rng, _SRCDOC_SIZES)
+    bname = brand(rng)
+    disclosure = pick(rng, ("Advertisement", "Sponsored", "Paid partnership"))
+    inner_doc = (
+        "<!doctype html><meta charset=\"utf-8\"><style>"
+        "body{margin:0;font:13px/1.4 system-ui,sans-serif;text-align:center}"
+        ".t{font-size:10px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}"
+        ".c{display:block;padding:8px 10px;font-weight:600}"
+        "</style>"
+        f'<p class="t">{esc(disclosure)}</p>'
+        f"{svg_creative(rng, width, height, bname)}"
+        f"<p>{esc(headline(rng))}</p>"
+        f'<a class="c" href="#">{esc(cta(rng))}</a>'
+    )
+    return Fragment(
+        tag="iframe",
+        css_class=f"ad-slot ad-frame ad-{ptype}",
+        # Must stay empty: lxml parses iframe children as real DOM nodes, which
+        # would break the one-root-per-instance bijection.
+        inner_html="",
+        brief=f"srcdoc frame-isolated {width}x{height} display ad for {bname}",
+        disclosure=disclosure,
+        attrs={
+            "srcdoc": inner_doc,
+            "title": disclosure,
+            "width": str(width),
+            "height": str(height),
+            "loading": "lazy",
+        },
+    )

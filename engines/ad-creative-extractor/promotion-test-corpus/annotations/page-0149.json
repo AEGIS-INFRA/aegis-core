@@ -1,67 +1,68 @@
 {
   "counts_by_type": {
-    "promotional_chat_message": 1,
-    "sidebar_ad": 2,
-    "sponsored_navigation_item": 1
+    "bundle_offer": 1,
+    "buy_one_get_one": 1,
+    "sweepstakes": 1,
+    "travel_deal": 1
   },
   "html_file": "pages/page-0149.html",
   "instances": [
     {
-      "brief_description": "160x600 display banner for fictional Zephyr Air",
+      "brief_description": "Buy one get one for Quokka Labs",
       "css_selector": "#promo-001",
-      "disclosure_text": "Promoted",
+      "disclosure_text": "Buy one get one",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "sidebar",
-      "tag_name": "aside",
-      "type": "sidebar_ad",
+      "tag_name": "section",
+      "type": "buy_one_get_one",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "sponsored chat message",
+      "brief_description": "travel deal",
       "css_selector": "#promo-002",
-      "disclosure_text": "Sponsored",
+      "disclosure_text": "Travel deal",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "div",
-      "type": "promotional_chat_message",
+      "location": "main_feed",
+      "tag_name": "article",
+      "type": "travel_deal",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "300x250 display banner for fictional Fernwood Goods",
+      "brief_description": "Sweepstakes entry",
       "css_selector": "#promo-003",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Sweepstakes",
       "id": "promo-003",
       "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "aside",
-      "type": "sidebar_ad",
+      "location": "header",
+      "tag_name": "section",
+      "type": "sweepstakes",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "sponsored navigation item",
+      "brief_description": "bundle offer for Pinewax",
       "css_selector": "#promo-004",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Limited-time offer",
       "id": "promo-004",
       "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "a",
-      "type": "sponsored_navigation_item",
+      "location": "header",
+      "tag_name": "section",
+      "type": "bundle_offer",
       "visible_on_initial_load": true
     }
   ],
   "layout": "dashboard",
   "negative_distractors": [
     {
-      "css_selector": "#toc",
-      "kind": "table_of_contents",
-      "reason_not_promotional": "In-page anchors to sections; not promotional"
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
     },
     {
-      "css_selector": "#share-bar",
-      "kind": "share_buttons",
-      "reason_not_promotional": "Social share controls; no product or offer"
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
     }
   ],
   "page_category": "banking",

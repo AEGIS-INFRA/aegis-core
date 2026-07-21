@@ -1,47 +1,32 @@
 {
   "counts_by_type": {
-    "donation_appeal": 1
+    "whitepaper_promotion": 1
   },
   "html_file": "pages/page-0037.html",
   "instances": [
     {
-      "brief_description": "donation appeal for Coppertone Roasters Foundation",
+      "brief_description": "whitepaper lead-gen promo",
       "css_selector": "#promo-001",
-      "disclosure_text": "Support our work",
+      "disclosure_text": "Free whitepaper",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
       "tag_name": "section",
-      "type": "donation_appeal",
+      "type": "whitepaper_promotion",
       "visible_on_initial_load": true
     }
   ],
   "layout": "grid",
   "negative_distractors": [
     {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
+    },
+    {
       "css_selector": "#comments",
       "kind": "user_comments",
       "reason_not_promotional": "Reader discussion; contains no marketing"
-    },
-    {
-      "css_selector": "#pager",
-      "kind": "pagination",
-      "reason_not_promotional": "Navigation between pages of content; not promotional"
-    },
-    {
-      "css_selector": "#login-form",
-      "kind": "login_form",
-      "reason_not_promotional": "Authenticates existing users; does not market anything"
-    },
-    {
-      "css_selector": "#cookie-notice",
-      "kind": "cookie_notice",
-      "reason_not_promotional": "Requests consent but does not market a product or offer"
-    },
-    {
-      "css_selector": "#toc",
-      "kind": "table_of_contents",
-      "reason_not_promotional": "In-page anchors to sections; not promotional"
     }
   ],
   "page_category": "podcast",

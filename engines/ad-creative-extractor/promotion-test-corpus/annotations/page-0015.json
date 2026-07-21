@@ -1,85 +1,85 @@
 {
   "counts_by_type": {
-    "affiliate_link": 1,
-    "donation_appeal": 1,
-    "exit_intent_popup": 1,
-    "leaderboard_ad": 1,
-    "pre_roll_ad": 1
+    "discount_offer": 1,
+    "house_ad": 1,
+    "mid_roll_ad": 1,
+    "recommended_product": 1,
+    "restaurant_special": 1
   },
   "html_file": "pages/page-0015.html",
   "instances": [
     {
-      "brief_description": "728x90 display banner for fictional Coppertone Roasters",
+      "brief_description": "native-styled recommended product for Coppertone Roasters",
       "css_selector": "#promo-001",
-      "disclosure_text": "Advertisement",
+      "disclosure_text": "Sponsored by",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "sidebar",
-      "tag_name": "aside",
-      "type": "leaderboard_ad",
+      "tag_name": "article",
+      "type": "recommended_product",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "exit intent popup revealed by local script",
+      "brief_description": "house ad for another section for fictional Everly",
       "css_selector": "#promo-002",
-      "disclosure_text": "Paid partnership",
+      "disclosure_text": "From our newsroom",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "overlay",
-      "tag_name": "div",
-      "type": "exit_intent_popup",
-      "visible_on_initial_load": false
+      "location": "sidebar",
+      "tag_name": "aside",
+      "type": "house_ad",
+      "visible_on_initial_load": true
     },
     {
-      "brief_description": "affiliate link to a wireless earbuds inside body text",
+      "brief_description": "restaurant special",
       "css_selector": "#promo-003",
-      "disclosure_text": "We may earn a commission",
+      "disclosure_text": "Today's special",
       "id": "promo-003",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "a",
-      "type": "affiliate_link",
+      "tag_name": "article",
+      "type": "restaurant_special",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "donation appeal for Orbita Foundation",
+      "brief_description": "discount offer for Pinewax",
       "css_selector": "#promo-004",
-      "disclosure_text": "Support our work",
+      "disclosure_text": "Limited-time offer",
       "id": "promo-004",
       "inserted_dynamically": false,
       "location": "sidebar",
       "tag_name": "section",
-      "type": "donation_appeal",
+      "type": "discount_offer",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "video ad spot for Driftwood Digital",
+      "brief_description": "video ad spot for Halcyon",
       "css_selector": "#promo-005",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Advertisement",
       "id": "promo-005",
       "inserted_dynamically": false,
-      "location": "main_feed",
+      "location": "sidebar",
       "tag_name": "figure",
-      "type": "pre_roll_ad",
+      "type": "mid_roll_ad",
       "visible_on_initial_load": true
     }
   ],
   "layout": "dashboard",
   "negative_distractors": [
     {
-      "css_selector": "#pager",
-      "kind": "pagination",
-      "reason_not_promotional": "Navigation between pages of content; not promotional"
+      "css_selector": "#comments",
+      "kind": "user_comments",
+      "reason_not_promotional": "Reader discussion; contains no marketing"
     },
     {
-      "css_selector": "#login-form",
-      "kind": "login_form",
-      "reason_not_promotional": "Authenticates existing users; does not market anything"
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
     },
     {
-      "css_selector": "#contact-form",
-      "kind": "contact_form",
-      "reason_not_promotional": "Lets readers get in touch; no marketing"
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
     }
   ],
   "page_category": "real_estate",

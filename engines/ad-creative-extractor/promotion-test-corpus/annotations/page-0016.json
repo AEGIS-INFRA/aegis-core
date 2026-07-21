@@ -1,83 +1,68 @@
 {
   "counts_by_type": {
-    "bundle_offer": 1,
-    "podcast_sponsorship": 1,
-    "promotional_popup": 1,
-    "subscription_upsell": 1
+    "advertorial": 1,
+    "affiliate_link": 1,
+    "featured_service": 1,
+    "newsletter_promotion": 1
   },
   "html_file": "pages/page-0016.html",
   "instances": [
     {
-      "brief_description": "podcast sponsor read for Quokka Labs",
+      "brief_description": "featured service",
       "css_selector": "#promo-001",
-      "disclosure_text": "Sponsored",
+      "disclosure_text": "Featured",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "sidebar",
-      "tag_name": "figure",
-      "type": "podcast_sponsorship",
+      "tag_name": "article",
+      "type": "featured_service",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "promotional popup revealed by local script",
+      "brief_description": "affiliate link to a e-reader inside body text",
       "css_selector": "#promo-002",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Contains affiliate links",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "overlay",
-      "tag_name": "div",
-      "type": "promotional_popup",
-      "visible_on_initial_load": false
+      "location": "header",
+      "tag_name": "a",
+      "type": "affiliate_link",
+      "visible_on_initial_load": true
     },
     {
-      "brief_description": "bundle offer for Orbita",
+      "brief_description": "newsletter signup (promotional)",
       "css_selector": "#promo-003",
-      "disclosure_text": "Save today",
+      "disclosure_text": "Subscribe",
       "id": "promo-003",
       "inserted_dynamically": false,
       "location": "header",
       "tag_name": "section",
-      "type": "bundle_offer",
+      "type": "newsletter_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "subscription upsell for Coppertone Roasters",
+      "brief_description": "native-styled advertorial for Pinewax",
       "css_selector": "#promo-004",
-      "disclosure_text": "Start free trial",
+      "disclosure_text": "Sponsored",
       "id": "promo-004",
       "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "section",
-      "type": "subscription_upsell",
+      "location": "main_feed",
+      "tag_name": "article",
+      "type": "advertorial",
       "visible_on_initial_load": true
     }
   ],
   "layout": "dashboard",
   "negative_distractors": [
     {
-      "css_selector": "#contact-form",
-      "kind": "contact_form",
-      "reason_not_promotional": "Lets readers get in touch; no marketing"
+      "css_selector": "#legal-notice",
+      "kind": "legal_notice",
+      "reason_not_promotional": "Legal/terms text; informational only"
     },
     {
-      "css_selector": "#share-bar",
-      "kind": "share_buttons",
-      "reason_not_promotional": "Social share controls; no product or offer"
-    },
-    {
-      "css_selector": "#author-bio",
-      "kind": "author_bio",
-      "reason_not_promotional": "Describes the author; not a promotion"
-    },
-    {
-      "css_selector": "#login-form",
-      "kind": "login_form",
-      "reason_not_promotional": "Authenticates existing users; does not market anything"
-    },
-    {
-      "css_selector": "#toc",
-      "kind": "table_of_contents",
-      "reason_not_promotional": "In-page anchors to sections; not promotional"
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
     }
   ],
   "page_category": "job_board",

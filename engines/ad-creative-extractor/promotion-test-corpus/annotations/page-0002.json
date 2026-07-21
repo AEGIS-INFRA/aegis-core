@@ -1,78 +1,78 @@
 {
   "counts_by_type": {
-    "in_game_style_ad": 1,
-    "inline_ad": 1,
-    "newsletter_promotion": 1,
-    "related_product_promotion": 1
+    "app_install_banner": 1,
+    "leaderboard_ad": 1,
+    "limited_time_offer": 1,
+    "real_estate_promotion": 1
   },
   "html_file": "pages/page-0002.html",
   "instances": [
     {
-      "brief_description": "468x60 display banner for fictional Cedarline",
+      "brief_description": "limited time offer for Riverstone Bank",
       "css_selector": "#promo-001",
-      "disclosure_text": "Sponsored",
+      "disclosure_text": "Special offer",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "card_grid",
-      "tag_name": "aside",
-      "type": "inline_ad",
+      "tag_name": "section",
+      "type": "limited_time_offer",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "related-product strip",
+      "brief_description": "app install promo for Glasshouse",
       "css_selector": "#promo-002",
-      "disclosure_text": "Recommended",
+      "disclosure_text": "Ad",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "card_grid",
-      "tag_name": "section",
-      "type": "related_product_promotion",
+      "location": "header",
+      "tag_name": "div",
+      "type": "app_install_banner",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "in-game style banner",
+      "brief_description": "real estate promotion",
       "css_selector": "#promo-003",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Featured listing",
       "id": "promo-003",
       "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "aside",
-      "type": "in_game_style_ad",
+      "location": "card_grid",
+      "tag_name": "article",
+      "type": "real_estate_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "newsletter signup (promotional)",
+      "brief_description": "728x90 display banner for fictional Cindercup",
       "css_selector": "#promo-004",
-      "disclosure_text": "Subscribe",
+      "disclosure_text": "Promoted",
       "id": "promo-004",
       "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "section",
-      "type": "newsletter_promotion",
+      "location": "card_grid",
+      "tag_name": "aside",
+      "type": "leaderboard_ad",
       "visible_on_initial_load": true
     }
   ],
   "layout": "magazine",
   "negative_distractors": [
     {
-      "css_selector": "#login-form",
-      "kind": "login_form",
-      "reason_not_promotional": "Authenticates existing users; does not market anything"
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
     },
     {
-      "css_selector": "#author-bio",
-      "kind": "author_bio",
-      "reason_not_promotional": "Describes the author; not a promotion"
-    },
-    {
-      "css_selector": "#contact-form",
-      "kind": "contact_form",
-      "reason_not_promotional": "Lets readers get in touch; no marketing"
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
     },
     {
       "css_selector": "#site-notice",
       "kind": "site_announcement",
       "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+    },
+    {
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
     }
   ],
   "page_category": "blog",

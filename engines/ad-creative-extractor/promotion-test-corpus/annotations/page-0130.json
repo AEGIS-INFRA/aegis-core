@@ -1,54 +1,54 @@
 {
   "counts_by_type": {
-    "discount_offer": 1,
-    "newsletter_promotion": 1,
-    "sponsored_navigation_item": 1,
-    "sponsored_product": 1
+    "inline_ad": 1,
+    "post_roll_ad": 1,
+    "product_placement": 1,
+    "social_proof_promotion": 1
   },
   "html_file": "pages/page-0130.html",
   "instances": [
     {
-      "brief_description": "newsletter signup (promotional)",
+      "brief_description": "native-styled product placement for Vantablue",
       "css_selector": "#promo-001",
-      "disclosure_text": "Subscribe",
+      "disclosure_text": "Paid partnership",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "section",
-      "type": "newsletter_promotion",
+      "tag_name": "article",
+      "type": "product_placement",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "sponsored navigation item",
+      "brief_description": "social-proof promotional line",
       "css_selector": "#promo-002",
-      "disclosure_text": "Ad",
+      "disclosure_text": "",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "a",
-      "type": "sponsored_navigation_item",
+      "tag_name": "div",
+      "type": "social_proof_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "discount offer for Fernwood Goods",
+      "brief_description": "video ad spot for Lumenary",
       "css_selector": "#promo-003",
-      "disclosure_text": "Special offer",
+      "disclosure_text": "Ad",
       "id": "promo-003",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "section",
-      "type": "discount_offer",
+      "tag_name": "figure",
+      "type": "post_roll_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled sponsored product for Quokka Labs",
+      "brief_description": "468x60 display banner for fictional Meadowbyte",
       "css_selector": "#promo-004",
-      "disclosure_text": "Sponsored content",
+      "disclosure_text": "Promoted",
       "id": "promo-004",
       "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "article",
-      "type": "sponsored_product",
+      "location": "article_body",
+      "tag_name": "aside",
+      "type": "inline_ad",
       "visible_on_initial_load": true
     }
   ],
@@ -60,14 +60,9 @@
       "reason_not_promotional": "Reader discussion; contains no marketing"
     },
     {
-      "css_selector": "#pager",
-      "kind": "pagination",
-      "reason_not_promotional": "Navigation between pages of content; not promotional"
-    },
-    {
-      "css_selector": "#toc",
-      "kind": "table_of_contents",
-      "reason_not_promotional": "In-page anchors to sections; not promotional"
+      "css_selector": "#legal-notice",
+      "kind": "legal_notice",
+      "reason_not_promotional": "Legal/terms text; informational only"
     }
   ],
   "page_category": "product_review",

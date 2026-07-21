@@ -1,50 +1,50 @@
 {
   "counts_by_type": {
-    "affiliate_link": 1,
-    "comparison_table_promotion": 1,
-    "job_promotion": 1,
+    "discount_offer": 1,
+    "promoted_event": 1,
     "sidebar_ad": 1,
-    "sponsored_navigation_item": 1
+    "sponsored_article": 1,
+    "video_ad": 1
   },
   "html_file": "pages/page-0116.html",
   "instances": [
     {
-      "brief_description": "affiliate link to a travel adapter inside body text",
+      "brief_description": "discount offer for Cindercup",
       "css_selector": "#promo-001",
-      "disclosure_text": "Affiliate link",
+      "disclosure_text": "Special offer",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "main_feed",
-      "tag_name": "a",
-      "type": "affiliate_link",
+      "tag_name": "section",
+      "type": "discount_offer",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "job promotion",
+      "brief_description": "native-styled sponsored article for Quokka Labs",
       "css_selector": "#promo-002",
-      "disclosure_text": "Featured job",
+      "disclosure_text": "Sponsored content",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "main_feed",
       "tag_name": "article",
-      "type": "job_promotion",
+      "type": "sponsored_article",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "pricing table promoting the Pro tier",
+      "brief_description": "promoted event in Silverpine",
       "css_selector": "#promo-003",
-      "disclosure_text": "Most popular",
+      "disclosure_text": "Promoted",
       "id": "promo-003",
       "inserted_dynamically": false,
-      "location": "main_feed",
-      "tag_name": "section",
-      "type": "comparison_table_promotion",
+      "location": "header",
+      "tag_name": "article",
+      "type": "promoted_event",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "160x600 display banner for fictional Orbita",
+      "brief_description": "300x250 display banner for fictional Fernwood Goods",
       "css_selector": "#promo-004",
-      "disclosure_text": "Paid partnership",
+      "disclosure_text": "Paid content",
       "id": "promo-004",
       "inserted_dynamically": false,
       "location": "main_feed",
@@ -53,38 +53,43 @@
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "sponsored navigation item",
+      "brief_description": "video ad spot for Saltmarsh",
       "css_selector": "#promo-005",
       "disclosure_text": "Ad",
       "id": "promo-005",
       "inserted_dynamically": false,
       "location": "main_feed",
-      "tag_name": "a",
-      "type": "sponsored_navigation_item",
+      "tag_name": "figure",
+      "type": "video_ad",
       "visible_on_initial_load": true
     }
   ],
   "layout": "feed",
   "negative_distractors": [
     {
-      "css_selector": "#site-notice",
-      "kind": "site_announcement",
-      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
     },
     {
-      "css_selector": "#author-bio",
-      "kind": "author_bio",
-      "reason_not_promotional": "Describes the author; not a promotion"
-    },
-    {
-      "css_selector": "#comments",
-      "kind": "user_comments",
-      "reason_not_promotional": "Reader discussion; contains no marketing"
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
     },
     {
       "css_selector": "#share-bar",
       "kind": "share_buttons",
       "reason_not_promotional": "Social share controls; no product or offer"
+    },
+    {
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
+    },
+    {
+      "css_selector": "#comments",
+      "kind": "user_comments",
+      "reason_not_promotional": "Reader discussion; contains no marketing"
     }
   ],
   "page_category": "conference",

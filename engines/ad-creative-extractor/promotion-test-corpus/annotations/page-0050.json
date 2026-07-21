@@ -1,52 +1,47 @@
 {
   "counts_by_type": {
-    "premium_upgrade": 1,
-    "recommended_product": 1,
-    "sponsored_product": 1
+    "coupon_offer": 1,
+    "donation_appeal": 1,
+    "in_game_style_ad": 1
   },
   "html_file": "pages/page-0050.html",
   "instances": [
     {
-      "brief_description": "native-styled sponsored product for Petalworks",
+      "brief_description": "coupon offer for Petalworks",
       "css_selector": "#promo-001",
-      "disclosure_text": "Promoted",
+      "disclosure_text": "Limited-time offer",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "article",
-      "type": "sponsored_product",
+      "tag_name": "section",
+      "type": "coupon_offer",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "premium upgrade for Cindercup",
+      "brief_description": "in-game style banner",
       "css_selector": "#promo-002",
-      "disclosure_text": "Upgrade",
+      "disclosure_text": "Ad",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "section",
-      "type": "premium_upgrade",
+      "tag_name": "aside",
+      "type": "in_game_style_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled recommended product for Fernwood Goods",
+      "brief_description": "donation appeal for Halcyon Foundation",
       "css_selector": "#promo-003",
-      "disclosure_text": "Presented by",
+      "disclosure_text": "Support our work",
       "id": "promo-003",
       "inserted_dynamically": false,
       "location": "article_body",
-      "tag_name": "article",
-      "type": "recommended_product",
+      "tag_name": "section",
+      "type": "donation_appeal",
       "visible_on_initial_load": true
     }
   ],
   "layout": "single_column",
   "negative_distractors": [
-    {
-      "css_selector": "#login-form",
-      "kind": "login_form",
-      "reason_not_promotional": "Authenticates existing users; does not market anything"
-    },
     {
       "css_selector": "#search-form",
       "kind": "search_form",
@@ -63,9 +58,9 @@
       "reason_not_promotional": "Social share controls; no product or offer"
     },
     {
-      "css_selector": "#legal-notice",
-      "kind": "legal_notice",
-      "reason_not_promotional": "Legal/terms text; informational only"
+      "css_selector": "#comments",
+      "kind": "user_comments",
+      "reason_not_promotional": "Reader discussion; contains no marketing"
     }
   ],
   "page_category": "streaming_service",

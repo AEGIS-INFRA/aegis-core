@@ -1,98 +1,66 @@
 {
   "counts_by_type": {
-    "affiliate_product_card": 1,
-    "classified_ad": 1,
-    "discount_offer": 1,
-    "loyalty_program": 1,
-    "native_ad": 1,
+    "affiliate_link": 1,
+    "app_install_banner": 1,
+    "display_banner": 1,
+    "influencer_promotion": 1,
+    "interstitial_ad": 1,
+    "promoted_event": 1,
     "recommended_product": 1,
-    "sidebar_ad": 1,
-    "sponsored_article": 2
+    "sponsored_article": 1,
+    "upsell": 1
   },
   "html_file": "pages/page-0197.html",
   "instances": [
     {
-      "brief_description": "native-styled sponsored article for PaleBlue",
+      "brief_description": "300x250 display banner for fictional PaleBlue",
       "css_selector": "#promo-001",
       "disclosure_text": "Promoted",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "article",
-      "type": "sponsored_article",
+      "tag_name": "aside",
+      "type": "display_banner",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled sponsored article for Marrow",
+      "brief_description": "influencer promotion from Kwame Asante",
       "css_selector": "#promo-002",
-      "disclosure_text": "Paid content",
+      "disclosure_text": "Paid partnership",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "main_feed",
-      "tag_name": "article",
-      "type": "sponsored_article",
+      "tag_name": "figure",
+      "type": "influencer_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "affiliate product card for Bramble",
+      "brief_description": "affiliate link to a language course inside body text",
       "css_selector": "#promo-003",
-      "disclosure_text": "We may earn a commission",
+      "disclosure_text": "Affiliate link",
       "id": "promo-003",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "div",
-      "type": "affiliate_product_card",
+      "tag_name": "a",
+      "type": "affiliate_link",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "160x600 display banner for fictional Vantablue",
+      "brief_description": "app install promo for Tidewater Co",
       "css_selector": "#promo-004",
-      "disclosure_text": "Sponsored",
+      "disclosure_text": "Ad",
       "id": "promo-004",
       "inserted_dynamically": false,
-      "location": "main_feed",
-      "tag_name": "aside",
-      "type": "sidebar_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "classified ad",
-      "css_selector": "#promo-005",
-      "disclosure_text": "Classified",
-      "id": "promo-005",
-      "inserted_dynamically": false,
-      "location": "main_feed",
-      "tag_name": "article",
-      "type": "classified_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled native ad for Petalworks",
-      "css_selector": "#promo-006",
-      "disclosure_text": "Partner content",
-      "id": "promo-006",
-      "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "article",
-      "type": "native_ad",
+      "tag_name": "div",
+      "type": "app_install_banner",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "loyalty program",
-      "css_selector": "#promo-007",
-      "disclosure_text": "Members save",
-      "id": "promo-007",
-      "inserted_dynamically": false,
-      "location": "main_feed",
-      "tag_name": "section",
-      "type": "loyalty_program",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled recommended product for Meadowbyte",
-      "css_selector": "#promo-008",
-      "disclosure_text": "Brand partner",
-      "id": "promo-008",
+      "brief_description": "native-styled recommended product for PaleBlue",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Sponsored by",
+      "id": "promo-005",
       "inserted_dynamically": false,
       "location": "header",
       "tag_name": "article",
@@ -100,28 +68,61 @@
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "discount offer for Sundial",
-      "css_selector": "#promo-009",
-      "disclosure_text": "Special offer",
-      "id": "promo-009",
+      "brief_description": "promoted event in Mistral Bay",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Promoted",
+      "id": "promo-006",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "section",
-      "type": "discount_offer",
+      "tag_name": "article",
+      "type": "promoted_event",
       "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled sponsored article for Fernwood Goods",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Promoted",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "article",
+      "type": "sponsored_article",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "upsell for Meadowbyte",
+      "css_selector": "#promo-008",
+      "disclosure_text": "Special offer",
+      "id": "promo-008",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "section",
+      "type": "upsell",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "interstitial ad revealed by local script",
+      "css_selector": "#promo-009",
+      "disclosure_text": "Paid content",
+      "id": "promo-009",
+      "inserted_dynamically": false,
+      "location": "overlay",
+      "tag_name": "div",
+      "type": "interstitial_ad",
+      "visible_on_initial_load": false
     }
   ],
   "layout": "feed",
   "negative_distractors": [
     {
-      "css_selector": "#cookie-notice",
-      "kind": "cookie_notice",
-      "reason_not_promotional": "Requests consent but does not market a product or offer"
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
     },
     {
-      "css_selector": "#legal-notice",
-      "kind": "legal_notice",
-      "reason_not_promotional": "Legal/terms text; informational only"
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
     }
   ],
   "page_category": "gaming_community",

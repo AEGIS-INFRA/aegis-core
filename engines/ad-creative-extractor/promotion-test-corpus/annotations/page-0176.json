@@ -1,109 +1,99 @@
 {
   "counts_by_type": {
-    "affiliate_product_card": 1,
-    "clearance_sale": 1,
-    "display_banner": 1,
-    "featured_service": 1,
-    "membership_promotion": 1,
-    "sponsored_search_result": 1,
-    "sponsored_social_post": 1
+    "app_install_banner": 1,
+    "coupon_offer": 1,
+    "featured_product": 1,
+    "fundraising_campaign": 1,
+    "limited_time_offer": 1,
+    "newsletter_promotion": 1,
+    "sponsored_listing": 1
   },
   "html_file": "pages/page-0176.html",
   "instances": [
     {
-      "brief_description": "featured service",
+      "brief_description": "app install promo for Wildcard Studios",
       "css_selector": "#promo-001",
-      "disclosure_text": "Featured",
+      "disclosure_text": "Ad",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "article",
-      "type": "featured_service",
+      "tag_name": "div",
+      "type": "app_install_banner",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled sponsored social post for Fernwood Goods",
+      "brief_description": "fundraising campaign for Amberton Foundation",
       "css_selector": "#promo-002",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Support our work",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "article",
-      "type": "sponsored_social_post",
+      "tag_name": "section",
+      "type": "fundraising_campaign",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "sponsored search result resembling an organic result",
+      "brief_description": "coupon offer for Tanglewood",
       "css_selector": "#promo-003",
-      "disclosure_text": "Sponsored",
+      "disclosure_text": "Save today",
       "id": "promo-003",
       "inserted_dynamically": false,
-      "location": "main_feed",
-      "tag_name": "div",
-      "type": "sponsored_search_result",
+      "location": "header",
+      "tag_name": "section",
+      "type": "coupon_offer",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "membership promotion",
+      "brief_description": "native-styled featured product for Cedarline",
       "css_selector": "#promo-004",
-      "disclosure_text": "Members save",
+      "disclosure_text": "Presented by",
       "id": "promo-004",
       "inserted_dynamically": false,
       "location": "main_feed",
-      "tag_name": "section",
-      "type": "membership_promotion",
+      "tag_name": "article",
+      "type": "featured_product",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "Clearance for Petalworks",
+      "brief_description": "newsletter signup (promotional)",
       "css_selector": "#promo-005",
-      "disclosure_text": "Clearance",
+      "disclosure_text": "Subscribe",
       "id": "promo-005",
       "inserted_dynamically": false,
-      "location": "main_feed",
+      "location": "header",
       "tag_name": "section",
-      "type": "clearance_sale",
+      "type": "newsletter_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "300x250 display banner for fictional Petalworks",
+      "brief_description": "limited time offer for Petalworks",
       "css_selector": "#promo-006",
-      "disclosure_text": "Paid content",
+      "disclosure_text": "Special offer",
       "id": "promo-006",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "aside",
-      "type": "display_banner",
+      "tag_name": "section",
+      "type": "limited_time_offer",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "affiliate product card for Glasshouse",
+      "brief_description": "sponsored listing resembling an organic result",
       "css_selector": "#promo-007",
-      "disclosure_text": "We may earn a commission",
+      "disclosure_text": "Promoted",
       "id": "promo-007",
       "inserted_dynamically": false,
-      "location": "main_feed",
+      "location": "header",
       "tag_name": "div",
-      "type": "affiliate_product_card",
+      "type": "sponsored_listing",
       "visible_on_initial_load": true
     }
   ],
   "layout": "feed",
   "negative_distractors": [
     {
-      "css_selector": "#login-form",
-      "kind": "login_form",
-      "reason_not_promotional": "Authenticates existing users; does not market anything"
-    },
-    {
       "css_selector": "#site-notice",
       "kind": "site_announcement",
       "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
-    },
-    {
-      "css_selector": "#pager",
-      "kind": "pagination",
-      "reason_not_promotional": "Navigation between pages of content; not promotional"
     },
     {
       "css_selector": "#toc",
@@ -111,9 +101,14 @@
       "reason_not_promotional": "In-page anchors to sections; not promotional"
     },
     {
-      "css_selector": "#contact-form",
-      "kind": "contact_form",
-      "reason_not_promotional": "Lets readers get in touch; no marketing"
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
+    },
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
     }
   ],
   "page_category": "streaming_service",

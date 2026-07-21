@@ -1,49 +1,44 @@
 {
   "counts_by_type": {
-    "affiliate_product_card": 1,
-    "leaderboard_ad": 1
+    "financial_product_promotion": 1,
+    "self_promotion": 1
   },
   "html_file": "pages/page-0005.html",
   "instances": [
     {
-      "brief_description": "affiliate product card for Foxglove",
+      "brief_description": "native-styled self promotion for Foxglove",
       "css_selector": "#promo-001",
-      "disclosure_text": "We may earn a commission",
+      "disclosure_text": "Ad",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "card_grid",
-      "tag_name": "div",
-      "type": "affiliate_product_card",
+      "tag_name": "article",
+      "type": "self_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "728x90 display banner for fictional Northpeak",
+      "brief_description": "financial product promotion",
       "css_selector": "#promo-002",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Sponsored",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "aside",
-      "type": "leaderboard_ad",
+      "location": "card_grid",
+      "tag_name": "article",
+      "type": "financial_product_promotion",
       "visible_on_initial_load": true
     }
   ],
   "layout": "magazine",
   "negative_distractors": [
     {
-      "css_selector": "#share-bar",
-      "kind": "share_buttons",
-      "reason_not_promotional": "Social share controls; no product or offer"
-    },
-    {
       "css_selector": "#search-form",
       "kind": "search_form",
       "reason_not_promotional": "Site search input; no promotional intent"
     },
     {
-      "css_selector": "#author-bio",
-      "kind": "author_bio",
-      "reason_not_promotional": "Describes the author; not a promotion"
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
     }
   ],
   "page_category": "search_engine",

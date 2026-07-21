@@ -1,59 +1,49 @@
 {
   "counts_by_type": {
-    "affiliate_link": 1,
-    "premium_upgrade": 1
+    "brand_partnership": 1,
+    "donation_appeal": 1
   },
   "html_file": "pages/page-0153.html",
   "instances": [
     {
-      "brief_description": "affiliate link to a language course inside body text",
+      "brief_description": "donation appeal for Fernwood Goods Foundation",
       "css_selector": "#promo-001",
-      "disclosure_text": "Affiliate link",
+      "disclosure_text": "Support our work",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "a",
-      "type": "affiliate_link",
+      "tag_name": "section",
+      "type": "donation_appeal",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "premium upgrade for Northpeak",
+      "brief_description": "native-styled brand partnership for Wildcard Studios",
       "css_selector": "#promo-002",
-      "disclosure_text": "Members save",
+      "disclosure_text": "Paid content",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "section",
-      "type": "premium_upgrade",
+      "location": "header",
+      "tag_name": "article",
+      "type": "brand_partnership",
       "visible_on_initial_load": true
     }
   ],
   "layout": "single_column",
   "negative_distractors": [
     {
-      "css_selector": "#pager",
-      "kind": "pagination",
-      "reason_not_promotional": "Navigation between pages of content; not promotional"
-    },
-    {
       "css_selector": "#comments",
       "kind": "user_comments",
       "reason_not_promotional": "Reader discussion; contains no marketing"
     },
     {
-      "css_selector": "#contact-form",
-      "kind": "contact_form",
-      "reason_not_promotional": "Lets readers get in touch; no marketing"
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
     },
     {
-      "css_selector": "#cookie-notice",
-      "kind": "cookie_notice",
-      "reason_not_promotional": "Requests consent but does not market a product or offer"
-    },
-    {
-      "css_selector": "#search-form",
-      "kind": "search_form",
-      "reason_not_promotional": "Site search input; no promotional intent"
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
     }
   ],
   "page_category": "fitness",

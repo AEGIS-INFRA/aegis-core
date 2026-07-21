@@ -1,71 +1,76 @@
 {
   "counts_by_type": {
-    "influencer_promotion": 1,
-    "newsletter_promotion": 1,
-    "seasonal_sale": 1,
-    "social_proof_promotion": 1,
-    "sticky_footer_ad": 1
+    "affiliate_link": 1,
+    "comparison_table_promotion": 1,
+    "pre_roll_ad": 1,
+    "self_promotion": 1,
+    "sidebar_ad": 1
   },
   "html_file": "pages/page-0215.html",
   "instances": [
     {
-      "brief_description": "influencer promotion from Cora Whitfield",
+      "brief_description": "pricing table promoting the Team tier",
       "css_selector": "#promo-001",
-      "disclosure_text": "Paid partnership",
+      "disclosure_text": "Most popular",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "card_grid",
-      "tag_name": "figure",
-      "type": "influencer_promotion",
+      "tag_name": "section",
+      "type": "comparison_table_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "bottom sticky ad bar",
+      "brief_description": "affiliate link to a camera backpack inside body text",
       "css_selector": "#promo-002",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Affiliate link",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "sticky",
-      "tag_name": "div",
-      "type": "sticky_footer_ad",
+      "location": "card_grid",
+      "tag_name": "a",
+      "type": "affiliate_link",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "Seasonal sale for Glasshouse",
+      "brief_description": "video ad spot for Thornbury",
       "css_selector": "#promo-003",
-      "disclosure_text": "Seasonal sale",
+      "disclosure_text": "Ad",
       "id": "promo-003",
       "inserted_dynamically": false,
-      "location": "card_grid",
-      "tag_name": "section",
-      "type": "seasonal_sale",
+      "location": "header",
+      "tag_name": "figure",
+      "type": "pre_roll_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "newsletter signup (promotional)",
+      "brief_description": "native-styled self promotion for Tanglewood",
       "css_selector": "#promo-004",
-      "disclosure_text": "Subscribe",
+      "disclosure_text": "Paid partnership",
       "id": "promo-004",
       "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "section",
-      "type": "newsletter_promotion",
+      "location": "sidebar",
+      "tag_name": "article",
+      "type": "self_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "social-proof promotional line",
+      "brief_description": "160x600 display banner for fictional Marrow",
       "css_selector": "#promo-005",
-      "disclosure_text": "",
+      "disclosure_text": "Paid content",
       "id": "promo-005",
       "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "div",
-      "type": "social_proof_promotion",
+      "location": "card_grid",
+      "tag_name": "aside",
+      "type": "sidebar_ad",
       "visible_on_initial_load": true
     }
   ],
   "layout": "grid",
   "negative_distractors": [
+    {
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
+    },
     {
       "css_selector": "#legal-notice",
       "kind": "legal_notice",
@@ -77,14 +82,14 @@
       "reason_not_promotional": "Social share controls; no product or offer"
     },
     {
-      "css_selector": "#login-form",
-      "kind": "login_form",
-      "reason_not_promotional": "Authenticates existing users; does not market anything"
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
     },
     {
-      "css_selector": "#toc",
-      "kind": "table_of_contents",
-      "reason_not_promotional": "In-page anchors to sections; not promotional"
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
     }
   ],
   "page_category": "search_engine",

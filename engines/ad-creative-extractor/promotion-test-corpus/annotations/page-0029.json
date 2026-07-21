@@ -1,78 +1,78 @@
 {
   "counts_by_type": {
-    "display_banner": 1,
-    "gamified_promotion": 1,
-    "leaderboard_ad": 1,
-    "sponsored_listing": 1
+    "affiliate_product_card": 1,
+    "newsletter_promotion": 1,
+    "sponsored_product": 1,
+    "upsell": 1
   },
   "html_file": "pages/page-0029.html",
   "instances": [
     {
-      "brief_description": "sponsored listing resembling an organic result",
+      "brief_description": "newsletter signup (promotional)",
       "css_selector": "#promo-001",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Subscribe",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "div",
-      "type": "sponsored_listing",
+      "tag_name": "section",
+      "type": "newsletter_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "728x90 display banner for fictional Harborlight",
+      "brief_description": "native-styled sponsored product for Lumenary",
       "css_selector": "#promo-002",
-      "disclosure_text": "Promoted",
+      "disclosure_text": "Sponsored content",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "aside",
-      "type": "leaderboard_ad",
+      "location": "main_feed",
+      "tag_name": "article",
+      "type": "sponsored_product",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "Gamified Promotion entry",
+      "brief_description": "affiliate product card for Veraline",
       "css_selector": "#promo-003",
-      "disclosure_text": "Gamified Promotion",
+      "disclosure_text": "As an affiliate we earn from qualifying buys",
       "id": "promo-003",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "section",
-      "type": "gamified_promotion",
+      "tag_name": "div",
+      "type": "affiliate_product_card",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "300x250 display banner for fictional Vantablue",
+      "brief_description": "upsell for Riverstone Bank",
       "css_selector": "#promo-004",
-      "disclosure_text": "Paid content",
+      "disclosure_text": "Save today",
       "id": "promo-004",
       "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "aside",
-      "type": "display_banner",
+      "location": "sidebar",
+      "tag_name": "section",
+      "type": "upsell",
       "visible_on_initial_load": true
     }
   ],
   "layout": "dashboard",
   "negative_distractors": [
     {
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
+    },
+    {
       "css_selector": "#site-notice",
       "kind": "site_announcement",
       "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
     },
     {
-      "css_selector": "#share-bar",
-      "kind": "share_buttons",
-      "reason_not_promotional": "Social share controls; no product or offer"
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
     },
     {
-      "css_selector": "#search-form",
-      "kind": "search_form",
-      "reason_not_promotional": "Site search input; no promotional intent"
-    },
-    {
-      "css_selector": "#pager",
-      "kind": "pagination",
-      "reason_not_promotional": "Navigation between pages of content; not promotional"
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
     }
   ],
   "page_category": "gaming_community",

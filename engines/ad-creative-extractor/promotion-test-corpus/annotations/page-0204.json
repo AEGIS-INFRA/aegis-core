@@ -1,90 +1,90 @@
 {
   "counts_by_type": {
+    "affiliate_link": 1,
+    "affiliate_product_card": 1,
     "app_install_banner": 1,
-    "expandable_ad": 1,
-    "featured_listing": 1,
-    "promotional_badge": 1,
-    "recommended_product": 1,
-    "self_promotion": 1,
-    "sponsored_article": 1
+    "display_banner": 1,
+    "native_ad": 1,
+    "sidebar_ad": 1,
+    "sticky_header_ad": 1
   },
   "html_file": "pages/page-0204.html",
   "instances": [
     {
-      "brief_description": "native-styled recommended product for Driftwood Digital",
+      "brief_description": "native-styled native ad for Driftwood Digital",
       "css_selector": "#promo-001",
       "disclosure_text": "Recommended",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
       "tag_name": "article",
-      "type": "recommended_product",
+      "type": "native_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "promotional badge on an item",
+      "brief_description": "affiliate link to a electric kettle inside body text",
       "css_selector": "#promo-002",
-      "disclosure_text": "",
+      "disclosure_text": "Contains affiliate links",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "sidebar",
-      "tag_name": "span",
-      "type": "promotional_badge",
+      "tag_name": "a",
+      "type": "affiliate_link",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "expandable ad revealed by local script",
+      "brief_description": "app install promo for Meadowbyte",
       "css_selector": "#promo-003",
-      "disclosure_text": "Sponsored content",
+      "disclosure_text": "Ad",
       "id": "promo-003",
       "inserted_dynamically": false,
-      "location": "overlay",
+      "location": "sidebar",
       "tag_name": "div",
-      "type": "expandable_ad",
-      "visible_on_initial_load": false
+      "type": "app_install_banner",
+      "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled sponsored article for Vantablue",
+      "brief_description": "160x600 display banner for fictional Ironwood",
       "css_selector": "#promo-004",
-      "disclosure_text": "Sponsored content",
+      "disclosure_text": "Paid content",
       "id": "promo-004",
       "inserted_dynamically": false,
-      "location": "card_grid",
-      "tag_name": "article",
-      "type": "sponsored_article",
+      "location": "header",
+      "tag_name": "aside",
+      "type": "sidebar_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "featured listing",
+      "brief_description": "affiliate product card for Bluejay",
       "css_selector": "#promo-005",
-      "disclosure_text": "Featured",
+      "disclosure_text": "Contains affiliate links",
       "id": "promo-005",
       "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "article",
-      "type": "featured_listing",
+      "location": "card_grid",
+      "tag_name": "div",
+      "type": "affiliate_product_card",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled self promotion for Cindercup",
+      "brief_description": "300x250 display banner for fictional Cindercup",
       "css_selector": "#promo-006",
       "disclosure_text": "Sponsored content",
       "id": "promo-006",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "article",
-      "type": "self_promotion",
+      "tag_name": "aside",
+      "type": "display_banner",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "app install promo for Cedarline",
+      "brief_description": "top sticky ad bar",
       "css_selector": "#promo-007",
       "disclosure_text": "Ad",
       "id": "promo-007",
       "inserted_dynamically": false,
-      "location": "card_grid",
+      "location": "sticky",
       "tag_name": "div",
-      "type": "app_install_banner",
+      "type": "sticky_header_ad",
       "visible_on_initial_load": true
     }
   ],
@@ -96,19 +96,9 @@
       "reason_not_promotional": "Lets readers get in touch; no marketing"
     },
     {
-      "css_selector": "#legal-notice",
-      "kind": "legal_notice",
-      "reason_not_promotional": "Legal/terms text; informational only"
-    },
-    {
       "css_selector": "#login-form",
       "kind": "login_form",
       "reason_not_promotional": "Authenticates existing users; does not market anything"
-    },
-    {
-      "css_selector": "#search-form",
-      "kind": "search_form",
-      "reason_not_promotional": "Site search input; no promotional intent"
     }
   ],
   "page_category": "portfolio",

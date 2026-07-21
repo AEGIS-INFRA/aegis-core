@@ -1,54 +1,54 @@
 {
   "counts_by_type": {
-    "native_ad": 1,
-    "price_anchor_promotion": 1,
-    "product_placement": 1,
-    "recommended_product": 1
+    "bundle_offer": 1,
+    "floating_ad": 1,
+    "related_product_promotion": 1,
+    "sponsored_article": 1
   },
   "html_file": "pages/page-0057.html",
   "instances": [
     {
-      "brief_description": "native-styled product placement for Harborlight",
+      "brief_description": "floating corner ad",
       "css_selector": "#promo-001",
-      "disclosure_text": "Paid content",
+      "disclosure_text": "Sponsored",
       "id": "promo-001",
       "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "article",
-      "type": "product_placement",
+      "location": "floating",
+      "tag_name": "div",
+      "type": "floating_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "price-anchor discount framing",
+      "brief_description": "native-styled sponsored article for Harborlight",
       "css_selector": "#promo-002",
-      "disclosure_text": "",
+      "disclosure_text": "Sponsored",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "article_body",
-      "tag_name": "div",
-      "type": "price_anchor_promotion",
+      "tag_name": "article",
+      "type": "sponsored_article",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled native ad for Saltmarsh",
+      "brief_description": "related-product strip",
       "css_selector": "#promo-003",
-      "disclosure_text": "Brand partner",
+      "disclosure_text": "Recommended",
       "id": "promo-003",
       "inserted_dynamically": false,
       "location": "article_body",
-      "tag_name": "article",
-      "type": "native_ad",
+      "tag_name": "section",
+      "type": "related_product_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled recommended product for Orbita",
+      "brief_description": "bundle offer for Ironwood",
       "css_selector": "#promo-004",
-      "disclosure_text": "In collaboration with",
+      "disclosure_text": "Save today",
       "id": "promo-004",
       "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "article",
-      "type": "recommended_product",
+      "location": "header",
+      "tag_name": "section",
+      "type": "bundle_offer",
       "visible_on_initial_load": true
     }
   ],
@@ -60,24 +60,9 @@
       "reason_not_promotional": "Reader discussion; contains no marketing"
     },
     {
-      "css_selector": "#contact-form",
-      "kind": "contact_form",
-      "reason_not_promotional": "Lets readers get in touch; no marketing"
-    },
-    {
-      "css_selector": "#site-notice",
-      "kind": "site_announcement",
-      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
-    },
-    {
       "css_selector": "#search-form",
       "kind": "search_form",
       "reason_not_promotional": "Site search input; no promotional intent"
-    },
-    {
-      "css_selector": "#toc",
-      "kind": "table_of_contents",
-      "reason_not_promotional": "In-page anchors to sections; not promotional"
     }
   ],
   "page_category": "real_estate",

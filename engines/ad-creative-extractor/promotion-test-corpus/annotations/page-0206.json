@@ -1,44 +1,44 @@
 {
   "counts_by_type": {
-    "featured_listing": 1,
-    "newsletter_promotion": 1
+    "affiliate_link": 1,
+    "testimonial_promotion": 1
   },
   "html_file": "pages/page-0206.html",
   "instances": [
     {
-      "brief_description": "featured listing",
+      "brief_description": "testimonial promotion from Ingrid Solheim",
       "css_selector": "#promo-001",
-      "disclosure_text": "Featured",
+      "disclosure_text": "Sponsored",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "article",
-      "type": "featured_listing",
+      "tag_name": "figure",
+      "type": "testimonial_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "newsletter signup (promotional)",
+      "brief_description": "affiliate link to a cast-iron skillet inside body text",
       "css_selector": "#promo-002",
-      "disclosure_text": "Subscribe",
+      "disclosure_text": "As an affiliate we earn from qualifying buys",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "main_feed",
-      "tag_name": "section",
-      "type": "newsletter_promotion",
+      "tag_name": "a",
+      "type": "affiliate_link",
       "visible_on_initial_load": true
     }
   ],
   "layout": "feed",
   "negative_distractors": [
     {
-      "css_selector": "#share-bar",
-      "kind": "share_buttons",
-      "reason_not_promotional": "Social share controls; no product or offer"
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
     },
     {
-      "css_selector": "#cookie-notice",
-      "kind": "cookie_notice",
-      "reason_not_promotional": "Requests consent but does not market a product or offer"
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
     }
   ],
   "page_category": "music",

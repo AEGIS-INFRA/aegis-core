@@ -1,18 +1,18 @@
 {
   "counts_by_type": {
-    "sponsored_social_post": 1
+    "featured_product": 1
   },
   "html_file": "pages/page-0220.html",
   "instances": [
     {
-      "brief_description": "native-styled sponsored social post for PaleBlue",
+      "brief_description": "native-styled featured product for PaleBlue",
       "css_selector": "#promo-001",
-      "disclosure_text": "Sponsored",
+      "disclosure_text": "In collaboration with",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
       "tag_name": "article",
-      "type": "sponsored_social_post",
+      "type": "featured_product",
       "visible_on_initial_load": true
     }
   ],
