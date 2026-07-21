@@ -1,44 +1,137 @@
 {
   "counts_by_type": {
-    "newsletter_promotion": 1,
-    "social_proof_promotion": 1
+    "buy_one_get_one": 1,
+    "comparison_table_promotion": 1,
+    "discount_offer": 1,
+    "inline_ad": 1,
+    "newsletter_promotion": 2,
+    "sidebar_ad": 1,
+    "slide_in_ad": 1,
+    "sponsored_product": 1
   },
   "html_file": "pages/page-0129.html",
   "instances": [
     {
-      "brief_description": "newsletter signup (promotional)",
+      "brief_description": "300x250 display banner for fictional Pinewax",
       "css_selector": "#promo-001",
-      "disclosure_text": "Subscribe",
+      "disclosure_text": "Promoted",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "article_body",
+      "tag_name": "aside",
+      "type": "sidebar_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "slide in ad revealed by local script",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Don't miss out",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "overlay",
+      "tag_name": "div",
+      "type": "slide_in_ad",
+      "visible_on_initial_load": false
+    },
+    {
+      "brief_description": "newsletter signup (promotional)",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Subscribe",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "header",
       "tag_name": "section",
       "type": "newsletter_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "social-proof promotional line",
-      "css_selector": "#promo-002",
-      "disclosure_text": "",
-      "id": "promo-002",
+      "brief_description": "468x60 display banner for fictional Cedarline",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Ad",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "aside",
+      "type": "inline_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "Buy one get one for Foxglove",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Buy one get one",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "section",
+      "type": "buy_one_get_one",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled sponsored product for Foxglove",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Paid partnership",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "article",
+      "type": "sponsored_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "newsletter signup (promotional)",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Subscribe",
+      "id": "promo-007",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "div",
-      "type": "social_proof_promotion",
+      "tag_name": "section",
+      "type": "newsletter_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "discount offer for Riverstone Bank",
+      "css_selector": "#promo-008",
+      "disclosure_text": "Save today",
+      "id": "promo-008",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "section",
+      "type": "discount_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "pricing table promoting the Team tier",
+      "css_selector": "#promo-009",
+      "disclosure_text": "Most popular",
+      "id": "promo-009",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "comparison_table_promotion",
       "visible_on_initial_load": true
     }
   ],
   "layout": "single_column",
   "negative_distractors": [
     {
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
+    },
+    {
+      "css_selector": "#comments",
+      "kind": "user_comments",
+      "reason_not_promotional": "Reader discussion; contains no marketing"
+    },
+    {
       "css_selector": "#site-notice",
       "kind": "site_announcement",
       "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
     },
     {
-      "css_selector": "#pager",
-      "kind": "pagination",
-      "reason_not_promotional": "Navigation between pages of content; not promotional"
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
     }
   ],
   "page_category": "online_store",
@@ -47,5 +140,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "muted",
-  "total_promotional_instances": 2
+  "total_promotional_instances": 9
 }

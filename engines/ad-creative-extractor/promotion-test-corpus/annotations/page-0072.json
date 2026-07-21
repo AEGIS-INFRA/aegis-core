@@ -1,16 +1,64 @@
 {
   "counts_by_type": {
-    "featured_product": 1,
-    "sponsored_article": 1,
-    "sponsored_search_result": 1
+    "affiliate_link": 1,
+    "classified_ad": 1,
+    "coupon_offer": 1,
+    "display_banner": 1,
+    "image_only_ad": 1,
+    "recommended_product": 1,
+    "sponsored_article": 1
   },
   "html_file": "pages/page-0072.html",
   "instances": [
     {
-      "brief_description": "native-styled sponsored article for Lumenary",
+      "brief_description": "affiliate link to a cast-iron skillet inside body text",
       "css_selector": "#promo-001",
-      "disclosure_text": "Paid partnership",
+      "disclosure_text": "We may earn a commission",
       "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "a",
+      "type": "affiliate_link",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "300x250 display banner for fictional Harborlight",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Ad",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "aside",
+      "type": "display_banner",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "coupon offer for Fernwood Goods",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Special offer",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "section",
+      "type": "coupon_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled recommended product for PaleBlue",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Featured",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "recommended_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled sponsored article for Harborlight",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Sponsored content",
+      "id": "promo-005",
       "inserted_dynamically": false,
       "location": "card_grid",
       "tag_name": "article",
@@ -18,44 +66,34 @@
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled featured product for Driftwood Digital",
-      "css_selector": "#promo-002",
-      "disclosure_text": "Presented by",
-      "id": "promo-002",
+      "brief_description": "single-image 300x250 creative for Brightwell",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Advertisement",
+      "id": "promo-006",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "article",
-      "type": "featured_product",
+      "tag_name": "img",
+      "type": "image_only_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "sponsored search result resembling an organic result",
-      "css_selector": "#promo-003",
-      "disclosure_text": "Promoted",
-      "id": "promo-003",
+      "brief_description": "classified ad",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Classified",
+      "id": "promo-007",
       "inserted_dynamically": false,
       "location": "card_grid",
-      "tag_name": "div",
-      "type": "sponsored_search_result",
+      "tag_name": "article",
+      "type": "classified_ad",
       "visible_on_initial_load": true
     }
   ],
   "layout": "magazine",
   "negative_distractors": [
     {
-      "css_selector": "#login-form",
-      "kind": "login_form",
-      "reason_not_promotional": "Authenticates existing users; does not market anything"
-    },
-    {
-      "css_selector": "#cookie-notice",
-      "kind": "cookie_notice",
-      "reason_not_promotional": "Requests consent but does not market a product or offer"
-    },
-    {
-      "css_selector": "#author-bio",
-      "kind": "author_bio",
-      "reason_not_promotional": "Describes the author; not a promotion"
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
     },
     {
       "css_selector": "#search-form",
@@ -69,5 +107,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "colorful",
-  "total_promotional_instances": 3
+  "total_promotional_instances": 7
 }

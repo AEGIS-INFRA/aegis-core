@@ -1,95 +1,150 @@
 {
   "counts_by_type": {
-    "discount_offer": 1,
-    "promoted_event": 1,
-    "sidebar_ad": 1,
-    "sponsored_article": 1,
-    "video_ad": 1
+    "affiliate_link": 1,
+    "image_only_ad": 1,
+    "inline_ad": 2,
+    "mid_roll_ad": 1,
+    "native_ad": 1,
+    "restaurant_special": 1,
+    "scarcity_message": 1,
+    "sponsored_search_result": 1,
+    "sponsored_social_post": 2
   },
   "html_file": "pages/page-0116.html",
   "instances": [
     {
-      "brief_description": "discount offer for Cindercup",
+      "brief_description": "468x60 display banner for fictional Orbita",
       "css_selector": "#promo-001",
-      "disclosure_text": "Special offer",
+      "disclosure_text": "Paid content",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "main_feed",
-      "tag_name": "section",
-      "type": "discount_offer",
+      "tag_name": "aside",
+      "type": "inline_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled sponsored article for Quokka Labs",
+      "brief_description": "468x60 display banner for fictional Mossgrove",
       "css_selector": "#promo-002",
-      "disclosure_text": "Sponsored content",
+      "disclosure_text": "Paid content",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "main_feed",
-      "tag_name": "article",
-      "type": "sponsored_article",
+      "location": "header",
+      "tag_name": "aside",
+      "type": "inline_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "promoted event in Silverpine",
+      "brief_description": "scarcity nudge on a product",
       "css_selector": "#promo-003",
-      "disclosure_text": "Promoted",
+      "disclosure_text": "",
       "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "div",
+      "type": "scarcity_message",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled sponsored social post for Vantablue",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Sponsored",
+      "id": "promo-004",
       "inserted_dynamically": false,
       "location": "header",
       "tag_name": "article",
-      "type": "promoted_event",
+      "type": "sponsored_social_post",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "300x250 display banner for fictional Fernwood Goods",
-      "css_selector": "#promo-004",
-      "disclosure_text": "Paid content",
-      "id": "promo-004",
-      "inserted_dynamically": false,
-      "location": "main_feed",
-      "tag_name": "aside",
-      "type": "sidebar_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "video ad spot for Saltmarsh",
+      "brief_description": "native-styled native ad for Foxglove",
       "css_selector": "#promo-005",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Recommended",
       "id": "promo-005",
       "inserted_dynamically": false,
       "location": "main_feed",
+      "tag_name": "article",
+      "type": "native_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "affiliate link to a analytics dashboard inside body text",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Contains affiliate links",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "a",
+      "type": "affiliate_link",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "restaurant special",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Today's special",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "article",
+      "type": "restaurant_special",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled sponsored social post for Coppertone Roasters",
+      "css_selector": "#promo-008",
+      "disclosure_text": "Paid content",
+      "id": "promo-008",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "article",
+      "type": "sponsored_social_post",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "sponsored search result resembling an organic result",
+      "css_selector": "#promo-009",
+      "disclosure_text": "Ad",
+      "id": "promo-009",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "div",
+      "type": "sponsored_search_result",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "single-image 728x90 creative for Petalworks",
+      "css_selector": "#promo-010",
+      "disclosure_text": "Advertisement",
+      "id": "promo-010",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "img",
+      "type": "image_only_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "video ad spot for Tidewater Co",
+      "css_selector": "#promo-011",
+      "disclosure_text": "Advertisement",
+      "id": "promo-011",
+      "inserted_dynamically": false,
+      "location": "main_feed",
       "tag_name": "figure",
-      "type": "video_ad",
+      "type": "mid_roll_ad",
       "visible_on_initial_load": true
     }
   ],
   "layout": "feed",
   "negative_distractors": [
     {
-      "css_selector": "#contact-form",
-      "kind": "contact_form",
-      "reason_not_promotional": "Lets readers get in touch; no marketing"
-    },
-    {
       "css_selector": "#login-form",
       "kind": "login_form",
       "reason_not_promotional": "Authenticates existing users; does not market anything"
     },
     {
-      "css_selector": "#share-bar",
-      "kind": "share_buttons",
-      "reason_not_promotional": "Social share controls; no product or offer"
-    },
-    {
       "css_selector": "#toc",
       "kind": "table_of_contents",
       "reason_not_promotional": "In-page anchors to sections; not promotional"
-    },
-    {
-      "css_selector": "#comments",
-      "kind": "user_comments",
-      "reason_not_promotional": "Reader discussion; contains no marketing"
     }
   ],
   "page_category": "conference",
@@ -98,5 +153,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "retro",
-  "total_promotional_instances": 5
+  "total_promotional_instances": 11
 }

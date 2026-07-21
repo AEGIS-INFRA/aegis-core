@@ -1,0 +1,61 @@
+{
+  "counts_by_type": {
+    "promotional_popup": 1,
+    "sponsored_social_post": 1
+  },
+  "html_file": "pages/page-0236.html",
+  "instances": [
+    {
+      "brief_description": "native-styled sponsored social post for Fernwood Goods",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Paid content",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "article",
+      "type": "sponsored_social_post",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "promotional popup revealed by local script",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Sponsored",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "overlay",
+      "tag_name": "div",
+      "type": "promotional_popup",
+      "visible_on_initial_load": false
+    }
+  ],
+  "layout": "grid",
+  "negative_distractors": [
+    {
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
+    },
+    {
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
+    },
+    {
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
+    },
+    {
+      "css_selector": "#legal-notice",
+      "kind": "legal_notice",
+      "reason_not_promotional": "Legal/terms text; informational only"
+    }
+  ],
+  "page_category": "healthcare_info",
+  "page_id": "page-0236",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "dark",
+  "total_promotional_instances": 2
+}

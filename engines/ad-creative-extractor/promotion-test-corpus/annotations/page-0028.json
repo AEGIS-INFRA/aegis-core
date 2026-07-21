@@ -1,75 +1,71 @@
 {
   "counts_by_type": {
-    "influencer_promotion": 1,
-    "membership_promotion": 1,
-    "promotional_notification": 1,
-    "sponsored_product": 2
+    "clearance_sale": 1,
+    "floating_ad": 1,
+    "native_ad": 1,
+    "seasonal_sale": 1,
+    "sponsored_listing": 1
   },
   "html_file": "pages/page-0028.html",
   "instances": [
     {
-      "brief_description": "native-styled sponsored product for Saltmarsh",
+      "brief_description": "sponsored listing resembling an organic result",
       "css_selector": "#promo-001",
-      "disclosure_text": "Advertisement",
+      "disclosure_text": "Ad",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "article",
-      "type": "sponsored_product",
+      "tag_name": "div",
+      "type": "sponsored_listing",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "promotional toast notification",
+      "brief_description": "floating corner ad",
       "css_selector": "#promo-002",
-      "disclosure_text": "Offer",
+      "disclosure_text": "Sponsored",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "card_grid",
+      "location": "floating",
       "tag_name": "div",
-      "type": "promotional_notification",
+      "type": "floating_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled sponsored product for Fernwood Goods",
+      "brief_description": "Clearance for Everly",
       "css_selector": "#promo-003",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Clearance",
       "id": "promo-003",
       "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "article",
-      "type": "sponsored_product",
+      "location": "card_grid",
+      "tag_name": "section",
+      "type": "clearance_sale",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "membership promotion",
+      "brief_description": "Seasonal sale for Tanglewood",
       "css_selector": "#promo-004",
-      "disclosure_text": "Members save",
+      "disclosure_text": "Seasonal sale",
       "id": "promo-004",
       "inserted_dynamically": false,
-      "location": "header",
+      "location": "card_grid",
       "tag_name": "section",
-      "type": "membership_promotion",
+      "type": "seasonal_sale",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "influencer promotion from Priya Anand",
+      "brief_description": "native-styled native ad for Coppertone Roasters",
       "css_selector": "#promo-005",
-      "disclosure_text": "Paid partnership",
+      "disclosure_text": "In collaboration with",
       "id": "promo-005",
       "inserted_dynamically": false,
       "location": "card_grid",
-      "tag_name": "figure",
-      "type": "influencer_promotion",
+      "tag_name": "article",
+      "type": "native_ad",
       "visible_on_initial_load": true
     }
   ],
   "layout": "magazine",
   "negative_distractors": [
-    {
-      "css_selector": "#cookie-notice",
-      "kind": "cookie_notice",
-      "reason_not_promotional": "Requests consent but does not market a product or offer"
-    },
     {
       "css_selector": "#login-form",
       "kind": "login_form",
@@ -79,6 +75,11 @@
       "css_selector": "#search-form",
       "kind": "search_form",
       "reason_not_promotional": "Site search input; no promotional intent"
+    },
+    {
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
     }
   ],
   "page_category": "sports_news",

@@ -1,0 +1,87 @@
+{
+  "counts_by_type": {
+    "expandable_ad": 1,
+    "influencer_promotion": 1,
+    "inline_ad": 1,
+    "limited_time_offer": 1,
+    "sponsored_article": 1
+  },
+  "html_file": "pages/page-0292.html",
+  "instances": [
+    {
+      "brief_description": "468x60 display banner for fictional Marrow",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Advertisement",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "aside",
+      "type": "inline_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "influencer promotion from Kwame Asante",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Paid partnership",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "figure",
+      "type": "influencer_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "expandable ad revealed by local script",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Sponsored",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "overlay",
+      "tag_name": "div",
+      "type": "expandable_ad",
+      "visible_on_initial_load": false
+    },
+    {
+      "brief_description": "native-styled sponsored article for Fernwood Goods",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Ad",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "article",
+      "type": "sponsored_article",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "limited time offer for NimbusCloud",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Limited-time offer",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "limited_time_offer",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "magazine",
+  "negative_distractors": [
+    {
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
+    },
+    {
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
+    }
+  ],
+  "page_category": "magazine",
+  "page_id": "page-0292",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "muted",
+  "total_promotional_instances": 5
+}

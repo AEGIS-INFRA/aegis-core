@@ -1,0 +1,97 @@
+{
+  "counts_by_type": {
+    "affiliate_link": 2,
+    "cross_sell": 1,
+    "inline_ad": 1,
+    "promotional_chat_message": 2
+  },
+  "html_file": "pages/page-0249.html",
+  "instances": [
+    {
+      "brief_description": "sponsored chat message",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Sponsored",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "div",
+      "type": "promotional_chat_message",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "affiliate link to a password manager inside body text",
+      "css_selector": "#promo-002",
+      "disclosure_text": "As an affiliate we earn from qualifying buys",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "a",
+      "type": "affiliate_link",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "affiliate link to a standing desk inside body text",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Contains affiliate links",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "a",
+      "type": "affiliate_link",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "sponsored chat message",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Sponsored",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "div",
+      "type": "promotional_chat_message",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "cross sell for Ironwood",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Limited-time offer",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "section",
+      "type": "cross_sell",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "468x60 display banner for fictional PaleBlue",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Sponsored",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "aside",
+      "type": "inline_ad",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "grid",
+  "negative_distractors": [
+    {
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
+    },
+    {
+      "css_selector": "#legal-notice",
+      "kind": "legal_notice",
+      "reason_not_promotional": "Legal/terms text; informational only"
+    }
+  ],
+  "page_category": "book_review",
+  "page_id": "page-0249",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "retro",
+  "total_promotional_instances": 6
+}

@@ -1,37 +1,97 @@
 {
   "counts_by_type": {
-    "expandable_ad": 1
+    "audio_ad": 1,
+    "interstitial_ad": 1,
+    "referral_program": 1,
+    "seasonal_sale": 1,
+    "sponsored_product": 1,
+    "video_ad_container": 1
   },
   "html_file": "pages/page-0211.html",
   "instances": [
     {
-      "brief_description": "expandable ad revealed by local script",
+      "brief_description": "native-styled sponsored product for Fernwood Goods",
       "css_selector": "#promo-001",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Advertisement",
       "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "article",
+      "type": "sponsored_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "Seasonal sale for Glasshouse",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Seasonal sale",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "seasonal_sale",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "referral program",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Members save",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "section",
+      "type": "referral_program",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "interstitial ad revealed by local script",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Don't miss out",
+      "id": "promo-004",
       "inserted_dynamically": false,
       "location": "overlay",
       "tag_name": "div",
-      "type": "expandable_ad",
+      "type": "interstitial_ad",
       "visible_on_initial_load": false
+    },
+    {
+      "brief_description": "video ad container with poster for Pinewax",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Advertisement",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "video",
+      "type": "video_ad_container",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "audio ad for Pinewax",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Advertisement",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "figure",
+      "type": "audio_ad",
+      "visible_on_initial_load": true
     }
   ],
   "layout": "dashboard",
   "negative_distractors": [
     {
-      "css_selector": "#cookie-notice",
-      "kind": "cookie_notice",
-      "reason_not_promotional": "Requests consent but does not market a product or offer"
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
+    },
+    {
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
     },
     {
       "css_selector": "#contact-form",
       "kind": "contact_form",
       "reason_not_promotional": "Lets readers get in touch; no marketing"
-    },
-    {
-      "css_selector": "#toc",
-      "kind": "table_of_contents",
-      "reason_not_promotional": "In-page anchors to sections; not promotional"
     }
   ],
   "page_category": "news_publication",
@@ -40,5 +100,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "colorful",
-  "total_promotional_instances": 1
+  "total_promotional_instances": 6
 }

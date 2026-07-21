@@ -1,116 +1,126 @@
 {
   "counts_by_type": {
-    "buy_one_get_one": 1,
-    "featured_listing": 1,
-    "free_shipping_offer": 1,
-    "leaderboard_ad": 1,
-    "promotional_chat_message": 1,
-    "promotional_popup": 1,
-    "seasonal_sale": 1,
-    "sidebar_ad": 1
+    "contest": 1,
+    "course_promotion": 1,
+    "podcast_sponsorship": 1,
+    "post_roll_ad": 1,
+    "price_anchor_promotion": 1,
+    "scarcity_message": 1,
+    "sponsored_article": 1,
+    "sticky_footer_ad": 1
   },
   "html_file": "pages/page-0210.html",
   "instances": [
     {
-      "brief_description": "160x600 display banner for fictional Thornbury",
+      "brief_description": "video ad spot for Thornbury",
       "css_selector": "#promo-001",
-      "disclosure_text": "Paid partnership",
+      "disclosure_text": "Advertisement",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "aside",
-      "type": "sidebar_ad",
+      "tag_name": "figure",
+      "type": "post_roll_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "Free shipping for Ironwood",
+      "brief_description": "scarcity nudge on a product",
       "css_selector": "#promo-002",
-      "disclosure_text": "Free shipping",
+      "disclosure_text": "",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "section",
-      "type": "free_shipping_offer",
+      "tag_name": "div",
+      "type": "scarcity_message",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "Buy one get one for Coppertone Roasters",
+      "brief_description": "Contest entry",
       "css_selector": "#promo-003",
-      "disclosure_text": "Buy one get one",
+      "disclosure_text": "Contest",
       "id": "promo-003",
       "inserted_dynamically": false,
       "location": "header",
       "tag_name": "section",
-      "type": "buy_one_get_one",
+      "type": "contest",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "Seasonal sale for PaleBlue",
+      "brief_description": "bottom sticky ad bar",
       "css_selector": "#promo-004",
-      "disclosure_text": "Seasonal sale",
+      "disclosure_text": "Ad",
       "id": "promo-004",
       "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "section",
-      "type": "seasonal_sale",
+      "location": "sticky",
+      "tag_name": "div",
+      "type": "sticky_footer_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "featured listing",
+      "brief_description": "price-anchor discount framing",
       "css_selector": "#promo-005",
-      "disclosure_text": "Featured",
+      "disclosure_text": "",
       "id": "promo-005",
       "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "article",
-      "type": "featured_listing",
+      "location": "article_body",
+      "tag_name": "div",
+      "type": "price_anchor_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "728x90 display banner for fictional Northpeak",
+      "brief_description": "podcast sponsor read for Fernwood Goods",
       "css_selector": "#promo-006",
-      "disclosure_text": "Promoted",
+      "disclosure_text": "Sponsored",
       "id": "promo-006",
       "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "aside",
-      "type": "leaderboard_ad",
+      "location": "header",
+      "tag_name": "figure",
+      "type": "podcast_sponsorship",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "sponsored chat message",
+      "brief_description": "native-styled sponsored article for PaleBlue",
       "css_selector": "#promo-007",
       "disclosure_text": "Sponsored",
       "id": "promo-007",
       "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "div",
-      "type": "promotional_chat_message",
+      "location": "article_body",
+      "tag_name": "article",
+      "type": "sponsored_article",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "promotional popup revealed by local script",
+      "brief_description": "course lead-gen promo",
       "css_selector": "#promo-008",
-      "disclosure_text": "Promoted",
+      "disclosure_text": "Free course",
       "id": "promo-008",
       "inserted_dynamically": false,
-      "location": "overlay",
-      "tag_name": "div",
-      "type": "promotional_popup",
-      "visible_on_initial_load": false
+      "location": "article_body",
+      "tag_name": "section",
+      "type": "course_promotion",
+      "visible_on_initial_load": true
     }
   ],
   "layout": "single_column",
   "negative_distractors": [
     {
-      "css_selector": "#site-notice",
-      "kind": "site_announcement",
-      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
     },
     {
-      "css_selector": "#login-form",
-      "kind": "login_form",
-      "reason_not_promotional": "Authenticates existing users; does not market anything"
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
+    },
+    {
+      "css_selector": "#legal-notice",
+      "kind": "legal_notice",
+      "reason_not_promotional": "Legal/terms text; informational only"
+    },
+    {
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
     },
     {
       "css_selector": "#cookie-notice",

@@ -1,61 +1,47 @@
 {
   "counts_by_type": {
-    "podcast_sponsorship": 1,
-    "social_proof_promotion": 1,
-    "sweepstakes": 1
+    "background_takeover": 1
   },
   "html_file": "pages/page-0103.html",
   "instances": [
     {
-      "brief_description": "Sweepstakes entry",
+      "brief_description": "background takeover revealed by local script",
       "css_selector": "#promo-001",
-      "disclosure_text": "Sweepstakes",
+      "disclosure_text": "Sponsored",
       "id": "promo-001",
       "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "section",
-      "type": "sweepstakes",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "social-proof promotional line",
-      "css_selector": "#promo-002",
-      "disclosure_text": "",
-      "id": "promo-002",
-      "inserted_dynamically": false,
-      "location": "article_body",
+      "location": "overlay",
       "tag_name": "div",
-      "type": "social_proof_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "podcast sponsor read for Saltmarsh",
-      "css_selector": "#promo-003",
-      "disclosure_text": "Sponsored",
-      "id": "promo-003",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "figure",
-      "type": "podcast_sponsorship",
-      "visible_on_initial_load": true
+      "type": "background_takeover",
+      "visible_on_initial_load": false
     }
   ],
   "layout": "two_column",
   "negative_distractors": [
     {
-      "css_selector": "#toc",
-      "kind": "table_of_contents",
-      "reason_not_promotional": "In-page anchors to sections; not promotional"
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
     },
     {
-      "css_selector": "#login-form",
-      "kind": "login_form",
-      "reason_not_promotional": "Authenticates existing users; does not market anything"
+      "css_selector": "#legal-notice",
+      "kind": "legal_notice",
+      "reason_not_promotional": "Legal/terms text; informational only"
     },
     {
       "css_selector": "#search-form",
       "kind": "search_form",
       "reason_not_promotional": "Site search input; no promotional intent"
+    },
+    {
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
+    },
+    {
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
     }
   ],
   "page_category": "documentation",
@@ -64,5 +50,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "corporate",
-  "total_promotional_instances": 3
+  "total_promotional_instances": 1
 }

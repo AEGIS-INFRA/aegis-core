@@ -1,138 +1,75 @@
 {
   "counts_by_type": {
-    "buy_one_get_one": 1,
-    "ebook_promotion": 1,
-    "job_promotion": 1,
-    "limited_time_offer": 1,
-    "podcast_sponsorship": 1,
+    "credit_card_promotion": 1,
+    "lead_generation_form": 1,
     "product_placement": 1,
-    "recommended_product": 1,
-    "sidebar_ad": 1,
-    "sponsored_search_result": 1
+    "social_proof_promotion": 1,
+    "sticky_header_ad": 1
   },
   "html_file": "pages/page-0164.html",
   "instances": [
     {
-      "brief_description": "job promotion",
+      "brief_description": "native-styled product placement for Harborlight",
       "css_selector": "#promo-001",
-      "disclosure_text": "Featured job",
+      "disclosure_text": "Advertisement",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "card_grid",
-      "tag_name": "article",
-      "type": "job_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled product placement for Thornbury",
-      "css_selector": "#promo-002",
-      "disclosure_text": "Paid content",
-      "id": "promo-002",
-      "inserted_dynamically": false,
-      "location": "header",
       "tag_name": "article",
       "type": "product_placement",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "300x250 display banner for fictional Driftwood Digital",
-      "css_selector": "#promo-003",
-      "disclosure_text": "Paid content",
-      "id": "promo-003",
+      "brief_description": "credit card promotion",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Ad",
+      "id": "promo-002",
       "inserted_dynamically": false,
       "location": "card_grid",
-      "tag_name": "aside",
-      "type": "sidebar_ad",
+      "tag_name": "article",
+      "type": "credit_card_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "sponsored search result resembling an organic result",
+      "brief_description": "top sticky ad bar",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Ad",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "sticky",
+      "tag_name": "div",
+      "type": "sticky_header_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "social-proof promotional line",
       "css_selector": "#promo-004",
-      "disclosure_text": "Promoted",
+      "disclosure_text": "",
       "id": "promo-004",
       "inserted_dynamically": false,
       "location": "header",
       "tag_name": "div",
-      "type": "sponsored_search_result",
+      "type": "social_proof_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "limited time offer for Quokka Labs",
+      "brief_description": "lead-gen form (promotional)",
       "css_selector": "#promo-005",
-      "disclosure_text": "Save today",
+      "disclosure_text": "Get the report",
       "id": "promo-005",
       "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "section",
-      "type": "limited_time_offer",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled recommended product for Vantablue",
-      "css_selector": "#promo-006",
-      "disclosure_text": "In collaboration with",
-      "id": "promo-006",
-      "inserted_dynamically": false,
-      "location": "card_grid",
-      "tag_name": "article",
-      "type": "recommended_product",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "ebook lead-gen promo",
-      "css_selector": "#promo-007",
-      "disclosure_text": "Free ebook",
-      "id": "promo-007",
-      "inserted_dynamically": false,
       "location": "card_grid",
       "tag_name": "section",
-      "type": "ebook_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "podcast sponsor read for Amberton",
-      "css_selector": "#promo-008",
-      "disclosure_text": "Sponsored",
-      "id": "promo-008",
-      "inserted_dynamically": false,
-      "location": "card_grid",
-      "tag_name": "figure",
-      "type": "podcast_sponsorship",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "Buy one get one for NimbusCloud",
-      "css_selector": "#promo-009",
-      "disclosure_text": "Buy one get one",
-      "id": "promo-009",
-      "inserted_dynamically": false,
-      "location": "card_grid",
-      "tag_name": "section",
-      "type": "buy_one_get_one",
+      "type": "lead_generation_form",
       "visible_on_initial_load": true
     }
   ],
   "layout": "magazine",
   "negative_distractors": [
     {
-      "css_selector": "#share-bar",
-      "kind": "share_buttons",
-      "reason_not_promotional": "Social share controls; no product or offer"
-    },
-    {
-      "css_selector": "#search-form",
-      "kind": "search_form",
-      "reason_not_promotional": "Site search input; no promotional intent"
-    },
-    {
-      "css_selector": "#toc",
-      "kind": "table_of_contents",
-      "reason_not_promotional": "In-page anchors to sections; not promotional"
-    },
-    {
-      "css_selector": "#author-bio",
-      "kind": "author_bio",
-      "reason_not_promotional": "Describes the author; not a promotion"
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
     },
     {
       "css_selector": "#login-form",
@@ -146,5 +83,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "editorial",
-  "total_promotional_instances": 9
+  "total_promotional_instances": 5
 }

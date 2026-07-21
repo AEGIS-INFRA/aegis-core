@@ -1,73 +1,116 @@
 {
   "counts_by_type": {
-    "affiliate_product_card": 1,
-    "mid_roll_ad": 1,
-    "sponsored_article": 1,
-    "sponsored_listing": 1
+    "affiliate_link": 1,
+    "buy_one_get_one": 1,
+    "comparison_table_promotion": 1,
+    "display_banner": 1,
+    "native_ad": 1,
+    "product_placement": 1,
+    "promoted_event": 1,
+    "video_ad_container": 1
   },
   "html_file": "pages/page-0156.html",
   "instances": [
     {
-      "brief_description": "video ad spot for Meadowbyte",
+      "brief_description": "Buy one get one for Veraline",
       "css_selector": "#promo-001",
-      "disclosure_text": "Advertisement",
+      "disclosure_text": "Buy one get one",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "sidebar",
-      "tag_name": "figure",
-      "type": "mid_roll_ad",
+      "tag_name": "section",
+      "type": "buy_one_get_one",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled sponsored article for Lumenary",
+      "brief_description": "native-styled product placement for PaleBlue",
       "css_selector": "#promo-002",
-      "disclosure_text": "Sponsored",
+      "disclosure_text": "Ad",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "sidebar",
       "tag_name": "article",
-      "type": "sponsored_article",
+      "type": "product_placement",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "affiliate product card for Kestrel & Co",
+      "brief_description": "affiliate link to a budgeting app inside body text",
       "css_selector": "#promo-003",
-      "disclosure_text": "Contains affiliate links",
+      "disclosure_text": "We may earn a commission",
       "id": "promo-003",
       "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "div",
-      "type": "affiliate_product_card",
+      "location": "header",
+      "tag_name": "a",
+      "type": "affiliate_link",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "sponsored listing resembling an organic result",
+      "brief_description": "pricing table promoting the Starter tier",
       "css_selector": "#promo-004",
-      "disclosure_text": "Sponsored",
+      "disclosure_text": "Most popular",
       "id": "promo-004",
       "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "section",
+      "type": "comparison_table_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "300x250 display banner for fictional Riverstone Bank",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Paid content",
+      "id": "promo-005",
+      "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "div",
-      "type": "sponsored_listing",
+      "tag_name": "aside",
+      "type": "display_banner",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled native ad for Silvine",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Our pick",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "article",
+      "type": "native_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "video ad container with poster for Zephyr Air",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Advertisement",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "video",
+      "type": "video_ad_container",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "promoted event in Halden Cross",
+      "css_selector": "#promo-008",
+      "disclosure_text": "Promoted",
+      "id": "promo-008",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "article",
+      "type": "promoted_event",
       "visible_on_initial_load": true
     }
   ],
   "layout": "two_column",
   "negative_distractors": [
     {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
+    },
+    {
       "css_selector": "#site-notice",
       "kind": "site_announcement",
       "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
-    },
-    {
-      "css_selector": "#pager",
-      "kind": "pagination",
-      "reason_not_promotional": "Navigation between pages of content; not promotional"
-    },
-    {
-      "css_selector": "#toc",
-      "kind": "table_of_contents",
-      "reason_not_promotional": "In-page anchors to sections; not promotional"
     }
   ],
   "page_category": "forum",
@@ -76,5 +119,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "editorial",
-  "total_promotional_instances": 4
+  "total_promotional_instances": 8
 }

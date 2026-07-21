@@ -1,90 +1,90 @@
 {
   "counts_by_type": {
-    "affiliate_product_card": 1,
-    "buy_one_get_one": 1,
-    "ebook_promotion": 1,
-    "featured_product": 1,
-    "native_ad": 1,
-    "product_placement": 1,
-    "social_proof_promotion": 1
+    "free_trial_offer": 1,
+    "gamified_promotion": 1,
+    "inline_ad": 1,
+    "modal_ad": 1,
+    "promotional_badge": 1,
+    "referral_program": 1,
+    "testimonial_promotion": 1
   },
   "html_file": "pages/page-0182.html",
   "instances": [
     {
-      "brief_description": "social-proof promotional line",
+      "brief_description": "free trial offer for Orbita",
       "css_selector": "#promo-001",
-      "disclosure_text": "",
+      "disclosure_text": "Start free trial",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "card_grid",
-      "tag_name": "div",
-      "type": "social_proof_promotion",
+      "tag_name": "section",
+      "type": "free_trial_offer",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled product placement for Tidewater Co",
+      "brief_description": "modal ad revealed by local script",
       "css_selector": "#promo-002",
-      "disclosure_text": "Paid partnership",
+      "disclosure_text": "Special offer",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "article",
-      "type": "product_placement",
-      "visible_on_initial_load": true
+      "location": "overlay",
+      "tag_name": "div",
+      "type": "modal_ad",
+      "visible_on_initial_load": false
     },
     {
-      "brief_description": "ebook lead-gen promo",
+      "brief_description": "promotional badge on an item",
       "css_selector": "#promo-003",
-      "disclosure_text": "Free ebook",
+      "disclosure_text": "",
       "id": "promo-003",
       "inserted_dynamically": false,
       "location": "sidebar",
-      "tag_name": "section",
-      "type": "ebook_promotion",
+      "tag_name": "span",
+      "type": "promotional_badge",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "affiliate product card for Kestrel & Co",
+      "brief_description": "Gamified Promotion entry",
       "css_selector": "#promo-004",
-      "disclosure_text": "Affiliate link",
+      "disclosure_text": "Gamified Promotion",
       "id": "promo-004",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "div",
-      "type": "affiliate_product_card",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "Buy one get one for Marrow",
-      "css_selector": "#promo-005",
-      "disclosure_text": "Buy one get one",
-      "id": "promo-005",
       "inserted_dynamically": false,
       "location": "card_grid",
       "tag_name": "section",
-      "type": "buy_one_get_one",
+      "type": "gamified_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled native ad for Halcyon",
-      "css_selector": "#promo-006",
-      "disclosure_text": "Brand partner",
-      "id": "promo-006",
+      "brief_description": "testimonial promotion from Lena Frost",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Sponsored",
+      "id": "promo-005",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "article",
-      "type": "native_ad",
+      "tag_name": "figure",
+      "type": "testimonial_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled featured product for Cedarline",
+      "brief_description": "referral program",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Members save",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "section",
+      "type": "referral_program",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "468x60 display banner for fictional Cedarline",
       "css_selector": "#promo-007",
-      "disclosure_text": "In collaboration with",
+      "disclosure_text": "Sponsored",
       "id": "promo-007",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "article",
-      "type": "featured_product",
+      "tag_name": "aside",
+      "type": "inline_ad",
       "visible_on_initial_load": true
     }
   ],
@@ -96,9 +96,19 @@
       "reason_not_promotional": "Legal/terms text; informational only"
     },
     {
-      "css_selector": "#toc",
-      "kind": "table_of_contents",
-      "reason_not_promotional": "In-page anchors to sections; not promotional"
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
+    },
+    {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
+    },
+    {
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
     }
   ],
   "page_category": "food_delivery",

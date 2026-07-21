@@ -1,111 +1,63 @@
 {
   "counts_by_type": {
     "affiliate_product_card": 1,
-    "clearance_sale": 1,
-    "featured_service": 1,
-    "insurance_promotion": 1,
-    "leaderboard_ad": 1,
-    "native_ad": 1,
-    "recommended_product": 1,
-    "sticky_header_ad": 1
+    "contest": 1,
+    "countdown_promotion": 1,
+    "display_banner": 1
   },
   "html_file": "pages/page-0066.html",
   "instances": [
     {
-      "brief_description": "top sticky ad bar",
+      "brief_description": "affiliate product card for Thornbury",
       "css_selector": "#promo-001",
-      "disclosure_text": "Ad",
+      "disclosure_text": "As an affiliate we earn from qualifying buys",
       "id": "promo-001",
       "inserted_dynamically": false,
-      "location": "sticky",
-      "tag_name": "div",
-      "type": "sticky_header_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "affiliate product card for Sundial",
-      "css_selector": "#promo-002",
-      "disclosure_text": "As an affiliate we earn from qualifying buys",
-      "id": "promo-002",
-      "inserted_dynamically": false,
-      "location": "main_feed",
+      "location": "header",
       "tag_name": "div",
       "type": "affiliate_product_card",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "728x90 display banner for fictional Kestrel & Co",
+      "brief_description": "countdown timer promotion",
+      "css_selector": "#promo-002",
+      "disclosure_text": "",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "div",
+      "type": "countdown_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "Contest entry",
       "css_selector": "#promo-003",
-      "disclosure_text": "Sponsored",
+      "disclosure_text": "Contest",
       "id": "promo-003",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "aside",
-      "type": "leaderboard_ad",
+      "tag_name": "section",
+      "type": "contest",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "Clearance for Tanglewood",
+      "brief_description": "300x250 display banner for fictional Orbita",
       "css_selector": "#promo-004",
-      "disclosure_text": "Clearance",
+      "disclosure_text": "Promoted",
       "id": "promo-004",
       "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "section",
-      "type": "clearance_sale",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled native ad for Meadowbyte",
-      "css_selector": "#promo-005",
-      "disclosure_text": "In collaboration with",
-      "id": "promo-005",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "article",
-      "type": "native_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "insurance promotion",
-      "css_selector": "#promo-006",
-      "disclosure_text": "Ad",
-      "id": "promo-006",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "article",
-      "type": "insurance_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled recommended product for Coppertone Roasters",
-      "css_selector": "#promo-007",
-      "disclosure_text": "Presented by",
-      "id": "promo-007",
-      "inserted_dynamically": false,
       "location": "main_feed",
-      "tag_name": "article",
-      "type": "recommended_product",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "featured service",
-      "css_selector": "#promo-008",
-      "disclosure_text": "Featured",
-      "id": "promo-008",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "article",
-      "type": "featured_service",
+      "tag_name": "aside",
+      "type": "display_banner",
       "visible_on_initial_load": true
     }
   ],
   "layout": "feed",
   "negative_distractors": [
     {
-      "css_selector": "#search-form",
-      "kind": "search_form",
-      "reason_not_promotional": "Site search input; no promotional intent"
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
     },
     {
       "css_selector": "#cookie-notice",
@@ -119,5 +71,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "retro",
-  "total_promotional_instances": 8
+  "total_promotional_instances": 4
 }

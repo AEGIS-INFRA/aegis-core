@@ -1,27 +1,56 @@
 {
   "counts_by_type": {
-    "brand_partnership": 1
+    "discount_offer": 1,
+    "leaderboard_ad": 1,
+    "recommended_product": 1
   },
   "html_file": "pages/page-0123.html",
   "instances": [
     {
-      "brief_description": "native-styled brand partnership for Halcyon",
+      "brief_description": "native-styled recommended product for Coppertone Roasters",
       "css_selector": "#promo-001",
-      "disclosure_text": "Promoted",
+      "disclosure_text": "Recommended",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
       "tag_name": "article",
-      "type": "brand_partnership",
+      "type": "recommended_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "728x90 display banner for fictional Veraline",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Paid content",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "aside",
+      "type": "leaderboard_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "discount offer for Sundial",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Special offer",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "section",
+      "type": "discount_offer",
       "visible_on_initial_load": true
     }
   ],
   "layout": "single_column",
   "negative_distractors": [
     {
-      "css_selector": "#toc",
-      "kind": "table_of_contents",
-      "reason_not_promotional": "In-page anchors to sections; not promotional"
+      "css_selector": "#legal-notice",
+      "kind": "legal_notice",
+      "reason_not_promotional": "Legal/terms text; informational only"
+    },
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
     },
     {
       "css_selector": "#share-bar",
@@ -29,9 +58,9 @@
       "reason_not_promotional": "Social share controls; no product or offer"
     },
     {
-      "css_selector": "#pager",
-      "kind": "pagination",
-      "reason_not_promotional": "Navigation between pages of content; not promotional"
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
     }
   ],
   "page_category": "book_review",
@@ -40,5 +69,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "colorful",
-  "total_promotional_instances": 1
+  "total_promotional_instances": 3
 }

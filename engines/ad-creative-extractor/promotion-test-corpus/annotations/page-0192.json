@@ -1,23 +1,30 @@
 {
   "counts_by_type": {
     "affiliate_product_card": 1,
-    "clearance_sale": 1,
-    "featured_product": 1,
-    "floating_ad": 1,
-    "promoted_app": 1,
-    "related_product_promotion": 1,
-    "sidebar_ad": 1,
-    "social_proof_promotion": 1,
-    "sticky_header_ad": 1,
-    "sweepstakes": 1
+    "discount_offer": 1,
+    "post_roll_ad": 1,
+    "recommended_product": 1,
+    "travel_deal": 1,
+    "webinar_promotion": 1
   },
   "html_file": "pages/page-0192.html",
   "instances": [
     {
-      "brief_description": "affiliate product card for Riverstone Bank",
+      "brief_description": "video ad spot for Riverstone Bank",
       "css_selector": "#promo-001",
-      "disclosure_text": "We may earn a commission",
+      "disclosure_text": "Advertisement",
       "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "figure",
+      "type": "post_roll_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "affiliate product card for Harborlight",
+      "css_selector": "#promo-002",
+      "disclosure_text": "We may earn a commission",
+      "id": "promo-002",
       "inserted_dynamically": false,
       "location": "card_grid",
       "tag_name": "div",
@@ -25,126 +32,71 @@
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "social-proof promotional line",
-      "css_selector": "#promo-002",
-      "disclosure_text": "",
-      "id": "promo-002",
-      "inserted_dynamically": false,
-      "location": "card_grid",
-      "tag_name": "div",
-      "type": "social_proof_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "top sticky ad bar",
+      "brief_description": "webinar lead-gen promo",
       "css_selector": "#promo-003",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Free webinar",
       "id": "promo-003",
-      "inserted_dynamically": false,
-      "location": "sticky",
-      "tag_name": "div",
-      "type": "sticky_header_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "300x250 display banner for fictional Tanglewood",
-      "css_selector": "#promo-004",
-      "disclosure_text": "Paid content",
-      "id": "promo-004",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "aside",
-      "type": "sidebar_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "related-product strip",
-      "css_selector": "#promo-005",
-      "disclosure_text": "Recommended",
-      "id": "promo-005",
       "inserted_dynamically": false,
       "location": "card_grid",
       "tag_name": "section",
-      "type": "related_product_promotion",
+      "type": "webinar_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled featured product for Lumenary",
+      "brief_description": "native-styled recommended product for Silvine",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Recommended",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "recommended_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "discount offer for Tidewater Co",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Limited-time offer",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "discount_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "travel deal",
       "css_selector": "#promo-006",
-      "disclosure_text": "Presented by",
+      "disclosure_text": "Travel deal",
       "id": "promo-006",
       "inserted_dynamically": false,
       "location": "header",
       "tag_name": "article",
-      "type": "featured_product",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "Clearance for Everly",
-      "css_selector": "#promo-007",
-      "disclosure_text": "Clearance",
-      "id": "promo-007",
-      "inserted_dynamically": false,
-      "location": "card_grid",
-      "tag_name": "section",
-      "type": "clearance_sale",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "Sweepstakes entry",
-      "css_selector": "#promo-008",
-      "disclosure_text": "Sweepstakes",
-      "id": "promo-008",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "section",
-      "type": "sweepstakes",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "app install promo for Harborlight",
-      "css_selector": "#promo-009",
-      "disclosure_text": "Ad",
-      "id": "promo-009",
-      "inserted_dynamically": false,
-      "location": "card_grid",
-      "tag_name": "div",
-      "type": "promoted_app",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "floating corner ad",
-      "css_selector": "#promo-010",
-      "disclosure_text": "Sponsored",
-      "id": "promo-010",
-      "inserted_dynamically": false,
-      "location": "floating",
-      "tag_name": "div",
-      "type": "floating_ad",
+      "type": "travel_deal",
       "visible_on_initial_load": true
     }
   ],
   "layout": "magazine",
   "negative_distractors": [
     {
-      "css_selector": "#site-notice",
-      "kind": "site_announcement",
-      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
-    },
-    {
       "css_selector": "#contact-form",
       "kind": "contact_form",
       "reason_not_promotional": "Lets readers get in touch; no marketing"
     },
     {
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
+    },
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
+    },
+    {
       "css_selector": "#login-form",
       "kind": "login_form",
       "reason_not_promotional": "Authenticates existing users; does not market anything"
-    },
-    {
-      "css_selector": "#pager",
-      "kind": "pagination",
-      "reason_not_promotional": "Navigation between pages of content; not promotional"
     }
   ],
   "page_category": "insurance",
@@ -153,5 +105,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "minimalist",
-  "total_promotional_instances": 10
+  "total_promotional_instances": 6
 }

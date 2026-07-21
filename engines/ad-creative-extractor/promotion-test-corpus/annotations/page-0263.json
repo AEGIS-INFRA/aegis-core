@@ -1,0 +1,114 @@
+{
+  "counts_by_type": {
+    "course_promotion": 1,
+    "inline_ad": 1,
+    "limited_time_offer": 1,
+    "newsletter_promotion": 1,
+    "real_estate_promotion": 1,
+    "social_proof_promotion": 1
+  },
+  "html_file": "pages/page-0263.html",
+  "instances": [
+    {
+      "brief_description": "course lead-gen promo",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Free course",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "section",
+      "type": "course_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "468x60 display banner for fictional Marrow",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Sponsored content",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "aside",
+      "type": "inline_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "real estate promotion",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Featured listing",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "article",
+      "type": "real_estate_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "limited time offer for Cindercup",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Limited-time offer",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "section",
+      "type": "limited_time_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "social-proof promotional line",
+      "css_selector": "#promo-005",
+      "disclosure_text": "",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "div",
+      "type": "social_proof_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "newsletter signup (promotional)",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Subscribe",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "section",
+      "type": "newsletter_promotion",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "dashboard",
+  "negative_distractors": [
+    {
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+    },
+    {
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
+    },
+    {
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
+    },
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
+    },
+    {
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
+    }
+  ],
+  "page_category": "hotel",
+  "page_id": "page-0263",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "minimalist",
+  "total_promotional_instances": 6
+}

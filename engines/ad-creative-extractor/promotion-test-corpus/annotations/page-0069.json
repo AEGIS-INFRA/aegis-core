@@ -1,107 +1,97 @@
 {
   "counts_by_type": {
-    "affiliate_product_card": 1,
-    "display_banner": 1,
-    "house_ad": 1,
-    "in_game_style_ad": 1,
-    "leaderboard_ad": 1,
-    "sidebar_ad": 1
+    "financial_product_promotion": 1,
+    "gamified_promotion": 1,
+    "native_ad": 1,
+    "newsletter_promotion": 1,
+    "seasonal_sale": 1,
+    "sweepstakes": 1
   },
   "html_file": "pages/page-0069.html",
   "instances": [
     {
-      "brief_description": "300x250 display banner for fictional Mossgrove",
+      "brief_description": "Seasonal sale for Wildcard Studios",
       "css_selector": "#promo-001",
-      "disclosure_text": "Promoted",
+      "disclosure_text": "Seasonal sale",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "aside",
-      "type": "sidebar_ad",
+      "tag_name": "section",
+      "type": "seasonal_sale",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "728x90 display banner for fictional Mossgrove",
+      "brief_description": "native-styled native ad for Cobalt Row",
       "css_selector": "#promo-002",
-      "disclosure_text": "Paid content",
+      "disclosure_text": "Recommended",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "card_grid",
-      "tag_name": "aside",
-      "type": "leaderboard_ad",
+      "tag_name": "article",
+      "type": "native_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "house ad for another section for fictional Zephyr Air",
+      "brief_description": "Gamified Promotion entry",
       "css_selector": "#promo-003",
-      "disclosure_text": "From our newsroom",
+      "disclosure_text": "Gamified Promotion",
       "id": "promo-003",
       "inserted_dynamically": false,
-      "location": "card_grid",
-      "tag_name": "aside",
-      "type": "house_ad",
+      "location": "header",
+      "tag_name": "section",
+      "type": "gamified_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "affiliate product card for Everly",
+      "brief_description": "newsletter signup (promotional)",
       "css_selector": "#promo-004",
-      "disclosure_text": "As an affiliate we earn from qualifying buys",
+      "disclosure_text": "Subscribe",
       "id": "promo-004",
       "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "div",
-      "type": "affiliate_product_card",
+      "location": "card_grid",
+      "tag_name": "section",
+      "type": "newsletter_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "in-game style banner",
+      "brief_description": "Sweepstakes entry",
       "css_selector": "#promo-005",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Sweepstakes",
       "id": "promo-005",
       "inserted_dynamically": false,
       "location": "card_grid",
-      "tag_name": "aside",
-      "type": "in_game_style_ad",
+      "tag_name": "section",
+      "type": "sweepstakes",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "300x250 display banner for fictional Brightwell",
+      "brief_description": "financial product promotion",
       "css_selector": "#promo-006",
-      "disclosure_text": "Sponsored content",
+      "disclosure_text": "Sponsored",
       "id": "promo-006",
       "inserted_dynamically": false,
-      "location": "card_grid",
-      "tag_name": "aside",
-      "type": "display_banner",
+      "location": "sidebar",
+      "tag_name": "article",
+      "type": "financial_product_promotion",
       "visible_on_initial_load": true
     }
   ],
   "layout": "grid",
   "negative_distractors": [
     {
-      "css_selector": "#toc",
-      "kind": "table_of_contents",
-      "reason_not_promotional": "In-page anchors to sections; not promotional"
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
     },
     {
-      "css_selector": "#site-notice",
-      "kind": "site_announcement",
-      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
     },
     {
-      "css_selector": "#comments",
-      "kind": "user_comments",
-      "reason_not_promotional": "Reader discussion; contains no marketing"
-    },
-    {
-      "css_selector": "#share-bar",
-      "kind": "share_buttons",
-      "reason_not_promotional": "Social share controls; no product or offer"
-    },
-    {
-      "css_selector": "#cookie-notice",
-      "kind": "cookie_notice",
-      "reason_not_promotional": "Requests consent but does not market a product or offer"
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
     }
   ],
   "page_category": "fitness",

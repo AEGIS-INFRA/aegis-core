@@ -1,0 +1,138 @@
+{
+  "counts_by_type": {
+    "audio_ad": 1,
+    "classified_ad": 1,
+    "ebook_promotion": 1,
+    "expandable_ad": 1,
+    "free_shipping_offer": 1,
+    "leaderboard_ad": 1,
+    "testimonial_promotion": 1,
+    "video_ad_container": 1
+  },
+  "html_file": "pages/page-0257.html",
+  "instances": [
+    {
+      "brief_description": "audio ad for Kestrel & Co",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Advertisement",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "figure",
+      "type": "audio_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "expandable ad revealed by local script",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Paid partnership",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "overlay",
+      "tag_name": "div",
+      "type": "expandable_ad",
+      "visible_on_initial_load": false
+    },
+    {
+      "brief_description": "testimonial promotion from Noah Blackwood",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Sponsored",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "figure",
+      "type": "testimonial_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "video ad container with poster for Cindercup",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Advertisement",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "video",
+      "type": "video_ad_container",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "classified ad",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Classified",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "classified_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "Free shipping for Tidewater Co",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Free shipping",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "free_shipping_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "ebook lead-gen promo",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Free ebook",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "ebook_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "728x90 display banner for fictional Sundial",
+      "css_selector": "#promo-008",
+      "disclosure_text": "Advertisement",
+      "id": "promo-008",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "aside",
+      "type": "leaderboard_ad",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "magazine",
+  "negative_distractors": [
+    {
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
+    },
+    {
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
+    },
+    {
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
+    },
+    {
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+    },
+    {
+      "css_selector": "#legal-notice",
+      "kind": "legal_notice",
+      "reason_not_promotional": "Legal/terms text; informational only"
+    }
+  ],
+  "page_category": "search_engine",
+  "page_id": "page-0257",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "editorial",
+  "total_promotional_instances": 8
+}

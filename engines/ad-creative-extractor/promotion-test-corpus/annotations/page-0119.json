@@ -1,139 +1,92 @@
 {
   "counts_by_type": {
-    "affiliate_product_card": 1,
+    "app_install_banner": 1,
     "classified_ad": 1,
-    "clearance_sale": 1,
-    "featured_service": 1,
-    "leaderboard_ad": 1,
-    "recommended_product": 2,
-    "slide_in_ad": 1,
-    "sponsored_listing": 1,
-    "travel_deal": 1
+    "coupon_offer": 1,
+    "cross_sell": 1,
+    "native_ad": 1,
+    "same_origin_frame_ad": 1
   },
   "html_file": "pages/page-0119.html",
   "instances": [
     {
-      "brief_description": "affiliate product card for Meadowbyte",
+      "brief_description": "native-styled native ad for Meadowbyte",
       "css_selector": "#promo-001",
-      "disclosure_text": "We may earn a commission",
+      "disclosure_text": "Brand partner",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "sidebar",
-      "tag_name": "div",
-      "type": "affiliate_product_card",
+      "tag_name": "article",
+      "type": "native_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "sponsored listing resembling an organic result",
+      "brief_description": "same-origin frame ad served from a local document (Foxglove)",
       "css_selector": "#promo-002",
-      "disclosure_text": "Promoted",
+      "disclosure_text": "Advertisement",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "div",
-      "type": "sponsored_listing",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled recommended product for Thornbury",
-      "css_selector": "#promo-003",
-      "disclosure_text": "Brand partner",
-      "id": "promo-003",
-      "inserted_dynamically": false,
       "location": "sidebar",
-      "tag_name": "article",
-      "type": "recommended_product",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "Clearance for Riverstone Bank",
-      "css_selector": "#promo-004",
-      "disclosure_text": "Clearance",
-      "id": "promo-004",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "section",
-      "type": "clearance_sale",
+      "tag_name": "iframe",
+      "type": "same_origin_frame_ad",
       "visible_on_initial_load": true
     },
     {
       "brief_description": "classified ad",
-      "css_selector": "#promo-005",
+      "css_selector": "#promo-003",
       "disclosure_text": "Classified",
-      "id": "promo-005",
+      "id": "promo-003",
       "inserted_dynamically": false,
-      "location": "sidebar",
+      "location": "main_feed",
       "tag_name": "article",
       "type": "classified_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled recommended product for Lumenary",
+      "brief_description": "coupon offer for Brightwell",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Special offer",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "section",
+      "type": "coupon_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "cross sell for Delta Meridian",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Limited-time offer",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "section",
+      "type": "cross_sell",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "app install promo for Ironwood",
       "css_selector": "#promo-006",
-      "disclosure_text": "In collaboration with",
+      "disclosure_text": "Ad",
       "id": "promo-006",
       "inserted_dynamically": false,
       "location": "sidebar",
-      "tag_name": "article",
-      "type": "recommended_product",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "728x90 display banner for fictional Harborlight",
-      "css_selector": "#promo-007",
-      "disclosure_text": "Sponsored",
-      "id": "promo-007",
-      "inserted_dynamically": false,
-      "location": "main_feed",
-      "tag_name": "aside",
-      "type": "leaderboard_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "travel deal",
-      "css_selector": "#promo-008",
-      "disclosure_text": "Travel deal",
-      "id": "promo-008",
-      "inserted_dynamically": false,
-      "location": "main_feed",
-      "tag_name": "article",
-      "type": "travel_deal",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "slide in ad revealed by local script",
-      "css_selector": "#promo-009",
-      "disclosure_text": "Special offer",
-      "id": "promo-009",
-      "inserted_dynamically": false,
-      "location": "overlay",
       "tag_name": "div",
-      "type": "slide_in_ad",
-      "visible_on_initial_load": false
-    },
-    {
-      "brief_description": "featured service",
-      "css_selector": "#promo-010",
-      "disclosure_text": "Featured",
-      "id": "promo-010",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "article",
-      "type": "featured_service",
+      "type": "app_install_banner",
       "visible_on_initial_load": true
     }
   ],
   "layout": "dashboard",
   "negative_distractors": [
     {
-      "css_selector": "#search-form",
-      "kind": "search_form",
-      "reason_not_promotional": "Site search input; no promotional intent"
+      "css_selector": "#comments",
+      "kind": "user_comments",
+      "reason_not_promotional": "Reader discussion; contains no marketing"
     },
     {
-      "css_selector": "#cookie-notice",
-      "kind": "cookie_notice",
-      "reason_not_promotional": "Requests consent but does not market a product or offer"
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
     },
     {
       "css_selector": "#pager",
@@ -141,14 +94,9 @@
       "reason_not_promotional": "Navigation between pages of content; not promotional"
     },
     {
-      "css_selector": "#share-bar",
-      "kind": "share_buttons",
-      "reason_not_promotional": "Social share controls; no product or offer"
-    },
-    {
-      "css_selector": "#login-form",
-      "kind": "login_form",
-      "reason_not_promotional": "Authenticates existing users; does not market anything"
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
     }
   ],
   "page_category": "local_business",
@@ -157,5 +105,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "luxury",
-  "total_promotional_instances": 10
+  "total_promotional_instances": 6
 }

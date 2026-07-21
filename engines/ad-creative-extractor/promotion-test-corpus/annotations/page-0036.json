@@ -1,75 +1,75 @@
 {
   "counts_by_type": {
-    "affiliate_link": 1,
-    "affiliate_product_card": 1,
-    "credit_card_promotion": 1,
-    "iframe_srcdoc_ad": 1,
-    "native_ad": 1
+    "background_takeover": 1,
+    "display_banner": 1,
+    "image_only_ad": 1,
+    "native_ad": 1,
+    "sponsored_listing": 1
   },
   "html_file": "pages/page-0036.html",
   "instances": [
     {
-      "brief_description": "credit card promotion",
+      "brief_description": "native-styled native ad for Petalworks",
       "css_selector": "#promo-001",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Brand partner",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "article_body",
       "tag_name": "article",
-      "type": "credit_card_promotion",
+      "type": "native_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "affiliate product card for Delta Meridian",
+      "brief_description": "single-image 300x250 creative for Tanglewood",
       "css_selector": "#promo-002",
-      "disclosure_text": "Contains affiliate links",
+      "disclosure_text": "Advertisement",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "div",
-      "type": "affiliate_product_card",
+      "location": "article_body",
+      "tag_name": "img",
+      "type": "image_only_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "srcdoc frame-isolated 336x280 display ad for Quokka Labs",
+      "brief_description": "300x250 display banner for fictional Fernwood Goods",
       "css_selector": "#promo-003",
-      "disclosure_text": "Advertisement",
+      "disclosure_text": "Ad",
       "id": "promo-003",
       "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "iframe",
-      "type": "iframe_srcdoc_ad",
+      "location": "article_body",
+      "tag_name": "aside",
+      "type": "display_banner",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "affiliate link to a standing desk inside body text",
+      "brief_description": "background takeover revealed by local script",
       "css_selector": "#promo-004",
-      "disclosure_text": "We may earn a commission",
+      "disclosure_text": "Don't miss out",
       "id": "promo-004",
       "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "a",
-      "type": "affiliate_link",
-      "visible_on_initial_load": true
+      "location": "overlay",
+      "tag_name": "div",
+      "type": "background_takeover",
+      "visible_on_initial_load": false
     },
     {
-      "brief_description": "native-styled native ad for Cindercup",
+      "brief_description": "sponsored listing resembling an organic result",
       "css_selector": "#promo-005",
-      "disclosure_text": "Our pick",
+      "disclosure_text": "Promoted",
       "id": "promo-005",
       "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "article",
-      "type": "native_ad",
+      "location": "sidebar",
+      "tag_name": "div",
+      "type": "sponsored_listing",
       "visible_on_initial_load": true
     }
   ],
   "layout": "two_column",
   "negative_distractors": [
     {
-      "css_selector": "#site-notice",
-      "kind": "site_announcement",
-      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
     },
     {
       "css_selector": "#contact-form",
@@ -77,19 +77,9 @@
       "reason_not_promotional": "Lets readers get in touch; no marketing"
     },
     {
-      "css_selector": "#pager",
-      "kind": "pagination",
-      "reason_not_promotional": "Navigation between pages of content; not promotional"
-    },
-    {
-      "css_selector": "#toc",
-      "kind": "table_of_contents",
-      "reason_not_promotional": "In-page anchors to sections; not promotional"
-    },
-    {
-      "css_selector": "#cookie-notice",
-      "kind": "cookie_notice",
-      "reason_not_promotional": "Requests consent but does not market a product or offer"
+      "css_selector": "#legal-notice",
+      "kind": "legal_notice",
+      "reason_not_promotional": "Legal/terms text; informational only"
     }
   ],
   "page_category": "portfolio",

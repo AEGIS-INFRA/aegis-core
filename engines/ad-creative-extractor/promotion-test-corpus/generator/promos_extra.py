@@ -383,3 +383,166 @@ def family_iframe_srcdoc(rng, ptype, location):
             "loading": "lazy",
         },
     )
+
+
+# --------------------------------------------------------------------------- #
+# Non-DOM creative surfaces
+#
+# These exist so the corpus exercises every *access mode* an extractor must
+# route to, not just every promotional type. Each renders a creative the host
+# DOM cannot fully read: a canvas bitmap, a video container, a shadow root, a
+# bare image, or a frame. An extractor that only walks the host subtree returns
+# an empty snapshot for all of them.
+# --------------------------------------------------------------------------- #
+
+#: 1x1 transparent PNG. Used for poster/img refs: the validator skips `data:`
+#: URIs entirely, so this keeps the corpus free of on-disk binary assets while
+#: still giving these elements a resolvable source attribute. An SVG data URI
+#: would need an xmlns containing "http", which the no-external-resources check
+#: rejects.
+_PNG_1X1 = (
+    "data:image/png;base64,"
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk"
+    "YPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="
+)
+
+_CANVAS_SIZES: tuple[tuple[int, int], ...] = ((300, 250), (728, 90), (336, 280))
+
+
+@register("canvas_ad")
+def family_canvas(rng, ptype, location):
+    """Creative painted into a <canvas> — no readable text in the host DOM."""
+    width, height = pick(rng, _CANVAS_SIZES)
+    bname = brand(rng)
+    disclosure = pick(rng, ("Advertisement", "Ad"))
+    return Fragment(
+        tag="canvas",
+        css_class=f"ad-slot ad-canvas {ptype}",
+        inner_html="",
+        brief=f"canvas-rendered {width}x{height} creative for {bname}",
+        disclosure=disclosure,
+        attrs={
+            "width": str(width),
+            "height": str(height),
+            "aria-label": f"{disclosure} - {bname}",
+        },
+    )
+
+
+@register("video_ad_container")
+def family_video_container(rng, ptype, location):
+    """A real <video> element rather than the <figure> stand-in family_media uses."""
+    bname = brand(rng)
+    return Fragment(
+        tag="video",
+        css_class=f"ad-slot ad-video {ptype}",
+        inner_html="",
+        brief=f"video ad container with poster for {bname}",
+        disclosure="Advertisement",
+        attrs={
+            "width": "640",
+            "height": "360",
+            "poster": _PNG_1X1,
+            "controls": "controls",
+            "aria-label": f"Advertisement - {bname}",
+        },
+    )
+
+
+@register("shadow_dom_ad")
+def family_shadow_dom(rng, ptype, location):
+    """Creative mounted into a shadow root by a local script.
+
+    The markup carrying the offer lives in a <template>, so the static HTML is
+    self-describing, while the runtime copy is only reachable through the shadow
+    root. The disclosure sits on the host's aria-label so detection is still
+    possible without piercing the boundary.
+    """
+    bname = brand(rng)
+    inner = (
+        f'<template shadowrootmode="open">'
+        f'<span class="sd-tag">Advertisement</span>'
+        f'<h3 class="sd-title">{esc(headline(rng))}</h3>'
+        f'<p class="sd-body">{esc(discount(rng))} on the {esc(product(rng))} '
+        f"from {esc(bname)}.</p>"
+        f'<a class="sd-cta" href="#">{esc(cta(rng))}</a>'
+        f"</template>"
+    )
+    return Fragment(
+        tag="ad-unit",
+        css_class=f"ad-slot ad-shadow {ptype}",
+        inner_html=inner,
+        brief=f"shadow-DOM encapsulated creative for {bname}",
+        disclosure="Advertisement",
+        attrs={"aria-label": f"Advertisement - {bname}"},
+    )
+
+
+@register("image_only_ad")
+def family_image_only(rng, ptype, location):
+    """A bare <img> creative: the entire message is in the bitmap and the alt."""
+    width, height = pick(rng, _CANVAS_SIZES)
+    bname = brand(rng)
+    return Fragment(
+        tag="img",
+        css_class=f"ad-slot ad-image {ptype}",
+        inner_html="",
+        brief=f"single-image {width}x{height} creative for {bname}",
+        disclosure="Advertisement",
+        attrs={
+            "src": _PNG_1X1,
+            "width": str(width),
+            "height": str(height),
+            "alt": f"Advertisement - {esc(discount(rng))} on {esc(product(rng))} from {bname}",
+        },
+    )
+
+
+@register("same_origin_frame_ad")
+def family_same_origin_frame(rng, ptype, location):
+    """Frame whose document is a real local file — readable, but only by descent."""
+    bname = brand(rng)
+    return Fragment(
+        tag="iframe",
+        css_class=f"ad-slot ad-frame {ptype}",
+        inner_html="",
+        brief=f"same-origin frame ad served from a local document ({bname})",
+        disclosure="Advertisement",
+        attrs={
+            "src": "../assets/frames/creative.html",
+            "title": "Advertisement",
+            "width": "300",
+            "height": "250",
+            "loading": "lazy",
+        },
+    )
+
+
+@register("nested_frame_ad")
+def family_nested_frame(rng, ptype, location):
+    """Frame containing a second frame — the ad-serving chain most extractors miss.
+
+    Same two constraints as ``iframe_srcdoc_ad``: the inner document must never
+    contain the literal ``data-promo-type`` (the count check regexes the raw
+    file) and must carry no absolute URL.
+    """
+    bname = brand(rng)
+    inner_doc = (
+        "<!doctype html><meta charset=\"utf-8\">"
+        "<p style=\"font:10px sans-serif;text-transform:uppercase\">Advertisement</p>"
+        "<iframe title=\"Advertisement\" width=\"300\" height=\"250\" "
+        "src=\"../assets/frames/creative.html\"></iframe>"
+    )
+    return Fragment(
+        tag="iframe",
+        css_class=f"ad-slot ad-frame-nested {ptype}",
+        inner_html="",
+        brief=f"nested frame ad chain for {bname}",
+        disclosure="Advertisement",
+        attrs={
+            "srcdoc": inner_doc,
+            "title": "Advertisement",
+            "width": "300",
+            "height": "250",
+        },
+    )

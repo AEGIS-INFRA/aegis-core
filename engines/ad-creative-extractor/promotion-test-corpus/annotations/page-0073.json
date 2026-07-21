@@ -1,37 +1,61 @@
 {
   "counts_by_type": {
-    "seasonal_sale": 1
+    "display_banner": 1,
+    "giveaway": 1,
+    "sidebar_ad": 1
   },
   "html_file": "pages/page-0073.html",
   "instances": [
     {
-      "brief_description": "Seasonal sale for Pinewax",
+      "brief_description": "Giveaway entry",
       "css_selector": "#promo-001",
-      "disclosure_text": "Seasonal sale",
+      "disclosure_text": "Giveaway",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "main_feed",
       "tag_name": "section",
-      "type": "seasonal_sale",
+      "type": "giveaway",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "300x250 display banner for fictional Kestrel & Co",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Promoted",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "aside",
+      "type": "display_banner",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "300x250 display banner for fictional Everly",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Sponsored",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "aside",
+      "type": "sidebar_ad",
       "visible_on_initial_load": true
     }
   ],
   "layout": "dashboard",
   "negative_distractors": [
     {
-      "css_selector": "#toc",
-      "kind": "table_of_contents",
-      "reason_not_promotional": "In-page anchors to sections; not promotional"
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
     },
     {
-      "css_selector": "#author-bio",
-      "kind": "author_bio",
-      "reason_not_promotional": "Describes the author; not a promotion"
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
     },
     {
-      "css_selector": "#cookie-notice",
-      "kind": "cookie_notice",
-      "reason_not_promotional": "Requests consent but does not market a product or offer"
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
     }
   ],
   "page_category": "event",
@@ -40,5 +64,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "dark",
-  "total_promotional_instances": 1
+  "total_promotional_instances": 3
 }

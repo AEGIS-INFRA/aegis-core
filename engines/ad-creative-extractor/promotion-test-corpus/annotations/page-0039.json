@@ -1,68 +1,68 @@
 {
   "counts_by_type": {
-    "audio_ad": 1,
-    "gamified_promotion": 1,
-    "promoted_app": 1,
-    "sponsored_listing": 1
+    "affiliate_link": 1,
+    "background_takeover": 1,
+    "clearance_sale": 1,
+    "sponsored_social_post": 1
   },
   "html_file": "pages/page-0039.html",
   "instances": [
     {
-      "brief_description": "app install promo for Tanglewood",
+      "brief_description": "background takeover revealed by local script",
       "css_selector": "#promo-001",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Paid content",
       "id": "promo-001",
       "inserted_dynamically": false,
-      "location": "sidebar",
+      "location": "overlay",
       "tag_name": "div",
-      "type": "promoted_app",
-      "visible_on_initial_load": true
+      "type": "background_takeover",
+      "visible_on_initial_load": false
     },
     {
-      "brief_description": "sponsored listing resembling an organic result",
+      "brief_description": "affiliate link to a water bottle inside body text",
       "css_selector": "#promo-002",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Affiliate link",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "div",
-      "type": "sponsored_listing",
+      "location": "sidebar",
+      "tag_name": "a",
+      "type": "affiliate_link",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "Gamified Promotion entry",
+      "brief_description": "native-styled sponsored social post for Orbita",
       "css_selector": "#promo-003",
-      "disclosure_text": "Gamified Promotion",
+      "disclosure_text": "Paid content",
       "id": "promo-003",
       "inserted_dynamically": false,
-      "location": "card_grid",
-      "tag_name": "section",
-      "type": "gamified_promotion",
+      "location": "sidebar",
+      "tag_name": "article",
+      "type": "sponsored_social_post",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "audio ad for Saltmarsh",
+      "brief_description": "Clearance for PaleBlue",
       "css_selector": "#promo-004",
-      "disclosure_text": "Advertisement",
+      "disclosure_text": "Clearance",
       "id": "promo-004",
       "inserted_dynamically": false,
       "location": "sidebar",
-      "tag_name": "figure",
-      "type": "audio_ad",
+      "tag_name": "section",
+      "type": "clearance_sale",
       "visible_on_initial_load": true
     }
   ],
   "layout": "grid",
   "negative_distractors": [
     {
-      "css_selector": "#author-bio",
-      "kind": "author_bio",
-      "reason_not_promotional": "Describes the author; not a promotion"
-    },
-    {
       "css_selector": "#contact-form",
       "kind": "contact_form",
       "reason_not_promotional": "Lets readers get in touch; no marketing"
+    },
+    {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
     }
   ],
   "page_category": "book_review",

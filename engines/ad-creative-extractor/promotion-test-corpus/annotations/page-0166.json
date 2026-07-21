@@ -1,97 +1,27 @@
 {
   "counts_by_type": {
-    "in_game_style_ad": 1,
-    "inline_ad": 1,
-    "sidebar_ad": 1,
-    "social_proof_promotion": 1,
-    "sponsored_article": 1,
-    "sponsored_listing": 1
+    "limited_time_offer": 1
   },
   "html_file": "pages/page-0166.html",
   "instances": [
     {
-      "brief_description": "160x600 display banner for fictional Vantablue",
+      "brief_description": "limited time offer for Wildcard Studios",
       "css_selector": "#promo-001",
-      "disclosure_text": "Paid content",
+      "disclosure_text": "Save today",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "main_feed",
-      "tag_name": "aside",
-      "type": "sidebar_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "sponsored listing resembling an organic result",
-      "css_selector": "#promo-002",
-      "disclosure_text": "Sponsored",
-      "id": "promo-002",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "div",
-      "type": "sponsored_listing",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled sponsored article for Delta Meridian",
-      "css_selector": "#promo-003",
-      "disclosure_text": "Paid partnership",
-      "id": "promo-003",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "article",
-      "type": "sponsored_article",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "social-proof promotional line",
-      "css_selector": "#promo-004",
-      "disclosure_text": "",
-      "id": "promo-004",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "div",
-      "type": "social_proof_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "468x60 display banner for fictional Silvine",
-      "css_selector": "#promo-005",
-      "disclosure_text": "Paid content",
-      "id": "promo-005",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "aside",
-      "type": "inline_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "in-game style banner",
-      "css_selector": "#promo-006",
-      "disclosure_text": "Ad",
-      "id": "promo-006",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "aside",
-      "type": "in_game_style_ad",
+      "tag_name": "section",
+      "type": "limited_time_offer",
       "visible_on_initial_load": true
     }
   ],
   "layout": "dashboard",
   "negative_distractors": [
     {
-      "css_selector": "#share-bar",
-      "kind": "share_buttons",
-      "reason_not_promotional": "Social share controls; no product or offer"
-    },
-    {
-      "css_selector": "#toc",
-      "kind": "table_of_contents",
-      "reason_not_promotional": "In-page anchors to sections; not promotional"
-    },
-    {
-      "css_selector": "#cookie-notice",
-      "kind": "cookie_notice",
-      "reason_not_promotional": "Requests consent but does not market a product or offer"
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
     },
     {
       "css_selector": "#legal-notice",
@@ -102,6 +32,11 @@
       "css_selector": "#site-notice",
       "kind": "site_announcement",
       "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+    },
+    {
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
     }
   ],
   "page_category": "magazine",
@@ -110,5 +45,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "colorful",
-  "total_promotional_instances": 6
+  "total_promotional_instances": 1
 }

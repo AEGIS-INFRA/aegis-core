@@ -1,42 +1,18 @@
 {
   "counts_by_type": {
-    "classified_ad": 1,
-    "featured_product": 1,
-    "promoted_event": 1
+    "buy_one_get_one": 1
   },
   "html_file": "pages/page-0099.html",
   "instances": [
     {
-      "brief_description": "promoted event in Bexley Heath",
+      "brief_description": "Buy one get one for Riverstone Bank",
       "css_selector": "#promo-001",
-      "disclosure_text": "Promoted",
+      "disclosure_text": "Buy one get one",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "article",
-      "type": "promoted_event",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "classified ad",
-      "css_selector": "#promo-002",
-      "disclosure_text": "Classified",
-      "id": "promo-002",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "article",
-      "type": "classified_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled featured product for Meadowbyte",
-      "css_selector": "#promo-003",
-      "disclosure_text": "Our pick",
-      "id": "promo-003",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "article",
-      "type": "featured_product",
+      "tag_name": "section",
+      "type": "buy_one_get_one",
       "visible_on_initial_load": true
     }
   ],
@@ -48,9 +24,14 @@
       "reason_not_promotional": "Legal/terms text; informational only"
     },
     {
-      "css_selector": "#author-bio",
-      "kind": "author_bio",
-      "reason_not_promotional": "Describes the author; not a promotion"
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
+    },
+    {
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
     }
   ],
   "page_category": "real_estate",
@@ -59,5 +40,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "colorful",
-  "total_promotional_instances": 3
+  "total_promotional_instances": 1
 }

@@ -1,40 +1,59 @@
 {
   "counts_by_type": {
-    "featured_product": 1,
-    "pre_roll_ad": 1
+    "advertorial": 1,
+    "credit_card_promotion": 1,
+    "free_trial_offer": 1,
+    "inline_ad": 1
   },
   "html_file": "pages/page-0093.html",
   "instances": [
     {
-      "brief_description": "video ad spot for Cindercup",
+      "brief_description": "credit card promotion",
       "css_selector": "#promo-001",
-      "disclosure_text": "Advertisement",
+      "disclosure_text": "Ad",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "main_feed",
-      "tag_name": "figure",
-      "type": "pre_roll_ad",
+      "tag_name": "article",
+      "type": "credit_card_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled featured product for Marrow",
+      "brief_description": "468x60 display banner for fictional Harborlight",
       "css_selector": "#promo-002",
-      "disclosure_text": "Presented by",
+      "disclosure_text": "Advertisement",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "sidebar",
+      "tag_name": "aside",
+      "type": "inline_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled advertorial for Glasshouse",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Promoted",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "main_feed",
       "tag_name": "article",
-      "type": "featured_product",
+      "type": "advertorial",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "free trial offer for NimbusCloud",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Upgrade",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "free_trial_offer",
       "visible_on_initial_load": true
     }
   ],
   "layout": "dashboard",
   "negative_distractors": [
-    {
-      "css_selector": "#pager",
-      "kind": "pagination",
-      "reason_not_promotional": "Navigation between pages of content; not promotional"
-    },
     {
       "css_selector": "#search-form",
       "kind": "search_form",
@@ -44,16 +63,6 @@
       "css_selector": "#toc",
       "kind": "table_of_contents",
       "reason_not_promotional": "In-page anchors to sections; not promotional"
-    },
-    {
-      "css_selector": "#contact-form",
-      "kind": "contact_form",
-      "reason_not_promotional": "Lets readers get in touch; no marketing"
-    },
-    {
-      "css_selector": "#login-form",
-      "kind": "login_form",
-      "reason_not_promotional": "Authenticates existing users; does not market anything"
     }
   ],
   "page_category": "recipe",
@@ -62,5 +71,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "retro",
-  "total_promotional_instances": 2
+  "total_promotional_instances": 4
 }

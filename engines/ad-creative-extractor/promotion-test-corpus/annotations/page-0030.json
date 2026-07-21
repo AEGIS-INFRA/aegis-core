@@ -1,135 +1,101 @@
 {
   "counts_by_type": {
     "affiliate_link": 1,
-    "clearance_sale": 1,
-    "coupon_offer": 1,
-    "exit_intent_popup": 1,
-    "job_promotion": 1,
-    "loyalty_program": 1,
-    "promoted_app": 1,
-    "promotional_badge": 1,
-    "related_product_promotion": 1,
+    "affiliate_product_card": 1,
+    "comparison_table_promotion": 1,
+    "featured_product": 1,
+    "free_shipping_offer": 1,
+    "leaderboard_ad": 2,
+    "podcast_sponsorship": 1,
+    "pre_roll_ad": 1,
+    "recommended_product": 1,
     "sponsored_listing": 1,
-    "sticky_header_ad": 1,
-    "webinar_promotion": 1
+    "sticky_header_ad": 1
   },
   "html_file": "pages/page-0030.html",
   "instances": [
     {
-      "brief_description": "sponsored listing resembling an organic result",
+      "brief_description": "affiliate link to a analytics dashboard inside body text",
       "css_selector": "#promo-001",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Affiliate link",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "div",
-      "type": "sponsored_listing",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "loyalty program",
-      "css_selector": "#promo-002",
-      "disclosure_text": "Members save",
-      "id": "promo-002",
-      "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "section",
-      "type": "loyalty_program",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "webinar lead-gen promo",
-      "css_selector": "#promo-003",
-      "disclosure_text": "Free webinar",
-      "id": "promo-003",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "section",
-      "type": "webinar_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "exit intent popup revealed by local script",
-      "css_selector": "#promo-004",
-      "disclosure_text": "Advertisement",
-      "id": "promo-004",
-      "inserted_dynamically": false,
-      "location": "overlay",
-      "tag_name": "div",
-      "type": "exit_intent_popup",
-      "visible_on_initial_load": false
-    },
-    {
-      "brief_description": "affiliate link to a robot vacuum inside body text",
-      "css_selector": "#promo-005",
-      "disclosure_text": "Affiliate link",
-      "id": "promo-005",
-      "inserted_dynamically": false,
-      "location": "article_body",
       "tag_name": "a",
       "type": "affiliate_link",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "job promotion",
+      "brief_description": "Free shipping for Harborlight",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Free shipping",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "section",
+      "type": "free_shipping_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "podcast sponsor read for Tidewater Co",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Sponsored",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "figure",
+      "type": "podcast_sponsorship",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "728x90 display banner for fictional Kestrel & Co",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Paid partnership",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "aside",
+      "type": "leaderboard_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "728x90 display banner for fictional Saltmarsh",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Paid partnership",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "aside",
+      "type": "leaderboard_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled featured product for Coppertone Roasters",
       "css_selector": "#promo-006",
-      "disclosure_text": "Featured job",
+      "disclosure_text": "Our pick",
       "id": "promo-006",
       "inserted_dynamically": false,
       "location": "article_body",
       "tag_name": "article",
-      "type": "job_promotion",
+      "type": "featured_product",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "promotional badge on an item",
+      "brief_description": "affiliate product card for Vantablue",
       "css_selector": "#promo-007",
-      "disclosure_text": "",
+      "disclosure_text": "Contains affiliate links",
       "id": "promo-007",
       "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "span",
-      "type": "promotional_badge",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "Clearance for Quokka Labs",
-      "css_selector": "#promo-008",
-      "disclosure_text": "Clearance",
-      "id": "promo-008",
-      "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "section",
-      "type": "clearance_sale",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "coupon offer for Delta Meridian",
-      "css_selector": "#promo-009",
-      "disclosure_text": "Special offer",
-      "id": "promo-009",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "section",
-      "type": "coupon_offer",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "related-product strip",
-      "css_selector": "#promo-010",
-      "disclosure_text": "Recommended",
-      "id": "promo-010",
-      "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "section",
-      "type": "related_product_promotion",
+      "tag_name": "div",
+      "type": "affiliate_product_card",
       "visible_on_initial_load": true
     },
     {
       "brief_description": "top sticky ad bar",
-      "css_selector": "#promo-011",
+      "css_selector": "#promo-008",
       "disclosure_text": "Ad",
-      "id": "promo-011",
+      "id": "promo-008",
       "inserted_dynamically": false,
       "location": "sticky",
       "tag_name": "div",
@@ -137,28 +103,76 @@
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "app install promo for Mossgrove",
-      "css_selector": "#promo-012",
+      "brief_description": "sponsored listing resembling an organic result",
+      "css_selector": "#promo-009",
       "disclosure_text": "Ad",
+      "id": "promo-009",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "div",
+      "type": "sponsored_listing",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled recommended product for Fernwood Goods",
+      "css_selector": "#promo-010",
+      "disclosure_text": "Sponsored by",
+      "id": "promo-010",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "recommended_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "video ad spot for Quokka Labs",
+      "css_selector": "#promo-011",
+      "disclosure_text": "Advertisement",
+      "id": "promo-011",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "figure",
+      "type": "pre_roll_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "pricing table promoting the Starter tier",
+      "css_selector": "#promo-012",
+      "disclosure_text": "Most popular",
       "id": "promo-012",
       "inserted_dynamically": false,
       "location": "article_body",
-      "tag_name": "div",
-      "type": "promoted_app",
+      "tag_name": "section",
+      "type": "comparison_table_promotion",
       "visible_on_initial_load": true
     }
   ],
   "layout": "single_column",
   "negative_distractors": [
     {
-      "css_selector": "#site-notice",
-      "kind": "site_announcement",
-      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
     },
     {
-      "css_selector": "#pager",
-      "kind": "pagination",
-      "reason_not_promotional": "Navigation between pages of content; not promotional"
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
+    },
+    {
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
+    },
+    {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
+    },
+    {
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
     }
   ],
   "page_category": "forum",

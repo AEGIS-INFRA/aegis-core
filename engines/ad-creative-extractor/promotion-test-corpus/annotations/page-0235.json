@@ -1,0 +1,182 @@
+{
+  "counts_by_type": {
+    "affiliate_product_card": 2,
+    "bundle_offer": 1,
+    "classified_ad": 1,
+    "display_banner": 1,
+    "financial_product_promotion": 1,
+    "limited_time_offer": 1,
+    "newsletter_promotion": 1,
+    "post_roll_ad": 1,
+    "promotional_notification": 1,
+    "recommended_product": 1,
+    "scarcity_message": 1,
+    "sponsored_social_post": 1
+  },
+  "html_file": "pages/page-0235.html",
+  "instances": [
+    {
+      "brief_description": "300x250 display banner for fictional Orbita",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Ad",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "aside",
+      "type": "display_banner",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled recommended product for Cobalt Row",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Recommended",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "recommended_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "classified ad",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Classified",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "classified_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "video ad spot for Cedarline",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Advertisement",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "figure",
+      "type": "post_roll_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "financial product promotion",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Sponsored",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "article",
+      "type": "financial_product_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "bundle offer for Zephyr Air",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Special offer",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "bundle_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "newsletter signup (promotional)",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Subscribe",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "newsletter_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled sponsored social post for Mossgrove",
+      "css_selector": "#promo-008",
+      "disclosure_text": "Ad",
+      "id": "promo-008",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "article",
+      "type": "sponsored_social_post",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "limited time offer for Riverstone Bank",
+      "css_selector": "#promo-009",
+      "disclosure_text": "Save today",
+      "id": "promo-009",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "section",
+      "type": "limited_time_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "affiliate product card for Mossgrove",
+      "css_selector": "#promo-010",
+      "disclosure_text": "As an affiliate we earn from qualifying buys",
+      "id": "promo-010",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "div",
+      "type": "affiliate_product_card",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "affiliate product card for Saltmarsh",
+      "css_selector": "#promo-011",
+      "disclosure_text": "Contains affiliate links",
+      "id": "promo-011",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "div",
+      "type": "affiliate_product_card",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "scarcity nudge on a product",
+      "css_selector": "#promo-012",
+      "disclosure_text": "",
+      "id": "promo-012",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "div",
+      "type": "scarcity_message",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "promotional toast notification",
+      "css_selector": "#promo-013",
+      "disclosure_text": "Offer",
+      "id": "promo-013",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "div",
+      "type": "promotional_notification",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "single_column",
+  "negative_distractors": [
+    {
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
+    },
+    {
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
+    }
+  ],
+  "page_category": "personal_finance_blog",
+  "page_id": "page-0235",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "editorial",
+  "total_promotional_instances": 13
+}

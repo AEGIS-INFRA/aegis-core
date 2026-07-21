@@ -1,104 +1,56 @@
 {
   "counts_by_type": {
-    "affiliate_product_card": 1,
-    "clearance_sale": 1,
-    "leaderboard_ad": 1,
-    "native_ad": 1,
-    "product_placement": 1,
-    "scarcity_message": 1,
-    "social_proof_promotion": 1
+    "giveaway": 1,
+    "lead_generation_form": 1,
+    "recommended_product": 1
   },
   "html_file": "pages/page-0079.html",
   "instances": [
     {
-      "brief_description": "scarcity nudge on a product",
+      "brief_description": "Giveaway entry",
       "css_selector": "#promo-001",
-      "disclosure_text": "",
+      "disclosure_text": "Giveaway",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "article_body",
-      "tag_name": "div",
-      "type": "scarcity_message",
+      "tag_name": "section",
+      "type": "giveaway",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "social-proof promotional line",
+      "brief_description": "native-styled recommended product for PaleBlue",
       "css_selector": "#promo-002",
-      "disclosure_text": "",
+      "disclosure_text": "Featured",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "article_body",
-      "tag_name": "div",
-      "type": "social_proof_promotion",
+      "tag_name": "article",
+      "type": "recommended_product",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "Clearance for Tanglewood",
+      "brief_description": "lead-gen form (promotional)",
       "css_selector": "#promo-003",
-      "disclosure_text": "Clearance",
+      "disclosure_text": "Get the report",
       "id": "promo-003",
       "inserted_dynamically": false,
-      "location": "sidebar",
+      "location": "article_body",
       "tag_name": "section",
-      "type": "clearance_sale",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "affiliate product card for Pinewax",
-      "css_selector": "#promo-004",
-      "disclosure_text": "We may earn a commission",
-      "id": "promo-004",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "div",
-      "type": "affiliate_product_card",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled native ad for Amberton",
-      "css_selector": "#promo-005",
-      "disclosure_text": "Partner content",
-      "id": "promo-005",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "article",
-      "type": "native_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "728x90 display banner for fictional Harborlight",
-      "css_selector": "#promo-006",
-      "disclosure_text": "Sponsored",
-      "id": "promo-006",
-      "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "aside",
-      "type": "leaderboard_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled product placement for Brightwell",
-      "css_selector": "#promo-007",
-      "disclosure_text": "Ad",
-      "id": "promo-007",
-      "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "article",
-      "type": "product_placement",
+      "type": "lead_generation_form",
       "visible_on_initial_load": true
     }
   ],
   "layout": "two_column",
   "negative_distractors": [
     {
-      "css_selector": "#login-form",
-      "kind": "login_form",
-      "reason_not_promotional": "Authenticates existing users; does not market anything"
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
     },
     {
-      "css_selector": "#contact-form",
-      "kind": "contact_form",
-      "reason_not_promotional": "Lets readers get in touch; no marketing"
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
     },
     {
       "css_selector": "#comments",
@@ -106,9 +58,9 @@
       "reason_not_promotional": "Reader discussion; contains no marketing"
     },
     {
-      "css_selector": "#share-bar",
-      "kind": "share_buttons",
-      "reason_not_promotional": "Social share controls; no product or offer"
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
     }
   ],
   "page_category": "podcast",
@@ -117,5 +69,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "luxury",
-  "total_promotional_instances": 7
+  "total_promotional_instances": 3
 }

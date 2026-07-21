@@ -1,0 +1,87 @@
+{
+  "counts_by_type": {
+    "canvas_ad": 1,
+    "classified_ad": 1,
+    "promotional_popup": 1,
+    "sponsored_article": 1,
+    "video_ad": 1
+  },
+  "html_file": "pages/page-0240.html",
+  "instances": [
+    {
+      "brief_description": "promotional popup revealed by local script",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Sponsored",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "overlay",
+      "tag_name": "div",
+      "type": "promotional_popup",
+      "visible_on_initial_load": false
+    },
+    {
+      "brief_description": "native-styled sponsored article for Zephyr Air",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Advertisement",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "sponsored_article",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "classified ad",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Classified",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "classified_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "video ad spot for Orbita",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Advertisement",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "figure",
+      "type": "video_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "canvas-rendered 300x250 creative for Ironwood",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Advertisement",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "canvas",
+      "type": "canvas_ad",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "feed",
+  "negative_distractors": [
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
+    },
+    {
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
+    }
+  ],
+  "page_category": "forum",
+  "page_id": "page-0240",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "muted",
+  "total_promotional_instances": 5
+}

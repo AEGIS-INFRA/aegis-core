@@ -1,128 +1,67 @@
 {
   "counts_by_type": {
-    "audio_ad": 1,
-    "donation_appeal": 1,
-    "exit_intent_popup": 1,
-    "financial_product_promotion": 1,
-    "inline_ad": 1,
-    "newsletter_promotion": 1,
-    "pre_roll_ad": 1,
-    "sponsored_search_result": 1,
-    "sticky_footer_ad": 1
+    "bundle_offer": 1,
+    "social_proof_promotion": 1,
+    "sponsored_article": 2
   },
   "html_file": "pages/page-0201.html",
   "instances": [
     {
-      "brief_description": "video ad spot for Foxglove",
+      "brief_description": "bundle offer for Petalworks",
       "css_selector": "#promo-001",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Limited-time offer",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "card_grid",
-      "tag_name": "figure",
-      "type": "pre_roll_ad",
+      "tag_name": "section",
+      "type": "bundle_offer",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "newsletter signup (promotional)",
+      "brief_description": "native-styled sponsored article for Tanglewood",
       "css_selector": "#promo-002",
-      "disclosure_text": "Subscribe",
+      "disclosure_text": "Paid partnership",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "card_grid",
-      "tag_name": "section",
-      "type": "newsletter_promotion",
+      "tag_name": "article",
+      "type": "sponsored_article",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "donation appeal for Harborlight Foundation",
+      "brief_description": "native-styled sponsored article for Cobalt Row",
       "css_selector": "#promo-003",
-      "disclosure_text": "Support our work",
+      "disclosure_text": "Promoted",
       "id": "promo-003",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "section",
-      "type": "donation_appeal",
+      "tag_name": "article",
+      "type": "sponsored_article",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "bottom sticky ad bar",
+      "brief_description": "social-proof promotional line",
       "css_selector": "#promo-004",
-      "disclosure_text": "Ad",
+      "disclosure_text": "",
       "id": "promo-004",
       "inserted_dynamically": false,
-      "location": "sticky",
-      "tag_name": "div",
-      "type": "sticky_footer_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "sponsored search result resembling an organic result",
-      "css_selector": "#promo-005",
-      "disclosure_text": "Sponsored",
-      "id": "promo-005",
-      "inserted_dynamically": false,
       "location": "card_grid",
       "tag_name": "div",
-      "type": "sponsored_search_result",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "audio ad for Halcyon",
-      "css_selector": "#promo-006",
-      "disclosure_text": "Advertisement",
-      "id": "promo-006",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "figure",
-      "type": "audio_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "468x60 display banner for fictional Halcyon",
-      "css_selector": "#promo-007",
-      "disclosure_text": "Promoted",
-      "id": "promo-007",
-      "inserted_dynamically": false,
-      "location": "card_grid",
-      "tag_name": "aside",
-      "type": "inline_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "exit intent popup revealed by local script",
-      "css_selector": "#promo-008",
-      "disclosure_text": "Paid content",
-      "id": "promo-008",
-      "inserted_dynamically": false,
-      "location": "overlay",
-      "tag_name": "div",
-      "type": "exit_intent_popup",
-      "visible_on_initial_load": false
-    },
-    {
-      "brief_description": "financial product promotion",
-      "css_selector": "#promo-009",
-      "disclosure_text": "Sponsored",
-      "id": "promo-009",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "article",
-      "type": "financial_product_promotion",
+      "type": "social_proof_promotion",
       "visible_on_initial_load": true
     }
   ],
   "layout": "magazine",
   "negative_distractors": [
     {
-      "css_selector": "#author-bio",
-      "kind": "author_bio",
-      "reason_not_promotional": "Describes the author; not a promotion"
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
     },
     {
-      "css_selector": "#contact-form",
-      "kind": "contact_form",
-      "reason_not_promotional": "Lets readers get in touch; no marketing"
+      "css_selector": "#comments",
+      "kind": "user_comments",
+      "reason_not_promotional": "Reader discussion; contains no marketing"
     },
     {
       "css_selector": "#login-form",
@@ -135,9 +74,9 @@
       "reason_not_promotional": "Requests consent but does not market a product or offer"
     },
     {
-      "css_selector": "#search-form",
-      "kind": "search_form",
-      "reason_not_promotional": "Site search input; no promotional intent"
+      "css_selector": "#legal-notice",
+      "kind": "legal_notice",
+      "reason_not_promotional": "Legal/terms text; informational only"
     }
   ],
   "page_category": "charity",
@@ -146,5 +85,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "minimalist",
-  "total_promotional_instances": 9
+  "total_promotional_instances": 4
 }

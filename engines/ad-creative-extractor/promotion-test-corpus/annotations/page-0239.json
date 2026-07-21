@@ -1,0 +1,125 @@
+{
+  "counts_by_type": {
+    "affiliate_link": 2,
+    "credit_card_promotion": 1,
+    "featured_product": 1,
+    "inline_ad": 1,
+    "product_placement": 1,
+    "slide_in_ad": 1
+  },
+  "html_file": "pages/page-0239.html",
+  "instances": [
+    {
+      "brief_description": "affiliate link to a mechanical keyboard inside body text",
+      "css_selector": "#promo-001",
+      "disclosure_text": "We may earn a commission",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "a",
+      "type": "affiliate_link",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "credit card promotion",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Ad",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "credit_card_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled featured product for Pinewax",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Recommended",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "featured_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "468x60 display banner for fictional Bluejay",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Advertisement",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "aside",
+      "type": "inline_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "affiliate link to a language course inside body text",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Contains affiliate links",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "a",
+      "type": "affiliate_link",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled product placement for Amberton",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Sponsored",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "product_placement",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "slide in ad revealed by local script",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Special offer",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "overlay",
+      "tag_name": "div",
+      "type": "slide_in_ad",
+      "visible_on_initial_load": false
+    }
+  ],
+  "layout": "dashboard",
+  "negative_distractors": [
+    {
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
+    },
+    {
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+    },
+    {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
+    },
+    {
+      "css_selector": "#legal-notice",
+      "kind": "legal_notice",
+      "reason_not_promotional": "Legal/terms text; informational only"
+    },
+    {
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
+    }
+  ],
+  "page_category": "gaming_community",
+  "page_id": "page-0239",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "minimalist",
+  "total_promotional_instances": 7
+}

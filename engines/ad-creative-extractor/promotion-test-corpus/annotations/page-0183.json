@@ -1,127 +1,54 @@
 {
   "counts_by_type": {
-    "affiliate_product_card": 1,
-    "comparison_table_promotion": 1,
-    "featured_listing": 1,
-    "featured_product": 1,
-    "leaderboard_ad": 1,
-    "post_roll_ad": 1,
-    "product_placement": 1,
-    "sponsored_article": 2
+    "nested_frame_ad": 1,
+    "sticky_header_ad": 1
   },
   "html_file": "pages/page-0183.html",
   "instances": [
     {
-      "brief_description": "affiliate product card for PaleBlue",
+      "brief_description": "top sticky ad bar",
       "css_selector": "#promo-001",
-      "disclosure_text": "As an affiliate we earn from qualifying buys",
+      "disclosure_text": "Ad",
       "id": "promo-001",
       "inserted_dynamically": false,
-      "location": "article_body",
+      "location": "sticky",
       "tag_name": "div",
-      "type": "affiliate_product_card",
+      "type": "sticky_header_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "featured listing",
+      "brief_description": "nested frame ad chain for Zephyr Air",
       "css_selector": "#promo-002",
-      "disclosure_text": "Featured",
+      "disclosure_text": "Advertisement",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "article_body",
-      "tag_name": "article",
-      "type": "featured_listing",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled sponsored article for Saltmarsh",
-      "css_selector": "#promo-003",
-      "disclosure_text": "Sponsored content",
-      "id": "promo-003",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "article",
-      "type": "sponsored_article",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled featured product for Riverstone Bank",
-      "css_selector": "#promo-004",
-      "disclosure_text": "Featured",
-      "id": "promo-004",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "article",
-      "type": "featured_product",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "video ad spot for Ironwood",
-      "css_selector": "#promo-005",
-      "disclosure_text": "Advertisement",
-      "id": "promo-005",
-      "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "figure",
-      "type": "post_roll_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled product placement for Mossgrove",
-      "css_selector": "#promo-006",
-      "disclosure_text": "Paid content",
-      "id": "promo-006",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "article",
-      "type": "product_placement",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled sponsored article for Petalworks",
-      "css_selector": "#promo-007",
-      "disclosure_text": "Sponsored content",
-      "id": "promo-007",
-      "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "article",
-      "type": "sponsored_article",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "728x90 display banner for fictional Northpeak",
-      "css_selector": "#promo-008",
-      "disclosure_text": "Paid content",
-      "id": "promo-008",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "aside",
-      "type": "leaderboard_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "pricing table promoting the Team tier",
-      "css_selector": "#promo-009",
-      "disclosure_text": "Most popular",
-      "id": "promo-009",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "section",
-      "type": "comparison_table_promotion",
+      "tag_name": "iframe",
+      "type": "nested_frame_ad",
       "visible_on_initial_load": true
     }
   ],
   "layout": "single_column",
   "negative_distractors": [
     {
-      "css_selector": "#cookie-notice",
-      "kind": "cookie_notice",
-      "reason_not_promotional": "Requests consent but does not market a product or offer"
-    },
-    {
       "css_selector": "#pager",
       "kind": "pagination",
       "reason_not_promotional": "Navigation between pages of content; not promotional"
+    },
+    {
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
+    },
+    {
+      "css_selector": "#comments",
+      "kind": "user_comments",
+      "reason_not_promotional": "Reader discussion; contains no marketing"
+    },
+    {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
     }
   ],
   "page_category": "real_estate",
@@ -130,5 +57,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "luxury",
-  "total_promotional_instances": 9
+  "total_promotional_instances": 2
 }

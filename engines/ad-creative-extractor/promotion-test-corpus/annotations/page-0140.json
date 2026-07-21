@@ -1,131 +1,85 @@
 {
   "counts_by_type": {
-    "background_takeover": 1,
-    "clearance_sale": 1,
     "coupon_offer": 1,
-    "display_banner": 1,
-    "inline_ad": 1,
-    "modal_ad": 1,
-    "promoted_event": 1,
-    "testimonial_promotion": 1
+    "free_shipping_offer": 1,
+    "leaderboard_ad": 1,
+    "native_ad": 1,
+    "sticky_footer_ad": 1
   },
   "html_file": "pages/page-0140.html",
   "instances": [
     {
-      "brief_description": "Clearance for Silvine",
+      "brief_description": "coupon offer for Tanglewood",
       "css_selector": "#promo-001",
-      "disclosure_text": "Clearance",
+      "disclosure_text": "Limited-time offer",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
       "tag_name": "section",
-      "type": "clearance_sale",
+      "type": "coupon_offer",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "468x60 display banner for fictional Brightwell",
+      "brief_description": "Free shipping for Fernwood Goods",
       "css_selector": "#promo-002",
-      "disclosure_text": "Paid content",
+      "disclosure_text": "Free shipping",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "aside",
-      "type": "inline_ad",
+      "location": "sidebar",
+      "tag_name": "section",
+      "type": "free_shipping_offer",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "300x250 display banner for fictional Fernwood Goods",
+      "brief_description": "native-styled native ad for Glasshouse",
       "css_selector": "#promo-003",
-      "disclosure_text": "Paid partnership",
+      "disclosure_text": "Our pick",
       "id": "promo-003",
       "inserted_dynamically": false,
       "location": "main_feed",
-      "tag_name": "aside",
-      "type": "display_banner",
+      "tag_name": "article",
+      "type": "native_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "promoted event in Silverpine",
+      "brief_description": "bottom sticky ad bar",
       "css_selector": "#promo-004",
-      "disclosure_text": "Promoted",
+      "disclosure_text": "Ad",
       "id": "promo-004",
       "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "article",
-      "type": "promoted_event",
+      "location": "sticky",
+      "tag_name": "div",
+      "type": "sticky_footer_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "modal ad revealed by local script",
+      "brief_description": "728x90 display banner for fictional Driftwood Digital",
       "css_selector": "#promo-005",
-      "disclosure_text": "Paid content",
+      "disclosure_text": "Ad",
       "id": "promo-005",
       "inserted_dynamically": false,
-      "location": "overlay",
-      "tag_name": "div",
-      "type": "modal_ad",
-      "visible_on_initial_load": false
-    },
-    {
-      "brief_description": "testimonial promotion from Hana Ito",
-      "css_selector": "#promo-006",
-      "disclosure_text": "Sponsored",
-      "id": "promo-006",
-      "inserted_dynamically": false,
-      "location": "main_feed",
-      "tag_name": "figure",
-      "type": "testimonial_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "background takeover revealed by local script",
-      "css_selector": "#promo-007",
-      "disclosure_text": "Sponsored content",
-      "id": "promo-007",
-      "inserted_dynamically": false,
-      "location": "overlay",
-      "tag_name": "div",
-      "type": "background_takeover",
-      "visible_on_initial_load": false
-    },
-    {
-      "brief_description": "coupon offer for Zephyr Air",
-      "css_selector": "#promo-008",
-      "disclosure_text": "Limited-time offer",
-      "id": "promo-008",
-      "inserted_dynamically": false,
-      "location": "main_feed",
-      "tag_name": "section",
-      "type": "coupon_offer",
+      "location": "sidebar",
+      "tag_name": "aside",
+      "type": "leaderboard_ad",
       "visible_on_initial_load": true
     }
   ],
   "layout": "dashboard",
   "negative_distractors": [
     {
-      "css_selector": "#search-form",
-      "kind": "search_form",
-      "reason_not_promotional": "Site search input; no promotional intent"
-    },
-    {
-      "css_selector": "#site-notice",
-      "kind": "site_announcement",
-      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
-    },
-    {
-      "css_selector": "#toc",
-      "kind": "table_of_contents",
-      "reason_not_promotional": "In-page anchors to sections; not promotional"
-    },
-    {
       "css_selector": "#share-bar",
       "kind": "share_buttons",
       "reason_not_promotional": "Social share controls; no product or offer"
     },
     {
-      "css_selector": "#comments",
-      "kind": "user_comments",
-      "reason_not_promotional": "Reader discussion; contains no marketing"
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
+    },
+    {
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
     }
   ],
   "page_category": "food_delivery",
@@ -134,5 +88,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "retro",
-  "total_promotional_instances": 8
+  "total_promotional_instances": 5
 }

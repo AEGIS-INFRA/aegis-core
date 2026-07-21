@@ -1,49 +1,111 @@
 {
   "counts_by_type": {
-    "loyalty_program": 1,
-    "sticky_header_ad": 1
+    "affiliate_link": 1,
+    "classified_ad": 1,
+    "ebook_promotion": 1,
+    "fundraising_campaign": 1,
+    "premium_upgrade": 1,
+    "price_anchor_promotion": 1,
+    "sponsored_product": 1,
+    "sweepstakes": 1
   },
   "html_file": "pages/page-0134.html",
   "instances": [
     {
-      "brief_description": "top sticky ad bar",
+      "brief_description": "classified ad",
       "css_selector": "#promo-001",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Classified",
       "id": "promo-001",
       "inserted_dynamically": false,
-      "location": "sticky",
-      "tag_name": "div",
-      "type": "sticky_header_ad",
+      "location": "sidebar",
+      "tag_name": "article",
+      "type": "classified_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "loyalty program",
+      "brief_description": "fundraising campaign for Mossgrove Foundation",
       "css_selector": "#promo-002",
-      "disclosure_text": "Members save",
+      "disclosure_text": "Support our work",
       "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "fundraising_campaign",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "Sweepstakes entry",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Sweepstakes",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "section",
+      "type": "sweepstakes",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled sponsored product for Bramble",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Sponsored content",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "sponsored_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "ebook lead-gen promo",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Free ebook",
+      "id": "promo-005",
       "inserted_dynamically": false,
       "location": "article_body",
       "tag_name": "section",
-      "type": "loyalty_program",
+      "type": "ebook_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "price-anchor discount framing",
+      "css_selector": "#promo-006",
+      "disclosure_text": "",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "div",
+      "type": "price_anchor_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "premium upgrade for Veraline",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Members save",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "section",
+      "type": "premium_upgrade",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "affiliate link to a language course inside body text",
+      "css_selector": "#promo-008",
+      "disclosure_text": "Affiliate link",
+      "id": "promo-008",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "a",
+      "type": "affiliate_link",
       "visible_on_initial_load": true
     }
   ],
   "layout": "two_column",
   "negative_distractors": [
     {
-      "css_selector": "#contact-form",
-      "kind": "contact_form",
-      "reason_not_promotional": "Lets readers get in touch; no marketing"
-    },
-    {
-      "css_selector": "#comments",
-      "kind": "user_comments",
-      "reason_not_promotional": "Reader discussion; contains no marketing"
-    },
-    {
-      "css_selector": "#site-notice",
-      "kind": "site_announcement",
-      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
     },
     {
       "css_selector": "#cookie-notice",
@@ -51,9 +113,19 @@
       "reason_not_promotional": "Requests consent but does not market a product or offer"
     },
     {
-      "css_selector": "#search-form",
-      "kind": "search_form",
-      "reason_not_promotional": "Site search input; no promotional intent"
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
+    },
+    {
+      "css_selector": "#legal-notice",
+      "kind": "legal_notice",
+      "reason_not_promotional": "Legal/terms text; informational only"
+    },
+    {
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
     }
   ],
   "page_category": "streaming_service",
@@ -62,5 +134,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "retro",
-  "total_promotional_instances": 2
+  "total_promotional_instances": 8
 }

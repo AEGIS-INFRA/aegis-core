@@ -1,54 +1,99 @@
 {
   "counts_by_type": {
-    "display_banner": 1,
-    "house_ad": 1,
-    "sponsored_listing": 1,
-    "sponsored_social_post": 1
+    "free_shipping_offer": 1,
+    "in_game_style_ad": 1,
+    "native_ad": 2,
+    "newsletter_promotion": 1,
+    "sidebar_ad": 3
   },
   "html_file": "pages/page-0137.html",
   "instances": [
     {
-      "brief_description": "house ad for another section for fictional Foxglove",
+      "brief_description": "newsletter signup (promotional)",
       "css_selector": "#promo-001",
-      "disclosure_text": "From our newsroom",
+      "disclosure_text": "Subscribe",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "aside",
-      "type": "house_ad",
+      "tag_name": "section",
+      "type": "newsletter_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "sponsored listing resembling an organic result",
+      "brief_description": "300x250 display banner for fictional Riverstone Bank",
       "css_selector": "#promo-002",
       "disclosure_text": "Ad",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "main_feed",
-      "tag_name": "div",
-      "type": "sponsored_listing",
+      "location": "sidebar",
+      "tag_name": "aside",
+      "type": "sidebar_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled sponsored social post for Delta Meridian",
+      "brief_description": "in-game style banner",
       "css_selector": "#promo-003",
-      "disclosure_text": "Paid content",
+      "disclosure_text": "Ad",
       "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "aside",
+      "type": "in_game_style_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled native ad for Bramble",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Brand partner",
+      "id": "promo-004",
       "inserted_dynamically": false,
       "location": "main_feed",
       "tag_name": "article",
-      "type": "sponsored_social_post",
+      "type": "native_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "300x250 display banner for fictional Veraline",
-      "css_selector": "#promo-004",
-      "disclosure_text": "Paid partnership",
-      "id": "promo-004",
+      "brief_description": "Free shipping for Silvine",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Free shipping",
+      "id": "promo-005",
       "inserted_dynamically": false,
       "location": "header",
+      "tag_name": "section",
+      "type": "free_shipping_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled native ad for Cedarline",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Brand partner",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "native_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "300x250 display banner for fictional Marrow",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Ad",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "main_feed",
       "tag_name": "aside",
-      "type": "display_banner",
+      "type": "sidebar_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "300x250 display banner for fictional Bramble",
+      "css_selector": "#promo-008",
+      "disclosure_text": "Promoted",
+      "id": "promo-008",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "aside",
+      "type": "sidebar_ad",
       "visible_on_initial_load": true
     }
   ],
@@ -63,6 +108,21 @@
       "css_selector": "#contact-form",
       "kind": "contact_form",
       "reason_not_promotional": "Lets readers get in touch; no marketing"
+    },
+    {
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
+    },
+    {
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
+    },
+    {
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
     }
   ],
   "page_category": "hotel",
@@ -71,5 +131,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "luxury",
-  "total_promotional_instances": 4
+  "total_promotional_instances": 8
 }

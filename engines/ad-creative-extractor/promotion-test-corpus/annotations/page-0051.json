@@ -1,28 +1,65 @@
 {
   "counts_by_type": {
-    "affiliate_link": 1,
-    "post_roll_ad": 1,
-    "recommended_product": 1,
-    "sidebar_ad": 1
+    "advertorial": 1,
+    "discount_offer": 1,
+    "fundraising_campaign": 1,
+    "limited_time_offer": 1,
+    "seasonal_sale": 1,
+    "shadow_dom_ad": 1,
+    "sidebar_ad": 2,
+    "travel_deal": 1
   },
   "html_file": "pages/page-0051.html",
   "instances": [
     {
-      "brief_description": "native-styled recommended product for Halcyon",
+      "brief_description": "native-styled advertorial for Pinewax",
       "css_selector": "#promo-001",
-      "disclosure_text": "Featured",
+      "disclosure_text": "Paid content",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "main_feed",
       "tag_name": "article",
-      "type": "recommended_product",
+      "type": "advertorial",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "300x250 display banner for fictional Vantablue",
+      "brief_description": "limited time offer for Foxglove",
       "css_selector": "#promo-002",
-      "disclosure_text": "Paid content",
+      "disclosure_text": "Special offer",
       "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "section",
+      "type": "limited_time_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "discount offer for Bluejay",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Save today",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "section",
+      "type": "discount_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "travel deal",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Travel deal",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "travel_deal",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "300x250 display banner for fictional Tanglewood",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Advertisement",
+      "id": "promo-005",
       "inserted_dynamically": false,
       "location": "main_feed",
       "tag_name": "aside",
@@ -30,54 +67,66 @@
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "affiliate link to a mechanical keyboard inside body text",
-      "css_selector": "#promo-003",
-      "disclosure_text": "As an affiliate we earn from qualifying buys",
-      "id": "promo-003",
+      "brief_description": "shadow-DOM encapsulated creative for Pinewax",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Advertisement",
+      "id": "promo-006",
       "inserted_dynamically": false,
       "location": "main_feed",
-      "tag_name": "a",
-      "type": "affiliate_link",
+      "tag_name": "ad-unit",
+      "type": "shadow_dom_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "video ad spot for Driftwood Digital",
-      "css_selector": "#promo-004",
-      "disclosure_text": "Ad",
-      "id": "promo-004",
+      "brief_description": "300x250 display banner for fictional Thornbury",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Promoted",
+      "id": "promo-007",
       "inserted_dynamically": false,
       "location": "main_feed",
-      "tag_name": "figure",
-      "type": "post_roll_ad",
+      "tag_name": "aside",
+      "type": "sidebar_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "Seasonal sale for Silvine",
+      "css_selector": "#promo-008",
+      "disclosure_text": "Seasonal sale",
+      "id": "promo-008",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "seasonal_sale",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "fundraising campaign for Cobalt Row Foundation",
+      "css_selector": "#promo-009",
+      "disclosure_text": "Support our work",
+      "id": "promo-009",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "fundraising_campaign",
       "visible_on_initial_load": true
     }
   ],
   "layout": "feed",
   "negative_distractors": [
     {
-      "css_selector": "#pager",
-      "kind": "pagination",
-      "reason_not_promotional": "Navigation between pages of content; not promotional"
-    },
-    {
       "css_selector": "#legal-notice",
       "kind": "legal_notice",
       "reason_not_promotional": "Legal/terms text; informational only"
     },
     {
-      "css_selector": "#cookie-notice",
-      "kind": "cookie_notice",
-      "reason_not_promotional": "Requests consent but does not market a product or offer"
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
     },
     {
-      "css_selector": "#toc",
-      "kind": "table_of_contents",
-      "reason_not_promotional": "In-page anchors to sections; not promotional"
-    },
-    {
-      "css_selector": "#share-bar",
-      "kind": "share_buttons",
-      "reason_not_promotional": "Social share controls; no product or offer"
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
     }
   ],
   "page_category": "recipe",
@@ -86,5 +135,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "editorial",
-  "total_promotional_instances": 4
+  "total_promotional_instances": 9
 }

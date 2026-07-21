@@ -1,42 +1,85 @@
 {
   "counts_by_type": {
-    "subscription_upsell": 1
+    "featured_product": 1,
+    "featured_service": 1,
+    "same_origin_frame_ad": 1,
+    "sponsored_listing": 1,
+    "sponsored_product": 1
   },
   "html_file": "pages/page-0218.html",
   "instances": [
     {
-      "brief_description": "subscription upsell for Marrow",
+      "brief_description": "featured service",
       "css_selector": "#promo-001",
-      "disclosure_text": "Upgrade",
+      "disclosure_text": "Featured",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "card_grid",
-      "tag_name": "section",
-      "type": "subscription_upsell",
+      "tag_name": "article",
+      "type": "featured_service",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled featured product for Foxglove",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Our pick",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "featured_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "same-origin frame ad served from a local document (Delta Meridian)",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Advertisement",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "iframe",
+      "type": "same_origin_frame_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "sponsored listing resembling an organic result",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Ad",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "div",
+      "type": "sponsored_listing",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled sponsored product for Brightwell",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Ad",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "sponsored_product",
       "visible_on_initial_load": true
     }
   ],
   "layout": "grid",
   "negative_distractors": [
     {
-      "css_selector": "#share-bar",
-      "kind": "share_buttons",
-      "reason_not_promotional": "Social share controls; no product or offer"
+      "css_selector": "#legal-notice",
+      "kind": "legal_notice",
+      "reason_not_promotional": "Legal/terms text; informational only"
     },
     {
-      "css_selector": "#login-form",
-      "kind": "login_form",
-      "reason_not_promotional": "Authenticates existing users; does not market anything"
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
     },
     {
       "css_selector": "#contact-form",
       "kind": "contact_form",
       "reason_not_promotional": "Lets readers get in touch; no marketing"
-    },
-    {
-      "css_selector": "#comments",
-      "kind": "user_comments",
-      "reason_not_promotional": "Reader discussion; contains no marketing"
     },
     {
       "css_selector": "#author-bio",
@@ -50,5 +93,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "luxury",
-  "total_promotional_instances": 1
+  "total_promotional_instances": 5
 }

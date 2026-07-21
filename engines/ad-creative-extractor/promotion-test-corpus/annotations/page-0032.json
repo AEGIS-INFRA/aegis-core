@@ -1,49 +1,67 @@
 {
   "counts_by_type": {
-    "display_banner": 1,
-    "social_proof_promotion": 1
+    "affiliate_link": 2,
+    "lead_generation_form": 1,
+    "native_ad": 1
   },
   "html_file": "pages/page-0032.html",
   "instances": [
     {
-      "brief_description": "300x250 display banner for fictional Ironwood",
+      "brief_description": "native-styled native ad for Ironwood",
       "css_selector": "#promo-001",
-      "disclosure_text": "Sponsored",
+      "disclosure_text": "Featured",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "card_grid",
-      "tag_name": "aside",
-      "type": "display_banner",
+      "tag_name": "article",
+      "type": "native_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "social-proof promotional line",
+      "brief_description": "affiliate link to a language course inside body text",
       "css_selector": "#promo-002",
-      "disclosure_text": "",
+      "disclosure_text": "Affiliate link",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "card_grid",
-      "tag_name": "div",
-      "type": "social_proof_promotion",
+      "tag_name": "a",
+      "type": "affiliate_link",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "affiliate link to a yoga mat inside body text",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Affiliate link",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "a",
+      "type": "affiliate_link",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "lead-gen form (promotional)",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Get the report",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "lead_generation_form",
       "visible_on_initial_load": true
     }
   ],
   "layout": "magazine",
   "negative_distractors": [
     {
-      "css_selector": "#author-bio",
-      "kind": "author_bio",
-      "reason_not_promotional": "Describes the author; not a promotion"
-    },
-    {
       "css_selector": "#cookie-notice",
       "kind": "cookie_notice",
       "reason_not_promotional": "Requests consent but does not market a product or offer"
     },
     {
-      "css_selector": "#legal-notice",
-      "kind": "legal_notice",
-      "reason_not_promotional": "Legal/terms text; informational only"
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
     }
   ],
   "page_category": "conference",
@@ -52,5 +70,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "muted",
-  "total_promotional_instances": 2
+  "total_promotional_instances": 4
 }

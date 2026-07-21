@@ -1,92 +1,32 @@
 {
   "counts_by_type": {
-    "buy_one_get_one": 1,
-    "credit_card_promotion": 1,
-    "floating_ad": 1,
-    "newsletter_promotion": 1,
-    "promotional_chat_message": 1,
-    "sticky_footer_ad": 1
+    "testimonial_promotion": 1
   },
   "html_file": "pages/page-0084.html",
   "instances": [
     {
-      "brief_description": "newsletter signup (promotional)",
+      "brief_description": "testimonial promotion from Oliver Grange",
       "css_selector": "#promo-001",
-      "disclosure_text": "Subscribe",
+      "disclosure_text": "Sponsored",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "article_body",
-      "tag_name": "section",
-      "type": "newsletter_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "bottom sticky ad bar",
-      "css_selector": "#promo-002",
-      "disclosure_text": "Ad",
-      "id": "promo-002",
-      "inserted_dynamically": false,
-      "location": "sticky",
-      "tag_name": "div",
-      "type": "sticky_footer_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "Buy one get one for Riverstone Bank",
-      "css_selector": "#promo-003",
-      "disclosure_text": "Buy one get one",
-      "id": "promo-003",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "section",
-      "type": "buy_one_get_one",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "sponsored chat message",
-      "css_selector": "#promo-004",
-      "disclosure_text": "Sponsored",
-      "id": "promo-004",
-      "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "div",
-      "type": "promotional_chat_message",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "floating corner ad",
-      "css_selector": "#promo-005",
-      "disclosure_text": "Sponsored",
-      "id": "promo-005",
-      "inserted_dynamically": false,
-      "location": "floating",
-      "tag_name": "div",
-      "type": "floating_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "credit card promotion",
-      "css_selector": "#promo-006",
-      "disclosure_text": "Ad",
-      "id": "promo-006",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "article",
-      "type": "credit_card_promotion",
+      "tag_name": "figure",
+      "type": "testimonial_promotion",
       "visible_on_initial_load": true
     }
   ],
   "layout": "two_column",
   "negative_distractors": [
     {
-      "css_selector": "#contact-form",
-      "kind": "contact_form",
-      "reason_not_promotional": "Lets readers get in touch; no marketing"
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
     },
     {
-      "css_selector": "#share-bar",
-      "kind": "share_buttons",
-      "reason_not_promotional": "Social share controls; no product or offer"
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
     }
   ],
   "page_category": "comparison",
@@ -95,5 +35,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "light",
-  "total_promotional_instances": 6
+  "total_promotional_instances": 1
 }

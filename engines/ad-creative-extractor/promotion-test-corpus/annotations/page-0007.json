@@ -1,123 +1,39 @@
 {
   "counts_by_type": {
-    "comparison_table_promotion": 1,
-    "discount_offer": 1,
-    "display_banner": 1,
-    "fundraising_campaign": 1,
-    "job_promotion": 1,
-    "lead_generation_form": 1,
-    "newsletter_promotion": 1,
-    "sponsored_article": 1,
-    "video_ad": 1
+    "real_estate_promotion": 1,
+    "sidebar_ad": 1
   },
   "html_file": "pages/page-0007.html",
   "instances": [
     {
-      "brief_description": "newsletter signup (promotional)",
+      "brief_description": "real estate promotion",
       "css_selector": "#promo-001",
-      "disclosure_text": "Subscribe",
+      "disclosure_text": "Featured listing",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "main_feed",
-      "tag_name": "section",
-      "type": "newsletter_promotion",
+      "tag_name": "article",
+      "type": "real_estate_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "job promotion",
+      "brief_description": "300x250 display banner for fictional Saltmarsh",
       "css_selector": "#promo-002",
-      "disclosure_text": "Featured job",
+      "disclosure_text": "Paid partnership",
       "id": "promo-002",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "article",
-      "type": "job_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "lead-gen form (promotional)",
-      "css_selector": "#promo-003",
-      "disclosure_text": "Download the guide",
-      "id": "promo-003",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "section",
-      "type": "lead_generation_form",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "video ad spot for Zephyr Air",
-      "css_selector": "#promo-004",
-      "disclosure_text": "Advertisement",
-      "id": "promo-004",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "figure",
-      "type": "video_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "discount offer for PaleBlue",
-      "css_selector": "#promo-005",
-      "disclosure_text": "Special offer",
-      "id": "promo-005",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "section",
-      "type": "discount_offer",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "pricing table promoting the Team tier",
-      "css_selector": "#promo-006",
-      "disclosure_text": "Most popular",
-      "id": "promo-006",
-      "inserted_dynamically": false,
-      "location": "main_feed",
-      "tag_name": "section",
-      "type": "comparison_table_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "fundraising campaign for NimbusCloud Foundation",
-      "css_selector": "#promo-007",
-      "disclosure_text": "Support our work",
-      "id": "promo-007",
-      "inserted_dynamically": false,
-      "location": "main_feed",
-      "tag_name": "section",
-      "type": "fundraising_campaign",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled sponsored article for Fernwood Goods",
-      "css_selector": "#promo-008",
-      "disclosure_text": "Promoted",
-      "id": "promo-008",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "article",
-      "type": "sponsored_article",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "300x250 display banner for fictional Cindercup",
-      "css_selector": "#promo-009",
-      "disclosure_text": "Ad",
-      "id": "promo-009",
       "inserted_dynamically": false,
       "location": "sidebar",
       "tag_name": "aside",
-      "type": "display_banner",
+      "type": "sidebar_ad",
       "visible_on_initial_load": true
     }
   ],
   "layout": "dashboard",
   "negative_distractors": [
     {
-      "css_selector": "#site-notice",
-      "kind": "site_announcement",
-      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
     },
     {
       "css_selector": "#cookie-notice",
@@ -130,9 +46,9 @@
       "reason_not_promotional": "In-page anchors to sections; not promotional"
     },
     {
-      "css_selector": "#login-form",
-      "kind": "login_form",
-      "reason_not_promotional": "Authenticates existing users; does not market anything"
+      "css_selector": "#comments",
+      "kind": "user_comments",
+      "reason_not_promotional": "Reader discussion; contains no marketing"
     }
   ],
   "page_category": "video_platform",
@@ -141,5 +57,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "retro",
-  "total_promotional_instances": 9
+  "total_promotional_instances": 2
 }

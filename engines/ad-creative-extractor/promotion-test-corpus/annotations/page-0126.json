@@ -1,69 +1,58 @@
 {
   "counts_by_type": {
-    "discount_offer": 1,
-    "mid_roll_ad": 1,
-    "related_product_promotion": 1,
-    "sidebar_ad": 1
+    "contest": 1,
+    "native_ad": 1,
+    "newsletter_promotion": 2
   },
   "html_file": "pages/page-0126.html",
   "instances": [
     {
-      "brief_description": "video ad spot for Marrow",
+      "brief_description": "newsletter signup (promotional)",
       "css_selector": "#promo-001",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Subscribe",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "sidebar",
-      "tag_name": "figure",
-      "type": "mid_roll_ad",
+      "tag_name": "section",
+      "type": "newsletter_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "related-product strip",
+      "brief_description": "native-styled native ad for Mossgrove",
       "css_selector": "#promo-002",
-      "disclosure_text": "Recommended",
+      "disclosure_text": "In collaboration with",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "section",
-      "type": "related_product_promotion",
+      "location": "sidebar",
+      "tag_name": "article",
+      "type": "native_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "160x600 display banner for fictional Veraline",
+      "brief_description": "Contest entry",
       "css_selector": "#promo-003",
-      "disclosure_text": "Advertisement",
+      "disclosure_text": "Contest",
       "id": "promo-003",
       "inserted_dynamically": false,
       "location": "article_body",
-      "tag_name": "aside",
-      "type": "sidebar_ad",
+      "tag_name": "section",
+      "type": "contest",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "discount offer for Harborlight",
+      "brief_description": "newsletter signup (promotional)",
       "css_selector": "#promo-004",
-      "disclosure_text": "Special offer",
+      "disclosure_text": "Subscribe",
       "id": "promo-004",
       "inserted_dynamically": false,
-      "location": "header",
+      "location": "sidebar",
       "tag_name": "section",
-      "type": "discount_offer",
+      "type": "newsletter_promotion",
       "visible_on_initial_load": true
     }
   ],
   "layout": "two_column",
   "negative_distractors": [
-    {
-      "css_selector": "#contact-form",
-      "kind": "contact_form",
-      "reason_not_promotional": "Lets readers get in touch; no marketing"
-    },
-    {
-      "css_selector": "#toc",
-      "kind": "table_of_contents",
-      "reason_not_promotional": "In-page anchors to sections; not promotional"
-    },
     {
       "css_selector": "#legal-notice",
       "kind": "legal_notice",
@@ -73,6 +62,11 @@
       "css_selector": "#login-form",
       "kind": "login_form",
       "reason_not_promotional": "Authenticates existing users; does not market anything"
+    },
+    {
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
     },
     {
       "css_selector": "#share-bar",

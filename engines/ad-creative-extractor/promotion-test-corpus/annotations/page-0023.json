@@ -1,150 +1,42 @@
 {
   "counts_by_type": {
-    "brand_partnership": 1,
-    "inline_ad": 1,
-    "leaderboard_ad": 1,
-    "modal_ad": 1,
-    "native_ad": 1,
-    "post_roll_ad": 1,
-    "price_anchor_promotion": 1,
-    "sponsored_article": 1,
-    "sponsored_listing": 1,
-    "sponsored_search_result": 1
+    "related_product_promotion": 1
   },
   "html_file": "pages/page-0023.html",
   "instances": [
     {
-      "brief_description": "native-styled sponsored article for Halcyon",
+      "brief_description": "related-product strip",
       "css_selector": "#promo-001",
-      "disclosure_text": "Paid partnership",
+      "disclosure_text": "Recommended",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "article",
-      "type": "sponsored_article",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled brand partnership for Harborlight",
-      "css_selector": "#promo-002",
-      "disclosure_text": "Advertisement",
-      "id": "promo-002",
-      "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "article",
-      "type": "brand_partnership",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "sponsored search result resembling an organic result",
-      "css_selector": "#promo-003",
-      "disclosure_text": "Promoted",
-      "id": "promo-003",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "div",
-      "type": "sponsored_search_result",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "modal ad revealed by local script",
-      "css_selector": "#promo-004",
-      "disclosure_text": "Advertisement",
-      "id": "promo-004",
-      "inserted_dynamically": false,
-      "location": "overlay",
-      "tag_name": "div",
-      "type": "modal_ad",
-      "visible_on_initial_load": false
-    },
-    {
-      "brief_description": "sponsored listing resembling an organic result",
-      "css_selector": "#promo-005",
-      "disclosure_text": "Ad",
-      "id": "promo-005",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "div",
-      "type": "sponsored_listing",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "video ad spot for Petalworks",
-      "css_selector": "#promo-006",
-      "disclosure_text": "Advertisement",
-      "id": "promo-006",
-      "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "figure",
-      "type": "post_roll_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled native ad for Meadowbyte",
-      "css_selector": "#promo-007",
-      "disclosure_text": "In collaboration with",
-      "id": "promo-007",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "article",
-      "type": "native_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "468x60 display banner for fictional Tanglewood",
-      "css_selector": "#promo-008",
-      "disclosure_text": "Promoted",
-      "id": "promo-008",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "aside",
-      "type": "inline_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "728x90 display banner for fictional Meadowbyte",
-      "css_selector": "#promo-009",
-      "disclosure_text": "Sponsored",
-      "id": "promo-009",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "aside",
-      "type": "leaderboard_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "price-anchor discount framing",
-      "css_selector": "#promo-010",
-      "disclosure_text": "",
-      "id": "promo-010",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "div",
-      "type": "price_anchor_promotion",
+      "tag_name": "section",
+      "type": "related_product_promotion",
       "visible_on_initial_load": true
     }
   ],
   "layout": "two_column",
   "negative_distractors": [
     {
-      "css_selector": "#author-bio",
-      "kind": "author_bio",
-      "reason_not_promotional": "Describes the author; not a promotion"
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
     },
     {
-      "css_selector": "#toc",
-      "kind": "table_of_contents",
-      "reason_not_promotional": "In-page anchors to sections; not promotional"
+      "css_selector": "#comments",
+      "kind": "user_comments",
+      "reason_not_promotional": "Reader discussion; contains no marketing"
+    },
+    {
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
     },
     {
       "css_selector": "#pager",
       "kind": "pagination",
       "reason_not_promotional": "Navigation between pages of content; not promotional"
-    },
-    {
-      "css_selector": "#contact-form",
-      "kind": "contact_form",
-      "reason_not_promotional": "Lets readers get in touch; no marketing"
     }
   ],
   "page_category": "banking",
@@ -153,5 +45,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "high_contrast",
-  "total_promotional_instances": 10
+  "total_promotional_instances": 1
 }

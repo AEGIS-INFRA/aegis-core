@@ -1,73 +1,44 @@
 {
   "counts_by_type": {
-    "app_install_banner": 1,
-    "featured_service": 1,
-    "modal_ad": 1,
-    "sponsored_product": 1
+    "coupon_offer": 1,
+    "social_proof_promotion": 1
   },
   "html_file": "pages/page-0098.html",
   "instances": [
     {
-      "brief_description": "app install promo for Vantablue",
+      "brief_description": "coupon offer for Driftwood Digital",
       "css_selector": "#promo-001",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Special offer",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "article_body",
-      "tag_name": "div",
-      "type": "app_install_banner",
+      "tag_name": "section",
+      "type": "coupon_offer",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "modal ad revealed by local script",
+      "brief_description": "social-proof promotional line",
       "css_selector": "#promo-002",
-      "disclosure_text": "Sponsored",
+      "disclosure_text": "",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "overlay",
-      "tag_name": "div",
-      "type": "modal_ad",
-      "visible_on_initial_load": false
-    },
-    {
-      "brief_description": "native-styled sponsored product for Wildcard Studios",
-      "css_selector": "#promo-003",
-      "disclosure_text": "Promoted",
-      "id": "promo-003",
-      "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "article",
-      "type": "sponsored_product",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "featured service",
-      "css_selector": "#promo-004",
-      "disclosure_text": "Featured",
-      "id": "promo-004",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "article",
-      "type": "featured_service",
+      "tag_name": "div",
+      "type": "social_proof_promotion",
       "visible_on_initial_load": true
     }
   ],
   "layout": "two_column",
   "negative_distractors": [
     {
-      "css_selector": "#cookie-notice",
-      "kind": "cookie_notice",
-      "reason_not_promotional": "Requests consent but does not market a product or offer"
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
     },
     {
       "css_selector": "#toc",
       "kind": "table_of_contents",
       "reason_not_promotional": "In-page anchors to sections; not promotional"
-    },
-    {
-      "css_selector": "#share-bar",
-      "kind": "share_buttons",
-      "reason_not_promotional": "Social share controls; no product or offer"
     }
   ],
   "page_category": "food_delivery",
@@ -76,5 +47,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "dark",
-  "total_promotional_instances": 4
+  "total_promotional_instances": 2
 }

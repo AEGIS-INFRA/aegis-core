@@ -1,128 +1,44 @@
 {
   "counts_by_type": {
-    "clearance_sale": 1,
-    "free_shipping_offer": 1,
-    "influencer_promotion": 1,
-    "inline_ad": 1,
-    "interstitial_ad": 1,
-    "newsletter_promotion": 1,
-    "scarcity_message": 1,
-    "sweepstakes": 1,
-    "upsell": 1
+    "mid_roll_ad": 1,
+    "promoted_app": 1
   },
   "html_file": "pages/page-0008.html",
   "instances": [
     {
-      "brief_description": "scarcity nudge on a product",
+      "brief_description": "app install promo for Vantablue",
       "css_selector": "#promo-001",
-      "disclosure_text": "",
+      "disclosure_text": "Ad",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
       "tag_name": "div",
-      "type": "scarcity_message",
+      "type": "promoted_app",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "Free shipping for Lumenary",
+      "brief_description": "video ad spot for Lumenary",
       "css_selector": "#promo-002",
-      "disclosure_text": "Free shipping",
+      "disclosure_text": "Ad",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "main_feed",
-      "tag_name": "section",
-      "type": "free_shipping_offer",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "Clearance for Bramble",
-      "css_selector": "#promo-003",
-      "disclosure_text": "Clearance",
-      "id": "promo-003",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "section",
-      "type": "clearance_sale",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "influencer promotion from Devon Park",
-      "css_selector": "#promo-004",
-      "disclosure_text": "Paid partnership",
-      "id": "promo-004",
-      "inserted_dynamically": false,
-      "location": "header",
       "tag_name": "figure",
-      "type": "influencer_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "Sweepstakes entry",
-      "css_selector": "#promo-005",
-      "disclosure_text": "Sweepstakes",
-      "id": "promo-005",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "section",
-      "type": "sweepstakes",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "newsletter signup (promotional)",
-      "css_selector": "#promo-006",
-      "disclosure_text": "Subscribe",
-      "id": "promo-006",
-      "inserted_dynamically": false,
-      "location": "main_feed",
-      "tag_name": "section",
-      "type": "newsletter_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "468x60 display banner for fictional Sundial",
-      "css_selector": "#promo-007",
-      "disclosure_text": "Ad",
-      "id": "promo-007",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "aside",
-      "type": "inline_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "interstitial ad revealed by local script",
-      "css_selector": "#promo-008",
-      "disclosure_text": "Special offer",
-      "id": "promo-008",
-      "inserted_dynamically": false,
-      "location": "overlay",
-      "tag_name": "div",
-      "type": "interstitial_ad",
-      "visible_on_initial_load": false
-    },
-    {
-      "brief_description": "upsell for Sundial",
-      "css_selector": "#promo-009",
-      "disclosure_text": "Special offer",
-      "id": "promo-009",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "section",
-      "type": "upsell",
+      "type": "mid_roll_ad",
       "visible_on_initial_load": true
     }
   ],
   "layout": "feed",
   "negative_distractors": [
     {
-      "css_selector": "#pager",
-      "kind": "pagination",
-      "reason_not_promotional": "Navigation between pages of content; not promotional"
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
     },
     {
-      "css_selector": "#toc",
-      "kind": "table_of_contents",
-      "reason_not_promotional": "In-page anchors to sections; not promotional"
+      "css_selector": "#comments",
+      "kind": "user_comments",
+      "reason_not_promotional": "Reader discussion; contains no marketing"
     }
   ],
   "page_category": "streaming_service",
@@ -131,5 +47,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "dark",
-  "total_promotional_instances": 9
+  "total_promotional_instances": 2
 }

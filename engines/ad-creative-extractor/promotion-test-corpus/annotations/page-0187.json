@@ -1,114 +1,33 @@
 {
   "counts_by_type": {
-    "affiliate_product_card": 1,
-    "cross_sell": 1,
-    "free_trial_offer": 1,
-    "job_promotion": 1,
-    "modal_ad": 1,
+    "clearance_sale": 1,
+    "display_banner": 1,
+    "iframe_srcdoc_ad": 1,
+    "membership_promotion": 1,
+    "newsletter_promotion": 1,
     "recommended_product": 1,
-    "self_promotion": 1,
-    "slide_in_ad": 1,
+    "restaurant_special": 1,
     "social_proof_promotion": 1,
-    "sponsored_article": 2,
-    "sponsored_listing": 1,
-    "testimonial_promotion": 1,
-    "whitepaper_promotion": 1
+    "sponsored_product": 1
   },
   "html_file": "pages/page-0187.html",
   "instances": [
     {
-      "brief_description": "modal ad revealed by local script",
+      "brief_description": "native-styled sponsored product for Harborlight",
       "css_selector": "#promo-001",
-      "disclosure_text": "Paid content",
+      "disclosure_text": "Sponsored",
       "id": "promo-001",
       "inserted_dynamically": false,
-      "location": "overlay",
-      "tag_name": "div",
-      "type": "modal_ad",
-      "visible_on_initial_load": false
-    },
-    {
-      "brief_description": "cross sell for Zephyr Air",
-      "css_selector": "#promo-002",
-      "disclosure_text": "Limited-time offer",
-      "id": "promo-002",
-      "inserted_dynamically": false,
-      "location": "main_feed",
-      "tag_name": "section",
-      "type": "cross_sell",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "whitepaper lead-gen promo",
-      "css_selector": "#promo-003",
-      "disclosure_text": "Free whitepaper",
-      "id": "promo-003",
-      "inserted_dynamically": false,
       "location": "sidebar",
-      "tag_name": "section",
-      "type": "whitepaper_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "testimonial promotion from Oliver Grange",
-      "css_selector": "#promo-004",
-      "disclosure_text": "Sponsored",
-      "id": "promo-004",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "figure",
-      "type": "testimonial_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "sponsored listing resembling an organic result",
-      "css_selector": "#promo-005",
-      "disclosure_text": "Ad",
-      "id": "promo-005",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "div",
-      "type": "sponsored_listing",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled recommended product for Silvine",
-      "css_selector": "#promo-006",
-      "disclosure_text": "Recommended",
-      "id": "promo-006",
-      "inserted_dynamically": false,
-      "location": "main_feed",
       "tag_name": "article",
-      "type": "recommended_product",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "slide in ad revealed by local script",
-      "css_selector": "#promo-007",
-      "disclosure_text": "Promoted",
-      "id": "promo-007",
-      "inserted_dynamically": false,
-      "location": "overlay",
-      "tag_name": "div",
-      "type": "slide_in_ad",
-      "visible_on_initial_load": false
-    },
-    {
-      "brief_description": "free trial offer for Amberton",
-      "css_selector": "#promo-008",
-      "disclosure_text": "Upgrade",
-      "id": "promo-008",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "section",
-      "type": "free_trial_offer",
+      "type": "sponsored_product",
       "visible_on_initial_load": true
     },
     {
       "brief_description": "social-proof promotional line",
-      "css_selector": "#promo-009",
+      "css_selector": "#promo-002",
       "disclosure_text": "",
-      "id": "promo-009",
+      "id": "promo-002",
       "inserted_dynamically": false,
       "location": "main_feed",
       "tag_name": "div",
@@ -116,67 +35,99 @@
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "affiliate product card for Halcyon",
-      "css_selector": "#promo-010",
-      "disclosure_text": "Affiliate link",
-      "id": "promo-010",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "div",
-      "type": "affiliate_product_card",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled sponsored article for Silvine",
-      "css_selector": "#promo-011",
-      "disclosure_text": "Advertisement",
-      "id": "promo-011",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "article",
-      "type": "sponsored_article",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled self promotion for Cedarline",
-      "css_selector": "#promo-012",
-      "disclosure_text": "Advertisement",
-      "id": "promo-012",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "article",
-      "type": "self_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "job promotion",
-      "css_selector": "#promo-013",
-      "disclosure_text": "Featured job",
-      "id": "promo-013",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "article",
-      "type": "job_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled sponsored article for Bluejay",
-      "css_selector": "#promo-014",
-      "disclosure_text": "Paid content",
-      "id": "promo-014",
+      "brief_description": "srcdoc frame-isolated 300x250 display ad for Cobalt Row",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Paid partnership",
+      "id": "promo-003",
       "inserted_dynamically": false,
       "location": "main_feed",
+      "tag_name": "iframe",
+      "type": "iframe_srcdoc_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "300x250 display banner for fictional Orbita",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Advertisement",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "aside",
+      "type": "display_banner",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "newsletter signup (promotional)",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Subscribe",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "section",
+      "type": "newsletter_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "membership promotion",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Members save",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "section",
+      "type": "membership_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled recommended product for Cedarline",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Recommended",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "sidebar",
       "tag_name": "article",
-      "type": "sponsored_article",
+      "type": "recommended_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "restaurant special",
+      "css_selector": "#promo-008",
+      "disclosure_text": "Today's special",
+      "id": "promo-008",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "restaurant_special",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "Clearance for Foxglove",
+      "css_selector": "#promo-009",
+      "disclosure_text": "Clearance",
+      "id": "promo-009",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "section",
+      "type": "clearance_sale",
       "visible_on_initial_load": true
     }
   ],
   "layout": "dashboard",
   "negative_distractors": [
     {
-      "css_selector": "#search-form",
-      "kind": "search_form",
-      "reason_not_promotional": "Site search input; no promotional intent"
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
+    },
+    {
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
+    },
+    {
+      "css_selector": "#comments",
+      "kind": "user_comments",
+      "reason_not_promotional": "Reader discussion; contains no marketing"
     },
     {
       "css_selector": "#share-bar",
@@ -190,5 +141,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "luxury",
-  "total_promotional_instances": 14
+  "total_promotional_instances": 9
 }

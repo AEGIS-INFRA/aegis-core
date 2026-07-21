@@ -1,68 +1,78 @@
 {
   "counts_by_type": {
-    "exit_intent_popup": 1,
-    "giveaway": 1,
-    "house_ad": 1,
-    "sweepstakes": 1
+    "floating_ad": 1,
+    "influencer_promotion": 1,
+    "newsletter_promotion": 1,
+    "recommended_product": 1
   },
   "html_file": "pages/page-0185.html",
   "instances": [
     {
-      "brief_description": "house ad for another section for fictional Quokka Labs",
+      "brief_description": "native-styled recommended product for Northpeak",
       "css_selector": "#promo-001",
-      "disclosure_text": "From our newsroom",
+      "disclosure_text": "Partner content",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "aside",
-      "type": "house_ad",
+      "tag_name": "article",
+      "type": "recommended_product",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "Sweepstakes entry",
+      "brief_description": "floating corner ad",
       "css_selector": "#promo-002",
-      "disclosure_text": "Sweepstakes",
+      "disclosure_text": "Sponsored",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "section",
-      "type": "sweepstakes",
+      "location": "floating",
+      "tag_name": "div",
+      "type": "floating_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "exit intent popup revealed by local script",
+      "brief_description": "influencer promotion from Ravi Menon",
       "css_selector": "#promo-003",
-      "disclosure_text": "Don't miss out",
+      "disclosure_text": "Paid partnership",
       "id": "promo-003",
       "inserted_dynamically": false,
-      "location": "overlay",
-      "tag_name": "div",
-      "type": "exit_intent_popup",
-      "visible_on_initial_load": false
+      "location": "header",
+      "tag_name": "figure",
+      "type": "influencer_promotion",
+      "visible_on_initial_load": true
     },
     {
-      "brief_description": "Giveaway entry",
+      "brief_description": "newsletter signup (promotional)",
       "css_selector": "#promo-004",
-      "disclosure_text": "Giveaway",
+      "disclosure_text": "Subscribe",
       "id": "promo-004",
       "inserted_dynamically": false,
       "location": "header",
       "tag_name": "section",
-      "type": "giveaway",
+      "type": "newsletter_promotion",
       "visible_on_initial_load": true
     }
   ],
   "layout": "magazine",
   "negative_distractors": [
     {
+      "css_selector": "#comments",
+      "kind": "user_comments",
+      "reason_not_promotional": "Reader discussion; contains no marketing"
+    },
+    {
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
+    },
+    {
       "css_selector": "#site-notice",
       "kind": "site_announcement",
       "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
     },
     {
-      "css_selector": "#comments",
-      "kind": "user_comments",
-      "reason_not_promotional": "Reader discussion; contains no marketing"
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
     }
   ],
   "page_category": "university",

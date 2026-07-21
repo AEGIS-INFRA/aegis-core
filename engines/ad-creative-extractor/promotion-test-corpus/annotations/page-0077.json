@@ -1,39 +1,128 @@
 {
   "counts_by_type": {
-    "giveaway": 1,
-    "podcast_sponsorship": 1
+    "discount_offer": 1,
+    "featured_listing": 1,
+    "featured_service": 1,
+    "flash_sale": 1,
+    "iframe_srcdoc_ad": 1,
+    "nested_frame_ad": 1,
+    "sidebar_ad": 1,
+    "slide_in_ad": 1,
+    "sponsored_product": 1
   },
   "html_file": "pages/page-0077.html",
   "instances": [
     {
-      "brief_description": "podcast sponsor read for Amberton",
+      "brief_description": "flash sale for Amberton",
       "css_selector": "#promo-001",
-      "disclosure_text": "Sponsored",
+      "disclosure_text": "Special offer",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "figure",
-      "type": "podcast_sponsorship",
+      "tag_name": "section",
+      "type": "flash_sale",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "Giveaway entry",
+      "brief_description": "featured listing",
       "css_selector": "#promo-002",
-      "disclosure_text": "Giveaway",
+      "disclosure_text": "Featured",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "sidebar",
+      "tag_name": "article",
+      "type": "featured_listing",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "slide in ad revealed by local script",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Ad",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "overlay",
+      "tag_name": "div",
+      "type": "slide_in_ad",
+      "visible_on_initial_load": false
+    },
+    {
+      "brief_description": "srcdoc frame-isolated 300x250 display ad for Glasshouse",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Sponsored",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "iframe",
+      "type": "iframe_srcdoc_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "discount offer for Tidewater Co",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Limited-time offer",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "header",
       "tag_name": "section",
-      "type": "giveaway",
+      "type": "discount_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "nested frame ad chain for Ironwood",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Advertisement",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "iframe",
+      "type": "nested_frame_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled sponsored product for Mossgrove",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Promoted",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "sponsored_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "160x600 display banner for fictional Thornbury",
+      "css_selector": "#promo-008",
+      "disclosure_text": "Paid partnership",
+      "id": "promo-008",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "aside",
+      "type": "sidebar_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "featured service",
+      "css_selector": "#promo-009",
+      "disclosure_text": "Featured",
+      "id": "promo-009",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "featured_service",
       "visible_on_initial_load": true
     }
   ],
   "layout": "grid",
   "negative_distractors": [
     {
-      "css_selector": "#author-bio",
-      "kind": "author_bio",
-      "reason_not_promotional": "Describes the author; not a promotion"
+      "css_selector": "#comments",
+      "kind": "user_comments",
+      "reason_not_promotional": "Reader discussion; contains no marketing"
+    },
+    {
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
     },
     {
       "css_selector": "#cookie-notice",
@@ -41,14 +130,9 @@
       "reason_not_promotional": "Requests consent but does not market a product or offer"
     },
     {
-      "css_selector": "#share-bar",
-      "kind": "share_buttons",
-      "reason_not_promotional": "Social share controls; no product or offer"
-    },
-    {
-      "css_selector": "#pager",
-      "kind": "pagination",
-      "reason_not_promotional": "Navigation between pages of content; not promotional"
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
     }
   ],
   "page_category": "local_business",
@@ -57,5 +141,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "editorial",
-  "total_promotional_instances": 2
+  "total_promotional_instances": 9
 }

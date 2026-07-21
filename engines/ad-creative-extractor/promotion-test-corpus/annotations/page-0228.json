@@ -1,0 +1,90 @@
+{
+  "counts_by_type": {
+    "coupon_offer": 1,
+    "limited_time_offer": 1,
+    "restaurant_special": 1,
+    "sponsored_article": 1
+  },
+  "html_file": "pages/page-0228.html",
+  "instances": [
+    {
+      "brief_description": "restaurant special",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Today's special",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "article",
+      "type": "restaurant_special",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "coupon offer for Coppertone Roasters",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Limited-time offer",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "section",
+      "type": "coupon_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "limited time offer for Cobalt Row",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Save today",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "section",
+      "type": "limited_time_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled sponsored article for Pinewax",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Ad",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "sponsored_article",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "feed",
+  "negative_distractors": [
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
+    },
+    {
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
+    },
+    {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
+    },
+    {
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
+    },
+    {
+      "css_selector": "#legal-notice",
+      "kind": "legal_notice",
+      "reason_not_promotional": "Legal/terms text; informational only"
+    }
+  ],
+  "page_category": "online_course",
+  "page_id": "page-0228",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "colorful",
+  "total_promotional_instances": 4
+}

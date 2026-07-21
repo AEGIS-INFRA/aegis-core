@@ -1,0 +1,121 @@
+{
+  "counts_by_type": {
+    "app_install_banner": 1,
+    "floating_ad": 1,
+    "giveaway": 1,
+    "referral_program": 1,
+    "social_proof_promotion": 1,
+    "sponsored_article": 1,
+    "video_ad_container": 1
+  },
+  "html_file": "pages/page-0246.html",
+  "instances": [
+    {
+      "brief_description": "app install promo for Lumenary",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Ad",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "div",
+      "type": "app_install_banner",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled sponsored article for NimbusCloud",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Ad",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "article",
+      "type": "sponsored_article",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "referral program",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Members save",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "section",
+      "type": "referral_program",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "Giveaway entry",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Giveaway",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "giveaway",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "floating corner ad",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Sponsored",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "floating",
+      "tag_name": "div",
+      "type": "floating_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "social-proof promotional line",
+      "css_selector": "#promo-006",
+      "disclosure_text": "",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "div",
+      "type": "social_proof_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "video ad container with poster for Northpeak",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Advertisement",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "video",
+      "type": "video_ad_container",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "single_column",
+  "negative_distractors": [
+    {
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
+    },
+    {
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
+    },
+    {
+      "css_selector": "#comments",
+      "kind": "user_comments",
+      "reason_not_promotional": "Reader discussion; contains no marketing"
+    },
+    {
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
+    }
+  ],
+  "page_category": "portfolio",
+  "page_id": "page-0246",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "minimalist",
+  "total_promotional_instances": 7
+}

@@ -1,83 +1,54 @@
 {
   "counts_by_type": {
-    "contest": 1,
-    "referral_program": 1,
-    "social_proof_promotion": 1,
-    "sponsored_product": 1
+    "advertorial": 1,
+    "sponsored_article": 1
   },
   "html_file": "pages/page-0214.html",
   "instances": [
     {
-      "brief_description": "referral program",
+      "brief_description": "native-styled advertorial for Fernwood Goods",
       "css_selector": "#promo-001",
-      "disclosure_text": "Members save",
+      "disclosure_text": "Advertisement",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "sidebar",
-      "tag_name": "section",
-      "type": "referral_program",
+      "tag_name": "article",
+      "type": "advertorial",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "Contest entry",
+      "brief_description": "native-styled sponsored article for Vantablue",
       "css_selector": "#promo-002",
-      "disclosure_text": "Contest",
+      "disclosure_text": "Paid partnership",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "section",
-      "type": "contest",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "social-proof promotional line",
-      "css_selector": "#promo-003",
-      "disclosure_text": "",
-      "id": "promo-003",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "div",
-      "type": "social_proof_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled sponsored product for Pinewax",
-      "css_selector": "#promo-004",
-      "disclosure_text": "Advertisement",
-      "id": "promo-004",
-      "inserted_dynamically": false,
-      "location": "sidebar",
+      "location": "card_grid",
       "tag_name": "article",
-      "type": "sponsored_product",
+      "type": "sponsored_article",
       "visible_on_initial_load": true
     }
   ],
   "layout": "grid",
   "negative_distractors": [
     {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
+    },
+    {
       "css_selector": "#contact-form",
       "kind": "contact_form",
       "reason_not_promotional": "Lets readers get in touch; no marketing"
     },
     {
-      "css_selector": "#comments",
-      "kind": "user_comments",
-      "reason_not_promotional": "Reader discussion; contains no marketing"
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
     },
     {
       "css_selector": "#search-form",
       "kind": "search_form",
       "reason_not_promotional": "Site search input; no promotional intent"
-    },
-    {
-      "css_selector": "#pager",
-      "kind": "pagination",
-      "reason_not_promotional": "Navigation between pages of content; not promotional"
-    },
-    {
-      "css_selector": "#login-form",
-      "kind": "login_form",
-      "reason_not_promotional": "Authenticates existing users; does not market anything"
     }
   ],
   "page_category": "product_review",
@@ -86,5 +57,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "muted",
-  "total_promotional_instances": 4
+  "total_promotional_instances": 2
 }

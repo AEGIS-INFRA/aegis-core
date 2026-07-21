@@ -1,54 +1,30 @@
 {
   "counts_by_type": {
-    "app_install_banner": 1,
-    "leaderboard_ad": 1,
-    "limited_time_offer": 1,
-    "real_estate_promotion": 1
+    "featured_product": 1,
+    "financial_product_promotion": 1
   },
   "html_file": "pages/page-0002.html",
   "instances": [
     {
-      "brief_description": "limited time offer for Riverstone Bank",
+      "brief_description": "financial product promotion",
       "css_selector": "#promo-001",
-      "disclosure_text": "Special offer",
+      "disclosure_text": "Sponsored",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "card_grid",
-      "tag_name": "section",
-      "type": "limited_time_offer",
+      "tag_name": "article",
+      "type": "financial_product_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "app install promo for Glasshouse",
+      "brief_description": "native-styled featured product for Thornbury",
       "css_selector": "#promo-002",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Sponsored by",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "div",
-      "type": "app_install_banner",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "real estate promotion",
-      "css_selector": "#promo-003",
-      "disclosure_text": "Featured listing",
-      "id": "promo-003",
-      "inserted_dynamically": false,
-      "location": "card_grid",
       "tag_name": "article",
-      "type": "real_estate_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "728x90 display banner for fictional Cindercup",
-      "css_selector": "#promo-004",
-      "disclosure_text": "Promoted",
-      "id": "promo-004",
-      "inserted_dynamically": false,
-      "location": "card_grid",
-      "tag_name": "aside",
-      "type": "leaderboard_ad",
+      "type": "featured_product",
       "visible_on_initial_load": true
     }
   ],
@@ -60,14 +36,9 @@
       "reason_not_promotional": "Requests consent but does not market a product or offer"
     },
     {
-      "css_selector": "#share-bar",
-      "kind": "share_buttons",
-      "reason_not_promotional": "Social share controls; no product or offer"
-    },
-    {
-      "css_selector": "#site-notice",
-      "kind": "site_announcement",
-      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
     },
     {
       "css_selector": "#login-form",
@@ -81,5 +52,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "retro",
-  "total_promotional_instances": 4
+  "total_promotional_instances": 2
 }

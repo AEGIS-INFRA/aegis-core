@@ -1,98 +1,56 @@
 {
   "counts_by_type": {
-    "advertorial": 1,
-    "affiliate_link": 1,
-    "influencer_promotion": 1,
-    "inline_ad": 1,
-    "leaderboard_ad": 1,
-    "social_proof_promotion": 2
+    "sidebar_ad": 1,
+    "sponsored_article": 1,
+    "travel_deal": 1
   },
   "html_file": "pages/page-0095.html",
   "instances": [
     {
-      "brief_description": "social-proof promotional line",
+      "brief_description": "travel deal",
       "css_selector": "#promo-001",
-      "disclosure_text": "",
+      "disclosure_text": "Travel deal",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "sidebar",
-      "tag_name": "div",
-      "type": "social_proof_promotion",
+      "tag_name": "article",
+      "type": "travel_deal",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "728x90 display banner for fictional Tidewater Co",
+      "brief_description": "native-styled sponsored article for Orbita",
       "css_selector": "#promo-002",
       "disclosure_text": "Sponsored",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "aside",
-      "type": "leaderboard_ad",
+      "tag_name": "article",
+      "type": "sponsored_article",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "influencer promotion from Kwame Asante",
+      "brief_description": "300x250 display banner for fictional Driftwood Digital",
       "css_selector": "#promo-003",
-      "disclosure_text": "Paid partnership",
+      "disclosure_text": "Ad",
       "id": "promo-003",
       "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "figure",
-      "type": "influencer_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "affiliate link to a office chair inside body text",
-      "css_selector": "#promo-004",
-      "disclosure_text": "As an affiliate we earn from qualifying buys",
-      "id": "promo-004",
-      "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "a",
-      "type": "affiliate_link",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "468x60 display banner for fictional Saltmarsh",
-      "css_selector": "#promo-005",
-      "disclosure_text": "Ad",
-      "id": "promo-005",
-      "inserted_dynamically": false,
       "location": "article_body",
       "tag_name": "aside",
-      "type": "inline_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "social-proof promotional line",
-      "css_selector": "#promo-006",
-      "disclosure_text": "",
-      "id": "promo-006",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "div",
-      "type": "social_proof_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled advertorial for Tanglewood",
-      "css_selector": "#promo-007",
-      "disclosure_text": "Ad",
-      "id": "promo-007",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "article",
-      "type": "advertorial",
+      "type": "sidebar_ad",
       "visible_on_initial_load": true
     }
   ],
   "layout": "two_column",
   "negative_distractors": [
     {
-      "css_selector": "#cookie-notice",
-      "kind": "cookie_notice",
-      "reason_not_promotional": "Requests consent but does not market a product or offer"
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
+    },
+    {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
     },
     {
       "css_selector": "#search-form",
@@ -106,5 +64,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "minimalist",
-  "total_promotional_instances": 7
+  "total_promotional_instances": 3
 }

@@ -1,14 +1,13 @@
 {
   "counts_by_type": {
     "contest": 1,
-    "course_promotion": 1,
-    "featured_listing": 1,
-    "leaderboard_ad": 1,
+    "featured_product": 1,
+    "free_trial_offer": 1,
+    "native_ad": 1,
     "newsletter_promotion": 1,
-    "product_placement": 1,
-    "promotional_badge": 1,
-    "recommended_product": 1,
-    "subscription_upsell": 1
+    "restaurant_special": 2,
+    "upsell": 1,
+    "webinar_promotion": 1
   },
   "html_file": "pages/page-0086.html",
   "instances": [
@@ -24,43 +23,10 @@
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled product placement for NimbusCloud",
-      "css_selector": "#promo-002",
-      "disclosure_text": "Ad",
-      "id": "promo-002",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "article",
-      "type": "product_placement",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "promotional badge on an item",
-      "css_selector": "#promo-003",
-      "disclosure_text": "",
-      "id": "promo-003",
-      "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "span",
-      "type": "promotional_badge",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "728x90 display banner for fictional Harborlight",
-      "css_selector": "#promo-004",
-      "disclosure_text": "Sponsored",
-      "id": "promo-004",
-      "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "aside",
-      "type": "leaderboard_ad",
-      "visible_on_initial_load": true
-    },
-    {
       "brief_description": "newsletter signup (promotional)",
-      "css_selector": "#promo-005",
+      "css_selector": "#promo-002",
       "disclosure_text": "Subscribe",
-      "id": "promo-005",
+      "id": "promo-002",
       "inserted_dynamically": false,
       "location": "header",
       "tag_name": "section",
@@ -68,47 +34,80 @@
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "featured listing",
-      "css_selector": "#promo-006",
-      "disclosure_text": "Featured",
-      "id": "promo-006",
+      "brief_description": "restaurant special",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Today's special",
+      "id": "promo-003",
       "inserted_dynamically": false,
-      "location": "article_body",
+      "location": "header",
       "tag_name": "article",
-      "type": "featured_listing",
+      "type": "restaurant_special",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "course lead-gen promo",
-      "css_selector": "#promo-007",
-      "disclosure_text": "Free course",
-      "id": "promo-007",
+      "brief_description": "upsell for Veraline",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Limited-time offer",
+      "id": "promo-004",
       "inserted_dynamically": false,
       "location": "article_body",
       "tag_name": "section",
-      "type": "course_promotion",
+      "type": "upsell",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled recommended product for Bluejay",
+      "brief_description": "native-styled featured product for Mossgrove",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Sponsored by",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "article",
+      "type": "featured_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "webinar lead-gen promo",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Free webinar",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "webinar_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled native ad for Thornbury",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Brand partner",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "native_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "free trial offer for Glasshouse",
       "css_selector": "#promo-008",
-      "disclosure_text": "Our pick",
+      "disclosure_text": "Members save",
       "id": "promo-008",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "article",
-      "type": "recommended_product",
+      "tag_name": "section",
+      "type": "free_trial_offer",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "subscription upsell for Bramble",
+      "brief_description": "restaurant special",
       "css_selector": "#promo-009",
-      "disclosure_text": "Members save",
+      "disclosure_text": "Today's special",
       "id": "promo-009",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "section",
-      "type": "subscription_upsell",
+      "tag_name": "article",
+      "type": "restaurant_special",
       "visible_on_initial_load": true
     }
   ],
@@ -123,21 +122,6 @@
       "css_selector": "#cookie-notice",
       "kind": "cookie_notice",
       "reason_not_promotional": "Requests consent but does not market a product or offer"
-    },
-    {
-      "css_selector": "#search-form",
-      "kind": "search_form",
-      "reason_not_promotional": "Site search input; no promotional intent"
-    },
-    {
-      "css_selector": "#site-notice",
-      "kind": "site_announcement",
-      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
-    },
-    {
-      "css_selector": "#legal-notice",
-      "kind": "legal_notice",
-      "reason_not_promotional": "Legal/terms text; informational only"
     }
   ],
   "page_category": "blog",

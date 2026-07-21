@@ -1,27 +1,61 @@
 {
   "counts_by_type": {
-    "limited_time_offer": 1
+    "affiliate_product_card": 1,
+    "featured_product": 1,
+    "sponsored_product": 1
   },
   "html_file": "pages/page-0019.html",
   "instances": [
     {
-      "brief_description": "limited time offer for Everly",
+      "brief_description": "affiliate product card for Mossgrove",
       "css_selector": "#promo-001",
-      "disclosure_text": "Limited-time offer",
+      "disclosure_text": "Contains affiliate links",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "sidebar",
-      "tag_name": "section",
-      "type": "limited_time_offer",
+      "tag_name": "div",
+      "type": "affiliate_product_card",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled featured product for Petalworks",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Our pick",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "article",
+      "type": "featured_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled sponsored product for Glasshouse",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Advertisement",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "article",
+      "type": "sponsored_product",
       "visible_on_initial_load": true
     }
   ],
   "layout": "two_column",
   "negative_distractors": [
     {
-      "css_selector": "#toc",
-      "kind": "table_of_contents",
-      "reason_not_promotional": "In-page anchors to sections; not promotional"
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
+    },
+    {
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
+    },
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
     },
     {
       "css_selector": "#legal-notice",
@@ -29,9 +63,9 @@
       "reason_not_promotional": "Legal/terms text; informational only"
     },
     {
-      "css_selector": "#search-form",
-      "kind": "search_form",
-      "reason_not_promotional": "Site search input; no promotional intent"
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
     }
   ],
   "page_category": "documentation",
@@ -40,5 +74,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "luxury",
-  "total_promotional_instances": 1
+  "total_promotional_instances": 3
 }

@@ -1,0 +1,87 @@
+{
+  "counts_by_type": {
+    "course_promotion": 1,
+    "influencer_promotion": 1,
+    "promotional_popup": 1,
+    "scarcity_message": 1,
+    "video_ad": 1
+  },
+  "html_file": "pages/page-0275.html",
+  "instances": [
+    {
+      "brief_description": "video ad spot for Quokka Labs",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Ad",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "figure",
+      "type": "video_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "promotional popup revealed by local script",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Special offer",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "overlay",
+      "tag_name": "div",
+      "type": "promotional_popup",
+      "visible_on_initial_load": false
+    },
+    {
+      "brief_description": "scarcity nudge on a product",
+      "css_selector": "#promo-003",
+      "disclosure_text": "",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "div",
+      "type": "scarcity_message",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "influencer promotion from Sofia Marchetti",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Paid partnership",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "figure",
+      "type": "influencer_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "course lead-gen promo",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Free course",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "section",
+      "type": "course_promotion",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "dashboard",
+  "negative_distractors": [
+    {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
+    },
+    {
+      "css_selector": "#legal-notice",
+      "kind": "legal_notice",
+      "reason_not_promotional": "Legal/terms text; informational only"
+    }
+  ],
+  "page_category": "banking",
+  "page_id": "page-0275",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "minimalist",
+  "total_promotional_instances": 5
+}

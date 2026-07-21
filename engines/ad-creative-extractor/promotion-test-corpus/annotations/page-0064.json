@@ -1,102 +1,56 @@
 {
   "counts_by_type": {
-    "buy_one_get_one": 1,
-    "discount_offer": 1,
-    "lead_generation_form": 1,
-    "newsletter_promotion": 1,
-    "sponsored_listing": 1,
-    "testimonial_promotion": 1
+    "affiliate_product_card": 1,
+    "financial_product_promotion": 1,
+    "related_product_promotion": 1
   },
   "html_file": "pages/page-0064.html",
   "instances": [
     {
-      "brief_description": "newsletter signup (promotional)",
+      "brief_description": "financial product promotion",
       "css_selector": "#promo-001",
-      "disclosure_text": "Subscribe",
+      "disclosure_text": "Sponsored",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "section",
-      "type": "newsletter_promotion",
+      "tag_name": "article",
+      "type": "financial_product_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "discount offer for Mossgrove",
+      "brief_description": "affiliate product card for Lumenary",
       "css_selector": "#promo-002",
-      "disclosure_text": "Special offer",
+      "disclosure_text": "As an affiliate we earn from qualifying buys",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "main_feed",
-      "tag_name": "section",
-      "type": "discount_offer",
+      "tag_name": "div",
+      "type": "affiliate_product_card",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "lead-gen form (promotional)",
+      "brief_description": "related-product strip",
       "css_selector": "#promo-003",
-      "disclosure_text": "Download the guide",
+      "disclosure_text": "Recommended",
       "id": "promo-003",
       "inserted_dynamically": false,
-      "location": "main_feed",
-      "tag_name": "section",
-      "type": "lead_generation_form",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "sponsored listing resembling an organic result",
-      "css_selector": "#promo-004",
-      "disclosure_text": "Sponsored",
-      "id": "promo-004",
-      "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "div",
-      "type": "sponsored_listing",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "Buy one get one for Lumenary",
-      "css_selector": "#promo-005",
-      "disclosure_text": "Buy one get one",
-      "id": "promo-005",
-      "inserted_dynamically": false,
-      "location": "main_feed",
       "tag_name": "section",
-      "type": "buy_one_get_one",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "testimonial promotion from Marcus Reid",
-      "css_selector": "#promo-006",
-      "disclosure_text": "Sponsored",
-      "id": "promo-006",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "figure",
-      "type": "testimonial_promotion",
+      "type": "related_product_promotion",
       "visible_on_initial_load": true
     }
   ],
   "layout": "feed",
   "negative_distractors": [
     {
-      "css_selector": "#author-bio",
-      "kind": "author_bio",
-      "reason_not_promotional": "Describes the author; not a promotion"
-    },
-    {
-      "css_selector": "#contact-form",
-      "kind": "contact_form",
-      "reason_not_promotional": "Lets readers get in touch; no marketing"
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
     },
     {
       "css_selector": "#toc",
       "kind": "table_of_contents",
       "reason_not_promotional": "In-page anchors to sections; not promotional"
-    },
-    {
-      "css_selector": "#cookie-notice",
-      "kind": "cookie_notice",
-      "reason_not_promotional": "Requests consent but does not market a product or offer"
     }
   ],
   "page_category": "business_dashboard",
@@ -105,5 +59,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "retro",
-  "total_promotional_instances": 6
+  "total_promotional_instances": 3
 }

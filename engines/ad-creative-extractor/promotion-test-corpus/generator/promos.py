@@ -54,6 +54,15 @@ class Fragment:
     attrs: dict[str, str] = field(default_factory=dict)
 
 
+#: HTML void elements — these take no closing tag. A family whose root is one of
+#: these must leave ``inner_html`` empty; ``render_promo`` enforces that.
+VOID_ELEMENTS: frozenset[str] = frozenset(
+    {
+        "area", "base", "br", "col", "embed", "hr", "img", "input",
+        "link", "meta", "source", "track", "wbr",
+    }
+)
+
 FamilyFn = Callable[[random.Random, str, str], Fragment]
 
 #: type -> family renderer. Populated at import time by the @register decorator
@@ -384,11 +393,21 @@ def render_promo(
     # Sorted for byte-determinism. Values are escaped with quote=True, so an
     # attribute may itself carry a whole HTML document (see ``srcdoc`` types).
     extra_attrs = "".join(f' {k}="{esc(v)}"' for k, v in sorted(frag.attrs.items()))
-    html = (
+    open_tag = (
         f'<{frag.tag} id="{pid}" class="{esc(frag.css_class)}" '
         f'data-promo-type="{promo_type}"{extra_attrs}{hidden_attr}>'
-        f"{frag.inner_html}</{frag.tag}>"
     )
+    if frag.tag in VOID_ELEMENTS:
+        # Void elements take no closing tag; emitting one (`<img></img>`) is
+        # invalid HTML and parsers discard it, so guard against a family
+        # accidentally hanging content off one.
+        if frag.inner_html:
+            raise AssertionError(
+                f"{promo_type}: <{frag.tag}> is a void element and cannot have inner HTML"
+            )
+        html = open_tag
+    else:
+        html = f"{open_tag}{frag.inner_html}</{frag.tag}>"
     inst = PromoInstance(
         id=pid,
         type=promo_type,

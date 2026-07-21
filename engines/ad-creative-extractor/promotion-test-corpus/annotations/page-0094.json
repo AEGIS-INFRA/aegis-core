@@ -1,78 +1,78 @@
 {
   "counts_by_type": {
-    "discount_offer": 1,
-    "inline_ad": 1,
-    "price_anchor_promotion": 1,
-    "travel_deal": 1
+    "featured_product": 1,
+    "leaderboard_ad": 1,
+    "newsletter_promotion": 1,
+    "sponsored_product": 1
   },
   "html_file": "pages/page-0094.html",
   "instances": [
     {
-      "brief_description": "discount offer for Vantablue",
+      "brief_description": "newsletter signup (promotional)",
       "css_selector": "#promo-001",
-      "disclosure_text": "Limited-time offer",
+      "disclosure_text": "Subscribe",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
       "tag_name": "section",
-      "type": "discount_offer",
+      "type": "newsletter_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "price-anchor discount framing",
+      "brief_description": "native-styled featured product for Harborlight",
       "css_selector": "#promo-002",
-      "disclosure_text": "",
+      "disclosure_text": "Our pick",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "main_feed",
-      "tag_name": "div",
-      "type": "price_anchor_promotion",
+      "tag_name": "article",
+      "type": "featured_product",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "468x60 display banner for fictional Foxglove",
+      "brief_description": "728x90 display banner for fictional Meadowbyte",
       "css_selector": "#promo-003",
-      "disclosure_text": "Sponsored",
+      "disclosure_text": "Paid partnership",
       "id": "promo-003",
       "inserted_dynamically": false,
       "location": "header",
       "tag_name": "aside",
-      "type": "inline_ad",
+      "type": "leaderboard_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "travel deal",
+      "brief_description": "native-styled sponsored product for Fernwood Goods",
       "css_selector": "#promo-004",
-      "disclosure_text": "Travel deal",
+      "disclosure_text": "Sponsored",
       "id": "promo-004",
       "inserted_dynamically": false,
       "location": "main_feed",
       "tag_name": "article",
-      "type": "travel_deal",
+      "type": "sponsored_product",
       "visible_on_initial_load": true
     }
   ],
   "layout": "feed",
   "negative_distractors": [
     {
-      "css_selector": "#toc",
-      "kind": "table_of_contents",
-      "reason_not_promotional": "In-page anchors to sections; not promotional"
-    },
-    {
-      "css_selector": "#site-notice",
-      "kind": "site_announcement",
-      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
-    },
-    {
       "css_selector": "#author-bio",
       "kind": "author_bio",
       "reason_not_promotional": "Describes the author; not a promotion"
     },
     {
-      "css_selector": "#contact-form",
-      "kind": "contact_form",
-      "reason_not_promotional": "Lets readers get in touch; no marketing"
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
+    },
+    {
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
+    },
+    {
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
     }
   ],
   "page_category": "travel_booking",

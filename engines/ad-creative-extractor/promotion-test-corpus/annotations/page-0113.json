@@ -1,56 +1,96 @@
 {
   "counts_by_type": {
-    "credit_card_promotion": 1,
-    "in_game_style_ad": 1,
-    "sidebar_ad": 1
+    "recommended_product": 1,
+    "referral_program": 1,
+    "related_product_promotion": 1,
+    "shadow_dom_ad": 1,
+    "social_proof_promotion": 2
   },
   "html_file": "pages/page-0113.html",
   "instances": [
     {
-      "brief_description": "300x250 display banner for fictional Tidewater Co",
+      "brief_description": "shadow-DOM encapsulated creative for Mossgrove",
       "css_selector": "#promo-001",
-      "disclosure_text": "Sponsored content",
+      "disclosure_text": "Advertisement",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "article_body",
-      "tag_name": "aside",
-      "type": "sidebar_ad",
+      "tag_name": "ad-unit",
+      "type": "shadow_dom_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "credit card promotion",
+      "brief_description": "related-product strip",
       "css_selector": "#promo-002",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Recommended",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "article",
-      "type": "credit_card_promotion",
+      "tag_name": "section",
+      "type": "related_product_promotion",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "in-game style banner",
+      "brief_description": "referral program",
       "css_selector": "#promo-003",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Members save",
       "id": "promo-003",
       "inserted_dynamically": false,
       "location": "article_body",
-      "tag_name": "aside",
-      "type": "in_game_style_ad",
+      "tag_name": "section",
+      "type": "referral_program",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "social-proof promotional line",
+      "css_selector": "#promo-004",
+      "disclosure_text": "",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "div",
+      "type": "social_proof_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled recommended product for Mossgrove",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Our pick",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "article",
+      "type": "recommended_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "social-proof promotional line",
+      "css_selector": "#promo-006",
+      "disclosure_text": "",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "div",
+      "type": "social_proof_promotion",
       "visible_on_initial_load": true
     }
   ],
   "layout": "single_column",
   "negative_distractors": [
     {
-      "css_selector": "#cookie-notice",
-      "kind": "cookie_notice",
-      "reason_not_promotional": "Requests consent but does not market a product or offer"
-    },
-    {
       "css_selector": "#toc",
       "kind": "table_of_contents",
       "reason_not_promotional": "In-page anchors to sections; not promotional"
+    },
+    {
+      "css_selector": "#comments",
+      "kind": "user_comments",
+      "reason_not_promotional": "Reader discussion; contains no marketing"
+    },
+    {
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
     }
   ],
   "page_category": "gaming_community",
@@ -59,5 +99,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "retro",
-  "total_promotional_instances": 3
+  "total_promotional_instances": 6
 }

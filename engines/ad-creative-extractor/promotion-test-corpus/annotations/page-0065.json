@@ -1,90 +1,66 @@
 {
   "counts_by_type": {
-    "display_banner": 1,
-    "donation_appeal": 1,
-    "inline_ad": 1,
-    "leaderboard_ad": 1,
-    "sponsored_listing": 1,
-    "sponsored_search_result": 1,
-    "sponsored_social_post": 1
+    "affiliate_product_card": 1,
+    "flash_sale": 1,
+    "native_ad": 1,
+    "promoted_event": 1,
+    "webinar_promotion": 1
   },
   "html_file": "pages/page-0065.html",
   "instances": [
     {
-      "brief_description": "native-styled sponsored social post for Coppertone Roasters",
+      "brief_description": "native-styled native ad for Coppertone Roasters",
       "css_selector": "#promo-001",
-      "disclosure_text": "Sponsored",
+      "disclosure_text": "Featured",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
       "tag_name": "article",
-      "type": "sponsored_social_post",
+      "type": "native_ad",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "728x90 display banner for fictional Orbita",
+      "brief_description": "promoted event in Elmridge",
       "css_selector": "#promo-002",
-      "disclosure_text": "Sponsored content",
+      "disclosure_text": "Promoted",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "sidebar",
-      "tag_name": "aside",
-      "type": "leaderboard_ad",
+      "tag_name": "article",
+      "type": "promoted_event",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "468x60 display banner for fictional Coppertone Roasters",
+      "brief_description": "affiliate product card for Sundial",
       "css_selector": "#promo-003",
-      "disclosure_text": "Sponsored content",
+      "disclosure_text": "Contains affiliate links",
       "id": "promo-003",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "aside",
-      "type": "inline_ad",
+      "tag_name": "div",
+      "type": "affiliate_product_card",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "sponsored listing resembling an organic result",
+      "brief_description": "webinar lead-gen promo",
       "css_selector": "#promo-004",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Free webinar",
       "id": "promo-004",
-      "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "div",
-      "type": "sponsored_listing",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "sponsored search result resembling an organic result",
-      "css_selector": "#promo-005",
-      "disclosure_text": "Sponsored",
-      "id": "promo-005",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "div",
-      "type": "sponsored_search_result",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "300x250 display banner for fictional Pinewax",
-      "css_selector": "#promo-006",
-      "disclosure_text": "Sponsored content",
-      "id": "promo-006",
-      "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "aside",
-      "type": "display_banner",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "donation appeal for Silvine Foundation",
-      "css_selector": "#promo-007",
-      "disclosure_text": "Support our work",
-      "id": "promo-007",
       "inserted_dynamically": false,
       "location": "header",
       "tag_name": "section",
-      "type": "donation_appeal",
+      "type": "webinar_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "flash sale for NimbusCloud",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Save today",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "section",
+      "type": "flash_sale",
       "visible_on_initial_load": true
     }
   ],
@@ -99,6 +75,16 @@
       "css_selector": "#pager",
       "kind": "pagination",
       "reason_not_promotional": "Navigation between pages of content; not promotional"
+    },
+    {
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+    },
+    {
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
     }
   ],
   "page_category": "banking",
@@ -107,5 +93,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "muted",
-  "total_promotional_instances": 7
+  "total_promotional_instances": 5
 }

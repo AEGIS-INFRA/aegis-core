@@ -1,16 +1,135 @@
 {
   "counts_by_type": {
-    "discount_offer": 1
+    "advertorial": 1,
+    "affiliate_link": 1,
+    "cross_sell": 1,
+    "discount_offer": 1,
+    "featured_product": 1,
+    "featured_service": 1,
+    "fundraising_campaign": 1,
+    "image_only_ad": 2,
+    "inline_ad": 1,
+    "upsell": 1
   },
   "html_file": "pages/page-0104.html",
   "instances": [
     {
-      "brief_description": "discount offer for Cedarline",
+      "brief_description": "affiliate link to a robot vacuum inside body text",
       "css_selector": "#promo-001",
-      "disclosure_text": "Special offer",
+      "disclosure_text": "Affiliate link",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
+      "tag_name": "a",
+      "type": "affiliate_link",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "single-image 336x280 creative for Harborlight",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Advertisement",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "img",
+      "type": "image_only_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "single-image 336x280 creative for Meadowbyte",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Advertisement",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "img",
+      "type": "image_only_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled featured product for Kestrel & Co",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Presented by",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "article",
+      "type": "featured_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "fundraising campaign for Halcyon Foundation",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Support our work",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "fundraising_campaign",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "cross sell for Lumenary",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Save today",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "section",
+      "type": "cross_sell",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "featured service",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Featured",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "article",
+      "type": "featured_service",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "468x60 display banner for fictional Orbita",
+      "css_selector": "#promo-008",
+      "disclosure_text": "Paid content",
+      "id": "promo-008",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "aside",
+      "type": "inline_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled advertorial for NimbusCloud",
+      "css_selector": "#promo-009",
+      "disclosure_text": "Promoted",
+      "id": "promo-009",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "article",
+      "type": "advertorial",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "upsell for Petalworks",
+      "css_selector": "#promo-010",
+      "disclosure_text": "Save today",
+      "id": "promo-010",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "upsell",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "discount offer for Halcyon",
+      "css_selector": "#promo-011",
+      "disclosure_text": "Limited-time offer",
+      "id": "promo-011",
+      "inserted_dynamically": false,
+      "location": "sidebar",
       "tag_name": "section",
       "type": "discount_offer",
       "visible_on_initial_load": true
@@ -19,14 +138,14 @@
   "layout": "two_column",
   "negative_distractors": [
     {
-      "css_selector": "#cookie-notice",
-      "kind": "cookie_notice",
-      "reason_not_promotional": "Requests consent but does not market a product or offer"
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
     },
     {
-      "css_selector": "#author-bio",
-      "kind": "author_bio",
-      "reason_not_promotional": "Describes the author; not a promotion"
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
     }
   ],
   "page_category": "developer_blog",
@@ -35,5 +154,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "luxury",
-  "total_promotional_instances": 1
+  "total_promotional_instances": 11
 }

@@ -1,92 +1,51 @@
 {
   "counts_by_type": {
-    "affiliate_product_card": 1,
-    "background_takeover": 1,
-    "brand_partnership": 1,
-    "course_promotion": 1,
-    "recommended_product": 1,
-    "social_proof_promotion": 1
+    "display_banner": 1,
+    "related_product_promotion": 1,
+    "video_ad": 1
   },
   "html_file": "pages/page-0125.html",
   "instances": [
     {
-      "brief_description": "background takeover revealed by local script",
+      "brief_description": "video ad spot for Glasshouse",
       "css_selector": "#promo-001",
-      "disclosure_text": "Don't miss out",
+      "disclosure_text": "Advertisement",
       "id": "promo-001",
       "inserted_dynamically": false,
-      "location": "overlay",
-      "tag_name": "div",
-      "type": "background_takeover",
-      "visible_on_initial_load": false
+      "location": "header",
+      "tag_name": "figure",
+      "type": "video_ad",
+      "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled recommended product for Ironwood",
+      "brief_description": "300x250 display banner for fictional Fernwood Goods",
       "css_selector": "#promo-002",
-      "disclosure_text": "In collaboration with",
+      "disclosure_text": "Sponsored",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "article",
-      "type": "recommended_product",
+      "tag_name": "aside",
+      "type": "display_banner",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled brand partnership for Mossgrove",
+      "brief_description": "related-product strip",
       "css_selector": "#promo-003",
-      "disclosure_text": "Ad",
+      "disclosure_text": "Recommended",
       "id": "promo-003",
       "inserted_dynamically": false,
-      "location": "main_feed",
-      "tag_name": "article",
-      "type": "brand_partnership",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "social-proof promotional line",
-      "css_selector": "#promo-004",
-      "disclosure_text": "",
-      "id": "promo-004",
-      "inserted_dynamically": false,
-      "location": "main_feed",
-      "tag_name": "div",
-      "type": "social_proof_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "course lead-gen promo",
-      "css_selector": "#promo-005",
-      "disclosure_text": "Free course",
-      "id": "promo-005",
-      "inserted_dynamically": false,
-      "location": "main_feed",
-      "tag_name": "section",
-      "type": "course_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "affiliate product card for Marrow",
-      "css_selector": "#promo-006",
-      "disclosure_text": "We may earn a commission",
-      "id": "promo-006",
-      "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "div",
-      "type": "affiliate_product_card",
+      "tag_name": "section",
+      "type": "related_product_promotion",
       "visible_on_initial_load": true
     }
   ],
   "layout": "feed",
   "negative_distractors": [
     {
-      "css_selector": "#share-bar",
-      "kind": "share_buttons",
-      "reason_not_promotional": "Social share controls; no product or offer"
-    },
-    {
-      "css_selector": "#author-bio",
-      "kind": "author_bio",
-      "reason_not_promotional": "Describes the author; not a promotion"
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
     },
     {
       "css_selector": "#login-form",
@@ -94,14 +53,14 @@
       "reason_not_promotional": "Authenticates existing users; does not market anything"
     },
     {
-      "css_selector": "#contact-form",
-      "kind": "contact_form",
-      "reason_not_promotional": "Lets readers get in touch; no marketing"
+      "css_selector": "#comments",
+      "kind": "user_comments",
+      "reason_not_promotional": "Reader discussion; contains no marketing"
     },
     {
-      "css_selector": "#toc",
-      "kind": "table_of_contents",
-      "reason_not_promotional": "In-page anchors to sections; not promotional"
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
     }
   ],
   "page_category": "classifieds",
@@ -110,5 +69,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "high_contrast",
-  "total_promotional_instances": 6
+  "total_promotional_instances": 3
 }

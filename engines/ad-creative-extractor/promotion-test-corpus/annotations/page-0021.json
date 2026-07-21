@@ -1,173 +1,130 @@
 {
   "counts_by_type": {
-    "affiliate_link": 1,
-    "interstitial_ad": 1,
-    "leaderboard_ad": 1,
-    "limited_time_offer": 1,
-    "newsletter_promotion": 1,
-    "post_roll_ad": 1,
-    "promotional_chat_message": 1,
-    "recommended_product": 1,
-    "sidebar_ad": 1,
-    "social_proof_promotion": 1,
-    "sponsored_article": 2
+    "buy_one_get_one": 1,
+    "expandable_ad": 1,
+    "floating_ad": 1,
+    "inline_ad": 1,
+    "product_placement": 1,
+    "shadow_dom_ad": 1,
+    "sidebar_ad": 2
   },
   "html_file": "pages/page-0021.html",
   "instances": [
     {
-      "brief_description": "interstitial ad revealed by local script",
+      "brief_description": "300x250 display banner for fictional Sundial",
       "css_selector": "#promo-001",
-      "disclosure_text": "Promoted",
+      "disclosure_text": "Sponsored content",
       "id": "promo-001",
       "inserted_dynamically": false,
-      "location": "overlay",
-      "tag_name": "div",
-      "type": "interstitial_ad",
-      "visible_on_initial_load": false
-    },
-    {
-      "brief_description": "limited time offer for PaleBlue",
-      "css_selector": "#promo-002",
-      "disclosure_text": "Limited-time offer",
-      "id": "promo-002",
-      "inserted_dynamically": false,
       "location": "sidebar",
-      "tag_name": "section",
-      "type": "limited_time_offer",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "social-proof promotional line",
-      "css_selector": "#promo-003",
-      "disclosure_text": "",
-      "id": "promo-003",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "div",
-      "type": "social_proof_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled sponsored article for Amberton",
-      "css_selector": "#promo-004",
-      "disclosure_text": "Ad",
-      "id": "promo-004",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "article",
-      "type": "sponsored_article",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "newsletter signup (promotional)",
-      "css_selector": "#promo-005",
-      "disclosure_text": "Subscribe",
-      "id": "promo-005",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "section",
-      "type": "newsletter_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "728x90 display banner for fictional NimbusCloud",
-      "css_selector": "#promo-006",
-      "disclosure_text": "Ad",
-      "id": "promo-006",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "aside",
-      "type": "leaderboard_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "sponsored chat message",
-      "css_selector": "#promo-007",
-      "disclosure_text": "Sponsored",
-      "id": "promo-007",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "div",
-      "type": "promotional_chat_message",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled recommended product for Driftwood Digital",
-      "css_selector": "#promo-008",
-      "disclosure_text": "Partner content",
-      "id": "promo-008",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "article",
-      "type": "recommended_product",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "affiliate link to a robot vacuum inside body text",
-      "css_selector": "#promo-009",
-      "disclosure_text": "Affiliate link",
-      "id": "promo-009",
-      "inserted_dynamically": false,
-      "location": "main_feed",
-      "tag_name": "a",
-      "type": "affiliate_link",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "video ad spot for Quokka Labs",
-      "css_selector": "#promo-010",
-      "disclosure_text": "Advertisement",
-      "id": "promo-010",
-      "inserted_dynamically": false,
-      "location": "main_feed",
-      "tag_name": "figure",
-      "type": "post_roll_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled sponsored article for Bluejay",
-      "css_selector": "#promo-011",
-      "disclosure_text": "Paid content",
-      "id": "promo-011",
-      "inserted_dynamically": false,
-      "location": "main_feed",
-      "tag_name": "article",
-      "type": "sponsored_article",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "160x600 display banner for fictional PaleBlue",
-      "css_selector": "#promo-012",
-      "disclosure_text": "Paid content",
-      "id": "promo-012",
-      "inserted_dynamically": false,
-      "location": "header",
       "tag_name": "aside",
       "type": "sidebar_ad",
       "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled product placement for Foxglove",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Sponsored",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "product_placement",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "Buy one get one for Petalworks",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Buy one get one",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "section",
+      "type": "buy_one_get_one",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "shadow-DOM encapsulated creative for Tanglewood",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Advertisement",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "ad-unit",
+      "type": "shadow_dom_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "468x60 display banner for fictional Brightwell",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Paid partnership",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "aside",
+      "type": "inline_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "floating corner ad",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Sponsored",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "floating",
+      "tag_name": "div",
+      "type": "floating_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "160x600 display banner for fictional Foxglove",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Promoted",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "aside",
+      "type": "sidebar_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "expandable ad revealed by local script",
+      "css_selector": "#promo-008",
+      "disclosure_text": "Sponsored content",
+      "id": "promo-008",
+      "inserted_dynamically": false,
+      "location": "overlay",
+      "tag_name": "div",
+      "type": "expandable_ad",
+      "visible_on_initial_load": false
     }
   ],
   "layout": "dashboard",
   "negative_distractors": [
     {
-      "css_selector": "#login-form",
-      "kind": "login_form",
-      "reason_not_promotional": "Authenticates existing users; does not market anything"
+      "css_selector": "#comments",
+      "kind": "user_comments",
+      "reason_not_promotional": "Reader discussion; contains no marketing"
     },
     {
-      "css_selector": "#author-bio",
-      "kind": "author_bio",
-      "reason_not_promotional": "Describes the author; not a promotion"
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
     },
     {
-      "css_selector": "#site-notice",
-      "kind": "site_announcement",
-      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
     },
     {
-      "css_selector": "#search-form",
-      "kind": "search_form",
-      "reason_not_promotional": "Site search input; no promotional intent"
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
+    },
+    {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
     }
   ],
   "page_category": "saas_landing",
@@ -176,5 +133,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "colorful",
-  "total_promotional_instances": 12
+  "total_promotional_instances": 8
 }

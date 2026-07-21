@@ -1,109 +1,56 @@
 {
   "counts_by_type": {
-    "credit_card_promotion": 1,
-    "exit_intent_popup": 1,
-    "flash_sale": 1,
-    "house_ad": 1,
-    "newsletter_promotion": 1,
-    "recommended_product": 1,
-    "sponsored_article": 1
+    "audio_ad": 1,
+    "bundle_offer": 1,
+    "pre_roll_ad": 1
   },
   "html_file": "pages/page-0148.html",
   "instances": [
     {
-      "brief_description": "flash sale for Cobalt Row",
+      "brief_description": "bundle offer for Cobalt Row",
       "css_selector": "#promo-001",
       "disclosure_text": "Limited-time offer",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
       "tag_name": "section",
-      "type": "flash_sale",
+      "type": "bundle_offer",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "exit intent popup revealed by local script",
+      "brief_description": "audio ad for Halcyon",
       "css_selector": "#promo-002",
-      "disclosure_text": "Sponsored content",
+      "disclosure_text": "Advertisement",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "overlay",
-      "tag_name": "div",
-      "type": "exit_intent_popup",
-      "visible_on_initial_load": false
+      "location": "header",
+      "tag_name": "figure",
+      "type": "audio_ad",
+      "visible_on_initial_load": true
     },
     {
-      "brief_description": "newsletter signup (promotional)",
+      "brief_description": "video ad spot for Delta Meridian",
       "css_selector": "#promo-003",
-      "disclosure_text": "Subscribe",
+      "disclosure_text": "Ad",
       "id": "promo-003",
       "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "section",
-      "type": "newsletter_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled recommended product for Mossgrove",
-      "css_selector": "#promo-004",
-      "disclosure_text": "Sponsored by",
-      "id": "promo-004",
-      "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "article",
-      "type": "recommended_product",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "house ad for another section for fictional Quokka Labs",
-      "css_selector": "#promo-005",
-      "disclosure_text": "From our newsroom",
-      "id": "promo-005",
-      "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "aside",
-      "type": "house_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "credit card promotion",
-      "css_selector": "#promo-006",
-      "disclosure_text": "Ad",
-      "id": "promo-006",
-      "inserted_dynamically": false,
-      "location": "article_body",
-      "tag_name": "article",
-      "type": "credit_card_promotion",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "native-styled sponsored article for Zephyr Air",
-      "css_selector": "#promo-007",
-      "disclosure_text": "Advertisement",
-      "id": "promo-007",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "article",
-      "type": "sponsored_article",
+      "tag_name": "figure",
+      "type": "pre_roll_ad",
       "visible_on_initial_load": true
     }
   ],
   "layout": "single_column",
   "negative_distractors": [
     {
-      "css_selector": "#comments",
-      "kind": "user_comments",
-      "reason_not_promotional": "Reader discussion; contains no marketing"
-    },
-    {
       "css_selector": "#author-bio",
       "kind": "author_bio",
       "reason_not_promotional": "Describes the author; not a promotion"
     },
     {
-      "css_selector": "#site-notice",
-      "kind": "site_announcement",
-      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
     }
   ],
   "page_category": "business_dashboard",
@@ -112,5 +59,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "dark",
-  "total_promotional_instances": 7
+  "total_promotional_instances": 3
 }

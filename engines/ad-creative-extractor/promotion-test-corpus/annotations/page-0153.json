@@ -1,30 +1,30 @@
 {
   "counts_by_type": {
-    "brand_partnership": 1,
-    "donation_appeal": 1
+    "giveaway": 1,
+    "sidebar_ad": 1
   },
   "html_file": "pages/page-0153.html",
   "instances": [
     {
-      "brief_description": "donation appeal for Fernwood Goods Foundation",
+      "brief_description": "Giveaway entry",
       "css_selector": "#promo-001",
-      "disclosure_text": "Support our work",
+      "disclosure_text": "Giveaway",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "header",
       "tag_name": "section",
-      "type": "donation_appeal",
+      "type": "giveaway",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled brand partnership for Wildcard Studios",
+      "brief_description": "300x250 display banner for fictional Wildcard Studios",
       "css_selector": "#promo-002",
-      "disclosure_text": "Paid content",
+      "disclosure_text": "Paid partnership",
       "id": "promo-002",
       "inserted_dynamically": false,
       "location": "header",
-      "tag_name": "article",
-      "type": "brand_partnership",
+      "tag_name": "aside",
+      "type": "sidebar_ad",
       "visible_on_initial_load": true
     }
   ],
@@ -36,9 +36,14 @@
       "reason_not_promotional": "Reader discussion; contains no marketing"
     },
     {
-      "css_selector": "#site-notice",
-      "kind": "site_announcement",
-      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
+    },
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
     },
     {
       "css_selector": "#pager",

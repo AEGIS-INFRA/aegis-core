@@ -1,102 +1,56 @@
 {
   "counts_by_type": {
-    "affiliate_link": 1,
-    "buy_one_get_one": 1,
-    "donation_appeal": 1,
-    "promotional_chat_message": 1,
-    "self_promotion": 1,
-    "sidebar_ad": 1
+    "featured_listing": 1,
+    "lead_generation_form": 1,
+    "sponsored_search_result": 1
   },
   "html_file": "pages/page-0209.html",
   "instances": [
     {
-      "brief_description": "donation appeal for Riverstone Bank Foundation",
+      "brief_description": "sponsored search result resembling an organic result",
       "css_selector": "#promo-001",
-      "disclosure_text": "Support our work",
+      "disclosure_text": "Sponsored",
       "id": "promo-001",
       "inserted_dynamically": false,
       "location": "main_feed",
-      "tag_name": "section",
-      "type": "donation_appeal",
+      "tag_name": "div",
+      "type": "sponsored_search_result",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "native-styled self promotion for Cedarline",
+      "brief_description": "featured listing",
       "css_selector": "#promo-002",
-      "disclosure_text": "Promoted",
+      "disclosure_text": "Featured",
       "id": "promo-002",
       "inserted_dynamically": false,
-      "location": "header",
+      "location": "main_feed",
       "tag_name": "article",
-      "type": "self_promotion",
+      "type": "featured_listing",
       "visible_on_initial_load": true
     },
     {
-      "brief_description": "sponsored chat message",
+      "brief_description": "lead-gen form (promotional)",
       "css_selector": "#promo-003",
-      "disclosure_text": "Sponsored",
+      "disclosure_text": "Download the guide",
       "id": "promo-003",
-      "inserted_dynamically": false,
-      "location": "header",
-      "tag_name": "div",
-      "type": "promotional_chat_message",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "Buy one get one for Fernwood Goods",
-      "css_selector": "#promo-004",
-      "disclosure_text": "Buy one get one",
-      "id": "promo-004",
       "inserted_dynamically": false,
       "location": "main_feed",
       "tag_name": "section",
-      "type": "buy_one_get_one",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "160x600 display banner for fictional Ironwood",
-      "css_selector": "#promo-005",
-      "disclosure_text": "Promoted",
-      "id": "promo-005",
-      "inserted_dynamically": false,
-      "location": "main_feed",
-      "tag_name": "aside",
-      "type": "sidebar_ad",
-      "visible_on_initial_load": true
-    },
-    {
-      "brief_description": "affiliate link to a project tracker inside body text",
-      "css_selector": "#promo-006",
-      "disclosure_text": "As an affiliate we earn from qualifying buys",
-      "id": "promo-006",
-      "inserted_dynamically": false,
-      "location": "sidebar",
-      "tag_name": "a",
-      "type": "affiliate_link",
+      "type": "lead_generation_form",
       "visible_on_initial_load": true
     }
   ],
   "layout": "dashboard",
   "negative_distractors": [
     {
-      "css_selector": "#cookie-notice",
-      "kind": "cookie_notice",
-      "reason_not_promotional": "Requests consent but does not market a product or offer"
-    },
-    {
-      "css_selector": "#author-bio",
-      "kind": "author_bio",
-      "reason_not_promotional": "Describes the author; not a promotion"
+      "css_selector": "#comments",
+      "kind": "user_comments",
+      "reason_not_promotional": "Reader discussion; contains no marketing"
     },
     {
       "css_selector": "#pager",
       "kind": "pagination",
       "reason_not_promotional": "Navigation between pages of content; not promotional"
-    },
-    {
-      "css_selector": "#legal-notice",
-      "kind": "legal_notice",
-      "reason_not_promotional": "Legal/terms text; informational only"
     }
   ],
   "page_category": "classifieds",
@@ -105,5 +59,5 @@
   "schema_version": "1.0",
   "seed": 20260720,
   "theme": "retro",
-  "total_promotional_instances": 6
+  "total_promotional_instances": 3
 }
