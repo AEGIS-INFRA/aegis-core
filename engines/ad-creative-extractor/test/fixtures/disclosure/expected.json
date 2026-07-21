@@ -1,0 +1,114 @@
+[
+  {
+    "caseId": "G1-sibling-compact-ad",
+    "file": "disc-sibling-compact-ad.html",
+    "surfaceId": "innocent-post",
+    "description": "Editorial post beside a compact ad — must not inherit the ad's disclosure",
+    "expected": {
+      "score": 0.0,
+      "detected": false,
+      "firedSignals": [],
+      "disclosure": { "own": false, "aria": false, "nearby": false }
+    },
+    "target": null,
+    "before12_0": "Scored 0.45 and was detected. The neighbouring ad's text is under 80 characters, and the old isLabelLike guard tested only length, so the ad was indistinguishable from a disclosure label. The sibling now fails the structural test: it carries child elements and a call to action."
+  },
+  {
+    "caseId": "G2-sibling-script",
+    "file": "disc-sibling-script.html",
+    "surfaceId": "page-script",
+    "description": "A <script> beside a promo must never be a candidate",
+    "expected": {
+      "score": 0.0,
+      "detected": false,
+      "firedSignals": [],
+      "disclosure": { "own": false, "aria": false, "nearby": false }
+    },
+    "target": null,
+    "before12_0": "Scored 0.45 as an advertisement. 17 of the corpus's 83 false positives were script tags sitting beside a fixed-position promo. Now defended twice over: the sibling no longer reads as a label, and CandidateDetector refuses non-rendered tags outright."
+  },
+  {
+    "caseId": "G3-sibling-true-label",
+    "file": "disc-sibling-true-label.html",
+    "surfaceId": "labelled-ad",
+    "description": "Genuine ad whose disclosure sits in a sibling label — must still fire",
+    "expected": {
+      "score": 0.65,
+      "detected": true,
+      "firedSignals": ["explicit_disclosure_label", "ad_attr_tokens"],
+      "disclosure": { "own": false, "aria": false, "nearby": true }
+    },
+    "target": null,
+    "before12_0": "Unchanged at 0.65. This is the case the proximity rule exists for, and the guard must never break it: a childless <span> with no interactive descendant is exactly what a disclosure label looks like."
+  },
+  {
+    "caseId": "G4-sibling-long-ad",
+    "file": "disc-sibling-long-ad.html",
+    "surfaceId": "innocent-post-long",
+    "description": "Neighbouring ad over 80 chars — was already suppressed, still is",
+    "expected": {
+      "score": 0.0,
+      "detected": false,
+      "firedSignals": [],
+      "disclosure": { "own": false, "aria": false, "nearby": false }
+    },
+    "target": null,
+    "before12_0": "Unchanged. The old length guard already caught this one; it only failed on ads short enough to pass for labels."
+  },
+  {
+    "caseId": "G5-boundary-79",
+    "file": "disc-boundary-79.html",
+    "surfaceId": "neighbour-79",
+    "description": "Sibling is 79 chars, childless, no CTA — label-shaped, so it fires",
+    "expected": {
+      "score": 0.45,
+      "detected": true,
+      "firedSignals": ["explicit_disclosure_label"],
+      "disclosure": { "own": false, "aria": false, "nearby": true }
+    },
+    "target": null,
+    "before12_0": "Unchanged at 0.45, but for a better reason. Length is still a necessary condition; it is no longer a sufficient one. This sibling passes the structural test honestly — no child elements, no call to action — so treating it as a label is defensible."
+  },
+  {
+    "caseId": "G6-boundary-81",
+    "file": "disc-boundary-81.html",
+    "surfaceId": "neighbour-81",
+    "description": "Sibling is 81 chars — over the length cap, so it does not fire",
+    "expected": {
+      "score": 0.0,
+      "detected": false,
+      "firedSignals": [],
+      "disclosure": { "own": false, "aria": false, "nearby": false }
+    },
+    "target": null,
+    "before12_0": "Unchanged. Pairs with G5 to pin length as a necessary condition."
+  },
+  {
+    "caseId": "G7-parent-aria",
+    "file": "disc-parent-aria.html",
+    "surfaceId": "child-a",
+    "description": "Children of a multi-child labelled container must not inherit its aria-label",
+    "expected": {
+      "score": 0.0,
+      "detected": false,
+      "firedSignals": [],
+      "disclosure": { "own": false, "aria": false, "nearby": false }
+    },
+    "target": null,
+    "before12_0": "Both children scored 0.45. The parent-aria-label path had no guard at all — unlike the sibling paths it never called isLabelLike — so every child of a labelled container inherited, and the false-positive count scaled with child count. Now the label transfers only when the container holds exactly one element, on the reasoning that an aria-label describes the whole container."
+  },
+  {
+    "caseId": "G8-feed-flanked",
+    "file": "disc-feed-flanked.html",
+    "surfaceId": "flanked-post",
+    "description": "Feed post between two promos — the commonest false-positive shape",
+    "expected": {
+      "score": 0.0,
+      "detected": false,
+      "firedSignals": [],
+      "disclosure": { "own": false, "aria": false, "nearby": false }
+    },
+    "target": null,
+    "before12_0": "Scored 0.45. 29 of the 83 corpus false positives were this shape, and the grouper could not remove them: it merges only on DOM lineage, and a post is a sibling of the promo beside it, not an ancestor or descendant."
+  }
+]

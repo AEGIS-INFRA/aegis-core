@@ -114,11 +114,13 @@ describe("extractFeatures — feature wiring", () => {
 // with a real browser that provides cross-origin detection and real layout.
 // ---------------------------------------------------------------------------
 describe("scoring checkpoint", () => {
-  it("sticky-promo: score is in [0.40, 0.69] (possible band)", () => {
+  it("sticky-promo: score is in [0.70, 0.89] (likely band)", () => {
+    // 12.4 added promotional_language, which fires on "Limited time ... half
+    // price" — both urgency and price phrasing. The surface was 0.45 before.
     const el = document.getElementById("sticky-promo")!;
     const s = score(extractFeatures(el));
-    expect(s).toBeGreaterThanOrEqual(0.40);
-    expect(s).toBeLessThanOrEqual(0.69);
+    expect(s).toBeGreaterThanOrEqual(0.70);
+    expect(s).toBeLessThanOrEqual(0.89);
   });
 
   it("editorial-recommendations: score is in [0.00, 0.39] (unlikely band)", () => {

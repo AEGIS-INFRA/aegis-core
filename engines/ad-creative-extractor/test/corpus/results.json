@@ -1,611 +1,6024 @@
 {
-  "pagesScanned": 300,
-  "totalAnnotated": 1722,
-  "totalMatched": 578,
-  "instanceRecall": 0.3356562137049942,
-  "totalDetections": 614,
-  "kindTotals": {
-    "exact": 510,
-    "container": 21,
-    "distractor": 0,
-    "spurious": 83
+  "generatedAt": "2026-07-21T18:15:34.945Z",
+  "run": {
+    "pagesScanned": 300,
+    "corpusBytes": 3143118,
+    "wallMs": 17608,
+    "detectorMsTotal": 11417.662099999992,
+    "detectorMsMean": 38.05887366666664,
+    "detectorMsMedian": 36.180599999999686,
+    "detectorMsMax": 153.5052999999998
   },
-  "precision": 0.8306188925081434,
+  "aggregate": {
+    "expected": 1722,
+    "detected": 1141,
+    "accuracy": 0.6626016260162602,
+    "emitted": 1567,
+    "kindTotals": {
+      "exact": 1487,
+      "container": 64,
+      "distractor": 0,
+      "spurious": 16
+    },
+    "precision": 0.9489470325462668,
+    "pagesFullRecall": 73,
+    "pagesZeroRecall": 20,
+    "typesCovered": 97,
+    "typesNeverDetected": 7
+  },
+  "pages": [
+    {
+      "pageId": "page-0001",
+      "pageCategory": "news_publication",
+      "sizeBytes": 12065,
+      "startedAt": "2026-07-21T18:15:35.013Z",
+      "endedAt": "2026-07-21T18:15:35.167Z",
+      "durationMs": 153.5052999999998,
+      "expected": 12,
+      "detected": 6,
+      "emitted": 8,
+      "accuracy": 0.5,
+      "counts": {
+        "exact": 8,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0002",
+      "pageCategory": "blog",
+      "sizeBytes": 9847,
+      "startedAt": "2026-07-21T18:15:35.213Z",
+      "endedAt": "2026-07-21T18:15:35.277Z",
+      "durationMs": 63.751000000000204,
+      "expected": 2,
+      "detected": 2,
+      "emitted": 3,
+      "accuracy": 1,
+      "counts": {
+        "exact": 3,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0003",
+      "pageCategory": "online_store",
+      "sizeBytes": 10903,
+      "startedAt": "2026-07-21T18:15:35.315Z",
+      "endedAt": "2026-07-21T18:15:35.385Z",
+      "durationMs": 69.67250000000058,
+      "expected": 10,
+      "detected": 4,
+      "emitted": 6,
+      "accuracy": 0.4,
+      "counts": {
+        "exact": 6,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0004",
+      "pageCategory": "product_review",
+      "sizeBytes": 8928,
+      "startedAt": "2026-07-21T18:15:35.407Z",
+      "endedAt": "2026-07-21T18:15:35.454Z",
+      "durationMs": 47.071899999999914,
+      "expected": 4,
+      "detected": 3,
+      "emitted": 5,
+      "accuracy": 0.75,
+      "counts": {
+        "exact": 5,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0005",
+      "pageCategory": "search_engine",
+      "sizeBytes": 14520,
+      "startedAt": "2026-07-21T18:15:35.508Z",
+      "endedAt": "2026-07-21T18:15:35.593Z",
+      "durationMs": 84.8139000000001,
+      "expected": 9,
+      "detected": 5,
+      "emitted": 8,
+      "accuracy": 0.5555555555555556,
+      "counts": {
+        "exact": 8,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0006",
+      "pageCategory": "social_media_feed",
+      "sizeBytes": 11647,
+      "startedAt": "2026-07-21T18:15:35.648Z",
+      "endedAt": "2026-07-21T18:15:35.705Z",
+      "durationMs": 56.465800000000854,
+      "expected": 7,
+      "detected": 4,
+      "emitted": 7,
+      "accuracy": 0.5714285714285714,
+      "counts": {
+        "exact": 7,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0007",
+      "pageCategory": "video_platform",
+      "sizeBytes": 7429,
+      "startedAt": "2026-07-21T18:15:35.722Z",
+      "endedAt": "2026-07-21T18:15:35.777Z",
+      "durationMs": 54.840799999999945,
+      "expected": 2,
+      "detected": 1,
+      "emitted": 2,
+      "accuracy": 0.5,
+      "counts": {
+        "exact": 2,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0008",
+      "pageCategory": "streaming_service",
+      "sizeBytes": 8105,
+      "startedAt": "2026-07-21T18:15:35.795Z",
+      "endedAt": "2026-07-21T18:15:35.829Z",
+      "durationMs": 33.940200000000004,
+      "expected": 2,
+      "detected": 2,
+      "emitted": 3,
+      "accuracy": 1,
+      "counts": {
+        "exact": 3,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0009",
+      "pageCategory": "recipe",
+      "sizeBytes": 7419,
+      "startedAt": "2026-07-21T18:15:35.860Z",
+      "endedAt": "2026-07-21T18:15:35.885Z",
+      "durationMs": 25.07840000000033,
+      "expected": 1,
+      "detected": 0,
+      "emitted": 0,
+      "accuracy": 0,
+      "counts": {
+        "exact": 0,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0010",
+      "pageCategory": "travel_booking",
+      "sizeBytes": 12858,
+      "startedAt": "2026-07-21T18:15:35.916Z",
+      "endedAt": "2026-07-21T18:15:35.984Z",
+      "durationMs": 67.92669999999998,
+      "expected": 7,
+      "detected": 2,
+      "emitted": 3,
+      "accuracy": 0.2857142857142857,
+      "counts": {
+        "exact": 3,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0011",
+      "pageCategory": "hotel",
+      "sizeBytes": 12846,
+      "startedAt": "2026-07-21T18:15:36.011Z",
+      "endedAt": "2026-07-21T18:15:36.095Z",
+      "durationMs": 83.29200000000037,
+      "expected": 7,
+      "detected": 3,
+      "emitted": 4,
+      "accuracy": 0.42857142857142855,
+      "counts": {
+        "exact": 4,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0012",
+      "pageCategory": "airline",
+      "sizeBytes": 11401,
+      "startedAt": "2026-07-21T18:15:36.118Z",
+      "endedAt": "2026-07-21T18:15:36.174Z",
+      "durationMs": 56.6868000000004,
+      "expected": 6,
+      "detected": 6,
+      "emitted": 9,
+      "accuracy": 1,
+      "counts": {
+        "exact": 8,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 1
+      }
+    },
+    {
+      "pageId": "page-0013",
+      "pageCategory": "restaurant",
+      "sizeBytes": 7102,
+      "startedAt": "2026-07-21T18:15:36.184Z",
+      "endedAt": "2026-07-21T18:15:36.214Z",
+      "durationMs": 29.929200000000492,
+      "expected": 3,
+      "detected": 3,
+      "emitted": 3,
+      "accuracy": 1,
+      "counts": {
+        "exact": 2,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0014",
+      "pageCategory": "food_delivery",
+      "sizeBytes": 10992,
+      "startedAt": "2026-07-21T18:15:36.281Z",
+      "endedAt": "2026-07-21T18:15:36.321Z",
+      "durationMs": 40.08460000000014,
+      "expected": 10,
+      "detected": 7,
+      "emitted": 8,
+      "accuracy": 0.7,
+      "counts": {
+        "exact": 7,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0015",
+      "pageCategory": "real_estate",
+      "sizeBytes": 13885,
+      "startedAt": "2026-07-21T18:15:36.378Z",
+      "endedAt": "2026-07-21T18:15:36.429Z",
+      "durationMs": 51.26350000000002,
+      "expected": 14,
+      "detected": 8,
+      "emitted": 11,
+      "accuracy": 0.5714285714285714,
+      "counts": {
+        "exact": 11,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0016",
+      "pageCategory": "job_board",
+      "sizeBytes": 9304,
+      "startedAt": "2026-07-21T18:15:36.458Z",
+      "endedAt": "2026-07-21T18:15:36.513Z",
+      "durationMs": 55.66060000000016,
+      "expected": 4,
+      "detected": 4,
+      "emitted": 2,
+      "accuracy": 1,
+      "counts": {
+        "exact": 1,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0017",
+      "pageCategory": "university",
+      "sizeBytes": 15703,
+      "startedAt": "2026-07-21T18:15:36.552Z",
+      "endedAt": "2026-07-21T18:15:36.636Z",
+      "durationMs": 83.16700000000037,
+      "expected": 14,
+      "detected": 9,
+      "emitted": 14,
+      "accuracy": 0.6428571428571429,
+      "counts": {
+        "exact": 14,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0018",
+      "pageCategory": "online_course",
+      "sizeBytes": 11738,
+      "startedAt": "2026-07-21T18:15:36.665Z",
+      "endedAt": "2026-07-21T18:15:36.759Z",
+      "durationMs": 93.75799999999981,
+      "expected": 3,
+      "detected": 1,
+      "emitted": 2,
+      "accuracy": 0.3333333333333333,
+      "counts": {
+        "exact": 2,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0019",
+      "pageCategory": "documentation",
+      "sizeBytes": 9744,
+      "startedAt": "2026-07-21T18:15:36.780Z",
+      "endedAt": "2026-07-21T18:15:36.830Z",
+      "durationMs": 49.98279999999977,
+      "expected": 3,
+      "detected": 2,
+      "emitted": 5,
+      "accuracy": 0.6666666666666666,
+      "counts": {
+        "exact": 5,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0020",
+      "pageCategory": "developer_blog",
+      "sizeBytes": 7194,
+      "startedAt": "2026-07-21T18:15:36.848Z",
+      "endedAt": "2026-07-21T18:15:36.880Z",
+      "durationMs": 31.775800000000345,
+      "expected": 1,
+      "detected": 1,
+      "emitted": 2,
+      "accuracy": 1,
+      "counts": {
+        "exact": 2,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0021",
+      "pageCategory": "saas_landing",
+      "sizeBytes": 11382,
+      "startedAt": "2026-07-21T18:15:36.910Z",
+      "endedAt": "2026-07-21T18:15:36.954Z",
+      "durationMs": 44.095400000000154,
+      "expected": 8,
+      "detected": 7,
+      "emitted": 9,
+      "accuracy": 0.875,
+      "counts": {
+        "exact": 9,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0022",
+      "pageCategory": "business_dashboard",
+      "sizeBytes": 8613,
+      "startedAt": "2026-07-21T18:15:36.966Z",
+      "endedAt": "2026-07-21T18:15:36.989Z",
+      "durationMs": 23.492199999999684,
+      "expected": 4,
+      "detected": 3,
+      "emitted": 4,
+      "accuracy": 0.75,
+      "counts": {
+        "exact": 4,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0023",
+      "pageCategory": "banking",
+      "sizeBytes": 9117,
+      "startedAt": "2026-07-21T18:15:37.004Z",
+      "endedAt": "2026-07-21T18:15:37.032Z",
+      "durationMs": 27.61040000000048,
+      "expected": 1,
+      "detected": 0,
+      "emitted": 0,
+      "accuracy": 0,
+      "counts": {
+        "exact": 0,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0024",
+      "pageCategory": "insurance",
+      "sizeBytes": 8934,
+      "startedAt": "2026-07-21T18:15:37.048Z",
+      "endedAt": "2026-07-21T18:15:37.086Z",
+      "durationMs": 38.53990000000067,
+      "expected": 4,
+      "detected": 2,
+      "emitted": 3,
+      "accuracy": 0.5,
+      "counts": {
+        "exact": 3,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0025",
+      "pageCategory": "personal_finance_blog",
+      "sizeBytes": 10376,
+      "startedAt": "2026-07-21T18:15:37.191Z",
+      "endedAt": "2026-07-21T18:15:37.223Z",
+      "durationMs": 32.34940000000006,
+      "expected": 2,
+      "detected": 1,
+      "emitted": 2,
+      "accuracy": 0.5,
+      "counts": {
+        "exact": 2,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0026",
+      "pageCategory": "healthcare_info",
+      "sizeBytes": 8435,
+      "startedAt": "2026-07-21T18:15:37.240Z",
+      "endedAt": "2026-07-21T18:15:37.273Z",
+      "durationMs": 32.64050000000043,
+      "expected": 2,
+      "detected": 1,
+      "emitted": 1,
+      "accuracy": 0.5,
+      "counts": {
+        "exact": 1,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0027",
+      "pageCategory": "fitness",
+      "sizeBytes": 6527,
+      "startedAt": "2026-07-21T18:15:37.319Z",
+      "endedAt": "2026-07-21T18:15:37.349Z",
+      "durationMs": 30.0632999999998,
+      "expected": 1,
+      "detected": 1,
+      "emitted": 2,
+      "accuracy": 1,
+      "counts": {
+        "exact": 2,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0028",
+      "pageCategory": "sports_news",
+      "sizeBytes": 10145,
+      "startedAt": "2026-07-21T18:15:37.390Z",
+      "endedAt": "2026-07-21T18:15:37.423Z",
+      "durationMs": 33.005199999999604,
+      "expected": 5,
+      "detected": 2,
+      "emitted": 4,
+      "accuracy": 0.4,
+      "counts": {
+        "exact": 4,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0029",
+      "pageCategory": "gaming_community",
+      "sizeBytes": 7931,
+      "startedAt": "2026-07-21T18:15:37.437Z",
+      "endedAt": "2026-07-21T18:15:37.465Z",
+      "durationMs": 27.65400000000045,
+      "expected": 2,
+      "detected": 2,
+      "emitted": 4,
+      "accuracy": 1,
+      "counts": {
+        "exact": 4,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0030",
+      "pageCategory": "forum",
+      "sizeBytes": 14789,
+      "startedAt": "2026-07-21T18:15:37.500Z",
+      "endedAt": "2026-07-21T18:15:37.567Z",
+      "durationMs": 67.77059999999983,
+      "expected": 12,
+      "detected": 9,
+      "emitted": 14,
+      "accuracy": 0.75,
+      "counts": {
+        "exact": 14,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0031",
+      "pageCategory": "event",
+      "sizeBytes": 8461,
+      "startedAt": "2026-07-21T18:15:37.582Z",
+      "endedAt": "2026-07-21T18:15:37.619Z",
+      "durationMs": 37.096300000000156,
+      "expected": 3,
+      "detected": 2,
+      "emitted": 3,
+      "accuracy": 0.6666666666666666,
+      "counts": {
+        "exact": 3,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0032",
+      "pageCategory": "conference",
+      "sizeBytes": 9909,
+      "startedAt": "2026-07-21T18:15:37.637Z",
+      "endedAt": "2026-07-21T18:15:37.676Z",
+      "durationMs": 38.606799999999566,
+      "expected": 4,
+      "detected": 4,
+      "emitted": 3,
+      "accuracy": 1,
+      "counts": {
+        "exact": 2,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0033",
+      "pageCategory": "charity",
+      "sizeBytes": 10165,
+      "startedAt": "2026-07-21T18:15:37.699Z",
+      "endedAt": "2026-07-21T18:15:37.742Z",
+      "durationMs": 43.357600000000275,
+      "expected": 2,
+      "detected": 2,
+      "emitted": 3,
+      "accuracy": 1,
+      "counts": {
+        "exact": 3,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0034",
+      "pageCategory": "government_portal",
+      "sizeBytes": 13296,
+      "startedAt": "2026-07-21T18:15:37.801Z",
+      "endedAt": "2026-07-21T18:15:37.840Z",
+      "durationMs": 39.16520000000037,
+      "expected": 8,
+      "detected": 5,
+      "emitted": 7,
+      "accuracy": 0.625,
+      "counts": {
+        "exact": 7,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0035",
+      "pageCategory": "local_business",
+      "sizeBytes": 11106,
+      "startedAt": "2026-07-21T18:15:37.861Z",
+      "endedAt": "2026-07-21T18:15:37.888Z",
+      "durationMs": 26.161799999999857,
+      "expected": 8,
+      "detected": 4,
+      "emitted": 5,
+      "accuracy": 0.5,
+      "counts": {
+        "exact": 5,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0036",
+      "pageCategory": "portfolio",
+      "sizeBytes": 9794,
+      "startedAt": "2026-07-21T18:15:37.906Z",
+      "endedAt": "2026-07-21T18:15:37.942Z",
+      "durationMs": 36.252700000000004,
+      "expected": 5,
+      "detected": 4,
+      "emitted": 6,
+      "accuracy": 0.8,
+      "counts": {
+        "exact": 6,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0037",
+      "pageCategory": "podcast",
+      "sizeBytes": 10614,
+      "startedAt": "2026-07-21T18:15:37.976Z",
+      "endedAt": "2026-07-21T18:15:38.016Z",
+      "durationMs": 40.19239999999991,
+      "expected": 3,
+      "detected": 1,
+      "emitted": 3,
+      "accuracy": 0.3333333333333333,
+      "counts": {
+        "exact": 3,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0038",
+      "pageCategory": "music",
+      "sizeBytes": 11663,
+      "startedAt": "2026-07-21T18:15:38.034Z",
+      "endedAt": "2026-07-21T18:15:38.070Z",
+      "durationMs": 36.349599999999555,
+      "expected": 8,
+      "detected": 4,
+      "emitted": 7,
+      "accuracy": 0.5,
+      "counts": {
+        "exact": 5,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 2
+      }
+    },
+    {
+      "pageId": "page-0039",
+      "pageCategory": "book_review",
+      "sizeBytes": 10771,
+      "startedAt": "2026-07-21T18:15:38.096Z",
+      "endedAt": "2026-07-21T18:15:38.133Z",
+      "durationMs": 36.42370000000028,
+      "expected": 4,
+      "detected": 3,
+      "emitted": 4,
+      "accuracy": 0.75,
+      "counts": {
+        "exact": 4,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0040",
+      "pageCategory": "magazine",
+      "sizeBytes": 8762,
+      "startedAt": "2026-07-21T18:15:38.148Z",
+      "endedAt": "2026-07-21T18:15:38.190Z",
+      "durationMs": 42.899600000000646,
+      "expected": 5,
+      "detected": 2,
+      "emitted": 3,
+      "accuracy": 0.4,
+      "counts": {
+        "exact": 3,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0041",
+      "pageCategory": "classifieds",
+      "sizeBytes": 9699,
+      "startedAt": "2026-07-21T18:15:38.205Z",
+      "endedAt": "2026-07-21T18:15:38.234Z",
+      "durationMs": 29.342800000000352,
+      "expected": 4,
+      "detected": 4,
+      "emitted": 5,
+      "accuracy": 1,
+      "counts": {
+        "exact": 4,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0042",
+      "pageCategory": "comparison",
+      "sizeBytes": 13403,
+      "startedAt": "2026-07-21T18:15:38.252Z",
+      "endedAt": "2026-07-21T18:15:38.318Z",
+      "durationMs": 65.80529999999999,
+      "expected": 8,
+      "detected": 8,
+      "emitted": 9,
+      "accuracy": 1,
+      "counts": {
+        "exact": 8,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0043",
+      "pageCategory": "news_publication",
+      "sizeBytes": 8759,
+      "startedAt": "2026-07-21T18:15:38.337Z",
+      "endedAt": "2026-07-21T18:15:38.365Z",
+      "durationMs": 28.06550000000061,
+      "expected": 4,
+      "detected": 4,
+      "emitted": 7,
+      "accuracy": 1,
+      "counts": {
+        "exact": 7,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0044",
+      "pageCategory": "blog",
+      "sizeBytes": 8026,
+      "startedAt": "2026-07-21T18:15:38.374Z",
+      "endedAt": "2026-07-21T18:15:38.392Z",
+      "durationMs": 18.183599999999387,
+      "expected": 4,
+      "detected": 3,
+      "emitted": 3,
+      "accuracy": 0.75,
+      "counts": {
+        "exact": 2,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0045",
+      "pageCategory": "online_store",
+      "sizeBytes": 14237,
+      "startedAt": "2026-07-21T18:15:38.426Z",
+      "endedAt": "2026-07-21T18:15:38.466Z",
+      "durationMs": 40.36490000000049,
+      "expected": 8,
+      "detected": 4,
+      "emitted": 8,
+      "accuracy": 0.5,
+      "counts": {
+        "exact": 8,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0046",
+      "pageCategory": "product_review",
+      "sizeBytes": 8139,
+      "startedAt": "2026-07-21T18:15:38.480Z",
+      "endedAt": "2026-07-21T18:15:38.501Z",
+      "durationMs": 20.576499999999214,
+      "expected": 3,
+      "detected": 1,
+      "emitted": 2,
+      "accuracy": 0.3333333333333333,
+      "counts": {
+        "exact": 2,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0047",
+      "pageCategory": "search_engine",
+      "sizeBytes": 18088,
+      "startedAt": "2026-07-21T18:15:38.524Z",
+      "endedAt": "2026-07-21T18:15:38.610Z",
+      "durationMs": 86.53300000000127,
+      "expected": 13,
+      "detected": 4,
+      "emitted": 7,
+      "accuracy": 0.3076923076923077,
+      "counts": {
+        "exact": 7,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0048",
+      "pageCategory": "social_media_feed",
+      "sizeBytes": 12061,
+      "startedAt": "2026-07-21T18:15:38.663Z",
+      "endedAt": "2026-07-21T18:15:38.713Z",
+      "durationMs": 50.381100000000515,
+      "expected": 10,
+      "detected": 5,
+      "emitted": 11,
+      "accuracy": 0.5,
+      "counts": {
+        "exact": 11,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0049",
+      "pageCategory": "video_platform",
+      "sizeBytes": 9614,
+      "startedAt": "2026-07-21T18:15:38.739Z",
+      "endedAt": "2026-07-21T18:15:38.847Z",
+      "durationMs": 107.41969999999856,
+      "expected": 6,
+      "detected": 5,
+      "emitted": 4,
+      "accuracy": 0.8333333333333334,
+      "counts": {
+        "exact": 3,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0050",
+      "pageCategory": "streaming_service",
+      "sizeBytes": 13608,
+      "startedAt": "2026-07-21T18:15:38.884Z",
+      "endedAt": "2026-07-21T18:15:38.935Z",
+      "durationMs": 50.85159999999996,
+      "expected": 11,
+      "detected": 6,
+      "emitted": 9,
+      "accuracy": 0.5454545454545454,
+      "counts": {
+        "exact": 9,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0051",
+      "pageCategory": "recipe",
+      "sizeBytes": 11595,
+      "startedAt": "2026-07-21T18:15:38.961Z",
+      "endedAt": "2026-07-21T18:15:38.997Z",
+      "durationMs": 36.290899999999965,
+      "expected": 9,
+      "detected": 5,
+      "emitted": 8,
+      "accuracy": 0.5555555555555556,
+      "counts": {
+        "exact": 8,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0052",
+      "pageCategory": "travel_booking",
+      "sizeBytes": 14274,
+      "startedAt": "2026-07-21T18:15:39.039Z",
+      "endedAt": "2026-07-21T18:15:39.079Z",
+      "durationMs": 39.32619999999952,
+      "expected": 8,
+      "detected": 6,
+      "emitted": 9,
+      "accuracy": 0.75,
+      "counts": {
+        "exact": 9,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0053",
+      "pageCategory": "hotel",
+      "sizeBytes": 10690,
+      "startedAt": "2026-07-21T18:15:39.107Z",
+      "endedAt": "2026-07-21T18:15:39.142Z",
+      "durationMs": 35.376000000000204,
+      "expected": 7,
+      "detected": 3,
+      "emitted": 6,
+      "accuracy": 0.42857142857142855,
+      "counts": {
+        "exact": 6,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0054",
+      "pageCategory": "airline",
+      "sizeBytes": 10165,
+      "startedAt": "2026-07-21T18:15:39.158Z",
+      "endedAt": "2026-07-21T18:15:39.197Z",
+      "durationMs": 39.51710000000094,
+      "expected": 4,
+      "detected": 3,
+      "emitted": 6,
+      "accuracy": 0.75,
+      "counts": {
+        "exact": 6,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0055",
+      "pageCategory": "restaurant",
+      "sizeBytes": 10493,
+      "startedAt": "2026-07-21T18:15:39.220Z",
+      "endedAt": "2026-07-21T18:15:39.266Z",
+      "durationMs": 45.8117000000002,
+      "expected": 8,
+      "detected": 5,
+      "emitted": 9,
+      "accuracy": 0.625,
+      "counts": {
+        "exact": 9,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0056",
+      "pageCategory": "food_delivery",
+      "sizeBytes": 9669,
+      "startedAt": "2026-07-21T18:15:39.281Z",
+      "endedAt": "2026-07-21T18:15:39.319Z",
+      "durationMs": 38.34770000000026,
+      "expected": 5,
+      "detected": 5,
+      "emitted": 4,
+      "accuracy": 1,
+      "counts": {
+        "exact": 3,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0057",
+      "pageCategory": "real_estate",
+      "sizeBytes": 9673,
+      "startedAt": "2026-07-21T18:15:39.334Z",
+      "endedAt": "2026-07-21T18:15:39.368Z",
+      "durationMs": 34.20730000000003,
+      "expected": 4,
+      "detected": 4,
+      "emitted": 7,
+      "accuracy": 1,
+      "counts": {
+        "exact": 7,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0058",
+      "pageCategory": "job_board",
+      "sizeBytes": 11202,
+      "startedAt": "2026-07-21T18:15:39.392Z",
+      "endedAt": "2026-07-21T18:15:39.427Z",
+      "durationMs": 35.31770000000142,
+      "expected": 6,
+      "detected": 5,
+      "emitted": 8,
+      "accuracy": 0.8333333333333334,
+      "counts": {
+        "exact": 8,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0059",
+      "pageCategory": "university",
+      "sizeBytes": 10884,
+      "startedAt": "2026-07-21T18:15:39.450Z",
+      "endedAt": "2026-07-21T18:15:39.478Z",
+      "durationMs": 27.689400000001115,
+      "expected": 8,
+      "detected": 6,
+      "emitted": 12,
+      "accuracy": 0.75,
+      "counts": {
+        "exact": 12,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0060",
+      "pageCategory": "online_course",
+      "sizeBytes": 6958,
+      "startedAt": "2026-07-21T18:15:39.490Z",
+      "endedAt": "2026-07-21T18:15:39.524Z",
+      "durationMs": 33.44959999999992,
+      "expected": 1,
+      "detected": 1,
+      "emitted": 1,
+      "accuracy": 1,
+      "counts": {
+        "exact": 1,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0061",
+      "pageCategory": "documentation",
+      "sizeBytes": 9457,
+      "startedAt": "2026-07-21T18:15:39.542Z",
+      "endedAt": "2026-07-21T18:15:39.584Z",
+      "durationMs": 42.63810000000012,
+      "expected": 5,
+      "detected": 3,
+      "emitted": 5,
+      "accuracy": 0.6,
+      "counts": {
+        "exact": 4,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 1
+      }
+    },
+    {
+      "pageId": "page-0062",
+      "pageCategory": "developer_blog",
+      "sizeBytes": 11814,
+      "startedAt": "2026-07-21T18:15:39.609Z",
+      "endedAt": "2026-07-21T18:15:39.658Z",
+      "durationMs": 48.84970000000067,
+      "expected": 5,
+      "detected": 5,
+      "emitted": 1,
+      "accuracy": 1,
+      "counts": {
+        "exact": 0,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0063",
+      "pageCategory": "saas_landing",
+      "sizeBytes": 7081,
+      "startedAt": "2026-07-21T18:15:39.670Z",
+      "endedAt": "2026-07-21T18:15:39.695Z",
+      "durationMs": 24.54149999999936,
+      "expected": 2,
+      "detected": 2,
+      "emitted": 4,
+      "accuracy": 1,
+      "counts": {
+        "exact": 4,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0064",
+      "pageCategory": "business_dashboard",
+      "sizeBytes": 9126,
+      "startedAt": "2026-07-21T18:15:39.727Z",
+      "endedAt": "2026-07-21T18:15:39.768Z",
+      "durationMs": 41.257599999999,
+      "expected": 3,
+      "detected": 3,
+      "emitted": 1,
+      "accuracy": 1,
+      "counts": {
+        "exact": 0,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0065",
+      "pageCategory": "banking",
+      "sizeBytes": 9324,
+      "startedAt": "2026-07-21T18:15:39.779Z",
+      "endedAt": "2026-07-21T18:15:39.803Z",
+      "durationMs": 24.79569999999876,
+      "expected": 5,
+      "detected": 2,
+      "emitted": 5,
+      "accuracy": 0.4,
+      "counts": {
+        "exact": 5,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0066",
+      "pageCategory": "insurance",
+      "sizeBytes": 8703,
+      "startedAt": "2026-07-21T18:15:39.819Z",
+      "endedAt": "2026-07-21T18:15:39.847Z",
+      "durationMs": 27.871000000001004,
+      "expected": 4,
+      "detected": 3,
+      "emitted": 4,
+      "accuracy": 0.75,
+      "counts": {
+        "exact": 4,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0067",
+      "pageCategory": "personal_finance_blog",
+      "sizeBytes": 8177,
+      "startedAt": "2026-07-21T18:15:39.857Z",
+      "endedAt": "2026-07-21T18:15:39.896Z",
+      "durationMs": 38.89550000000054,
+      "expected": 3,
+      "detected": 3,
+      "emitted": 1,
+      "accuracy": 1,
+      "counts": {
+        "exact": 0,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0068",
+      "pageCategory": "healthcare_info",
+      "sizeBytes": 6741,
+      "startedAt": "2026-07-21T18:15:39.905Z",
+      "endedAt": "2026-07-21T18:15:39.938Z",
+      "durationMs": 32.56890000000021,
+      "expected": 1,
+      "detected": 0,
+      "emitted": 0,
+      "accuracy": 0,
+      "counts": {
+        "exact": 0,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0069",
+      "pageCategory": "fitness",
+      "sizeBytes": 12871,
+      "startedAt": "2026-07-21T18:15:39.979Z",
+      "endedAt": "2026-07-21T18:15:40.034Z",
+      "durationMs": 55.15049999999974,
+      "expected": 6,
+      "detected": 1,
+      "emitted": 2,
+      "accuracy": 0.16666666666666666,
+      "counts": {
+        "exact": 2,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0070",
+      "pageCategory": "sports_news",
+      "sizeBytes": 8383,
+      "startedAt": "2026-07-21T18:15:40.048Z",
+      "endedAt": "2026-07-21T18:15:40.085Z",
+      "durationMs": 36.877699999999095,
+      "expected": 2,
+      "detected": 0,
+      "emitted": 0,
+      "accuracy": 0,
+      "counts": {
+        "exact": 0,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0071",
+      "pageCategory": "gaming_community",
+      "sizeBytes": 11952,
+      "startedAt": "2026-07-21T18:15:40.105Z",
+      "endedAt": "2026-07-21T18:15:40.135Z",
+      "durationMs": 30.82259999999951,
+      "expected": 3,
+      "detected": 3,
+      "emitted": 3,
+      "accuracy": 1,
+      "counts": {
+        "exact": 2,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0072",
+      "pageCategory": "forum",
+      "sizeBytes": 12827,
+      "startedAt": "2026-07-21T18:15:40.153Z",
+      "endedAt": "2026-07-21T18:15:40.186Z",
+      "durationMs": 32.95430000000124,
+      "expected": 7,
+      "detected": 3,
+      "emitted": 4,
+      "accuracy": 0.42857142857142855,
+      "counts": {
+        "exact": 3,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 1
+      }
+    },
+    {
+      "pageId": "page-0073",
+      "pageCategory": "event",
+      "sizeBytes": 8019,
+      "startedAt": "2026-07-21T18:15:40.197Z",
+      "endedAt": "2026-07-21T18:15:40.230Z",
+      "durationMs": 32.51400000000103,
+      "expected": 3,
+      "detected": 2,
+      "emitted": 4,
+      "accuracy": 0.6666666666666666,
+      "counts": {
+        "exact": 4,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0074",
+      "pageCategory": "conference",
+      "sizeBytes": 13883,
+      "startedAt": "2026-07-21T18:15:40.253Z",
+      "endedAt": "2026-07-21T18:15:40.289Z",
+      "durationMs": 36.50890000000072,
+      "expected": 11,
+      "detected": 8,
+      "emitted": 13,
+      "accuracy": 0.7272727272727273,
+      "counts": {
+        "exact": 13,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0075",
+      "pageCategory": "charity",
+      "sizeBytes": 9087,
+      "startedAt": "2026-07-21T18:15:40.300Z",
+      "endedAt": "2026-07-21T18:15:40.335Z",
+      "durationMs": 34.84950000000026,
+      "expected": 4,
+      "detected": 4,
+      "emitted": 1,
+      "accuracy": 1,
+      "counts": {
+        "exact": 0,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0076",
+      "pageCategory": "government_portal",
+      "sizeBytes": 11357,
+      "startedAt": "2026-07-21T18:15:40.349Z",
+      "endedAt": "2026-07-21T18:15:40.380Z",
+      "durationMs": 30.935299999999188,
+      "expected": 2,
+      "detected": 2,
+      "emitted": 3,
+      "accuracy": 1,
+      "counts": {
+        "exact": 3,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0077",
+      "pageCategory": "local_business",
+      "sizeBytes": 15013,
+      "startedAt": "2026-07-21T18:15:40.420Z",
+      "endedAt": "2026-07-21T18:15:40.454Z",
+      "durationMs": 34.79310000000078,
+      "expected": 9,
+      "detected": 5,
+      "emitted": 8,
+      "accuracy": 0.5555555555555556,
+      "counts": {
+        "exact": 8,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0078",
+      "pageCategory": "portfolio",
+      "sizeBytes": 14830,
+      "startedAt": "2026-07-21T18:15:40.500Z",
+      "endedAt": "2026-07-21T18:15:40.574Z",
+      "durationMs": 73.93950000000041,
+      "expected": 13,
+      "detected": 10,
+      "emitted": 14,
+      "accuracy": 0.7692307692307693,
+      "counts": {
+        "exact": 14,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0079",
+      "pageCategory": "podcast",
+      "sizeBytes": 9080,
+      "startedAt": "2026-07-21T18:15:40.597Z",
+      "endedAt": "2026-07-21T18:15:40.636Z",
+      "durationMs": 38.441899999999805,
+      "expected": 3,
+      "detected": 0,
+      "emitted": 0,
+      "accuracy": 0,
+      "counts": {
+        "exact": 0,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0080",
+      "pageCategory": "music",
+      "sizeBytes": 10104,
+      "startedAt": "2026-07-21T18:15:40.669Z",
+      "endedAt": "2026-07-21T18:15:40.716Z",
+      "durationMs": 46.33249999999862,
+      "expected": 5,
+      "detected": 1,
+      "emitted": 2,
+      "accuracy": 0.2,
+      "counts": {
+        "exact": 2,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0081",
+      "pageCategory": "book_review",
+      "sizeBytes": 10758,
+      "startedAt": "2026-07-21T18:15:40.736Z",
+      "endedAt": "2026-07-21T18:15:40.773Z",
+      "durationMs": 36.87539999999899,
+      "expected": 8,
+      "detected": 6,
+      "emitted": 8,
+      "accuracy": 0.75,
+      "counts": {
+        "exact": 8,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0082",
+      "pageCategory": "magazine",
+      "sizeBytes": 9069,
+      "startedAt": "2026-07-21T18:15:40.788Z",
+      "endedAt": "2026-07-21T18:15:40.818Z",
+      "durationMs": 29.26090000000113,
+      "expected": 6,
+      "detected": 4,
+      "emitted": 6,
+      "accuracy": 0.6666666666666666,
+      "counts": {
+        "exact": 5,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0083",
+      "pageCategory": "classifieds",
+      "sizeBytes": 9543,
+      "startedAt": "2026-07-21T18:15:40.834Z",
+      "endedAt": "2026-07-21T18:15:40.872Z",
+      "durationMs": 38.1913999999997,
+      "expected": 1,
+      "detected": 1,
+      "emitted": 2,
+      "accuracy": 1,
+      "counts": {
+        "exact": 2,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0084",
+      "pageCategory": "comparison",
+      "sizeBytes": 7190,
+      "startedAt": "2026-07-21T18:15:40.881Z",
+      "endedAt": "2026-07-21T18:15:40.901Z",
+      "durationMs": 20.57209999999941,
+      "expected": 1,
+      "detected": 1,
+      "emitted": 1,
+      "accuracy": 1,
+      "counts": {
+        "exact": 0,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0085",
+      "pageCategory": "news_publication",
+      "sizeBytes": 10352,
+      "startedAt": "2026-07-21T18:15:40.939Z",
+      "endedAt": "2026-07-21T18:15:40.967Z",
+      "durationMs": 28.409300000001167,
+      "expected": 4,
+      "detected": 3,
+      "emitted": 4,
+      "accuracy": 0.75,
+      "counts": {
+        "exact": 4,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0086",
+      "pageCategory": "blog",
+      "sizeBytes": 10111,
+      "startedAt": "2026-07-21T18:15:40.985Z",
+      "endedAt": "2026-07-21T18:15:41.013Z",
+      "durationMs": 28.671699999998964,
+      "expected": 9,
+      "detected": 4,
+      "emitted": 5,
+      "accuracy": 0.4444444444444444,
+      "counts": {
+        "exact": 5,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0087",
+      "pageCategory": "online_store",
+      "sizeBytes": 9498,
+      "startedAt": "2026-07-21T18:15:41.041Z",
+      "endedAt": "2026-07-21T18:15:41.070Z",
+      "durationMs": 29.09889999999905,
+      "expected": 4,
+      "detected": 1,
+      "emitted": 2,
+      "accuracy": 0.25,
+      "counts": {
+        "exact": 2,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0088",
+      "pageCategory": "product_review",
+      "sizeBytes": 12024,
+      "startedAt": "2026-07-21T18:15:41.088Z",
+      "endedAt": "2026-07-21T18:15:41.118Z",
+      "durationMs": 29.936100000000806,
+      "expected": 8,
+      "detected": 7,
+      "emitted": 9,
+      "accuracy": 0.875,
+      "counts": {
+        "exact": 9,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0089",
+      "pageCategory": "search_engine",
+      "sizeBytes": 11727,
+      "startedAt": "2026-07-21T18:15:41.142Z",
+      "endedAt": "2026-07-21T18:15:41.183Z",
+      "durationMs": 40.66640000000007,
+      "expected": 10,
+      "detected": 8,
+      "emitted": 12,
+      "accuracy": 0.8,
+      "counts": {
+        "exact": 12,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0090",
+      "pageCategory": "social_media_feed",
+      "sizeBytes": 8233,
+      "startedAt": "2026-07-21T18:15:41.205Z",
+      "endedAt": "2026-07-21T18:15:41.228Z",
+      "durationMs": 23.500700000000506,
+      "expected": 2,
+      "detected": 2,
+      "emitted": 3,
+      "accuracy": 1,
+      "counts": {
+        "exact": 3,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0091",
+      "pageCategory": "video_platform",
+      "sizeBytes": 11749,
+      "startedAt": "2026-07-21T18:15:41.258Z",
+      "endedAt": "2026-07-21T18:15:41.288Z",
+      "durationMs": 30.25170000000071,
+      "expected": 8,
+      "detected": 4,
+      "emitted": 7,
+      "accuracy": 0.5,
+      "counts": {
+        "exact": 7,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0092",
+      "pageCategory": "streaming_service",
+      "sizeBytes": 13326,
+      "startedAt": "2026-07-21T18:15:41.312Z",
+      "endedAt": "2026-07-21T18:15:41.364Z",
+      "durationMs": 51.51310000000012,
+      "expected": 5,
+      "detected": 4,
+      "emitted": 8,
+      "accuracy": 0.8,
+      "counts": {
+        "exact": 8,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0093",
+      "pageCategory": "recipe",
+      "sizeBytes": 7936,
+      "startedAt": "2026-07-21T18:15:41.377Z",
+      "endedAt": "2026-07-21T18:15:41.402Z",
+      "durationMs": 24.97569999999905,
+      "expected": 4,
+      "detected": 3,
+      "emitted": 6,
+      "accuracy": 0.75,
+      "counts": {
+        "exact": 6,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0094",
+      "pageCategory": "travel_booking",
+      "sizeBytes": 9560,
+      "startedAt": "2026-07-21T18:15:41.418Z",
+      "endedAt": "2026-07-21T18:15:41.443Z",
+      "durationMs": 25.710800000000745,
+      "expected": 4,
+      "detected": 2,
+      "emitted": 4,
+      "accuracy": 0.5,
+      "counts": {
+        "exact": 4,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0095",
+      "pageCategory": "hotel",
+      "sizeBytes": 8944,
+      "startedAt": "2026-07-21T18:15:41.456Z",
+      "endedAt": "2026-07-21T18:15:41.493Z",
+      "durationMs": 36.60980000000018,
+      "expected": 3,
+      "detected": 2,
+      "emitted": 4,
+      "accuracy": 0.6666666666666666,
+      "counts": {
+        "exact": 4,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0096",
+      "pageCategory": "airline",
+      "sizeBytes": 9134,
+      "startedAt": "2026-07-21T18:15:41.513Z",
+      "endedAt": "2026-07-21T18:15:41.565Z",
+      "durationMs": 51.32449999999881,
+      "expected": 8,
+      "detected": 6,
+      "emitted": 5,
+      "accuracy": 0.75,
+      "counts": {
+        "exact": 4,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0097",
+      "pageCategory": "restaurant",
+      "sizeBytes": 7447,
+      "startedAt": "2026-07-21T18:15:41.575Z",
+      "endedAt": "2026-07-21T18:15:41.596Z",
+      "durationMs": 20.77390000000014,
+      "expected": 3,
+      "detected": 3,
+      "emitted": 1,
+      "accuracy": 1,
+      "counts": {
+        "exact": 0,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0098",
+      "pageCategory": "food_delivery",
+      "sizeBytes": 7413,
+      "startedAt": "2026-07-21T18:15:41.604Z",
+      "endedAt": "2026-07-21T18:15:41.627Z",
+      "durationMs": 22.97359999999935,
+      "expected": 2,
+      "detected": 0,
+      "emitted": 0,
+      "accuracy": 0,
+      "counts": {
+        "exact": 0,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0099",
+      "pageCategory": "real_estate",
+      "sizeBytes": 7157,
+      "startedAt": "2026-07-21T18:15:41.635Z",
+      "endedAt": "2026-07-21T18:15:41.659Z",
+      "durationMs": 23.66480000000047,
+      "expected": 1,
+      "detected": 0,
+      "emitted": 0,
+      "accuracy": 0,
+      "counts": {
+        "exact": 0,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0100",
+      "pageCategory": "job_board",
+      "sizeBytes": 12796,
+      "startedAt": "2026-07-21T18:15:41.685Z",
+      "endedAt": "2026-07-21T18:15:41.723Z",
+      "durationMs": 37.710399999999936,
+      "expected": 10,
+      "detected": 8,
+      "emitted": 12,
+      "accuracy": 0.8,
+      "counts": {
+        "exact": 12,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0101",
+      "pageCategory": "university",
+      "sizeBytes": 10800,
+      "startedAt": "2026-07-21T18:15:41.743Z",
+      "endedAt": "2026-07-21T18:15:41.782Z",
+      "durationMs": 38.80819999999949,
+      "expected": 1,
+      "detected": 1,
+      "emitted": 1,
+      "accuracy": 1,
+      "counts": {
+        "exact": 0,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0102",
+      "pageCategory": "online_course",
+      "sizeBytes": 10196,
+      "startedAt": "2026-07-21T18:15:41.797Z",
+      "endedAt": "2026-07-21T18:15:41.839Z",
+      "durationMs": 41.914600000000064,
+      "expected": 8,
+      "detected": 5,
+      "emitted": 8,
+      "accuracy": 0.625,
+      "counts": {
+        "exact": 8,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0103",
+      "pageCategory": "documentation",
+      "sizeBytes": 7809,
+      "startedAt": "2026-07-21T18:15:41.854Z",
+      "endedAt": "2026-07-21T18:15:41.877Z",
+      "durationMs": 23.312799999999697,
+      "expected": 1,
+      "detected": 1,
+      "emitted": 2,
+      "accuracy": 1,
+      "counts": {
+        "exact": 2,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0104",
+      "pageCategory": "developer_blog",
+      "sizeBytes": 12196,
+      "startedAt": "2026-07-21T18:15:41.889Z",
+      "endedAt": "2026-07-21T18:15:41.926Z",
+      "durationMs": 37.07099999999991,
+      "expected": 11,
+      "detected": 9,
+      "emitted": 6,
+      "accuracy": 0.8181818181818182,
+      "counts": {
+        "exact": 5,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0105",
+      "pageCategory": "saas_landing",
+      "sizeBytes": 10524,
+      "startedAt": "2026-07-21T18:15:41.943Z",
+      "endedAt": "2026-07-21T18:15:41.996Z",
+      "durationMs": 52.7544999999991,
+      "expected": 8,
+      "detected": 5,
+      "emitted": 8,
+      "accuracy": 0.625,
+      "counts": {
+        "exact": 8,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0106",
+      "pageCategory": "business_dashboard",
+      "sizeBytes": 15690,
+      "startedAt": "2026-07-21T18:15:42.025Z",
+      "endedAt": "2026-07-21T18:15:42.080Z",
+      "durationMs": 54.760199999998804,
+      "expected": 14,
+      "detected": 8,
+      "emitted": 11,
+      "accuracy": 0.5714285714285714,
+      "counts": {
+        "exact": 11,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0107",
+      "pageCategory": "banking",
+      "sizeBytes": 16225,
+      "startedAt": "2026-07-21T18:15:42.113Z",
+      "endedAt": "2026-07-21T18:15:42.167Z",
+      "durationMs": 54.25929999999971,
+      "expected": 13,
+      "detected": 11,
+      "emitted": 17,
+      "accuracy": 0.8461538461538461,
+      "counts": {
+        "exact": 17,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0108",
+      "pageCategory": "insurance",
+      "sizeBytes": 8715,
+      "startedAt": "2026-07-21T18:15:42.183Z",
+      "endedAt": "2026-07-21T18:15:42.205Z",
+      "durationMs": 21.264600000000428,
+      "expected": 2,
+      "detected": 2,
+      "emitted": 2,
+      "accuracy": 1,
+      "counts": {
+        "exact": 2,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0109",
+      "pageCategory": "personal_finance_blog",
+      "sizeBytes": 9730,
+      "startedAt": "2026-07-21T18:15:42.218Z",
+      "endedAt": "2026-07-21T18:15:42.245Z",
+      "durationMs": 26.198199999998906,
+      "expected": 4,
+      "detected": 3,
+      "emitted": 5,
+      "accuracy": 0.75,
+      "counts": {
+        "exact": 5,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0110",
+      "pageCategory": "healthcare_info",
+      "sizeBytes": 11585,
+      "startedAt": "2026-07-21T18:15:42.269Z",
+      "endedAt": "2026-07-21T18:15:42.302Z",
+      "durationMs": 32.509799999999814,
+      "expected": 9,
+      "detected": 3,
+      "emitted": 7,
+      "accuracy": 0.3333333333333333,
+      "counts": {
+        "exact": 7,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0111",
+      "pageCategory": "fitness",
+      "sizeBytes": 14412,
+      "startedAt": "2026-07-21T18:15:42.336Z",
+      "endedAt": "2026-07-21T18:15:42.379Z",
+      "durationMs": 42.53659999999945,
+      "expected": 14,
+      "detected": 4,
+      "emitted": 7,
+      "accuracy": 0.2857142857142857,
+      "counts": {
+        "exact": 7,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0112",
+      "pageCategory": "sports_news",
+      "sizeBytes": 7383,
+      "startedAt": "2026-07-21T18:15:42.389Z",
+      "endedAt": "2026-07-21T18:15:42.416Z",
+      "durationMs": 27.72520000000077,
+      "expected": 1,
+      "detected": 1,
+      "emitted": 1,
+      "accuracy": 1,
+      "counts": {
+        "exact": 0,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0113",
+      "pageCategory": "gaming_community",
+      "sizeBytes": 10354,
+      "startedAt": "2026-07-21T18:15:42.430Z",
+      "endedAt": "2026-07-21T18:15:42.470Z",
+      "durationMs": 39.6262999999999,
+      "expected": 6,
+      "detected": 2,
+      "emitted": 2,
+      "accuracy": 0.3333333333333333,
+      "counts": {
+        "exact": 2,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0114",
+      "pageCategory": "forum",
+      "sizeBytes": 7465,
+      "startedAt": "2026-07-21T18:15:42.479Z",
+      "endedAt": "2026-07-21T18:15:42.500Z",
+      "durationMs": 20.722200000000157,
+      "expected": 3,
+      "detected": 1,
+      "emitted": 2,
+      "accuracy": 0.3333333333333333,
+      "counts": {
+        "exact": 2,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0115",
+      "pageCategory": "event",
+      "sizeBytes": 6745,
+      "startedAt": "2026-07-21T18:15:42.510Z",
+      "endedAt": "2026-07-21T18:15:42.534Z",
+      "durationMs": 23.750200000000405,
+      "expected": 1,
+      "detected": 0,
+      "emitted": 0,
+      "accuracy": 0,
+      "counts": {
+        "exact": 0,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0116",
+      "pageCategory": "conference",
+      "sizeBytes": 12672,
+      "startedAt": "2026-07-21T18:15:42.566Z",
+      "endedAt": "2026-07-21T18:15:42.609Z",
+      "durationMs": 42.32760000000053,
+      "expected": 11,
+      "detected": 7,
+      "emitted": 10,
+      "accuracy": 0.6363636363636364,
+      "counts": {
+        "exact": 10,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0117",
+      "pageCategory": "charity",
+      "sizeBytes": 10149,
+      "startedAt": "2026-07-21T18:15:42.626Z",
+      "endedAt": "2026-07-21T18:15:42.666Z",
+      "durationMs": 39.95719999999892,
+      "expected": 5,
+      "detected": 3,
+      "emitted": 4,
+      "accuracy": 0.6,
+      "counts": {
+        "exact": 4,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0118",
+      "pageCategory": "government_portal",
+      "sizeBytes": 11261,
+      "startedAt": "2026-07-21T18:15:42.681Z",
+      "endedAt": "2026-07-21T18:15:42.727Z",
+      "durationMs": 45.34699999999975,
+      "expected": 7,
+      "detected": 2,
+      "emitted": 2,
+      "accuracy": 0.2857142857142857,
+      "counts": {
+        "exact": 2,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0119",
+      "pageCategory": "local_business",
+      "sizeBytes": 9413,
+      "startedAt": "2026-07-21T18:15:42.750Z",
+      "endedAt": "2026-07-21T18:15:42.776Z",
+      "durationMs": 26.16779999999926,
+      "expected": 6,
+      "detected": 3,
+      "emitted": 5,
+      "accuracy": 0.5,
+      "counts": {
+        "exact": 5,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0120",
+      "pageCategory": "portfolio",
+      "sizeBytes": 10473,
+      "startedAt": "2026-07-21T18:15:42.793Z",
+      "endedAt": "2026-07-21T18:15:42.826Z",
+      "durationMs": 32.44210000000021,
+      "expected": 5,
+      "detected": 2,
+      "emitted": 5,
+      "accuracy": 0.4,
+      "counts": {
+        "exact": 5,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0121",
+      "pageCategory": "podcast",
+      "sizeBytes": 13840,
+      "startedAt": "2026-07-21T18:15:42.845Z",
+      "endedAt": "2026-07-21T18:15:42.898Z",
+      "durationMs": 53.71110000000044,
+      "expected": 11,
+      "detected": 8,
+      "emitted": 15,
+      "accuracy": 0.7272727272727273,
+      "counts": {
+        "exact": 14,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 1
+      }
+    },
+    {
+      "pageId": "page-0122",
+      "pageCategory": "music",
+      "sizeBytes": 12232,
+      "startedAt": "2026-07-21T18:15:42.916Z",
+      "endedAt": "2026-07-21T18:15:42.974Z",
+      "durationMs": 58.16580000000067,
+      "expected": 10,
+      "detected": 5,
+      "emitted": 9,
+      "accuracy": 0.5,
+      "counts": {
+        "exact": 9,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0123",
+      "pageCategory": "book_review",
+      "sizeBytes": 8623,
+      "startedAt": "2026-07-21T18:15:42.985Z",
+      "endedAt": "2026-07-21T18:15:43.009Z",
+      "durationMs": 24.02179999999862,
+      "expected": 3,
+      "detected": 2,
+      "emitted": 3,
+      "accuracy": 0.6666666666666666,
+      "counts": {
+        "exact": 3,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0124",
+      "pageCategory": "magazine",
+      "sizeBytes": 8165,
+      "startedAt": "2026-07-21T18:15:43.022Z",
+      "endedAt": "2026-07-21T18:15:43.055Z",
+      "durationMs": 33.40700000000106,
+      "expected": 2,
+      "detected": 2,
+      "emitted": 2,
+      "accuracy": 1,
+      "counts": {
+        "exact": 1,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0125",
+      "pageCategory": "classifieds",
+      "sizeBytes": 10987,
+      "startedAt": "2026-07-21T18:15:43.072Z",
+      "endedAt": "2026-07-21T18:15:43.103Z",
+      "durationMs": 31.145199999999022,
+      "expected": 3,
+      "detected": 2,
+      "emitted": 4,
+      "accuracy": 0.6666666666666666,
+      "counts": {
+        "exact": 4,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0126",
+      "pageCategory": "comparison",
+      "sizeBytes": 9679,
+      "startedAt": "2026-07-21T18:15:43.116Z",
+      "endedAt": "2026-07-21T18:15:43.141Z",
+      "durationMs": 24.59400000000096,
+      "expected": 4,
+      "detected": 4,
+      "emitted": 1,
+      "accuracy": 1,
+      "counts": {
+        "exact": 0,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0127",
+      "pageCategory": "news_publication",
+      "sizeBytes": 8175,
+      "startedAt": "2026-07-21T18:15:43.150Z",
+      "endedAt": "2026-07-21T18:15:43.184Z",
+      "durationMs": 33.88800000000083,
+      "expected": 5,
+      "detected": 5,
+      "emitted": 3,
+      "accuracy": 1,
+      "counts": {
+        "exact": 2,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0128",
+      "pageCategory": "blog",
+      "sizeBytes": 12467,
+      "startedAt": "2026-07-21T18:15:43.205Z",
+      "endedAt": "2026-07-21T18:15:43.230Z",
+      "durationMs": 24.76220000000103,
+      "expected": 3,
+      "detected": 1,
+      "emitted": 3,
+      "accuracy": 0.3333333333333333,
+      "counts": {
+        "exact": 3,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0129",
+      "pageCategory": "online_store",
+      "sizeBytes": 11611,
+      "startedAt": "2026-07-21T18:15:43.247Z",
+      "endedAt": "2026-07-21T18:15:43.278Z",
+      "durationMs": 31.558100000000195,
+      "expected": 9,
+      "detected": 6,
+      "emitted": 9,
+      "accuracy": 0.6666666666666666,
+      "counts": {
+        "exact": 9,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0130",
+      "pageCategory": "product_review",
+      "sizeBytes": 7604,
+      "startedAt": "2026-07-21T18:15:43.287Z",
+      "endedAt": "2026-07-21T18:15:43.314Z",
+      "durationMs": 27.59100000000035,
+      "expected": 2,
+      "detected": 2,
+      "emitted": 3,
+      "accuracy": 1,
+      "counts": {
+        "exact": 3,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0131",
+      "pageCategory": "search_engine",
+      "sizeBytes": 11414,
+      "startedAt": "2026-07-21T18:15:43.330Z",
+      "endedAt": "2026-07-21T18:15:43.356Z",
+      "durationMs": 26.44340000000011,
+      "expected": 3,
+      "detected": 3,
+      "emitted": 5,
+      "accuracy": 1,
+      "counts": {
+        "exact": 5,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0132",
+      "pageCategory": "social_media_feed",
+      "sizeBytes": 9279,
+      "startedAt": "2026-07-21T18:15:43.367Z",
+      "endedAt": "2026-07-21T18:15:43.395Z",
+      "durationMs": 27.925900000000183,
+      "expected": 6,
+      "detected": 5,
+      "emitted": 7,
+      "accuracy": 0.8333333333333334,
+      "counts": {
+        "exact": 7,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0133",
+      "pageCategory": "video_platform",
+      "sizeBytes": 9902,
+      "startedAt": "2026-07-21T18:15:43.411Z",
+      "endedAt": "2026-07-21T18:15:43.453Z",
+      "durationMs": 41.384400000000824,
+      "expected": 4,
+      "detected": 4,
+      "emitted": 7,
+      "accuracy": 1,
+      "counts": {
+        "exact": 7,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0134",
+      "pageCategory": "streaming_service",
+      "sizeBytes": 10232,
+      "startedAt": "2026-07-21T18:15:43.470Z",
+      "endedAt": "2026-07-21T18:15:43.497Z",
+      "durationMs": 27.363100000000486,
+      "expected": 8,
+      "detected": 5,
+      "emitted": 2,
+      "accuracy": 0.625,
+      "counts": {
+        "exact": 1,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0135",
+      "pageCategory": "recipe",
+      "sizeBytes": 7677,
+      "startedAt": "2026-07-21T18:15:43.506Z",
+      "endedAt": "2026-07-21T18:15:43.532Z",
+      "durationMs": 26.145000000000437,
+      "expected": 2,
+      "detected": 1,
+      "emitted": 2,
+      "accuracy": 0.5,
+      "counts": {
+        "exact": 2,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0136",
+      "pageCategory": "travel_booking",
+      "sizeBytes": 9149,
+      "startedAt": "2026-07-21T18:15:43.544Z",
+      "endedAt": "2026-07-21T18:15:43.592Z",
+      "durationMs": 47.52399999999943,
+      "expected": 4,
+      "detected": 4,
+      "emitted": 7,
+      "accuracy": 1,
+      "counts": {
+        "exact": 7,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0137",
+      "pageCategory": "hotel",
+      "sizeBytes": 12174,
+      "startedAt": "2026-07-21T18:15:43.611Z",
+      "endedAt": "2026-07-21T18:15:43.667Z",
+      "durationMs": 55.51970000000074,
+      "expected": 8,
+      "detected": 5,
+      "emitted": 8,
+      "accuracy": 0.625,
+      "counts": {
+        "exact": 8,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0138",
+      "pageCategory": "airline",
+      "sizeBytes": 11257,
+      "startedAt": "2026-07-21T18:15:43.687Z",
+      "endedAt": "2026-07-21T18:15:43.730Z",
+      "durationMs": 43.05240000000049,
+      "expected": 6,
+      "detected": 5,
+      "emitted": 9,
+      "accuracy": 0.8333333333333334,
+      "counts": {
+        "exact": 9,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0139",
+      "pageCategory": "restaurant",
+      "sizeBytes": 10267,
+      "startedAt": "2026-07-21T18:15:43.744Z",
+      "endedAt": "2026-07-21T18:15:43.787Z",
+      "durationMs": 43.865599999999176,
+      "expected": 3,
+      "detected": 3,
+      "emitted": 6,
+      "accuracy": 1,
+      "counts": {
+        "exact": 6,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0140",
+      "pageCategory": "food_delivery",
+      "sizeBytes": 8842,
+      "startedAt": "2026-07-21T18:15:43.802Z",
+      "endedAt": "2026-07-21T18:15:43.826Z",
+      "durationMs": 24.780099999999948,
+      "expected": 5,
+      "detected": 2,
+      "emitted": 3,
+      "accuracy": 0.4,
+      "counts": {
+        "exact": 3,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0141",
+      "pageCategory": "real_estate",
+      "sizeBytes": 7022,
+      "startedAt": "2026-07-21T18:15:43.833Z",
+      "endedAt": "2026-07-21T18:15:43.845Z",
+      "durationMs": 12.014500000001135,
+      "expected": 2,
+      "detected": 2,
+      "emitted": 1,
+      "accuracy": 1,
+      "counts": {
+        "exact": 0,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0142",
+      "pageCategory": "job_board",
+      "sizeBytes": 9871,
+      "startedAt": "2026-07-21T18:15:43.856Z",
+      "endedAt": "2026-07-21T18:15:43.920Z",
+      "durationMs": 64.23610000000008,
+      "expected": 5,
+      "detected": 4,
+      "emitted": 6,
+      "accuracy": 0.8,
+      "counts": {
+        "exact": 6,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0143",
+      "pageCategory": "university",
+      "sizeBytes": 11920,
+      "startedAt": "2026-07-21T18:15:43.956Z",
+      "endedAt": "2026-07-21T18:15:44.000Z",
+      "durationMs": 43.55669999999918,
+      "expected": 10,
+      "detected": 6,
+      "emitted": 8,
+      "accuracy": 0.6,
+      "counts": {
+        "exact": 7,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0144",
+      "pageCategory": "online_course",
+      "sizeBytes": 7967,
+      "startedAt": "2026-07-21T18:15:44.009Z",
+      "endedAt": "2026-07-21T18:15:44.033Z",
+      "durationMs": 24.1213000000007,
+      "expected": 3,
+      "detected": 2,
+      "emitted": 2,
+      "accuracy": 0.6666666666666666,
+      "counts": {
+        "exact": 2,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0145",
+      "pageCategory": "documentation",
+      "sizeBytes": 12026,
+      "startedAt": "2026-07-21T18:15:44.047Z",
+      "endedAt": "2026-07-21T18:15:44.079Z",
+      "durationMs": 31.0645999999997,
+      "expected": 5,
+      "detected": 2,
+      "emitted": 5,
+      "accuracy": 0.4,
+      "counts": {
+        "exact": 5,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0146",
+      "pageCategory": "developer_blog",
+      "sizeBytes": 11961,
+      "startedAt": "2026-07-21T18:15:44.106Z",
+      "endedAt": "2026-07-21T18:15:44.144Z",
+      "durationMs": 38.393599999999424,
+      "expected": 10,
+      "detected": 7,
+      "emitted": 9,
+      "accuracy": 0.7,
+      "counts": {
+        "exact": 9,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0147",
+      "pageCategory": "saas_landing",
+      "sizeBytes": 10238,
+      "startedAt": "2026-07-21T18:15:44.163Z",
+      "endedAt": "2026-07-21T18:15:44.183Z",
+      "durationMs": 19.565099999999802,
+      "expected": 1,
+      "detected": 0,
+      "emitted": 0,
+      "accuracy": 0,
+      "counts": {
+        "exact": 0,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0148",
+      "pageCategory": "business_dashboard",
+      "sizeBytes": 7236,
+      "startedAt": "2026-07-21T18:15:44.191Z",
+      "endedAt": "2026-07-21T18:15:44.207Z",
+      "durationMs": 16.00290000000132,
+      "expected": 3,
+      "detected": 2,
+      "emitted": 3,
+      "accuracy": 0.6666666666666666,
+      "counts": {
+        "exact": 3,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0149",
+      "pageCategory": "banking",
+      "sizeBytes": 7308,
+      "startedAt": "2026-07-21T18:15:44.227Z",
+      "endedAt": "2026-07-21T18:15:44.255Z",
+      "durationMs": 28.215399999999136,
+      "expected": 2,
+      "detected": 2,
+      "emitted": 1,
+      "accuracy": 1,
+      "counts": {
+        "exact": 0,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0150",
+      "pageCategory": "insurance",
+      "sizeBytes": 9142,
+      "startedAt": "2026-07-21T18:15:44.270Z",
+      "endedAt": "2026-07-21T18:15:44.304Z",
+      "durationMs": 33.63619999999901,
+      "expected": 4,
+      "detected": 2,
+      "emitted": 3,
+      "accuracy": 0.5,
+      "counts": {
+        "exact": 3,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0151",
+      "pageCategory": "personal_finance_blog",
+      "sizeBytes": 7496,
+      "startedAt": "2026-07-21T18:15:44.317Z",
+      "endedAt": "2026-07-21T18:15:44.332Z",
+      "durationMs": 14.92950000000019,
+      "expected": 1,
+      "detected": 0,
+      "emitted": 0,
+      "accuracy": 0,
+      "counts": {
+        "exact": 0,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0152",
+      "pageCategory": "healthcare_info",
+      "sizeBytes": 8711,
+      "startedAt": "2026-07-21T18:15:44.345Z",
+      "endedAt": "2026-07-21T18:15:44.385Z",
+      "durationMs": 40.682199999999284,
+      "expected": 2,
+      "detected": 2,
+      "emitted": 1,
+      "accuracy": 1,
+      "counts": {
+        "exact": 0,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0153",
+      "pageCategory": "fitness",
+      "sizeBytes": 7689,
+      "startedAt": "2026-07-21T18:15:44.394Z",
+      "endedAt": "2026-07-21T18:15:44.415Z",
+      "durationMs": 21.34009999999944,
+      "expected": 2,
+      "detected": 2,
+      "emitted": 3,
+      "accuracy": 1,
+      "counts": {
+        "exact": 3,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0154",
+      "pageCategory": "sports_news",
+      "sizeBytes": 13209,
+      "startedAt": "2026-07-21T18:15:44.440Z",
+      "endedAt": "2026-07-21T18:15:44.484Z",
+      "durationMs": 43.835399999999936,
+      "expected": 10,
+      "detected": 5,
+      "emitted": 7,
+      "accuracy": 0.5,
+      "counts": {
+        "exact": 7,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0155",
+      "pageCategory": "gaming_community",
+      "sizeBytes": 9897,
+      "startedAt": "2026-07-21T18:15:44.493Z",
+      "endedAt": "2026-07-21T18:15:44.522Z",
+      "durationMs": 29.054299999999785,
+      "expected": 4,
+      "detected": 3,
+      "emitted": 5,
+      "accuracy": 0.75,
+      "counts": {
+        "exact": 5,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0156",
+      "pageCategory": "forum",
+      "sizeBytes": 11359,
+      "startedAt": "2026-07-21T18:15:44.547Z",
+      "endedAt": "2026-07-21T18:15:44.593Z",
+      "durationMs": 46.1857,
+      "expected": 8,
+      "detected": 5,
+      "emitted": 7,
+      "accuracy": 0.625,
+      "counts": {
+        "exact": 7,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0157",
+      "pageCategory": "event",
+      "sizeBytes": 9581,
+      "startedAt": "2026-07-21T18:15:44.605Z",
+      "endedAt": "2026-07-21T18:15:44.633Z",
+      "durationMs": 28.578999999999724,
+      "expected": 5,
+      "detected": 2,
+      "emitted": 4,
+      "accuracy": 0.4,
+      "counts": {
+        "exact": 4,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0158",
+      "pageCategory": "conference",
+      "sizeBytes": 9248,
+      "startedAt": "2026-07-21T18:15:44.647Z",
+      "endedAt": "2026-07-21T18:15:44.678Z",
+      "durationMs": 31.057199999999284,
+      "expected": 8,
+      "detected": 7,
+      "emitted": 5,
+      "accuracy": 0.875,
+      "counts": {
+        "exact": 4,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0159",
+      "pageCategory": "charity",
+      "sizeBytes": 9485,
+      "startedAt": "2026-07-21T18:15:44.693Z",
+      "endedAt": "2026-07-21T18:15:44.737Z",
+      "durationMs": 44.138200000001234,
+      "expected": 4,
+      "detected": 3,
+      "emitted": 5,
+      "accuracy": 0.75,
+      "counts": {
+        "exact": 5,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0160",
+      "pageCategory": "government_portal",
+      "sizeBytes": 8578,
+      "startedAt": "2026-07-21T18:15:44.750Z",
+      "endedAt": "2026-07-21T18:15:44.772Z",
+      "durationMs": 21.899499999999534,
+      "expected": 4,
+      "detected": 2,
+      "emitted": 4,
+      "accuracy": 0.5,
+      "counts": {
+        "exact": 4,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0161",
+      "pageCategory": "local_business",
+      "sizeBytes": 7411,
+      "startedAt": "2026-07-21T18:15:44.782Z",
+      "endedAt": "2026-07-21T18:15:44.801Z",
+      "durationMs": 18.59480000000076,
+      "expected": 2,
+      "detected": 0,
+      "emitted": 0,
+      "accuracy": 0,
+      "counts": {
+        "exact": 0,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0162",
+      "pageCategory": "portfolio",
+      "sizeBytes": 11515,
+      "startedAt": "2026-07-21T18:15:44.814Z",
+      "endedAt": "2026-07-21T18:15:44.856Z",
+      "durationMs": 41.5583000000006,
+      "expected": 8,
+      "detected": 5,
+      "emitted": 5,
+      "accuracy": 0.625,
+      "counts": {
+        "exact": 4,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0163",
+      "pageCategory": "podcast",
+      "sizeBytes": 7492,
+      "startedAt": "2026-07-21T18:15:44.866Z",
+      "endedAt": "2026-07-21T18:15:44.890Z",
+      "durationMs": 24.193300000000818,
+      "expected": 2,
+      "detected": 2,
+      "emitted": 3,
+      "accuracy": 1,
+      "counts": {
+        "exact": 3,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0164",
+      "pageCategory": "music",
+      "sizeBytes": 10101,
+      "startedAt": "2026-07-21T18:15:44.910Z",
+      "endedAt": "2026-07-21T18:15:44.936Z",
+      "durationMs": 26.325300000000425,
+      "expected": 5,
+      "detected": 3,
+      "emitted": 5,
+      "accuracy": 0.6,
+      "counts": {
+        "exact": 5,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0165",
+      "pageCategory": "book_review",
+      "sizeBytes": 11078,
+      "startedAt": "2026-07-21T18:15:44.955Z",
+      "endedAt": "2026-07-21T18:15:44.996Z",
+      "durationMs": 40.29199999999946,
+      "expected": 8,
+      "detected": 4,
+      "emitted": 7,
+      "accuracy": 0.5,
+      "counts": {
+        "exact": 7,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0166",
+      "pageCategory": "magazine",
+      "sizeBytes": 6320,
+      "startedAt": "2026-07-21T18:15:45.016Z",
+      "endedAt": "2026-07-21T18:15:45.036Z",
+      "durationMs": 19.887399999999616,
+      "expected": 1,
+      "detected": 1,
+      "emitted": 1,
+      "accuracy": 1,
+      "counts": {
+        "exact": 0,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0167",
+      "pageCategory": "classifieds",
+      "sizeBytes": 14590,
+      "startedAt": "2026-07-21T18:15:45.059Z",
+      "endedAt": "2026-07-21T18:15:45.103Z",
+      "durationMs": 44.1288999999997,
+      "expected": 13,
+      "detected": 11,
+      "emitted": 17,
+      "accuracy": 0.8461538461538461,
+      "counts": {
+        "exact": 17,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0168",
+      "pageCategory": "comparison",
+      "sizeBytes": 8407,
+      "startedAt": "2026-07-21T18:15:45.114Z",
+      "endedAt": "2026-07-21T18:15:45.132Z",
+      "durationMs": 17.807300000000396,
+      "expected": 3,
+      "detected": 3,
+      "emitted": 5,
+      "accuracy": 1,
+      "counts": {
+        "exact": 5,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0169",
+      "pageCategory": "news_publication",
+      "sizeBytes": 6911,
+      "startedAt": "2026-07-21T18:15:45.150Z",
+      "endedAt": "2026-07-21T18:15:45.171Z",
+      "durationMs": 20.745600000000195,
+      "expected": 1,
+      "detected": 0,
+      "emitted": 0,
+      "accuracy": 0,
+      "counts": {
+        "exact": 0,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0170",
+      "pageCategory": "blog",
+      "sizeBytes": 11223,
+      "startedAt": "2026-07-21T18:15:45.188Z",
+      "endedAt": "2026-07-21T18:15:45.214Z",
+      "durationMs": 26.090399999999136,
+      "expected": 8,
+      "detected": 6,
+      "emitted": 3,
+      "accuracy": 0.75,
+      "counts": {
+        "exact": 2,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0171",
+      "pageCategory": "online_store",
+      "sizeBytes": 14377,
+      "startedAt": "2026-07-21T18:15:45.234Z",
+      "endedAt": "2026-07-21T18:15:45.280Z",
+      "durationMs": 45.32999999999993,
+      "expected": 11,
+      "detected": 3,
+      "emitted": 6,
+      "accuracy": 0.2727272727272727,
+      "counts": {
+        "exact": 6,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0172",
+      "pageCategory": "product_review",
+      "sizeBytes": 8702,
+      "startedAt": "2026-07-21T18:15:45.300Z",
+      "endedAt": "2026-07-21T18:15:45.332Z",
+      "durationMs": 32.10080000000016,
+      "expected": 7,
+      "detected": 6,
+      "emitted": 7,
+      "accuracy": 0.8571428571428571,
+      "counts": {
+        "exact": 7,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0173",
+      "pageCategory": "search_engine",
+      "sizeBytes": 8324,
+      "startedAt": "2026-07-21T18:15:45.349Z",
+      "endedAt": "2026-07-21T18:15:45.385Z",
+      "durationMs": 35.887399999999616,
+      "expected": 4,
+      "detected": 3,
+      "emitted": 4,
+      "accuracy": 0.75,
+      "counts": {
+        "exact": 4,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0174",
+      "pageCategory": "social_media_feed",
+      "sizeBytes": 13430,
+      "startedAt": "2026-07-21T18:15:45.414Z",
+      "endedAt": "2026-07-21T18:15:45.465Z",
+      "durationMs": 51.103399999999965,
+      "expected": 9,
+      "detected": 6,
+      "emitted": 11,
+      "accuracy": 0.6666666666666666,
+      "counts": {
+        "exact": 11,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0175",
+      "pageCategory": "video_platform",
+      "sizeBytes": 14178,
+      "startedAt": "2026-07-21T18:15:45.502Z",
+      "endedAt": "2026-07-21T18:15:45.569Z",
+      "durationMs": 66.85260000000017,
+      "expected": 9,
+      "detected": 7,
+      "emitted": 7,
+      "accuracy": 0.7777777777777778,
+      "counts": {
+        "exact": 6,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0176",
+      "pageCategory": "streaming_service",
+      "sizeBytes": 9310,
+      "startedAt": "2026-07-21T18:15:45.589Z",
+      "endedAt": "2026-07-21T18:15:45.651Z",
+      "durationMs": 61.66389999999956,
+      "expected": 5,
+      "detected": 5,
+      "emitted": 1,
+      "accuracy": 1,
+      "counts": {
+        "exact": 0,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0177",
+      "pageCategory": "recipe",
+      "sizeBytes": 16840,
+      "startedAt": "2026-07-21T18:15:45.684Z",
+      "endedAt": "2026-07-21T18:15:45.746Z",
+      "durationMs": 62.11189999999988,
+      "expected": 13,
+      "detected": 9,
+      "emitted": 6,
+      "accuracy": 0.6923076923076923,
+      "counts": {
+        "exact": 5,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0178",
+      "pageCategory": "travel_booking",
+      "sizeBytes": 8567,
+      "startedAt": "2026-07-21T18:15:45.757Z",
+      "endedAt": "2026-07-21T18:15:45.777Z",
+      "durationMs": 20.024499999999534,
+      "expected": 3,
+      "detected": 2,
+      "emitted": 4,
+      "accuracy": 0.6666666666666666,
+      "counts": {
+        "exact": 4,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0179",
+      "pageCategory": "hotel",
+      "sizeBytes": 9106,
+      "startedAt": "2026-07-21T18:15:45.790Z",
+      "endedAt": "2026-07-21T18:15:45.816Z",
+      "durationMs": 26.452799999999115,
+      "expected": 3,
+      "detected": 1,
+      "emitted": 1,
+      "accuracy": 0.3333333333333333,
+      "counts": {
+        "exact": 1,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0180",
+      "pageCategory": "airline",
+      "sizeBytes": 11498,
+      "startedAt": "2026-07-21T18:15:45.838Z",
+      "endedAt": "2026-07-21T18:15:45.862Z",
+      "durationMs": 24.63839999999982,
+      "expected": 8,
+      "detected": 6,
+      "emitted": 11,
+      "accuracy": 0.75,
+      "counts": {
+        "exact": 11,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0181",
+      "pageCategory": "restaurant",
+      "sizeBytes": 11238,
+      "startedAt": "2026-07-21T18:15:45.875Z",
+      "endedAt": "2026-07-21T18:15:45.908Z",
+      "durationMs": 32.181399999999485,
+      "expected": 5,
+      "detected": 2,
+      "emitted": 3,
+      "accuracy": 0.4,
+      "counts": {
+        "exact": 3,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0182",
+      "pageCategory": "food_delivery",
+      "sizeBytes": 10719,
+      "startedAt": "2026-07-21T18:15:45.926Z",
+      "endedAt": "2026-07-21T18:15:45.991Z",
+      "durationMs": 64.55190000000039,
+      "expected": 7,
+      "detected": 6,
+      "emitted": 4,
+      "accuracy": 0.8571428571428571,
+      "counts": {
+        "exact": 3,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0183",
+      "pageCategory": "real_estate",
+      "sizeBytes": 7568,
+      "startedAt": "2026-07-21T18:15:46.018Z",
+      "endedAt": "2026-07-21T18:15:46.047Z",
+      "durationMs": 28.59049999999843,
+      "expected": 2,
+      "detected": 1,
+      "emitted": 2,
+      "accuracy": 0.5,
+      "counts": {
+        "exact": 2,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0184",
+      "pageCategory": "job_board",
+      "sizeBytes": 8301,
+      "startedAt": "2026-07-21T18:15:46.060Z",
+      "endedAt": "2026-07-21T18:15:46.099Z",
+      "durationMs": 39.77210000000014,
+      "expected": 4,
+      "detected": 4,
+      "emitted": 5,
+      "accuracy": 1,
+      "counts": {
+        "exact": 4,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0185",
+      "pageCategory": "university",
+      "sizeBytes": 11641,
+      "startedAt": "2026-07-21T18:15:46.128Z",
+      "endedAt": "2026-07-21T18:15:46.179Z",
+      "durationMs": 50.5635999999995,
+      "expected": 4,
+      "detected": 3,
+      "emitted": 5,
+      "accuracy": 0.75,
+      "counts": {
+        "exact": 5,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0186",
+      "pageCategory": "online_course",
+      "sizeBytes": 7889,
+      "startedAt": "2026-07-21T18:15:46.191Z",
+      "endedAt": "2026-07-21T18:15:46.213Z",
+      "durationMs": 21.917699999999968,
+      "expected": 1,
+      "detected": 0,
+      "emitted": 0,
+      "accuracy": 0,
+      "counts": {
+        "exact": 0,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0187",
+      "pageCategory": "documentation",
+      "sizeBytes": 11960,
+      "startedAt": "2026-07-21T18:15:46.233Z",
+      "endedAt": "2026-07-21T18:15:46.269Z",
+      "durationMs": 35.24269999999888,
+      "expected": 9,
+      "detected": 2,
+      "emitted": 4,
+      "accuracy": 0.2222222222222222,
+      "counts": {
+        "exact": 4,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0188",
+      "pageCategory": "developer_blog",
+      "sizeBytes": 11080,
+      "startedAt": "2026-07-21T18:15:46.286Z",
+      "endedAt": "2026-07-21T18:15:46.325Z",
+      "durationMs": 38.90180000000146,
+      "expected": 3,
+      "detected": 2,
+      "emitted": 4,
+      "accuracy": 0.6666666666666666,
+      "counts": {
+        "exact": 4,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0189",
+      "pageCategory": "saas_landing",
+      "sizeBytes": 15870,
+      "startedAt": "2026-07-21T18:15:46.350Z",
+      "endedAt": "2026-07-21T18:15:46.408Z",
+      "durationMs": 58.39669999999933,
+      "expected": 10,
+      "detected": 9,
+      "emitted": 14,
+      "accuracy": 0.9,
+      "counts": {
+        "exact": 14,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0190",
+      "pageCategory": "business_dashboard",
+      "sizeBytes": 12686,
+      "startedAt": "2026-07-21T18:15:46.431Z",
+      "endedAt": "2026-07-21T18:15:46.491Z",
+      "durationMs": 59.96280000000115,
+      "expected": 12,
+      "detected": 7,
+      "emitted": 9,
+      "accuracy": 0.5833333333333334,
+      "counts": {
+        "exact": 9,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0191",
+      "pageCategory": "banking",
+      "sizeBytes": 7571,
+      "startedAt": "2026-07-21T18:15:46.504Z",
+      "endedAt": "2026-07-21T18:15:46.529Z",
+      "durationMs": 24.98869999999988,
+      "expected": 3,
+      "detected": 1,
+      "emitted": 2,
+      "accuracy": 0.3333333333333333,
+      "counts": {
+        "exact": 2,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0192",
+      "pageCategory": "insurance",
+      "sizeBytes": 13345,
+      "startedAt": "2026-07-21T18:15:46.552Z",
+      "endedAt": "2026-07-21T18:15:46.597Z",
+      "durationMs": 44.89009999999871,
+      "expected": 6,
+      "detected": 5,
+      "emitted": 6,
+      "accuracy": 0.8333333333333334,
+      "counts": {
+        "exact": 5,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0193",
+      "pageCategory": "personal_finance_blog",
+      "sizeBytes": 7906,
+      "startedAt": "2026-07-21T18:15:46.611Z",
+      "endedAt": "2026-07-21T18:15:46.654Z",
+      "durationMs": 42.50010000000111,
+      "expected": 2,
+      "detected": 0,
+      "emitted": 0,
+      "accuracy": 0,
+      "counts": {
+        "exact": 0,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0194",
+      "pageCategory": "healthcare_info",
+      "sizeBytes": 12890,
+      "startedAt": "2026-07-21T18:15:46.675Z",
+      "endedAt": "2026-07-21T18:15:46.717Z",
+      "durationMs": 42.46559999999954,
+      "expected": 7,
+      "detected": 5,
+      "emitted": 6,
+      "accuracy": 0.7142857142857143,
+      "counts": {
+        "exact": 6,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0195",
+      "pageCategory": "fitness",
+      "sizeBytes": 9078,
+      "startedAt": "2026-07-21T18:15:46.736Z",
+      "endedAt": "2026-07-21T18:15:46.772Z",
+      "durationMs": 36.49629999999888,
+      "expected": 5,
+      "detected": 4,
+      "emitted": 7,
+      "accuracy": 0.8,
+      "counts": {
+        "exact": 7,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0196",
+      "pageCategory": "sports_news",
+      "sizeBytes": 11008,
+      "startedAt": "2026-07-21T18:15:46.791Z",
+      "endedAt": "2026-07-21T18:15:46.847Z",
+      "durationMs": 56.18339999999807,
+      "expected": 8,
+      "detected": 4,
+      "emitted": 5,
+      "accuracy": 0.5,
+      "counts": {
+        "exact": 5,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0197",
+      "pageCategory": "gaming_community",
+      "sizeBytes": 12514,
+      "startedAt": "2026-07-21T18:15:46.872Z",
+      "endedAt": "2026-07-21T18:15:46.909Z",
+      "durationMs": 37.03320000000167,
+      "expected": 13,
+      "detected": 9,
+      "emitted": 15,
+      "accuracy": 0.6923076923076923,
+      "counts": {
+        "exact": 11,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 4
+      }
+    },
+    {
+      "pageId": "page-0198",
+      "pageCategory": "forum",
+      "sizeBytes": 8196,
+      "startedAt": "2026-07-21T18:15:46.928Z",
+      "endedAt": "2026-07-21T18:15:46.961Z",
+      "durationMs": 32.53989999999976,
+      "expected": 5,
+      "detected": 2,
+      "emitted": 3,
+      "accuracy": 0.4,
+      "counts": {
+        "exact": 3,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0199",
+      "pageCategory": "event",
+      "sizeBytes": 7080,
+      "startedAt": "2026-07-21T18:15:46.971Z",
+      "endedAt": "2026-07-21T18:15:47.010Z",
+      "durationMs": 39.22650000000067,
+      "expected": 1,
+      "detected": 1,
+      "emitted": 1,
+      "accuracy": 1,
+      "counts": {
+        "exact": 0,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0200",
+      "pageCategory": "conference",
+      "sizeBytes": 6375,
+      "startedAt": "2026-07-21T18:15:47.020Z",
+      "endedAt": "2026-07-21T18:15:47.034Z",
+      "durationMs": 14.153900000001158,
+      "expected": 1,
+      "detected": 1,
+      "emitted": 1,
+      "accuracy": 1,
+      "counts": {
+        "exact": 0,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0201",
+      "pageCategory": "charity",
+      "sizeBytes": 13233,
+      "startedAt": "2026-07-21T18:15:47.056Z",
+      "endedAt": "2026-07-21T18:15:47.084Z",
+      "durationMs": 27.944799999997485,
+      "expected": 4,
+      "detected": 3,
+      "emitted": 5,
+      "accuracy": 0.75,
+      "counts": {
+        "exact": 5,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0202",
+      "pageCategory": "government_portal",
+      "sizeBytes": 12502,
+      "startedAt": "2026-07-21T18:15:47.108Z",
+      "endedAt": "2026-07-21T18:15:47.152Z",
+      "durationMs": 44.15599999999904,
+      "expected": 9,
+      "detected": 7,
+      "emitted": 10,
+      "accuracy": 0.7777777777777778,
+      "counts": {
+        "exact": 10,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0203",
+      "pageCategory": "local_business",
+      "sizeBytes": 7905,
+      "startedAt": "2026-07-21T18:15:47.161Z",
+      "endedAt": "2026-07-21T18:15:47.184Z",
+      "durationMs": 22.69579999999769,
+      "expected": 1,
+      "detected": 1,
+      "emitted": 1,
+      "accuracy": 1,
+      "counts": {
+        "exact": 0,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0204",
+      "pageCategory": "portfolio",
+      "sizeBytes": 13328,
+      "startedAt": "2026-07-21T18:15:47.199Z",
+      "endedAt": "2026-07-21T18:15:47.238Z",
+      "durationMs": 39.82860000000073,
+      "expected": 5,
+      "detected": 2,
+      "emitted": 3,
+      "accuracy": 0.4,
+      "counts": {
+        "exact": 3,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0205",
+      "pageCategory": "podcast",
+      "sizeBytes": 7711,
+      "startedAt": "2026-07-21T18:15:47.249Z",
+      "endedAt": "2026-07-21T18:15:47.287Z",
+      "durationMs": 37.89289999999892,
+      "expected": 2,
+      "detected": 2,
+      "emitted": 5,
+      "accuracy": 1,
+      "counts": {
+        "exact": 5,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0206",
+      "pageCategory": "music",
+      "sizeBytes": 11096,
+      "startedAt": "2026-07-21T18:15:47.303Z",
+      "endedAt": "2026-07-21T18:15:47.349Z",
+      "durationMs": 46.112199999999575,
+      "expected": 8,
+      "detected": 6,
+      "emitted": 9,
+      "accuracy": 0.75,
+      "counts": {
+        "exact": 9,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0207",
+      "pageCategory": "book_review",
+      "sizeBytes": 15579,
+      "startedAt": "2026-07-21T18:15:47.376Z",
+      "endedAt": "2026-07-21T18:15:47.427Z",
+      "durationMs": 51.06879999999728,
+      "expected": 12,
+      "detected": 8,
+      "emitted": 10,
+      "accuracy": 0.6666666666666666,
+      "counts": {
+        "exact": 10,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0208",
+      "pageCategory": "magazine",
+      "sizeBytes": 11161,
+      "startedAt": "2026-07-21T18:15:47.455Z",
+      "endedAt": "2026-07-21T18:15:47.487Z",
+      "durationMs": 32.636500000000524,
+      "expected": 7,
+      "detected": 4,
+      "emitted": 5,
+      "accuracy": 0.5714285714285714,
+      "counts": {
+        "exact": 5,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0209",
+      "pageCategory": "classifieds",
+      "sizeBytes": 6997,
+      "startedAt": "2026-07-21T18:15:47.496Z",
+      "endedAt": "2026-07-21T18:15:47.530Z",
+      "durationMs": 33.65350000000035,
+      "expected": 3,
+      "detected": 1,
+      "emitted": 2,
+      "accuracy": 0.3333333333333333,
+      "counts": {
+        "exact": 2,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0210",
+      "pageCategory": "comparison",
+      "sizeBytes": 10628,
+      "startedAt": "2026-07-21T18:15:47.549Z",
+      "endedAt": "2026-07-21T18:15:47.586Z",
+      "durationMs": 37.196100000001024,
+      "expected": 8,
+      "detected": 8,
+      "emitted": 3,
+      "accuracy": 1,
+      "counts": {
+        "exact": 2,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0211",
+      "pageCategory": "news_publication",
+      "sizeBytes": 8633,
+      "startedAt": "2026-07-21T18:15:47.602Z",
+      "endedAt": "2026-07-21T18:15:47.640Z",
+      "durationMs": 37.90090000000055,
+      "expected": 6,
+      "detected": 4,
+      "emitted": 5,
+      "accuracy": 0.6666666666666666,
+      "counts": {
+        "exact": 5,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0212",
+      "pageCategory": "blog",
+      "sizeBytes": 11739,
+      "startedAt": "2026-07-21T18:15:47.659Z",
+      "endedAt": "2026-07-21T18:15:47.694Z",
+      "durationMs": 35.65180000000328,
+      "expected": 8,
+      "detected": 6,
+      "emitted": 8,
+      "accuracy": 0.75,
+      "counts": {
+        "exact": 8,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0213",
+      "pageCategory": "online_store",
+      "sizeBytes": 7708,
+      "startedAt": "2026-07-21T18:15:47.712Z",
+      "endedAt": "2026-07-21T18:15:47.742Z",
+      "durationMs": 30.384500000000116,
+      "expected": 3,
+      "detected": 3,
+      "emitted": 1,
+      "accuracy": 1,
+      "counts": {
+        "exact": 0,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0214",
+      "pageCategory": "product_review",
+      "sizeBytes": 9800,
+      "startedAt": "2026-07-21T18:15:47.756Z",
+      "endedAt": "2026-07-21T18:15:47.796Z",
+      "durationMs": 40.33749999999782,
+      "expected": 2,
+      "detected": 2,
+      "emitted": 4,
+      "accuracy": 1,
+      "counts": {
+        "exact": 4,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0215",
+      "pageCategory": "search_engine",
+      "sizeBytes": 10945,
+      "startedAt": "2026-07-21T18:15:47.810Z",
+      "endedAt": "2026-07-21T18:15:47.838Z",
+      "durationMs": 27.632999999997992,
+      "expected": 5,
+      "detected": 5,
+      "emitted": 4,
+      "accuracy": 1,
+      "counts": {
+        "exact": 3,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0216",
+      "pageCategory": "social_media_feed",
+      "sizeBytes": 11227,
+      "startedAt": "2026-07-21T18:15:47.851Z",
+      "endedAt": "2026-07-21T18:15:47.882Z",
+      "durationMs": 30.955700000002253,
+      "expected": 3,
+      "detected": 3,
+      "emitted": 6,
+      "accuracy": 1,
+      "counts": {
+        "exact": 6,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0217",
+      "pageCategory": "video_platform",
+      "sizeBytes": 10782,
+      "startedAt": "2026-07-21T18:15:47.916Z",
+      "endedAt": "2026-07-21T18:15:47.946Z",
+      "durationMs": 30.028399999999237,
+      "expected": 6,
+      "detected": 5,
+      "emitted": 8,
+      "accuracy": 0.8333333333333334,
+      "counts": {
+        "exact": 8,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0218",
+      "pageCategory": "streaming_service",
+      "sizeBytes": 11906,
+      "startedAt": "2026-07-21T18:15:47.972Z",
+      "endedAt": "2026-07-21T18:15:48.013Z",
+      "durationMs": 41.67959999999948,
+      "expected": 5,
+      "detected": 2,
+      "emitted": 3,
+      "accuracy": 0.4,
+      "counts": {
+        "exact": 3,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0219",
+      "pageCategory": "recipe",
+      "sizeBytes": 15076,
+      "startedAt": "2026-07-21T18:15:48.032Z",
+      "endedAt": "2026-07-21T18:15:48.096Z",
+      "durationMs": 64.0106999999989,
+      "expected": 9,
+      "detected": 3,
+      "emitted": 5,
+      "accuracy": 0.3333333333333333,
+      "counts": {
+        "exact": 5,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0220",
+      "pageCategory": "travel_booking",
+      "sizeBytes": 8752,
+      "startedAt": "2026-07-21T18:15:48.112Z",
+      "endedAt": "2026-07-21T18:15:48.133Z",
+      "durationMs": 20.41439999999784,
+      "expected": 3,
+      "detected": 1,
+      "emitted": 2,
+      "accuracy": 0.3333333333333333,
+      "counts": {
+        "exact": 2,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0221",
+      "pageCategory": "hotel",
+      "sizeBytes": 7520,
+      "startedAt": "2026-07-21T18:15:48.142Z",
+      "endedAt": "2026-07-21T18:15:48.166Z",
+      "durationMs": 23.990599999997357,
+      "expected": 1,
+      "detected": 0,
+      "emitted": 0,
+      "accuracy": 0,
+      "counts": {
+        "exact": 0,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0222",
+      "pageCategory": "airline",
+      "sizeBytes": 9796,
+      "startedAt": "2026-07-21T18:15:48.179Z",
+      "endedAt": "2026-07-21T18:15:48.223Z",
+      "durationMs": 44.504000000000815,
+      "expected": 5,
+      "detected": 4,
+      "emitted": 7,
+      "accuracy": 0.8,
+      "counts": {
+        "exact": 7,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0223",
+      "pageCategory": "restaurant",
+      "sizeBytes": 7695,
+      "startedAt": "2026-07-21T18:15:48.234Z",
+      "endedAt": "2026-07-21T18:15:48.256Z",
+      "durationMs": 21.41519999999946,
+      "expected": 2,
+      "detected": 1,
+      "emitted": 2,
+      "accuracy": 0.5,
+      "counts": {
+        "exact": 2,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0224",
+      "pageCategory": "food_delivery",
+      "sizeBytes": 15923,
+      "startedAt": "2026-07-21T18:15:48.292Z",
+      "endedAt": "2026-07-21T18:15:48.330Z",
+      "durationMs": 38.55149999999776,
+      "expected": 8,
+      "detected": 4,
+      "emitted": 6,
+      "accuracy": 0.5,
+      "counts": {
+        "exact": 6,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0225",
+      "pageCategory": "real_estate",
+      "sizeBytes": 16019,
+      "startedAt": "2026-07-21T18:15:48.368Z",
+      "endedAt": "2026-07-21T18:15:48.417Z",
+      "durationMs": 48.06659999999829,
+      "expected": 13,
+      "detected": 9,
+      "emitted": 12,
+      "accuracy": 0.6923076923076923,
+      "counts": {
+        "exact": 12,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0226",
+      "pageCategory": "job_board",
+      "sizeBytes": 10018,
+      "startedAt": "2026-07-21T18:15:48.433Z",
+      "endedAt": "2026-07-21T18:15:48.461Z",
+      "durationMs": 28.15940000000046,
+      "expected": 9,
+      "detected": 3,
+      "emitted": 5,
+      "accuracy": 0.3333333333333333,
+      "counts": {
+        "exact": 5,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0227",
+      "pageCategory": "university",
+      "sizeBytes": 8691,
+      "startedAt": "2026-07-21T18:15:48.474Z",
+      "endedAt": "2026-07-21T18:15:48.519Z",
+      "durationMs": 45.48240000000078,
+      "expected": 4,
+      "detected": 4,
+      "emitted": 1,
+      "accuracy": 1,
+      "counts": {
+        "exact": 0,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0228",
+      "pageCategory": "online_course",
+      "sizeBytes": 8945,
+      "startedAt": "2026-07-21T18:15:48.538Z",
+      "endedAt": "2026-07-21T18:15:48.571Z",
+      "durationMs": 32.16280000000188,
+      "expected": 4,
+      "detected": 4,
+      "emitted": 3,
+      "accuracy": 1,
+      "counts": {
+        "exact": 2,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0229",
+      "pageCategory": "documentation",
+      "sizeBytes": 11297,
+      "startedAt": "2026-07-21T18:15:48.592Z",
+      "endedAt": "2026-07-21T18:15:48.631Z",
+      "durationMs": 38.43549999999959,
+      "expected": 10,
+      "detected": 10,
+      "emitted": 1,
+      "accuracy": 1,
+      "counts": {
+        "exact": 0,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0230",
+      "pageCategory": "developer_blog",
+      "sizeBytes": 11013,
+      "startedAt": "2026-07-21T18:15:48.643Z",
+      "endedAt": "2026-07-21T18:15:48.686Z",
+      "durationMs": 43.36739999999918,
+      "expected": 3,
+      "detected": 0,
+      "emitted": 0,
+      "accuracy": 0,
+      "counts": {
+        "exact": 0,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0231",
+      "pageCategory": "saas_landing",
+      "sizeBytes": 12408,
+      "startedAt": "2026-07-21T18:15:48.701Z",
+      "endedAt": "2026-07-21T18:15:48.744Z",
+      "durationMs": 43.33100000000195,
+      "expected": 5,
+      "detected": 4,
+      "emitted": 4,
+      "accuracy": 0.8,
+      "counts": {
+        "exact": 3,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0232",
+      "pageCategory": "business_dashboard",
+      "sizeBytes": 7923,
+      "startedAt": "2026-07-21T18:15:48.757Z",
+      "endedAt": "2026-07-21T18:15:48.783Z",
+      "durationMs": 25.956300000001647,
+      "expected": 2,
+      "detected": 2,
+      "emitted": 3,
+      "accuracy": 1,
+      "counts": {
+        "exact": 3,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0233",
+      "pageCategory": "banking",
+      "sizeBytes": 15896,
+      "startedAt": "2026-07-21T18:15:48.806Z",
+      "endedAt": "2026-07-21T18:15:48.870Z",
+      "durationMs": 64.28559999999925,
+      "expected": 11,
+      "detected": 10,
+      "emitted": 17,
+      "accuracy": 0.9090909090909091,
+      "counts": {
+        "exact": 17,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0234",
+      "pageCategory": "insurance",
+      "sizeBytes": 8641,
+      "startedAt": "2026-07-21T18:15:48.880Z",
+      "endedAt": "2026-07-21T18:15:48.896Z",
+      "durationMs": 16.76050000000032,
+      "expected": 4,
+      "detected": 2,
+      "emitted": 3,
+      "accuracy": 0.5,
+      "counts": {
+        "exact": 3,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0235",
+      "pageCategory": "personal_finance_blog",
+      "sizeBytes": 13465,
+      "startedAt": "2026-07-21T18:15:48.916Z",
+      "endedAt": "2026-07-21T18:15:48.974Z",
+      "durationMs": 58.16319999999905,
+      "expected": 13,
+      "detected": 7,
+      "emitted": 12,
+      "accuracy": 0.5384615384615384,
+      "counts": {
+        "exact": 12,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0236",
+      "pageCategory": "healthcare_info",
+      "sizeBytes": 10556,
+      "startedAt": "2026-07-21T18:15:48.990Z",
+      "endedAt": "2026-07-21T18:15:49.029Z",
+      "durationMs": 38.332000000002154,
+      "expected": 2,
+      "detected": 1,
+      "emitted": 2,
+      "accuracy": 0.5,
+      "counts": {
+        "exact": 2,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0237",
+      "pageCategory": "fitness",
+      "sizeBytes": 11203,
+      "startedAt": "2026-07-21T18:15:49.040Z",
+      "endedAt": "2026-07-21T18:15:49.082Z",
+      "durationMs": 42.09219999999914,
+      "expected": 8,
+      "detected": 5,
+      "emitted": 6,
+      "accuracy": 0.625,
+      "counts": {
+        "exact": 6,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0238",
+      "pageCategory": "sports_news",
+      "sizeBytes": 10856,
+      "startedAt": "2026-07-21T18:15:49.097Z",
+      "endedAt": "2026-07-21T18:15:49.150Z",
+      "durationMs": 52.687699999998586,
+      "expected": 7,
+      "detected": 6,
+      "emitted": 9,
+      "accuracy": 0.8571428571428571,
+      "counts": {
+        "exact": 9,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0239",
+      "pageCategory": "gaming_community",
+      "sizeBytes": 10283,
+      "startedAt": "2026-07-21T18:15:49.161Z",
+      "endedAt": "2026-07-21T18:15:49.203Z",
+      "durationMs": 41.685600000000704,
+      "expected": 7,
+      "detected": 6,
+      "emitted": 3,
+      "accuracy": 0.8571428571428571,
+      "counts": {
+        "exact": 2,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0240",
+      "pageCategory": "forum",
+      "sizeBytes": 8890,
+      "startedAt": "2026-07-21T18:15:49.216Z",
+      "endedAt": "2026-07-21T18:15:49.246Z",
+      "durationMs": 29.51599999999962,
+      "expected": 5,
+      "detected": 4,
+      "emitted": 6,
+      "accuracy": 0.8,
+      "counts": {
+        "exact": 6,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0241",
+      "pageCategory": "event",
+      "sizeBytes": 7835,
+      "startedAt": "2026-07-21T18:15:49.259Z",
+      "endedAt": "2026-07-21T18:15:49.283Z",
+      "durationMs": 23.65270000000237,
+      "expected": 3,
+      "detected": 1,
+      "emitted": 2,
+      "accuracy": 0.3333333333333333,
+      "counts": {
+        "exact": 2,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0242",
+      "pageCategory": "conference",
+      "sizeBytes": 7510,
+      "startedAt": "2026-07-21T18:15:49.304Z",
+      "endedAt": "2026-07-21T18:15:49.330Z",
+      "durationMs": 26.092899999999645,
+      "expected": 3,
+      "detected": 2,
+      "emitted": 3,
+      "accuracy": 0.6666666666666666,
+      "counts": {
+        "exact": 3,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0243",
+      "pageCategory": "charity",
+      "sizeBytes": 12420,
+      "startedAt": "2026-07-21T18:15:49.350Z",
+      "endedAt": "2026-07-21T18:15:49.393Z",
+      "durationMs": 42.85849999999846,
+      "expected": 10,
+      "detected": 5,
+      "emitted": 8,
+      "accuracy": 0.5,
+      "counts": {
+        "exact": 8,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0244",
+      "pageCategory": "government_portal",
+      "sizeBytes": 10370,
+      "startedAt": "2026-07-21T18:15:49.407Z",
+      "endedAt": "2026-07-21T18:15:49.443Z",
+      "durationMs": 36.15320000000065,
+      "expected": 5,
+      "detected": 4,
+      "emitted": 6,
+      "accuracy": 0.8,
+      "counts": {
+        "exact": 6,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0245",
+      "pageCategory": "local_business",
+      "sizeBytes": 12737,
+      "startedAt": "2026-07-21T18:15:49.477Z",
+      "endedAt": "2026-07-21T18:15:49.512Z",
+      "durationMs": 35.51230000000214,
+      "expected": 5,
+      "detected": 4,
+      "emitted": 8,
+      "accuracy": 0.8,
+      "counts": {
+        "exact": 8,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0246",
+      "pageCategory": "portfolio",
+      "sizeBytes": 9538,
+      "startedAt": "2026-07-21T18:15:49.527Z",
+      "endedAt": "2026-07-21T18:15:49.558Z",
+      "durationMs": 30.846999999997934,
+      "expected": 7,
+      "detected": 5,
+      "emitted": 7,
+      "accuracy": 0.7142857142857143,
+      "counts": {
+        "exact": 7,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0247",
+      "pageCategory": "podcast",
+      "sizeBytes": 12058,
+      "startedAt": "2026-07-21T18:15:49.576Z",
+      "endedAt": "2026-07-21T18:15:49.638Z",
+      "durationMs": 62.171299999998155,
+      "expected": 8,
+      "detected": 7,
+      "emitted": 12,
+      "accuracy": 0.875,
+      "counts": {
+        "exact": 12,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0248",
+      "pageCategory": "music",
+      "sizeBytes": 11476,
+      "startedAt": "2026-07-21T18:15:49.663Z",
+      "endedAt": "2026-07-21T18:15:49.716Z",
+      "durationMs": 52.55749999999898,
+      "expected": 12,
+      "detected": 9,
+      "emitted": 9,
+      "accuracy": 0.75,
+      "counts": {
+        "exact": 8,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0249",
+      "pageCategory": "book_review",
+      "sizeBytes": 11593,
+      "startedAt": "2026-07-21T18:15:49.739Z",
+      "endedAt": "2026-07-21T18:15:49.781Z",
+      "durationMs": 41.74360000000161,
+      "expected": 6,
+      "detected": 6,
+      "emitted": 7,
+      "accuracy": 1,
+      "counts": {
+        "exact": 5,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 1
+      }
+    },
+    {
+      "pageId": "page-0250",
+      "pageCategory": "magazine",
+      "sizeBytes": 11015,
+      "startedAt": "2026-07-21T18:15:49.809Z",
+      "endedAt": "2026-07-21T18:15:49.849Z",
+      "durationMs": 39.98070000000007,
+      "expected": 8,
+      "detected": 4,
+      "emitted": 6,
+      "accuracy": 0.5,
+      "counts": {
+        "exact": 6,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0251",
+      "pageCategory": "classifieds",
+      "sizeBytes": 12000,
+      "startedAt": "2026-07-21T18:15:49.865Z",
+      "endedAt": "2026-07-21T18:15:49.908Z",
+      "durationMs": 43.89400000000023,
+      "expected": 8,
+      "detected": 7,
+      "emitted": 12,
+      "accuracy": 0.875,
+      "counts": {
+        "exact": 10,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 2
+      }
+    },
+    {
+      "pageId": "page-0252",
+      "pageCategory": "comparison",
+      "sizeBytes": 8945,
+      "startedAt": "2026-07-21T18:15:49.921Z",
+      "endedAt": "2026-07-21T18:15:49.954Z",
+      "durationMs": 33.492300000001705,
+      "expected": 2,
+      "detected": 1,
+      "emitted": 2,
+      "accuracy": 0.5,
+      "counts": {
+        "exact": 2,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0253",
+      "pageCategory": "news_publication",
+      "sizeBytes": 6771,
+      "startedAt": "2026-07-21T18:15:49.961Z",
+      "endedAt": "2026-07-21T18:15:49.976Z",
+      "durationMs": 15.224099999999453,
+      "expected": 1,
+      "detected": 0,
+      "emitted": 0,
+      "accuracy": 0,
+      "counts": {
+        "exact": 0,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0254",
+      "pageCategory": "blog",
+      "sizeBytes": 12178,
+      "startedAt": "2026-07-21T18:15:50.000Z",
+      "endedAt": "2026-07-21T18:15:50.049Z",
+      "durationMs": 49.29429999999775,
+      "expected": 9,
+      "detected": 9,
+      "emitted": 11,
+      "accuracy": 1,
+      "counts": {
+        "exact": 10,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0255",
+      "pageCategory": "online_store",
+      "sizeBytes": 10805,
+      "startedAt": "2026-07-21T18:15:50.064Z",
+      "endedAt": "2026-07-21T18:15:50.091Z",
+      "durationMs": 27.294200000000274,
+      "expected": 8,
+      "detected": 6,
+      "emitted": 9,
+      "accuracy": 0.75,
+      "counts": {
+        "exact": 9,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0256",
+      "pageCategory": "product_review",
+      "sizeBytes": 10444,
+      "startedAt": "2026-07-21T18:15:50.113Z",
+      "endedAt": "2026-07-21T18:15:50.144Z",
+      "durationMs": 31.192199999997683,
+      "expected": 2,
+      "detected": 1,
+      "emitted": 1,
+      "accuracy": 0.5,
+      "counts": {
+        "exact": 1,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0257",
+      "pageCategory": "search_engine",
+      "sizeBytes": 11733,
+      "startedAt": "2026-07-21T18:15:50.164Z",
+      "endedAt": "2026-07-21T18:15:50.192Z",
+      "durationMs": 28.471699999998236,
+      "expected": 8,
+      "detected": 5,
+      "emitted": 7,
+      "accuracy": 0.625,
+      "counts": {
+        "exact": 7,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0258",
+      "pageCategory": "social_media_feed",
+      "sizeBytes": 9588,
+      "startedAt": "2026-07-21T18:15:50.204Z",
+      "endedAt": "2026-07-21T18:15:50.227Z",
+      "durationMs": 23.245899999998073,
+      "expected": 6,
+      "detected": 3,
+      "emitted": 4,
+      "accuracy": 0.5,
+      "counts": {
+        "exact": 4,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0259",
+      "pageCategory": "video_platform",
+      "sizeBytes": 12941,
+      "startedAt": "2026-07-21T18:15:50.254Z",
+      "endedAt": "2026-07-21T18:15:50.284Z",
+      "durationMs": 29.710800000000745,
+      "expected": 7,
+      "detected": 3,
+      "emitted": 4,
+      "accuracy": 0.42857142857142855,
+      "counts": {
+        "exact": 4,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0260",
+      "pageCategory": "streaming_service",
+      "sizeBytes": 11684,
+      "startedAt": "2026-07-21T18:15:50.302Z",
+      "endedAt": "2026-07-21T18:15:50.338Z",
+      "durationMs": 36.07330000000002,
+      "expected": 8,
+      "detected": 5,
+      "emitted": 8,
+      "accuracy": 0.625,
+      "counts": {
+        "exact": 8,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0261",
+      "pageCategory": "recipe",
+      "sizeBytes": 12154,
+      "startedAt": "2026-07-21T18:15:50.360Z",
+      "endedAt": "2026-07-21T18:15:50.408Z",
+      "durationMs": 48.40260000000126,
+      "expected": 11,
+      "detected": 6,
+      "emitted": 10,
+      "accuracy": 0.5454545454545454,
+      "counts": {
+        "exact": 10,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0262",
+      "pageCategory": "travel_booking",
+      "sizeBytes": 12037,
+      "startedAt": "2026-07-21T18:15:50.428Z",
+      "endedAt": "2026-07-21T18:15:50.464Z",
+      "durationMs": 36.32839999999851,
+      "expected": 8,
+      "detected": 5,
+      "emitted": 7,
+      "accuracy": 0.625,
+      "counts": {
+        "exact": 7,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0263",
+      "pageCategory": "hotel",
+      "sizeBytes": 8788,
+      "startedAt": "2026-07-21T18:15:50.477Z",
+      "endedAt": "2026-07-21T18:15:50.505Z",
+      "durationMs": 27.798800000000483,
+      "expected": 6,
+      "detected": 3,
+      "emitted": 2,
+      "accuracy": 0.5,
+      "counts": {
+        "exact": 1,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0264",
+      "pageCategory": "airline",
+      "sizeBytes": 9595,
+      "startedAt": "2026-07-21T18:15:50.527Z",
+      "endedAt": "2026-07-21T18:15:50.561Z",
+      "durationMs": 34.170600000001286,
+      "expected": 6,
+      "detected": 4,
+      "emitted": 4,
+      "accuracy": 0.6666666666666666,
+      "counts": {
+        "exact": 4,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0265",
+      "pageCategory": "restaurant",
+      "sizeBytes": 6606,
+      "startedAt": "2026-07-21T18:15:50.571Z",
+      "endedAt": "2026-07-21T18:15:50.594Z",
+      "durationMs": 22.87879999999859,
+      "expected": 1,
+      "detected": 0,
+      "emitted": 0,
+      "accuracy": 0,
+      "counts": {
+        "exact": 0,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0266",
+      "pageCategory": "food_delivery",
+      "sizeBytes": 13829,
+      "startedAt": "2026-07-21T18:15:50.612Z",
+      "endedAt": "2026-07-21T18:15:50.662Z",
+      "durationMs": 49.800200000001496,
+      "expected": 13,
+      "detected": 7,
+      "emitted": 12,
+      "accuracy": 0.5384615384615384,
+      "counts": {
+        "exact": 12,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0267",
+      "pageCategory": "real_estate",
+      "sizeBytes": 9352,
+      "startedAt": "2026-07-21T18:15:50.678Z",
+      "endedAt": "2026-07-21T18:15:50.720Z",
+      "durationMs": 41.77130000000034,
+      "expected": 2,
+      "detected": 2,
+      "emitted": 4,
+      "accuracy": 1,
+      "counts": {
+        "exact": 4,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0268",
+      "pageCategory": "job_board",
+      "sizeBytes": 11335,
+      "startedAt": "2026-07-21T18:15:50.740Z",
+      "endedAt": "2026-07-21T18:15:50.770Z",
+      "durationMs": 30.307199999999284,
+      "expected": 7,
+      "detected": 7,
+      "emitted": 5,
+      "accuracy": 1,
+      "counts": {
+        "exact": 4,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0269",
+      "pageCategory": "university",
+      "sizeBytes": 15019,
+      "startedAt": "2026-07-21T18:15:50.791Z",
+      "endedAt": "2026-07-21T18:15:50.851Z",
+      "durationMs": 60.54320000000007,
+      "expected": 9,
+      "detected": 7,
+      "emitted": 10,
+      "accuracy": 0.7777777777777778,
+      "counts": {
+        "exact": 10,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0270",
+      "pageCategory": "online_course",
+      "sizeBytes": 16521,
+      "startedAt": "2026-07-21T18:15:50.880Z",
+      "endedAt": "2026-07-21T18:15:50.926Z",
+      "durationMs": 46.27880000000005,
+      "expected": 9,
+      "detected": 9,
+      "emitted": 1,
+      "accuracy": 1,
+      "counts": {
+        "exact": 0,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0271",
+      "pageCategory": "documentation",
+      "sizeBytes": 14606,
+      "startedAt": "2026-07-21T18:15:51.029Z",
+      "endedAt": "2026-07-21T18:15:51.078Z",
+      "durationMs": 49.47009999999864,
+      "expected": 14,
+      "detected": 10,
+      "emitted": 14,
+      "accuracy": 0.7142857142857143,
+      "counts": {
+        "exact": 14,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0272",
+      "pageCategory": "developer_blog",
+      "sizeBytes": 14224,
+      "startedAt": "2026-07-21T18:15:51.094Z",
+      "endedAt": "2026-07-21T18:15:51.138Z",
+      "durationMs": 44.242199999996956,
+      "expected": 12,
+      "detected": 12,
+      "emitted": 19,
+      "accuracy": 1,
+      "counts": {
+        "exact": 19,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0273",
+      "pageCategory": "saas_landing",
+      "sizeBytes": 13838,
+      "startedAt": "2026-07-21T18:15:51.183Z",
+      "endedAt": "2026-07-21T18:15:51.218Z",
+      "durationMs": 35.09309999999823,
+      "expected": 13,
+      "detected": 7,
+      "emitted": 13,
+      "accuracy": 0.5384615384615384,
+      "counts": {
+        "exact": 13,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0274",
+      "pageCategory": "business_dashboard",
+      "sizeBytes": 14001,
+      "startedAt": "2026-07-21T18:15:51.244Z",
+      "endedAt": "2026-07-21T18:15:51.284Z",
+      "durationMs": 40.164700000001176,
+      "expected": 14,
+      "detected": 8,
+      "emitted": 12,
+      "accuracy": 0.5714285714285714,
+      "counts": {
+        "exact": 12,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0275",
+      "pageCategory": "banking",
+      "sizeBytes": 8024,
+      "startedAt": "2026-07-21T18:15:51.296Z",
+      "endedAt": "2026-07-21T18:15:51.332Z",
+      "durationMs": 36.20799999999872,
+      "expected": 5,
+      "detected": 4,
+      "emitted": 1,
+      "accuracy": 0.8,
+      "counts": {
+        "exact": 0,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0276",
+      "pageCategory": "insurance",
+      "sizeBytes": 8861,
+      "startedAt": "2026-07-21T18:15:51.349Z",
+      "endedAt": "2026-07-21T18:15:51.372Z",
+      "durationMs": 23.140900000002148,
+      "expected": 4,
+      "detected": 1,
+      "emitted": 2,
+      "accuracy": 0.25,
+      "counts": {
+        "exact": 2,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0277",
+      "pageCategory": "personal_finance_blog",
+      "sizeBytes": 13564,
+      "startedAt": "2026-07-21T18:15:51.393Z",
+      "endedAt": "2026-07-21T18:15:51.433Z",
+      "durationMs": 40.215000000000146,
+      "expected": 13,
+      "detected": 7,
+      "emitted": 11,
+      "accuracy": 0.5384615384615384,
+      "counts": {
+        "exact": 11,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0278",
+      "pageCategory": "healthcare_info",
+      "sizeBytes": 10846,
+      "startedAt": "2026-07-21T18:15:51.446Z",
+      "endedAt": "2026-07-21T18:15:51.486Z",
+      "durationMs": 40.622299999999086,
+      "expected": 8,
+      "detected": 8,
+      "emitted": 1,
+      "accuracy": 1,
+      "counts": {
+        "exact": 0,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0279",
+      "pageCategory": "fitness",
+      "sizeBytes": 10716,
+      "startedAt": "2026-07-21T18:15:51.503Z",
+      "endedAt": "2026-07-21T18:15:51.533Z",
+      "durationMs": 30.549299999998766,
+      "expected": 7,
+      "detected": 6,
+      "emitted": 11,
+      "accuracy": 0.8571428571428571,
+      "counts": {
+        "exact": 11,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0280",
+      "pageCategory": "sports_news",
+      "sizeBytes": 10944,
+      "startedAt": "2026-07-21T18:15:51.547Z",
+      "endedAt": "2026-07-21T18:15:51.589Z",
+      "durationMs": 42.11189999999988,
+      "expected": 6,
+      "detected": 4,
+      "emitted": 9,
+      "accuracy": 0.6666666666666666,
+      "counts": {
+        "exact": 9,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0281",
+      "pageCategory": "gaming_community",
+      "sizeBytes": 11700,
+      "startedAt": "2026-07-21T18:15:51.620Z",
+      "endedAt": "2026-07-21T18:15:51.660Z",
+      "durationMs": 39.11499999999796,
+      "expected": 4,
+      "detected": 4,
+      "emitted": 3,
+      "accuracy": 1,
+      "counts": {
+        "exact": 2,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0282",
+      "pageCategory": "forum",
+      "sizeBytes": 7457,
+      "startedAt": "2026-07-21T18:15:51.670Z",
+      "endedAt": "2026-07-21T18:15:51.692Z",
+      "durationMs": 22.012900000001537,
+      "expected": 2,
+      "detected": 1,
+      "emitted": 2,
+      "accuracy": 0.5,
+      "counts": {
+        "exact": 2,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0283",
+      "pageCategory": "event",
+      "sizeBytes": 13534,
+      "startedAt": "2026-07-21T18:15:51.715Z",
+      "endedAt": "2026-07-21T18:15:51.778Z",
+      "durationMs": 62.99369999999908,
+      "expected": 7,
+      "detected": 6,
+      "emitted": 9,
+      "accuracy": 0.8571428571428571,
+      "counts": {
+        "exact": 8,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0284",
+      "pageCategory": "conference",
+      "sizeBytes": 13087,
+      "startedAt": "2026-07-21T18:15:51.797Z",
+      "endedAt": "2026-07-21T18:15:51.836Z",
+      "durationMs": 38.2609999999986,
+      "expected": 13,
+      "detected": 5,
+      "emitted": 8,
+      "accuracy": 0.38461538461538464,
+      "counts": {
+        "exact": 8,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0285",
+      "pageCategory": "charity",
+      "sizeBytes": 8389,
+      "startedAt": "2026-07-21T18:15:51.844Z",
+      "endedAt": "2026-07-21T18:15:51.862Z",
+      "durationMs": 17.251900000002934,
+      "expected": 2,
+      "detected": 2,
+      "emitted": 4,
+      "accuracy": 1,
+      "counts": {
+        "exact": 4,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0286",
+      "pageCategory": "government_portal",
+      "sizeBytes": 7911,
+      "startedAt": "2026-07-21T18:15:51.871Z",
+      "endedAt": "2026-07-21T18:15:51.888Z",
+      "durationMs": 16.78780000000188,
+      "expected": 5,
+      "detected": 4,
+      "emitted": 5,
+      "accuracy": 0.8,
+      "counts": {
+        "exact": 4,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 1
+      }
+    },
+    {
+      "pageId": "page-0287",
+      "pageCategory": "local_business",
+      "sizeBytes": 11461,
+      "startedAt": "2026-07-21T18:15:51.917Z",
+      "endedAt": "2026-07-21T18:15:51.944Z",
+      "durationMs": 27.0070999999989,
+      "expected": 4,
+      "detected": 2,
+      "emitted": 3,
+      "accuracy": 0.5,
+      "counts": {
+        "exact": 3,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0288",
+      "pageCategory": "portfolio",
+      "sizeBytes": 6929,
+      "startedAt": "2026-07-21T18:15:51.952Z",
+      "endedAt": "2026-07-21T18:15:51.969Z",
+      "durationMs": 16.684100000002218,
+      "expected": 1,
+      "detected": 0,
+      "emitted": 2,
+      "accuracy": 0,
+      "counts": {
+        "exact": 0,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 2
+      }
+    },
+    {
+      "pageId": "page-0289",
+      "pageCategory": "podcast",
+      "sizeBytes": 9297,
+      "startedAt": "2026-07-21T18:15:51.979Z",
+      "endedAt": "2026-07-21T18:15:52.005Z",
+      "durationMs": 26.17120000000068,
+      "expected": 4,
+      "detected": 1,
+      "emitted": 1,
+      "accuracy": 0.25,
+      "counts": {
+        "exact": 1,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0290",
+      "pageCategory": "music",
+      "sizeBytes": 8797,
+      "startedAt": "2026-07-21T18:15:52.020Z",
+      "endedAt": "2026-07-21T18:15:52.063Z",
+      "durationMs": 42.82510000000184,
+      "expected": 4,
+      "detected": 4,
+      "emitted": 3,
+      "accuracy": 1,
+      "counts": {
+        "exact": 2,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0291",
+      "pageCategory": "book_review",
+      "sizeBytes": 10758,
+      "startedAt": "2026-07-21T18:15:52.087Z",
+      "endedAt": "2026-07-21T18:15:52.137Z",
+      "durationMs": 50.27150000000256,
+      "expected": 7,
+      "detected": 4,
+      "emitted": 7,
+      "accuracy": 0.5714285714285714,
+      "counts": {
+        "exact": 7,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0292",
+      "pageCategory": "magazine",
+      "sizeBytes": 11278,
+      "startedAt": "2026-07-21T18:15:52.154Z",
+      "endedAt": "2026-07-21T18:15:52.189Z",
+      "durationMs": 34.45420000000013,
+      "expected": 5,
+      "detected": 4,
+      "emitted": 5,
+      "accuracy": 0.8,
+      "counts": {
+        "exact": 4,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0293",
+      "pageCategory": "classifieds",
+      "sizeBytes": 12161,
+      "startedAt": "2026-07-21T18:15:52.214Z",
+      "endedAt": "2026-07-21T18:15:52.245Z",
+      "durationMs": 30.919799999999668,
+      "expected": 5,
+      "detected": 3,
+      "emitted": 6,
+      "accuracy": 0.6,
+      "counts": {
+        "exact": 6,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0294",
+      "pageCategory": "comparison",
+      "sizeBytes": 11093,
+      "startedAt": "2026-07-21T18:15:52.257Z",
+      "endedAt": "2026-07-21T18:15:52.286Z",
+      "durationMs": 28.59690000000046,
+      "expected": 6,
+      "detected": 6,
+      "emitted": 6,
+      "accuracy": 1,
+      "counts": {
+        "exact": 5,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0295",
+      "pageCategory": "news_publication",
+      "sizeBytes": 9584,
+      "startedAt": "2026-07-21T18:15:52.300Z",
+      "endedAt": "2026-07-21T18:15:52.336Z",
+      "durationMs": 35.01940000000104,
+      "expected": 6,
+      "detected": 5,
+      "emitted": 8,
+      "accuracy": 0.8333333333333334,
+      "counts": {
+        "exact": 8,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0296",
+      "pageCategory": "blog",
+      "sizeBytes": 9408,
+      "startedAt": "2026-07-21T18:15:52.356Z",
+      "endedAt": "2026-07-21T18:15:52.379Z",
+      "durationMs": 23.602999999999156,
+      "expected": 4,
+      "detected": 3,
+      "emitted": 2,
+      "accuracy": 0.75,
+      "counts": {
+        "exact": 1,
+        "container": 1,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0297",
+      "pageCategory": "online_store",
+      "sizeBytes": 11791,
+      "startedAt": "2026-07-21T18:15:52.396Z",
+      "endedAt": "2026-07-21T18:15:52.432Z",
+      "durationMs": 36.04769999999917,
+      "expected": 8,
+      "detected": 7,
+      "emitted": 10,
+      "accuracy": 0.875,
+      "counts": {
+        "exact": 10,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0298",
+      "pageCategory": "product_review",
+      "sizeBytes": 8628,
+      "startedAt": "2026-07-21T18:15:52.443Z",
+      "endedAt": "2026-07-21T18:15:52.466Z",
+      "durationMs": 23.798000000002503,
+      "expected": 3,
+      "detected": 3,
+      "emitted": 6,
+      "accuracy": 1,
+      "counts": {
+        "exact": 6,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0299",
+      "pageCategory": "search_engine",
+      "sizeBytes": 12482,
+      "startedAt": "2026-07-21T18:15:52.492Z",
+      "endedAt": "2026-07-21T18:15:52.522Z",
+      "durationMs": 30.241799999999785,
+      "expected": 10,
+      "detected": 5,
+      "emitted": 9,
+      "accuracy": 0.5,
+      "counts": {
+        "exact": 9,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "pageId": "page-0300",
+      "pageCategory": "social_media_feed",
+      "sizeBytes": 6061,
+      "startedAt": "2026-07-21T18:15:52.530Z",
+      "endedAt": "2026-07-21T18:15:52.553Z",
+      "durationMs": 22.27430000000095,
+      "expected": 1,
+      "detected": 0,
+      "emitted": 0,
+      "accuracy": 0,
+      "counts": {
+        "exact": 0,
+        "container": 0,
+        "distractor": 0,
+        "spurious": 0
+      }
+    }
+  ],
   "undetectableTypes": [
-    "promotional_notification",
-    "countdown_promotion",
-    "free_shipping_offer",
     "subscription_upsell",
-    "course_promotion",
+    "nested_frame_ad",
+    "comparison_table_promotion",
     "featured_listing",
-    "insurance_promotion",
-    "loyalty_program",
-    "upsell",
+    "ebook_promotion",
     "same_origin_frame_ad",
     "sponsored_navigation_item"
   ],
   "byType": [
     {
-      "type": "promotional_notification",
-      "annotated": 14,
-      "detected": 0,
-      "recall": 0
-    },
-    {
-      "type": "countdown_promotion",
-      "annotated": 12,
-      "detected": 0,
-      "recall": 0
-    },
-    {
-      "type": "free_shipping_offer",
-      "annotated": 11,
-      "detected": 0,
-      "recall": 0
-    },
-    {
       "type": "subscription_upsell",
       "annotated": 11,
       "detected": 0,
-      "recall": 0
+      "accuracy": 0
     },
     {
-      "type": "course_promotion",
+      "type": "nested_frame_ad",
       "annotated": 10,
       "detected": 0,
-      "recall": 0
+      "accuracy": 0
+    },
+    {
+      "type": "comparison_table_promotion",
+      "annotated": 9,
+      "detected": 0,
+      "accuracy": 0
     },
     {
       "type": "featured_listing",
       "annotated": 9,
       "detected": 0,
-      "recall": 0
+      "accuracy": 0
     },
     {
-      "type": "insurance_promotion",
-      "annotated": 9,
-      "detected": 0,
-      "recall": 0
-    },
-    {
-      "type": "loyalty_program",
+      "type": "ebook_promotion",
       "annotated": 8,
       "detected": 0,
-      "recall": 0
-    },
-    {
-      "type": "upsell",
-      "annotated": 7,
-      "detected": 0,
-      "recall": 0
+      "accuracy": 0
     },
     {
       "type": "same_origin_frame_ad",
       "annotated": 5,
       "detected": 0,
-      "recall": 0
+      "accuracy": 0
     },
     {
       "type": "sponsored_navigation_item",
       "annotated": 4,
       "detected": 0,
-      "recall": 0
+      "accuracy": 0
     },
     {
-      "type": "limited_time_offer",
-      "annotated": 34,
-      "detected": 2,
-      "recall": 0.058823529411764705
-    },
-    {
-      "type": "lead_generation_form",
-      "annotated": 17,
+      "type": "image_only_ad",
+      "annotated": 15,
       "detected": 1,
-      "recall": 0.058823529411764705
+      "accuracy": 0.06666666666666667
     },
     {
-      "type": "real_estate_promotion",
-      "annotated": 16,
+      "type": "seasonal_sale",
+      "annotated": 13,
       "detected": 1,
-      "recall": 0.0625
+      "accuracy": 0.07692307692307693
     },
     {
-      "type": "coupon_offer",
-      "annotated": 14,
-      "detected": 1,
-      "recall": 0.07142857142857142
-    },
-    {
-      "type": "referral_program",
-      "annotated": 14,
-      "detected": 1,
-      "recall": 0.07142857142857142
-    },
-    {
-      "type": "fundraising_campaign",
+      "type": "house_ad",
       "annotated": 12,
       "detected": 1,
-      "recall": 0.08333333333333333
+      "accuracy": 0.08333333333333333
     },
     {
       "type": "premium_upgrade",
       "annotated": 12,
       "detected": 1,
-      "recall": 0.08333333333333333
+      "accuracy": 0.08333333333333333
     },
     {
       "type": "whitepaper_promotion",
       "annotated": 12,
       "detected": 1,
-      "recall": 0.08333333333333333
-    },
-    {
-      "type": "social_proof_promotion",
-      "annotated": 47,
-      "detected": 4,
-      "recall": 0.0851063829787234
-    },
-    {
-      "type": "contest",
-      "annotated": 11,
-      "detected": 1,
-      "recall": 0.09090909090909091
-    },
-    {
-      "type": "cross_sell",
-      "annotated": 11,
-      "detected": 1,
-      "recall": 0.09090909090909091
-    },
-    {
-      "type": "free_trial_offer",
-      "annotated": 11,
-      "detected": 1,
-      "recall": 0.09090909090909091
-    },
-    {
-      "type": "promoted_app",
-      "annotated": 11,
-      "detected": 1,
-      "recall": 0.09090909090909091
-    },
-    {
-      "type": "sticky_footer_ad",
-      "annotated": 11,
-      "detected": 1,
-      "recall": 0.09090909090909091
-    },
-    {
-      "type": "flash_sale",
-      "annotated": 10,
-      "detected": 1,
-      "recall": 0.1
-    },
-    {
-      "type": "influencer_promotion",
-      "annotated": 10,
-      "detected": 1,
-      "recall": 0.1
-    },
-    {
-      "type": "job_promotion",
-      "annotated": 10,
-      "detected": 1,
-      "recall": 0.1
-    },
-    {
-      "type": "scarcity_message",
-      "annotated": 10,
-      "detected": 1,
-      "recall": 0.1
-    },
-    {
-      "type": "sticky_header_ad",
-      "annotated": 10,
-      "detected": 1,
-      "recall": 0.1
-    },
-    {
-      "type": "app_install_banner",
-      "annotated": 19,
-      "detected": 2,
-      "recall": 0.10526315789473684
-    },
-    {
-      "type": "newsletter_promotion",
-      "annotated": 56,
-      "detected": 6,
-      "recall": 0.10714285714285714
-    },
-    {
-      "type": "comparison_table_promotion",
-      "annotated": 9,
-      "detected": 1,
-      "recall": 0.1111111111111111
-    },
-    {
-      "type": "promotional_badge",
-      "annotated": 9,
-      "detected": 1,
-      "recall": 0.1111111111111111
-    },
-    {
-      "type": "affiliate_link",
-      "annotated": 53,
-      "detected": 6,
-      "recall": 0.11320754716981132
+      "accuracy": 0.08333333333333333
     },
     {
       "type": "iframe_srcdoc_ad",
       "annotated": 17,
       "detected": 2,
-      "recall": 0.11764705882352941
+      "accuracy": 0.11764705882352941
     },
     {
-      "type": "restaurant_special",
+      "type": "lead_generation_form",
       "annotated": 17,
       "detected": 2,
-      "recall": 0.11764705882352941
+      "accuracy": 0.11764705882352941
     },
     {
-      "type": "ebook_promotion",
+      "type": "real_estate_promotion",
+      "annotated": 16,
+      "detected": 2,
+      "accuracy": 0.125
+    },
+    {
+      "type": "loyalty_program",
       "annotated": 8,
       "detected": 1,
-      "recall": 0.125
+      "accuracy": 0.125
     },
     {
-      "type": "classified_ad",
-      "annotated": 22,
-      "detected": 3,
-      "recall": 0.13636363636363635
-    },
-    {
-      "type": "giveaway",
+      "type": "promotional_notification",
       "annotated": 14,
       "detected": 2,
-      "recall": 0.14285714285714285
-    },
-    {
-      "type": "donation_appeal",
-      "annotated": 7,
-      "detected": 1,
-      "recall": 0.14285714285714285
-    },
-    {
-      "type": "discount_offer",
-      "annotated": 54,
-      "detected": 8,
-      "recall": 0.14814814814814814
-    },
-    {
-      "type": "bundle_offer",
-      "annotated": 13,
-      "detected": 2,
-      "recall": 0.15384615384615385
-    },
-    {
-      "type": "seasonal_sale",
-      "annotated": 13,
-      "detected": 2,
-      "recall": 0.15384615384615385
-    },
-    {
-      "type": "credit_card_promotion",
-      "annotated": 12,
-      "detected": 2,
-      "recall": 0.16666666666666666
+      "accuracy": 0.14285714285714285
     },
     {
       "type": "membership_promotion",
       "annotated": 12,
       "detected": 2,
-      "recall": 0.16666666666666666
+      "accuracy": 0.16666666666666666
     },
     {
       "type": "travel_deal",
       "annotated": 6,
       "detected": 1,
-      "recall": 0.16666666666666666
+      "accuracy": 0.16666666666666666
     },
     {
-      "type": "price_anchor_promotion",
+      "type": "classified_ad",
+      "annotated": 22,
+      "detected": 4,
+      "accuracy": 0.18181818181818182
+    },
+    {
+      "type": "free_shipping_offer",
       "annotated": 11,
       "detected": 2,
-      "recall": 0.18181818181818182
+      "accuracy": 0.18181818181818182
     },
     {
-      "type": "buy_one_get_one",
-      "annotated": 16,
-      "detected": 3,
-      "recall": 0.1875
+      "type": "free_trial_offer",
+      "annotated": 11,
+      "detected": 2,
+      "accuracy": 0.18181818181818182
     },
     {
-      "type": "affiliate_product_card",
-      "annotated": 53,
+      "type": "clearance_sale",
+      "annotated": 10,
+      "detected": 2,
+      "accuracy": 0.2
+    },
+    {
+      "type": "gamified_promotion",
+      "annotated": 10,
+      "detected": 2,
+      "accuracy": 0.2
+    },
+    {
+      "type": "social_proof_promotion",
+      "annotated": 47,
       "detected": 10,
-      "recall": 0.18867924528301888
+      "accuracy": 0.2127659574468085
     },
     {
-      "type": "nested_frame_ad",
-      "annotated": 10,
-      "detected": 2,
-      "recall": 0.2
-    },
-    {
-      "type": "sweepstakes",
-      "annotated": 10,
-      "detected": 2,
-      "recall": 0.2
-    },
-    {
-      "type": "featured_product",
-      "annotated": 53,
-      "detected": 12,
-      "recall": 0.22641509433962265
-    },
-    {
-      "type": "featured_service",
-      "annotated": 13,
+      "type": "sponsored_social_post",
+      "annotated": 14,
       "detected": 3,
-      "recall": 0.23076923076923078
+      "accuracy": 0.21428571428571427
     },
     {
-      "type": "recommended_product",
-      "annotated": 46,
-      "detected": 11,
-      "recall": 0.2391304347826087
-    },
-    {
-      "type": "house_ad",
-      "annotated": 12,
-      "detected": 3,
-      "recall": 0.25
+      "type": "promotional_badge",
+      "annotated": 9,
+      "detected": 2,
+      "accuracy": 0.2222222222222222
     },
     {
       "type": "related_product_promotion",
       "annotated": 12,
       "detected": 3,
-      "recall": 0.25
-    },
-    {
-      "type": "slide_in_ad",
-      "annotated": 12,
-      "detected": 3,
-      "recall": 0.25
-    },
-    {
-      "type": "in_game_style_ad",
-      "annotated": 8,
-      "detected": 2,
-      "recall": 0.25
+      "accuracy": 0.25
     },
     {
       "type": "webinar_promotion",
       "annotated": 8,
       "detected": 2,
-      "recall": 0.25
+      "accuracy": 0.25
+    },
+    {
+      "type": "donation_appeal",
+      "annotated": 7,
+      "detected": 2,
+      "accuracy": 0.2857142857142857
+    },
+    {
+      "type": "job_promotion",
+      "annotated": 10,
+      "detected": 3,
+      "accuracy": 0.3
+    },
+    {
+      "type": "newsletter_promotion",
+      "annotated": 56,
+      "detected": 17,
+      "accuracy": 0.30357142857142855
+    },
+    {
+      "type": "featured_service",
+      "annotated": 13,
+      "detected": 4,
+      "accuracy": 0.3076923076923077
+    },
+    {
+      "type": "coupon_offer",
+      "annotated": 14,
+      "detected": 5,
+      "accuracy": 0.35714285714285715
+    },
+    {
+      "type": "contest",
+      "annotated": 11,
+      "detected": 4,
+      "accuracy": 0.36363636363636365
+    },
+    {
+      "type": "flash_sale",
+      "annotated": 10,
+      "detected": 4,
+      "accuracy": 0.4
+    },
+    {
+      "type": "sweepstakes",
+      "annotated": 10,
+      "detected": 4,
+      "accuracy": 0.4
+    },
+    {
+      "type": "referral_program",
+      "annotated": 14,
+      "detected": 6,
+      "accuracy": 0.42857142857142855
+    },
+    {
+      "type": "buy_one_get_one",
+      "annotated": 16,
+      "detected": 7,
+      "accuracy": 0.4375
+    },
+    {
+      "type": "fundraising_campaign",
+      "annotated": 12,
+      "detected": 6,
+      "accuracy": 0.5
+    },
+    {
+      "type": "course_promotion",
+      "annotated": 10,
+      "detected": 5,
+      "accuracy": 0.5
+    },
+    {
+      "type": "restaurant_special",
+      "annotated": 17,
+      "detected": 9,
+      "accuracy": 0.5294117647058824
+    },
+    {
+      "type": "bundle_offer",
+      "annotated": 13,
+      "detected": 7,
+      "accuracy": 0.5384615384615384
+    },
+    {
+      "type": "recommended_product",
+      "annotated": 46,
+      "detected": 25,
+      "accuracy": 0.5434782608695652
+    },
+    {
+      "type": "cross_sell",
+      "annotated": 11,
+      "detected": 6,
+      "accuracy": 0.5454545454545454
+    },
+    {
+      "type": "giveaway",
+      "annotated": 14,
+      "detected": 8,
+      "accuracy": 0.5714285714285714
+    },
+    {
+      "type": "upsell",
+      "annotated": 7,
+      "detected": 4,
+      "accuracy": 0.5714285714285714
+    },
+    {
+      "type": "discount_offer",
+      "annotated": 54,
+      "detected": 31,
+      "accuracy": 0.5740740740740741
+    },
+    {
+      "type": "featured_product",
+      "annotated": 53,
+      "detected": 31,
+      "accuracy": 0.5849056603773585
+    },
+    {
+      "type": "scarcity_message",
+      "annotated": 10,
+      "detected": 6,
+      "accuracy": 0.6
+    },
+    {
+      "type": "limited_time_offer",
+      "annotated": 34,
+      "detected": 21,
+      "accuracy": 0.6176470588235294
     },
     {
       "type": "native_ad",
       "annotated": 59,
-      "detected": 15,
-      "recall": 0.2542372881355932
-    },
-    {
-      "type": "image_only_ad",
-      "annotated": 15,
-      "detected": 4,
-      "recall": 0.26666666666666666
-    },
-    {
-      "type": "background_takeover",
-      "annotated": 10,
-      "detected": 3,
-      "recall": 0.3
-    },
-    {
-      "type": "gamified_promotion",
-      "annotated": 10,
-      "detected": 3,
-      "recall": 0.3
-    },
-    {
-      "type": "clearance_sale",
-      "annotated": 10,
-      "detected": 4,
-      "recall": 0.4
-    },
-    {
-      "type": "sponsored_social_post",
-      "annotated": 14,
-      "detected": 6,
-      "recall": 0.42857142857142855
-    },
-    {
-      "type": "interstitial_ad",
-      "annotated": 9,
-      "detected": 4,
-      "recall": 0.4444444444444444
-    },
-    {
-      "type": "pre_roll_ad",
-      "annotated": 12,
-      "detected": 6,
-      "recall": 0.5
-    },
-    {
-      "type": "mid_roll_ad",
-      "annotated": 10,
-      "detected": 5,
-      "recall": 0.5
-    },
-    {
-      "type": "modal_ad",
-      "annotated": 8,
-      "detected": 4,
-      "recall": 0.5
-    },
-    {
-      "type": "inline_ad",
-      "annotated": 47,
-      "detected": 24,
-      "recall": 0.5106382978723404
+      "detected": 40,
+      "accuracy": 0.6779661016949152
     },
     {
       "type": "expandable_ad",
       "annotated": 11,
-      "detected": 6,
-      "recall": 0.5454545454545454
+      "detected": 8,
+      "accuracy": 0.7272727272727273
     },
     {
-      "type": "video_ad",
-      "annotated": 20,
-      "detected": 11,
-      "recall": 0.55
+      "type": "countdown_promotion",
+      "annotated": 12,
+      "detected": 9,
+      "accuracy": 0.75
+    },
+    {
+      "type": "slide_in_ad",
+      "annotated": 12,
+      "detected": 9,
+      "accuracy": 0.75
+    },
+    {
+      "type": "modal_ad",
+      "annotated": 8,
+      "detected": 6,
+      "accuracy": 0.75
     },
     {
       "type": "promotional_popup",
       "annotated": 9,
-      "detected": 5,
-      "recall": 0.5555555555555556
+      "detected": 7,
+      "accuracy": 0.7777777777777778
     },
     {
-      "type": "leaderboard_ad",
-      "annotated": 59,
-      "detected": 33,
-      "recall": 0.559322033898305
+      "type": "background_takeover",
+      "annotated": 10,
+      "detected": 8,
+      "accuracy": 0.8
     },
     {
-      "type": "display_banner",
-      "annotated": 55,
-      "detected": 32,
-      "recall": 0.5818181818181818
-    },
-    {
-      "type": "sponsored_article",
-      "annotated": 47,
-      "detected": 28,
-      "recall": 0.5957446808510638
-    },
-    {
-      "type": "sidebar_ad",
-      "annotated": 51,
-      "detected": 31,
-      "recall": 0.6078431372549019
-    },
-    {
-      "type": "advertorial",
-      "annotated": 14,
-      "detected": 9,
-      "recall": 0.6428571428571429
-    },
-    {
-      "type": "sponsored_listing",
-      "annotated": 36,
-      "detected": 24,
-      "recall": 0.6666666666666666
-    },
-    {
-      "type": "canvas_ad",
+      "type": "interstitial_ad",
       "annotated": 9,
-      "detected": 6,
-      "recall": 0.6666666666666666
+      "detected": 8,
+      "accuracy": 0.8888888888888888
     },
     {
-      "type": "sponsored_product",
-      "annotated": 44,
-      "detected": 30,
-      "recall": 0.6818181818181818
+      "type": "price_anchor_promotion",
+      "annotated": 11,
+      "detected": 10,
+      "accuracy": 0.9090909090909091
     },
     {
       "type": "product_placement",
       "annotated": 13,
-      "detected": 9,
-      "recall": 0.6923076923076923
-    },
-    {
-      "type": "self_promotion",
-      "annotated": 7,
-      "detected": 5,
-      "recall": 0.7142857142857143
-    },
-    {
-      "type": "brand_partnership",
-      "annotated": 11,
-      "detected": 8,
-      "recall": 0.7272727272727273
-    },
-    {
-      "type": "sponsored_search_result",
-      "annotated": 15,
-      "detected": 11,
-      "recall": 0.7333333333333333
-    },
-    {
-      "type": "exit_intent_popup",
-      "annotated": 5,
-      "detected": 4,
-      "recall": 0.8
-    },
-    {
-      "type": "post_roll_ad",
-      "annotated": 13,
       "detected": 12,
-      "recall": 0.9230769230769231
+      "accuracy": 0.9230769230769231
+    },
+    {
+      "type": "app_install_banner",
+      "annotated": 19,
+      "detected": 18,
+      "accuracy": 0.9473684210526315
+    },
+    {
+      "type": "sponsored_article",
+      "annotated": 47,
+      "detected": 46,
+      "accuracy": 0.9787234042553191
+    },
+    {
+      "type": "leaderboard_ad",
+      "annotated": 59,
+      "detected": 59,
+      "accuracy": 1
+    },
+    {
+      "type": "display_banner",
+      "annotated": 55,
+      "detected": 55,
+      "accuracy": 1
+    },
+    {
+      "type": "affiliate_link",
+      "annotated": 53,
+      "detected": 53,
+      "accuracy": 1
+    },
+    {
+      "type": "affiliate_product_card",
+      "annotated": 53,
+      "detected": 53,
+      "accuracy": 1
+    },
+    {
+      "type": "sidebar_ad",
+      "annotated": 51,
+      "detected": 51,
+      "accuracy": 1
+    },
+    {
+      "type": "inline_ad",
+      "annotated": 47,
+      "detected": 47,
+      "accuracy": 1
+    },
+    {
+      "type": "sponsored_product",
+      "annotated": 44,
+      "detected": 44,
+      "accuracy": 1
+    },
+    {
+      "type": "sponsored_listing",
+      "annotated": 36,
+      "detected": 36,
+      "accuracy": 1
     },
     {
       "type": "shadow_dom_ad",
       "annotated": 22,
       "detected": 22,
-      "recall": 1
+      "accuracy": 1
     },
     {
       "type": "floating_ad",
       "annotated": 20,
       "detected": 20,
-      "recall": 1
+      "accuracy": 1
+    },
+    {
+      "type": "video_ad",
+      "annotated": 20,
+      "detected": 20,
+      "accuracy": 1
     },
     {
       "type": "audio_ad",
       "annotated": 16,
       "detected": 16,
-      "recall": 1
+      "accuracy": 1
+    },
+    {
+      "type": "sponsored_search_result",
+      "annotated": 15,
+      "detected": 15,
+      "accuracy": 1
+    },
+    {
+      "type": "advertorial",
+      "annotated": 14,
+      "detected": 14,
+      "accuracy": 1
+    },
+    {
+      "type": "post_roll_ad",
+      "annotated": 13,
+      "detected": 13,
+      "accuracy": 1
+    },
+    {
+      "type": "credit_card_promotion",
+      "annotated": 12,
+      "detected": 12,
+      "accuracy": 1
+    },
+    {
+      "type": "pre_roll_ad",
+      "annotated": 12,
+      "detected": 12,
+      "accuracy": 1
+    },
+    {
+      "type": "brand_partnership",
+      "annotated": 11,
+      "detected": 11,
+      "accuracy": 1
+    },
+    {
+      "type": "promoted_app",
+      "annotated": 11,
+      "detected": 11,
+      "accuracy": 1
     },
     {
       "type": "promoted_event",
       "annotated": 11,
       "detected": 11,
-      "recall": 1
+      "accuracy": 1
+    },
+    {
+      "type": "sticky_footer_ad",
+      "annotated": 11,
+      "detected": 11,
+      "accuracy": 1
+    },
+    {
+      "type": "influencer_promotion",
+      "annotated": 10,
+      "detected": 10,
+      "accuracy": 1
+    },
+    {
+      "type": "mid_roll_ad",
+      "annotated": 10,
+      "detected": 10,
+      "accuracy": 1
+    },
+    {
+      "type": "sticky_header_ad",
+      "annotated": 10,
+      "detected": 10,
+      "accuracy": 1
     },
     {
       "type": "testimonial_promotion",
       "annotated": 10,
       "detected": 10,
-      "recall": 1
+      "accuracy": 1
     },
     {
       "type": "video_ad_container",
       "annotated": 10,
       "detected": 10,
-      "recall": 1
+      "accuracy": 1
+    },
+    {
+      "type": "canvas_ad",
+      "annotated": 9,
+      "detected": 9,
+      "accuracy": 1
+    },
+    {
+      "type": "insurance_promotion",
+      "annotated": 9,
+      "detected": 9,
+      "accuracy": 1
+    },
+    {
+      "type": "in_game_style_ad",
+      "annotated": 8,
+      "detected": 8,
+      "accuracy": 1
     },
     {
       "type": "podcast_sponsorship",
       "annotated": 8,
       "detected": 8,
-      "recall": 1
+      "accuracy": 1
     },
     {
       "type": "financial_product_promotion",
       "annotated": 7,
       "detected": 7,
-      "recall": 1
+      "accuracy": 1
     },
     {
       "type": "promotional_chat_message",
       "annotated": 7,
       "detected": 7,
-      "recall": 1
+      "accuracy": 1
+    },
+    {
+      "type": "self_promotion",
+      "annotated": 7,
+      "detected": 7,
+      "accuracy": 1
+    },
+    {
+      "type": "exit_intent_popup",
+      "annotated": 5,
+      "detected": 5,
+      "accuracy": 1
     }
   ]
 }

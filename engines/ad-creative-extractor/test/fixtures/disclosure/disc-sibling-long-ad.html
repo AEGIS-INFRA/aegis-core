@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>G4 long ad sibling suppressed</title></head>
+<body>
+  <!-- Same shape as G1, but the neighbouring ad carries more than 80 chars of
+       text, so isLabelLike() correctly refuses to treat it as a label. -->
+  <div class="feed">
+    <div id="innocent-post-long" class="post">
+      <h3>Quarterly figures released</h3>
+      <p>Analysts reported steady growth across the region this quarter.</p>
+    </div>
+    <aside class="promo" data-ad-unit="verbose-1">Sponsored - Halcyon brings you the new Zephyr Air range, now forty percent off for a limited period only.</aside>
+  </div>
+</body></html>

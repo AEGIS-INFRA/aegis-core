@@ -5,8 +5,13 @@
     "surfaceId": "native-card",
     "description": "Sponsored native card — the working control case for dom_subtree_accessible",
     "expected": {
-      "score": 0.8,
-      "firedSignals": ["explicit_disclosure_label", "ad_attr_tokens", "cta_density"],
+      "score": 1.0,
+      "firedSignals": [
+        "explicit_disclosure_label",
+        "ad_attr_tokens",
+        "promotional_language",
+        "cta_density"
+      ],
       "accessMode": "dom_subtree_accessible",
       "snapshotType": "dom_text_and_image",
       "hasDomText": true,

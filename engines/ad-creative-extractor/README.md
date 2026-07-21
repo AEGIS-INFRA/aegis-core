@@ -40,7 +40,7 @@ in-process and reports pass/fail through vitest.
 
 | file | contents |
 |---|---|
-| `test/corpus/results.md` | totals, undetectable-type backlog, per-type recall |
+| `test/corpus/results.md` | run summary, aggregate table, per-page table (300 rows), undetectable-type backlog, accuracy by type |
 | `test/corpus/results.json` | the same data, machine-readable for diffing runs |
 
 Both are committed. Re-run `npm run corpus:scan` and commit the updated

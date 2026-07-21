@@ -14,9 +14,10 @@
  * a pass/fail threshold here would produce a permanently red test that everyone
  * learns to ignore.
  *
- * The useful output is the per-type table written to test/corpus/results.md:
- * a ranked list of which promotional types are currently undetectable, which is
- * a signal-development backlog derived from data rather than guesswork.
+ * Output is test/corpus/results.md (human) and results.json (machine): a run
+ * summary, an aggregate table, a per-page table, and per-type recall. The
+ * per-type view is the useful one — a ranked list of which promotional types are
+ * currently undetectable, i.e. a signal-development backlog derived from data.
  *
  * Two known distortions, both structural rather than defects:
  *   - happy-dom has no layout engine, so `sticky_placement` and
@@ -46,17 +47,12 @@ interface Instance {
   location: string;
 }
 
-interface Distractor {
-  css_selector: string;
-  kind: string;
-}
-
 interface Annotation {
   page_id: string;
   page_category: string;
   total_promotional_instances: number;
   instances: Instance[];
-  negative_distractors: Distractor[];
+  negative_distractors: { css_selector: string; kind: string }[];
 }
 
 /** Outcome of matching one detected element against the page's ground truth. */
@@ -73,9 +69,13 @@ type MatchKind =
 interface PageResult {
   pageId: string;
   pageCategory: string;
-  annotated: number;
-  detected: number;
-  matchedInstanceIds: Set<string>;
+  sizeBytes: number;
+  startedAtMs: number;
+  endedAtMs: number;
+  durationMs: number;
+  expected: number;
+  detectedInstances: number;
+  emitted: number;
   counts: Record<MatchKind, number>;
 }
 
@@ -88,7 +88,9 @@ interface TypeStat {
 const annotations: Annotation[] = [];
 const results: PageResult[] = [];
 const typeStats = new Map<string, TypeStat>();
-let totalDetections = 0;
+let totalEmitted = 0;
+let runStartedAtMs = 0;
+let runEndedAtMs = 0;
 const kindTotals: Record<MatchKind, number> = {
   exact: 0,
   container: 0,
@@ -126,9 +128,9 @@ function classify(
 }
 
 function scanPage(ann: Annotation): PageResult {
-  const html = readFileSync(join(pagesDir, `${ann.page_id}.html`), "utf-8");
+  const raw = readFileSync(join(pagesDir, `${ann.page_id}.html`), "utf-8");
   document.body.innerHTML =
-    html.match(/<body[^>]*>([\s\S]*)<\/body>/i)?.[1] ?? "";
+    raw.match(/<body[^>]*>([\s\S]*)<\/body>/i)?.[1] ?? "";
 
   const instanceBySelector = new Map(
     ann.instances.map((i) => [i.css_selector, i])
@@ -148,8 +150,15 @@ function scanPage(ann: Annotation): PageResult {
   detector.onCandidate((_c: AdCandidate, el: Element) => {
     detected.push(el);
   });
+
+  // Times the detector only — page read and DOM mount are deliberately outside
+  // the window, so the number reflects detection cost rather than fixture I/O.
+  const startedAtMs = Date.now();
+  const t0 = performance.now();
   detector.start();
   detector.stop();
+  const durationMs = performance.now() - t0;
+  const endedAtMs = Date.now();
 
   const counts: Record<MatchKind, number> = {
     exact: 0,
@@ -165,7 +174,7 @@ function scanPage(ann: Annotation): PageResult {
     kindTotals[kind] += 1;
     for (const id of instanceIds) matchedInstanceIds.add(id);
   }
-  totalDetections += detected.length;
+  totalEmitted += detected.length;
 
   for (const inst of ann.instances) {
     const stat = typeStats.get(inst.type) ?? {
@@ -181,20 +190,53 @@ function scanPage(ann: Annotation): PageResult {
   return {
     pageId: ann.page_id,
     pageCategory: ann.page_category,
-    annotated: ann.instances.length,
-    detected: detected.length,
-    matchedInstanceIds,
+    sizeBytes: Buffer.byteLength(raw, "utf-8"),
+    startedAtMs,
+    endedAtMs,
+    durationMs,
+    expected: ann.instances.length,
+    detectedInstances: matchedInstanceIds.size,
+    emitted: detected.length,
     counts,
   };
 }
+
+// ---------------------------------------------------------------------------
+// formatting helpers
+// ---------------------------------------------------------------------------
 
 function pct(n: number, d: number): string {
   return d === 0 ? "—" : `${((n / d) * 100).toFixed(1)}%`;
 }
 
+/** Wall-clock time of day, ms precision — pairs with durationMs per row. */
+function clock(ms: number): string {
+  const d = new Date(ms);
+  const p = (n: number, w = 2) => String(n).padStart(w, "0");
+  return `${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}.${p(d.getMilliseconds(), 3)}`;
+}
+
+function kb(bytes: number): string {
+  return `${(bytes / 1024).toFixed(1)} KB`;
+}
+
+function ms(n: number): string {
+  return `${n.toFixed(1)} ms`;
+}
+
+function median(xs: number[]): number {
+  if (xs.length === 0) return 0;
+  const s = [...xs].sort((a, b) => a - b);
+  const mid = Math.floor(s.length / 2);
+  return s.length % 2 === 0 ? (s[mid - 1]! + s[mid]!) / 2 : s[mid]!;
+}
+
 function buildReport(): { md: string; json: unknown } {
-  const totalAnnotated = results.reduce((a, r) => a + r.annotated, 0);
-  const totalMatched = results.reduce((a, r) => a + r.matchedInstanceIds.size, 0);
+  const totalExpected = results.reduce((a, r) => a + r.expected, 0);
+  const totalDetected = results.reduce((a, r) => a + r.detectedInstances, 0);
+  const durations = results.map((r) => r.durationMs);
+  const totalDetectorMs = durations.reduce((a, b) => a + b, 0);
+  const wallMs = runEndedAtMs - runStartedAtMs;
 
   const byType = Array.from(typeStats.values()).sort(
     (a, b) =>
@@ -203,70 +245,166 @@ function buildReport(): { md: string; json: unknown } {
       a.type.localeCompare(b.type)
   );
   const undetectable = byType.filter((t) => t.detected === 0);
+  const perfect = results.filter((r) => r.detectedInstances === r.expected).length;
+  const zero = results.filter((r) => r.detectedInstances === 0).length;
 
-  const lines: string[] = [];
-  lines.push("# Corpus detection baseline");
-  lines.push("");
-  lines.push(
-    "Generated by `npm run corpus:scan`. This is a **report, not a gate** — see the"
+  const L: string[] = [];
+  L.push("# Corpus detection results");
+  L.push("");
+  L.push(
+    `Generated by \`npm run corpus:scan\` on ${new Date(runStartedAtMs).toISOString()}.`
   );
-  lines.push("header comment in `test/corpus/detection-baseline.test.ts` for why.");
-  lines.push("");
-  lines.push("## Totals");
-  lines.push("");
-  lines.push("| metric | value |");
-  lines.push("|---|---|");
-  lines.push(`| pages scanned | ${results.length} |`);
-  lines.push(`| annotated instances | ${totalAnnotated} |`);
-  lines.push(`| instances detected | ${totalMatched} |`);
-  lines.push(`| **instance recall** | **${pct(totalMatched, totalAnnotated)}** |`);
-  lines.push(`| total detections emitted | ${totalDetections} |`);
-  lines.push(`| — exact (on/inside an annotated root) | ${kindTotals.exact} |`);
-  lines.push(`| — container (encloses roots, too coarse) | ${kindTotals.container} |`);
-  lines.push(`| — on a declared distractor | ${kindTotals.distractor} |`);
-  lines.push(`| — spurious (matched nothing) | ${kindTotals.spurious} |`);
-  lines.push(
-    `| **detection precision** (exact / emitted) | **${pct(kindTotals.exact, totalDetections)}** |`
+  L.push("");
+  L.push(
+    "> **This is a report, not a pass/fail gate.** The corpus carries 97 promotional"
   );
-  lines.push("");
-  lines.push("## Undetectable types");
-  lines.push("");
-  lines.push(
-    `${undetectable.length} of ${byType.length} types were never detected once. This is the`
+  L.push(
+    "> types; the detector has 10 signals. Families such as `countdown_promotion` and"
   );
-  lines.push("signal-development backlog, ordered by how much corpus evidence exists.");
-  lines.push("");
-  lines.push("| type | annotated | detected |");
-  lines.push("|---|---:|---:|");
-  for (const t of [...undetectable].sort((a, b) => b.annotated - a.annotated)) {
-    lines.push(`| \`${t.type}\` | ${t.annotated} | ${t.detected} |`);
+  L.push(
+    "> `advertorial` have no corresponding signal and cannot be detected by"
+  );
+  L.push(
+    "> construction, so a recall threshold here would be permanently red. See"
+  );
+  L.push("> `test/corpus/README.md` before drawing conclusions from these numbers.");
+  L.push("");
+
+  // ---- run summary ----
+  L.push("## Run summary");
+  L.push("");
+  L.push("| | |");
+  L.push("|---|---|");
+  L.push(`| Pages scanned | ${results.length} |`);
+  L.push(`| Corpus size | ${kb(results.reduce((a, r) => a + r.sizeBytes, 0))} |`);
+  L.push(`| Wall-clock duration | ${(wallMs / 1000).toFixed(2)} s |`);
+  L.push(`| Detector time (sum) | ${(totalDetectorMs / 1000).toFixed(2)} s |`);
+  L.push(`| Detector time per page (mean) | ${ms(totalDetectorMs / results.length)} |`);
+  L.push(`| Detector time per page (median) | ${ms(median(durations))} |`);
+  L.push(`| Detector time per page (max) | ${ms(Math.max(...durations))} |`);
+  L.push(`| Environment | happy-dom (no layout engine) |`);
+  L.push("");
+
+  // ---- aggregate ----
+  L.push("## Aggregate results");
+  L.push("");
+  L.push("| Metric | Value | Notes |");
+  L.push("|---|---:|---|");
+  L.push(`| Expected ads | ${totalExpected} | annotated promotional instances |`);
+  L.push(`| Detected ads | ${totalDetected} | annotated instances the detector found |`);
+  L.push(
+    `| **Accuracy (recall)** | **${pct(totalDetected, totalExpected)}** | detected ÷ expected |`
+  );
+  L.push(`| Detections emitted | ${totalEmitted} | raw candidates returned |`);
+  L.push(
+    `| — exact | ${kindTotals.exact} | on, or inside, an annotated root |`
+  );
+  L.push(
+    `| — container | ${kindTotals.container} | encloses annotated roots; right region, too coarse |`
+  );
+  L.push(
+    `| — distractor | ${kindTotals.distractor} | fired on a declared non-promotional element |`
+  );
+  L.push(
+    `| — spurious | ${kindTotals.spurious} | matched nothing annotated |`
+  );
+  L.push(
+    `| **Precision** | **${pct(kindTotals.exact, totalEmitted)}** | exact ÷ emitted |`
+  );
+  L.push(`| Pages at 100% recall | ${perfect} / ${results.length} | ${pct(perfect, results.length)} |`);
+  L.push(`| Pages at 0% recall | ${zero} / ${results.length} | ${pct(zero, results.length)} |`);
+  L.push(`| Types covered | ${byType.length} | |`);
+  L.push(`| Types never detected | ${undetectable.length} | see backlog below |`);
+  L.push("");
+
+  // ---- per page ----
+  L.push("## Per-page results");
+  L.push("");
+  L.push(
+    "`Start`/`End` are wall-clock times for the detector run only; page read and DOM"
+  );
+  L.push("mount sit outside the timed window.");
+  L.push("");
+  L.push(
+    "| Page | Category | Size | Start | End | Duration | Expected | Detected | Accuracy |"
+  );
+  L.push("|---|---|---:|---|---|---:|---:|---:|---:|");
+  for (const r of results) {
+    L.push(
+      `| \`${r.pageId}\` | ${r.pageCategory} | ${kb(r.sizeBytes)} | ${clock(r.startedAtMs)} | ${clock(r.endedAtMs)} | ${ms(r.durationMs)} | ${r.expected} | ${r.detectedInstances} | ${pct(r.detectedInstances, r.expected)} |`
+    );
   }
-  lines.push("");
-  lines.push("## Recall by type");
-  lines.push("");
-  lines.push("| type | annotated | detected | recall |");
-  lines.push("|---|---:|---:|---:|");
+  L.push("");
+
+  // ---- backlog ----
+  L.push("## Types never detected");
+  L.push("");
+  L.push(
+    `${undetectable.length} of ${byType.length} types were never detected once — the`
+  );
+  L.push("signal-development backlog, ordered by how much corpus evidence exists.");
+  L.push("");
+  L.push("| Type | Expected | Detected |");
+  L.push("|---|---:|---:|");
+  for (const t of [...undetectable].sort((a, b) => b.annotated - a.annotated)) {
+    L.push(`| \`${t.type}\` | ${t.annotated} | ${t.detected} |`);
+  }
+  L.push("");
+
+  // ---- per type ----
+  L.push("## Accuracy by type");
+  L.push("");
+  L.push("| Type | Expected | Detected | Accuracy |");
+  L.push("|---|---:|---:|---:|");
   for (const t of byType) {
-    lines.push(
+    L.push(
       `| \`${t.type}\` | ${t.annotated} | ${t.detected} | ${pct(t.detected, t.annotated)} |`
     );
   }
-  lines.push("");
+  L.push("");
 
   return {
-    md: lines.join("\n") + "\n",
+    md: L.join("\n") + "\n",
     json: {
-      pagesScanned: results.length,
-      totalAnnotated,
-      totalMatched,
-      instanceRecall: totalAnnotated === 0 ? 0 : totalMatched / totalAnnotated,
-      totalDetections,
-      kindTotals,
-      precision: totalDetections === 0 ? 0 : kindTotals.exact / totalDetections,
+      generatedAt: new Date(runStartedAtMs).toISOString(),
+      run: {
+        pagesScanned: results.length,
+        corpusBytes: results.reduce((a, r) => a + r.sizeBytes, 0),
+        wallMs,
+        detectorMsTotal: totalDetectorMs,
+        detectorMsMean: totalDetectorMs / results.length,
+        detectorMsMedian: median(durations),
+        detectorMsMax: Math.max(...durations),
+      },
+      aggregate: {
+        expected: totalExpected,
+        detected: totalDetected,
+        accuracy: totalExpected === 0 ? 0 : totalDetected / totalExpected,
+        emitted: totalEmitted,
+        kindTotals,
+        precision: totalEmitted === 0 ? 0 : kindTotals.exact / totalEmitted,
+        pagesFullRecall: perfect,
+        pagesZeroRecall: zero,
+        typesCovered: byType.length,
+        typesNeverDetected: undetectable.length,
+      },
+      pages: results.map((r) => ({
+        pageId: r.pageId,
+        pageCategory: r.pageCategory,
+        sizeBytes: r.sizeBytes,
+        startedAt: new Date(r.startedAtMs).toISOString(),
+        endedAt: new Date(r.endedAtMs).toISOString(),
+        durationMs: r.durationMs,
+        expected: r.expected,
+        detected: r.detectedInstances,
+        emitted: r.emitted,
+        accuracy: r.expected === 0 ? 0 : r.detectedInstances / r.expected,
+        counts: r.counts,
+      })),
       undetectableTypes: undetectable.map((t) => t.type),
       byType: byType.map((t) => ({
         ...t,
-        recall: t.annotated === 0 ? 0 : t.detected / t.annotated,
+        accuracy: t.annotated === 0 ? 0 : t.detected / t.annotated,
       })),
     },
   };
@@ -289,7 +427,10 @@ beforeAll(() => {
       JSON.parse(readFileSync(join(annotationsDir, f), "utf-8")) as Annotation
     );
   }
+
+  runStartedAtMs = Date.now();
   for (const ann of annotations) results.push(scanPage(ann));
+  runEndedAtMs = Date.now();
 
   const { md, json } = buildReport();
   mkdirSync(outDir, { recursive: true });
@@ -311,18 +452,25 @@ describe("corpus detection baseline", () => {
     for (const r of results) {
       const ann = annotations.find((a) => a.page_id === r.pageId);
       expect(ann).toBeDefined();
-      expect(r.annotated).toBe(ann?.total_promotional_instances);
+      expect(r.expected).toBe(ann?.total_promotional_instances);
+    }
+  });
+
+  it("never reports more detected instances than expected", () => {
+    for (const r of results) {
+      expect(r.detectedInstances).toBeLessThanOrEqual(r.expected);
     }
   });
 
   it("classifies every detection into exactly one bucket", () => {
     const summed = Object.values(kindTotals).reduce((a, b) => a + b, 0);
-    expect(summed).toBe(totalDetections);
+    expect(summed).toBe(totalEmitted);
   });
 
-  it("writes the baseline report", () => {
+  it("writes the results report", () => {
     const report = readFileSync(join(outDir, "results.md"), "utf-8");
-    expect(report).toContain("# Corpus detection baseline");
-    expect(report).toContain("## Recall by type");
+    expect(report).toContain("# Corpus detection results");
+    expect(report).toContain("## Aggregate results");
+    expect(report).toContain("## Per-page results");
   });
 });
