@@ -1,0 +1,92 @@
+{
+  "counts_by_type": {
+    "app_install_banner": 1,
+    "cross_sell": 1,
+    "featured_product": 1,
+    "interstitial_ad": 1,
+    "recommended_product": 1
+  },
+  "html_file": "pages/page-0076.html",
+  "instances": [
+    {
+      "brief_description": "interstitial ad revealed by local script",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Don't miss out",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "overlay",
+      "tag_name": "div",
+      "type": "interstitial_ad",
+      "visible_on_initial_load": false
+    },
+    {
+      "brief_description": "native-styled featured product for NimbusCloud",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Recommended",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "article",
+      "type": "featured_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "cross sell for Orbita",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Limited-time offer",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "section",
+      "type": "cross_sell",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "app install promo for Cobalt Row",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Ad",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "div",
+      "type": "app_install_banner",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled recommended product for Harborlight",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Sponsored by",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "article",
+      "type": "recommended_product",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "magazine",
+  "negative_distractors": [
+    {
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
+    },
+    {
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
+    },
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
+    }
+  ],
+  "page_category": "government_portal",
+  "page_id": "page-0076",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "editorial",
+  "total_promotional_instances": 5
+}

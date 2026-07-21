@@ -1,0 +1,44 @@
+{
+  "counts_by_type": {
+    "buy_one_get_one": 1
+  },
+  "html_file": "pages/page-0114.html",
+  "instances": [
+    {
+      "brief_description": "Buy one get one for Orbita",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Buy one get one",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "section",
+      "type": "buy_one_get_one",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "dashboard",
+  "negative_distractors": [
+    {
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+    },
+    {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
+    },
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
+    }
+  ],
+  "page_category": "forum",
+  "page_id": "page-0114",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "colorful",
+  "total_promotional_instances": 1
+}

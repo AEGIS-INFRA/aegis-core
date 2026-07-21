@@ -1,0 +1,51 @@
+{
+  "counts_by_type": {
+    "featured_listing": 1,
+    "newsletter_promotion": 1
+  },
+  "html_file": "pages/page-0206.html",
+  "instances": [
+    {
+      "brief_description": "featured listing",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Featured",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "featured_listing",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "newsletter signup (promotional)",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Subscribe",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "section",
+      "type": "newsletter_promotion",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "feed",
+  "negative_distractors": [
+    {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
+    },
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
+    }
+  ],
+  "page_category": "music",
+  "page_id": "page-0206",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "light",
+  "total_promotional_instances": 2
+}

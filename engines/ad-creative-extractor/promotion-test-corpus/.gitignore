@@ -1,0 +1,7 @@
+# Python bytecode / caches — the generated corpus itself IS committed.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.mypy_cache/

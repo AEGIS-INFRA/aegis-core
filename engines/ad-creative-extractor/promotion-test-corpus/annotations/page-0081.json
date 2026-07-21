@@ -1,0 +1,123 @@
+{
+  "counts_by_type": {
+    "affiliate_product_card": 1,
+    "bundle_offer": 1,
+    "discount_offer": 1,
+    "featured_product": 1,
+    "job_promotion": 1,
+    "limited_time_offer": 1,
+    "slide_in_ad": 1,
+    "sponsored_product": 1
+  },
+  "html_file": "pages/page-0081.html",
+  "instances": [
+    {
+      "brief_description": "limited time offer for Orbita",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Save today",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "limited_time_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "affiliate product card for PaleBlue",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Affiliate link",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "div",
+      "type": "affiliate_product_card",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "bundle offer for Vantablue",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Limited-time offer",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "section",
+      "type": "bundle_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "job promotion",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Featured job",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "job_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "slide in ad revealed by local script",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Advertisement",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "overlay",
+      "tag_name": "div",
+      "type": "slide_in_ad",
+      "visible_on_initial_load": false
+    },
+    {
+      "brief_description": "native-styled sponsored product for Meadowbyte",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Paid partnership",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "sponsored_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled featured product for Tanglewood",
+      "css_selector": "#promo-007",
+      "disclosure_text": "In collaboration with",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "article",
+      "type": "featured_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "discount offer for NimbusCloud",
+      "css_selector": "#promo-008",
+      "disclosure_text": "Save today",
+      "id": "promo-008",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "discount_offer",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "feed",
+  "negative_distractors": [
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
+    },
+    {
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
+    }
+  ],
+  "page_category": "book_review",
+  "page_id": "page-0081",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "light",
+  "total_promotional_instances": 8
+}

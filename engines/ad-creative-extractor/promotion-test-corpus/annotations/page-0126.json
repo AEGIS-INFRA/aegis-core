@@ -1,0 +1,75 @@
+{
+  "counts_by_type": {
+    "featured_product": 1,
+    "limited_time_offer": 1,
+    "newsletter_promotion": 1,
+    "promoted_event": 1
+  },
+  "html_file": "pages/page-0126.html",
+  "instances": [
+    {
+      "brief_description": "newsletter signup (promotional)",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Subscribe",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "section",
+      "type": "newsletter_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled featured product for Mossgrove",
+      "css_selector": "#promo-002",
+      "disclosure_text": "In collaboration with",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "article",
+      "type": "featured_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "limited time offer for Everly",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Limited-time offer",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "section",
+      "type": "limited_time_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "promoted event in Port Alder",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Promoted",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "article",
+      "type": "promoted_event",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "two_column",
+  "negative_distractors": [
+    {
+      "css_selector": "#comments",
+      "kind": "user_comments",
+      "reason_not_promotional": "Reader discussion; contains no marketing"
+    },
+    {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
+    }
+  ],
+  "page_category": "comparison",
+  "page_id": "page-0126",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "retro",
+  "total_promotional_instances": 4
+}

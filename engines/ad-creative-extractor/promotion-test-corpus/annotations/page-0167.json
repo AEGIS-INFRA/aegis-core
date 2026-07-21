@@ -1,0 +1,135 @@
+{
+  "counts_by_type": {
+    "ebook_promotion": 1,
+    "featured_product": 1,
+    "insurance_promotion": 1,
+    "leaderboard_ad": 1,
+    "newsletter_promotion": 1,
+    "promoted_app": 1,
+    "promotional_chat_message": 1,
+    "seasonal_sale": 1,
+    "sponsored_listing": 1
+  },
+  "html_file": "pages/page-0167.html",
+  "instances": [
+    {
+      "brief_description": "app install promo for Meadowbyte",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Ad",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "div",
+      "type": "promoted_app",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled featured product for Zephyr Air",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Recommended",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "article",
+      "type": "featured_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "sponsored chat message",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Sponsored",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "div",
+      "type": "promotional_chat_message",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "Seasonal sale for Zephyr Air",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Seasonal sale",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "section",
+      "type": "seasonal_sale",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "sponsored listing resembling an organic result",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Promoted",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "div",
+      "type": "sponsored_listing",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "728x90 display banner for fictional Bluejay",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Paid content",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "aside",
+      "type": "leaderboard_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "ebook lead-gen promo",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Free ebook",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "ebook_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "newsletter signup (promotional)",
+      "css_selector": "#promo-008",
+      "disclosure_text": "Subscribe",
+      "id": "promo-008",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "section",
+      "type": "newsletter_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "insurance promotion",
+      "css_selector": "#promo-009",
+      "disclosure_text": "Ad",
+      "id": "promo-009",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "insurance_promotion",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "single_column",
+  "negative_distractors": [
+    {
+      "css_selector": "#comments",
+      "kind": "user_comments",
+      "reason_not_promotional": "Reader discussion; contains no marketing"
+    },
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
+    }
+  ],
+  "page_category": "classifieds",
+  "page_id": "page-0167",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "colorful",
+  "total_promotional_instances": 9
+}

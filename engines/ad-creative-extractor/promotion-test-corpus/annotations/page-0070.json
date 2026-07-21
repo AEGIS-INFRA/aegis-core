@@ -1,0 +1,85 @@
+{
+  "counts_by_type": {
+    "featured_product": 1,
+    "leaderboard_ad": 1,
+    "newsletter_promotion": 1,
+    "sponsored_listing": 1
+  },
+  "html_file": "pages/page-0070.html",
+  "instances": [
+    {
+      "brief_description": "728x90 display banner for fictional Zephyr Air",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Sponsored",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "aside",
+      "type": "leaderboard_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled featured product for Orbita",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Presented by",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "article",
+      "type": "featured_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "newsletter signup (promotional)",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Subscribe",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "section",
+      "type": "newsletter_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "sponsored listing resembling an organic result",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Sponsored",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "div",
+      "type": "sponsored_listing",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "two_column",
+  "negative_distractors": [
+    {
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
+    },
+    {
+      "css_selector": "#legal-notice",
+      "kind": "legal_notice",
+      "reason_not_promotional": "Legal/terms text; informational only"
+    },
+    {
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
+    },
+    {
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
+    }
+  ],
+  "page_category": "sports_news",
+  "page_id": "page-0070",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "minimalist",
+  "total_promotional_instances": 4
+}

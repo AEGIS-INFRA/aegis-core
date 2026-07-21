@@ -1,0 +1,44 @@
+{
+  "counts_by_type": {
+    "featured_service": 1
+  },
+  "html_file": "pages/page-0218.html",
+  "instances": [
+    {
+      "brief_description": "featured service",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Featured",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "article",
+      "type": "featured_service",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "grid",
+  "negative_distractors": [
+    {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
+    },
+    {
+      "css_selector": "#comments",
+      "kind": "user_comments",
+      "reason_not_promotional": "Reader discussion; contains no marketing"
+    },
+    {
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
+    }
+  ],
+  "page_category": "streaming_service",
+  "page_id": "page-0218",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "luxury",
+  "total_promotional_instances": 1
+}

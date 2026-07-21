@@ -1,0 +1,110 @@
+{
+  "counts_by_type": {
+    "contest": 1,
+    "free_shipping_offer": 2,
+    "gamified_promotion": 1,
+    "inline_ad": 1,
+    "sponsored_article": 1,
+    "testimonial_promotion": 1
+  },
+  "html_file": "pages/page-0148.html",
+  "instances": [
+    {
+      "brief_description": "468x60 display banner for fictional NimbusCloud",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Paid content",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "aside",
+      "type": "inline_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "testimonial promotion from Noah Blackwood",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Sponsored",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "figure",
+      "type": "testimonial_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "Free shipping for Northpeak",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Free shipping",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "section",
+      "type": "free_shipping_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled sponsored article for Halcyon",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Ad",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "sponsored_article",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "Contest entry",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Contest",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "contest",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "Gamified Promotion entry",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Gamified Promotion",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "section",
+      "type": "gamified_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "Free shipping for Zephyr Air",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Free shipping",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "free_shipping_offer",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "single_column",
+  "negative_distractors": [
+    {
+      "css_selector": "#comments",
+      "kind": "user_comments",
+      "reason_not_promotional": "Reader discussion; contains no marketing"
+    },
+    {
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
+    }
+  ],
+  "page_category": "business_dashboard",
+  "page_id": "page-0148",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "dark",
+  "total_promotional_instances": 7
+}

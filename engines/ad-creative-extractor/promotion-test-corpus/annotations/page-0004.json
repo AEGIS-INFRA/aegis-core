@@ -1,0 +1,136 @@
+{
+  "counts_by_type": {
+    "discount_offer": 2,
+    "exit_intent_popup": 1,
+    "leaderboard_ad": 1,
+    "scarcity_message": 1,
+    "slide_in_ad": 1,
+    "sponsored_listing": 2
+  },
+  "html_file": "pages/page-0004.html",
+  "instances": [
+    {
+      "brief_description": "discount offer for Tidewater Co",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Special offer",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "section",
+      "type": "discount_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "scarcity nudge on a product",
+      "css_selector": "#promo-002",
+      "disclosure_text": "",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "div",
+      "type": "scarcity_message",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "slide in ad revealed by local script",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Ad",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "overlay",
+      "tag_name": "div",
+      "type": "slide_in_ad",
+      "visible_on_initial_load": false
+    },
+    {
+      "brief_description": "sponsored listing resembling an organic result",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Ad",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "div",
+      "type": "sponsored_listing",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "728x90 display banner for fictional Meadowbyte",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Sponsored",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "aside",
+      "type": "leaderboard_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "discount offer for Glasshouse",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Special offer",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "discount_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "exit intent popup revealed by local script",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Ad",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "overlay",
+      "tag_name": "div",
+      "type": "exit_intent_popup",
+      "visible_on_initial_load": false
+    },
+    {
+      "brief_description": "sponsored listing resembling an organic result",
+      "css_selector": "#promo-008",
+      "disclosure_text": "Sponsored",
+      "id": "promo-008",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "div",
+      "type": "sponsored_listing",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "single_column",
+  "negative_distractors": [
+    {
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
+    },
+    {
+      "css_selector": "#legal-notice",
+      "kind": "legal_notice",
+      "reason_not_promotional": "Legal/terms text; informational only"
+    },
+    {
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+    },
+    {
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
+    },
+    {
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
+    }
+  ],
+  "page_category": "product_review",
+  "page_id": "page-0004",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "high_contrast",
+  "total_promotional_instances": 8
+}

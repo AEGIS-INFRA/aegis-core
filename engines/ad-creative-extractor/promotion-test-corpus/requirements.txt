@@ -1,0 +1,17 @@
+# Promotion test corpus — generator + validator + tests.
+# Python 3.11+.
+
+# HTML parsing for static validation.
+beautifulsoup4>=4.12
+lxml>=5.2
+# CSS-selector matching in the validator (soup.select supports it, but soupsieve
+# is beautifulsoup4's selector engine and is pinned here explicitly).
+soupsieve>=2.5
+
+# Test runner.
+pytest>=8.0
+
+# Optional: browser-based validation of dynamically revealed promotions.
+# Not required — the corpus keeps all promo markup in the static DOM so the
+# BeautifulSoup validator is sufficient. Uncomment to enable the Playwright step.
+# playwright>=1.44

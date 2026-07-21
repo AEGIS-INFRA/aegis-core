@@ -1,0 +1,56 @@
+{
+  "counts_by_type": {
+    "affiliate_product_card": 1,
+    "native_ad": 1
+  },
+  "html_file": "pages/page-0093.html",
+  "instances": [
+    {
+      "brief_description": "affiliate product card for Cindercup",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Affiliate link",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "div",
+      "type": "affiliate_product_card",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled native ad for Amberton",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Brand partner",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "native_ad",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "dashboard",
+  "negative_distractors": [
+    {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
+    },
+    {
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
+    },
+    {
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
+    }
+  ],
+  "page_category": "recipe",
+  "page_id": "page-0093",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "retro",
+  "total_promotional_instances": 2
+}

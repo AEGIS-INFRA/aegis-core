@@ -1,0 +1,63 @@
+{
+  "counts_by_type": {
+    "seasonal_sale": 1,
+    "sponsored_social_post": 1,
+    "sticky_header_ad": 1
+  },
+  "html_file": "pages/page-0203.html",
+  "instances": [
+    {
+      "brief_description": "native-styled sponsored social post for Wildcard Studios",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Advertisement",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "article",
+      "type": "sponsored_social_post",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "top sticky ad bar",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Ad",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "sticky",
+      "tag_name": "div",
+      "type": "sticky_header_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "Seasonal sale for Veraline",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Seasonal sale",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "section",
+      "type": "seasonal_sale",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "two_column",
+  "negative_distractors": [
+    {
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
+    },
+    {
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+    }
+  ],
+  "page_category": "local_business",
+  "page_id": "page-0203",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "muted",
+  "total_promotional_instances": 3
+}

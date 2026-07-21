@@ -1,0 +1,134 @@
+{
+  "counts_by_type": {
+    "credit_card_promotion": 1,
+    "leaderboard_ad": 2,
+    "native_ad": 1,
+    "pre_roll_ad": 1,
+    "recommended_product": 1,
+    "self_promotion": 1,
+    "sidebar_ad": 1,
+    "sponsored_article": 1
+  },
+  "html_file": "pages/page-0201.html",
+  "instances": [
+    {
+      "brief_description": "300x250 display banner for fictional Foxglove",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Sponsored",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "aside",
+      "type": "sidebar_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled self promotion for Marrow",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Ad",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "self_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "728x90 display banner for fictional Cindercup",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Sponsored",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "aside",
+      "type": "leaderboard_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled recommended product for Tidewater Co",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Presented by",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "article",
+      "type": "recommended_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled sponsored article for Riverstone Bank",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Paid partnership",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "article",
+      "type": "sponsored_article",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "728x90 display banner for fictional NimbusCloud",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Paid partnership",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "aside",
+      "type": "leaderboard_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "video ad spot for Ironwood",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Ad",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "figure",
+      "type": "pre_roll_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled native ad for Driftwood Digital",
+      "css_selector": "#promo-008",
+      "disclosure_text": "Sponsored by",
+      "id": "promo-008",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "native_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "credit card promotion",
+      "css_selector": "#promo-009",
+      "disclosure_text": "Ad",
+      "id": "promo-009",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "credit_card_promotion",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "magazine",
+  "negative_distractors": [
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
+    },
+    {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
+    }
+  ],
+  "page_category": "charity",
+  "page_id": "page-0201",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "minimalist",
+  "total_promotional_instances": 9
+}

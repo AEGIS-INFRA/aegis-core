@@ -1,0 +1,97 @@
+{
+  "counts_by_type": {
+    "affiliate_link": 1,
+    "comparison_table_promotion": 1,
+    "job_promotion": 1,
+    "sidebar_ad": 1,
+    "sponsored_navigation_item": 1
+  },
+  "html_file": "pages/page-0116.html",
+  "instances": [
+    {
+      "brief_description": "affiliate link to a travel adapter inside body text",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Affiliate link",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "a",
+      "type": "affiliate_link",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "job promotion",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Featured job",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "article",
+      "type": "job_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "pricing table promoting the Pro tier",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Most popular",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "section",
+      "type": "comparison_table_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "160x600 display banner for fictional Orbita",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Paid partnership",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "aside",
+      "type": "sidebar_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "sponsored navigation item",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Ad",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "a",
+      "type": "sponsored_navigation_item",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "feed",
+  "negative_distractors": [
+    {
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+    },
+    {
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
+    },
+    {
+      "css_selector": "#comments",
+      "kind": "user_comments",
+      "reason_not_promotional": "Reader discussion; contains no marketing"
+    },
+    {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
+    }
+  ],
+  "page_category": "conference",
+  "page_id": "page-0116",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "retro",
+  "total_promotional_instances": 5
+}

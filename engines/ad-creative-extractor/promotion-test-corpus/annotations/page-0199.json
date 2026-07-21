@@ -1,0 +1,104 @@
+{
+  "counts_by_type": {
+    "brand_partnership": 1,
+    "donation_appeal": 1,
+    "exit_intent_popup": 1,
+    "financial_product_promotion": 1,
+    "sponsored_product": 1,
+    "video_ad": 1
+  },
+  "html_file": "pages/page-0199.html",
+  "instances": [
+    {
+      "brief_description": "exit intent popup revealed by local script",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Paid partnership",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "overlay",
+      "tag_name": "div",
+      "type": "exit_intent_popup",
+      "visible_on_initial_load": false
+    },
+    {
+      "brief_description": "donation appeal for Mossgrove Foundation",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Support our work",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "donation_appeal",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "video ad spot for Foxglove",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Ad",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "figure",
+      "type": "video_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled brand partnership for Meadowbyte",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Advertisement",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "article",
+      "type": "brand_partnership",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "financial product promotion",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Sponsored",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "financial_product_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled sponsored product for Cobalt Row",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Ad",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "article",
+      "type": "sponsored_product",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "dashboard",
+  "negative_distractors": [
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
+    },
+    {
+      "css_selector": "#legal-notice",
+      "kind": "legal_notice",
+      "reason_not_promotional": "Legal/terms text; informational only"
+    },
+    {
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
+    }
+  ],
+  "page_category": "event",
+  "page_id": "page-0199",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "editorial",
+  "total_promotional_instances": 6
+}

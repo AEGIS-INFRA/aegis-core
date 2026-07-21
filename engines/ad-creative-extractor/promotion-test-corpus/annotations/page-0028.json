@@ -1,0 +1,97 @@
+{
+  "counts_by_type": {
+    "affiliate_link": 1,
+    "cross_sell": 1,
+    "recommended_product": 1,
+    "sponsored_listing": 1,
+    "subscription_upsell": 1
+  },
+  "html_file": "pages/page-0028.html",
+  "instances": [
+    {
+      "brief_description": "native-styled recommended product for Saltmarsh",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Sponsored by",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "recommended_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "cross sell for Amberton",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Save today",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "section",
+      "type": "cross_sell",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "affiliate link to a password manager inside body text",
+      "css_selector": "#promo-003",
+      "disclosure_text": "We may earn a commission",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "a",
+      "type": "affiliate_link",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "subscription upsell for Veraline",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Members save",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "section",
+      "type": "subscription_upsell",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "sponsored listing resembling an organic result",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Ad",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "div",
+      "type": "sponsored_listing",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "magazine",
+  "negative_distractors": [
+    {
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
+    },
+    {
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
+    },
+    {
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
+    },
+    {
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+    }
+  ],
+  "page_category": "sports_news",
+  "page_id": "page-0028",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "light",
+  "total_promotional_instances": 5
+}

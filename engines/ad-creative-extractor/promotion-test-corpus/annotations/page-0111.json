@@ -1,0 +1,39 @@
+{
+  "counts_by_type": {
+    "free_shipping_offer": 1
+  },
+  "html_file": "pages/page-0111.html",
+  "instances": [
+    {
+      "brief_description": "Free shipping for Marrow",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Free shipping",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "section",
+      "type": "free_shipping_offer",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "two_column",
+  "negative_distractors": [
+    {
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
+    },
+    {
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
+    }
+  ],
+  "page_category": "fitness",
+  "page_id": "page-0111",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "dark",
+  "total_promotional_instances": 1
+}

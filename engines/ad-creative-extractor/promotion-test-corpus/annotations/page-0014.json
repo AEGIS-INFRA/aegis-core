@@ -1,0 +1,92 @@
+{
+  "counts_by_type": {
+    "brand_partnership": 1,
+    "coupon_offer": 1,
+    "giveaway": 1,
+    "promotional_badge": 1,
+    "sidebar_ad": 1
+  },
+  "html_file": "pages/page-0014.html",
+  "instances": [
+    {
+      "brief_description": "native-styled brand partnership for Wildcard Studios",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Advertisement",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "article",
+      "type": "brand_partnership",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "Giveaway entry",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Giveaway",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "giveaway",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "promotional badge on an item",
+      "css_selector": "#promo-003",
+      "disclosure_text": "",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "span",
+      "type": "promotional_badge",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "coupon offer for Harborlight",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Special offer",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "coupon_offer",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "300x250 display banner for fictional Cindercup",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Advertisement",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "aside",
+      "type": "sidebar_ad",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "feed",
+  "negative_distractors": [
+    {
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
+    },
+    {
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
+    },
+    {
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
+    }
+  ],
+  "page_category": "food_delivery",
+  "page_id": "page-0014",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "editorial",
+  "total_promotional_instances": 5
+}

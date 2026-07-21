@@ -1,0 +1,90 @@
+{
+  "counts_by_type": {
+    "affiliate_link": 1,
+    "inline_ad": 1,
+    "leaderboard_ad": 1,
+    "product_placement": 1
+  },
+  "html_file": "pages/page-0105.html",
+  "instances": [
+    {
+      "brief_description": "native-styled product placement for Everly",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Paid content",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "product_placement",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "468x60 display banner for fictional Meadowbyte",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Paid partnership",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "aside",
+      "type": "inline_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "728x90 display banner for fictional Tanglewood",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Sponsored content",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "aside",
+      "type": "leaderboard_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "affiliate link to a yoga mat inside body text",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Contains affiliate links",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "a",
+      "type": "affiliate_link",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "dashboard",
+  "negative_distractors": [
+    {
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
+    },
+    {
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
+    },
+    {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
+    },
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
+    },
+    {
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
+    }
+  ],
+  "page_category": "saas_landing",
+  "page_id": "page-0105",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "light",
+  "total_promotional_instances": 4
+}

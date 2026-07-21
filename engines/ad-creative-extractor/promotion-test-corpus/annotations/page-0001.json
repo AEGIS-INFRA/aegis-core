@@ -1,0 +1,87 @@
+{
+  "counts_by_type": {
+    "course_promotion": 1,
+    "house_ad": 1,
+    "leaderboard_ad": 1,
+    "promotional_badge": 1,
+    "sponsored_product": 1
+  },
+  "html_file": "pages/page-0001.html",
+  "instances": [
+    {
+      "brief_description": "728x90 display banner for fictional Bramble",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Sponsored content",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "aside",
+      "type": "leaderboard_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "house ad for another section for fictional Orbita",
+      "css_selector": "#promo-002",
+      "disclosure_text": "From our newsroom",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "aside",
+      "type": "house_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled sponsored product for Mossgrove",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Advertisement",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "article",
+      "type": "sponsored_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "promotional badge on an item",
+      "css_selector": "#promo-004",
+      "disclosure_text": "",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "span",
+      "type": "promotional_badge",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "course lead-gen promo",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Free course",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "course_promotion",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "feed",
+  "negative_distractors": [
+    {
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
+    },
+    {
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
+    }
+  ],
+  "page_category": "news_publication",
+  "page_id": "page-0001",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "retro",
+  "total_promotional_instances": 5
+}

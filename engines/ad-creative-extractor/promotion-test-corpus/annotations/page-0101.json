@@ -1,0 +1,111 @@
+{
+  "counts_by_type": {
+    "display_banner": 1,
+    "featured_product": 1,
+    "fundraising_campaign": 1,
+    "lead_generation_form": 1,
+    "leaderboard_ad": 1,
+    "newsletter_promotion": 1,
+    "promotional_notification": 1
+  },
+  "html_file": "pages/page-0101.html",
+  "instances": [
+    {
+      "brief_description": "lead-gen form (promotional)",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Download the guide",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "section",
+      "type": "lead_generation_form",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "promotional toast notification",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Offer",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "div",
+      "type": "promotional_notification",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "728x90 display banner for fictional Riverstone Bank",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Sponsored",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "aside",
+      "type": "leaderboard_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "300x250 display banner for fictional Cobalt Row",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Promoted",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "aside",
+      "type": "display_banner",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "fundraising campaign for Tanglewood Foundation",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Support our work",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "section",
+      "type": "fundraising_campaign",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "newsletter signup (promotional)",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Subscribe",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "newsletter_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled featured product for Everly",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Brand partner",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "card_grid",
+      "tag_name": "article",
+      "type": "featured_product",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "grid",
+  "negative_distractors": [
+    {
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
+    },
+    {
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+    }
+  ],
+  "page_category": "university",
+  "page_id": "page-0101",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "light",
+  "total_promotional_instances": 7
+}

@@ -1,0 +1,78 @@
+{
+  "counts_by_type": {
+    "premium_upgrade": 1,
+    "recommended_product": 1,
+    "sponsored_product": 1
+  },
+  "html_file": "pages/page-0050.html",
+  "instances": [
+    {
+      "brief_description": "native-styled sponsored product for Petalworks",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Promoted",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "article",
+      "type": "sponsored_product",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "premium upgrade for Cindercup",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Upgrade",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "section",
+      "type": "premium_upgrade",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled recommended product for Fernwood Goods",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Presented by",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "article",
+      "type": "recommended_product",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "single_column",
+  "negative_distractors": [
+    {
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
+    },
+    {
+      "css_selector": "#search-form",
+      "kind": "search_form",
+      "reason_not_promotional": "Site search input; no promotional intent"
+    },
+    {
+      "css_selector": "#site-notice",
+      "kind": "site_announcement",
+      "reason_not_promotional": "Operational announcement; markets no product, plan, or offer"
+    },
+    {
+      "css_selector": "#share-bar",
+      "kind": "share_buttons",
+      "reason_not_promotional": "Social share controls; no product or offer"
+    },
+    {
+      "css_selector": "#legal-notice",
+      "kind": "legal_notice",
+      "reason_not_promotional": "Legal/terms text; informational only"
+    }
+  ],
+  "page_category": "streaming_service",
+  "page_id": "page-0050",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "retro",
+  "total_promotional_instances": 3
+}

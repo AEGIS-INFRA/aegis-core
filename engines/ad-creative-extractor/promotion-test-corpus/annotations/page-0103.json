@@ -1,0 +1,73 @@
+{
+  "counts_by_type": {
+    "app_install_banner": 1,
+    "in_game_style_ad": 1,
+    "pre_roll_ad": 1
+  },
+  "html_file": "pages/page-0103.html",
+  "instances": [
+    {
+      "brief_description": "app install promo for NimbusCloud",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Ad",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "div",
+      "type": "app_install_banner",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "video ad spot for Bluejay",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Advertisement",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "figure",
+      "type": "pre_roll_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "in-game style banner",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Ad",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "aside",
+      "type": "in_game_style_ad",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "two_column",
+  "negative_distractors": [
+    {
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
+    },
+    {
+      "css_selector": "#cookie-notice",
+      "kind": "cookie_notice",
+      "reason_not_promotional": "Requests consent but does not market a product or offer"
+    },
+    {
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
+    },
+    {
+      "css_selector": "#comments",
+      "kind": "user_comments",
+      "reason_not_promotional": "Reader discussion; contains no marketing"
+    }
+  ],
+  "page_category": "documentation",
+  "page_id": "page-0103",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "corporate",
+  "total_promotional_instances": 3
+}

@@ -1,0 +1,116 @@
+{
+  "counts_by_type": {
+    "buy_one_get_one": 1,
+    "in_game_style_ad": 1,
+    "job_promotion": 1,
+    "loyalty_program": 1,
+    "native_ad": 1,
+    "promoted_app": 1,
+    "slide_in_ad": 1
+  },
+  "html_file": "pages/page-0013.html",
+  "instances": [
+    {
+      "brief_description": "Buy one get one for Thornbury",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Buy one get one",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "section",
+      "type": "buy_one_get_one",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "app install promo for Veraline",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Ad",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "div",
+      "type": "promoted_app",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "loyalty program",
+      "css_selector": "#promo-003",
+      "disclosure_text": "Members save",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "section",
+      "type": "loyalty_program",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "job promotion",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Featured job",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "article",
+      "type": "job_promotion",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "in-game style banner",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Ad",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "aside",
+      "type": "in_game_style_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "native-styled native ad for Tidewater Co",
+      "css_selector": "#promo-006",
+      "disclosure_text": "Our pick",
+      "id": "promo-006",
+      "inserted_dynamically": false,
+      "location": "article_body",
+      "tag_name": "article",
+      "type": "native_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "slide in ad revealed by local script",
+      "css_selector": "#promo-007",
+      "disclosure_text": "Paid partnership",
+      "id": "promo-007",
+      "inserted_dynamically": false,
+      "location": "overlay",
+      "tag_name": "div",
+      "type": "slide_in_ad",
+      "visible_on_initial_load": false
+    }
+  ],
+  "layout": "single_column",
+  "negative_distractors": [
+    {
+      "css_selector": "#toc",
+      "kind": "table_of_contents",
+      "reason_not_promotional": "In-page anchors to sections; not promotional"
+    },
+    {
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
+    },
+    {
+      "css_selector": "#author-bio",
+      "kind": "author_bio",
+      "reason_not_promotional": "Describes the author; not a promotion"
+    }
+  ],
+  "page_category": "restaurant",
+  "page_id": "page-0013",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "colorful",
+  "total_promotional_instances": 7
+}

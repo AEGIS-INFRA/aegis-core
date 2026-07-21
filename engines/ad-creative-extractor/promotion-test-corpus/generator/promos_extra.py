@@ -1,0 +1,328 @@
+"""Long-tail promotional types.
+
+Registers the remaining taxonomy types (beyond the common families in
+``promos.py``) into the shared ``REGISTRY`` so the corpus covers all 90 types.
+Some types reuse an existing family; others get a dedicated renderer for visual
+variety. Importing this module is enough to register everything here.
+"""
+
+from __future__ import annotations
+
+import random
+
+from content import (
+    SCARCITY,
+    SOCIAL_PROOF,
+    brand,
+    city,
+    cta,
+    discount,
+    esc,
+    headline,
+    person,
+    pick,
+    price,
+    product,
+    svg_creative,
+)
+from promos import (
+    Fragment,
+    _button,
+    _label,
+    family_media,
+    family_native_card,
+    family_offer,
+    family_overlay,
+    register,
+)
+
+# --------------------------------------------------------------------------- #
+# Reuse existing families for closely-related types.
+# --------------------------------------------------------------------------- #
+register("product_placement", "brand_partnership", "self_promotion")(family_native_card)
+register("cross_sell", "upsell")(family_offer)
+register("interstitial_ad", "expandable_ad", "background_takeover")(family_overlay)
+register("pre_roll_ad", "mid_roll_ad", "post_roll_ad")(family_media)
+
+
+# --------------------------------------------------------------------------- #
+# Sales / offers with distinct sale-banner markup
+# --------------------------------------------------------------------------- #
+@register("seasonal_sale", "clearance_sale", "buy_one_get_one", "free_shipping_offer")
+def family_sale(rng, ptype, location):
+    label = {
+        "seasonal_sale": "Seasonal sale", "clearance_sale": "Clearance",
+        "buy_one_get_one": "Buy one get one", "free_shipping_offer": "Free shipping",
+    }[ptype]
+    inner = (
+        f'{_label(label, "sale-tag")}'
+        f'<h3 class="sale-title">{esc(brand(rng))} {esc(label.lower())}</h3>'
+        f'<p class="sale-deal"><strong>{esc(discount(rng))}</strong> — {esc(pick(rng, SCARCITY))}</p>'
+        f"{_button(rng, 'sale-cta')}"
+    )
+    return Fragment("section", f"sale-box {ptype}", inner, f"{label} for {brand(rng)}", label)
+
+
+# --------------------------------------------------------------------------- #
+# Merchandising strip ("You may also like")
+# --------------------------------------------------------------------------- #
+@register("related_product_promotion")
+def family_merch(rng, ptype, location):
+    cards = "".join(
+        f'<li class="mini"><div>{svg_creative(rng, 120, 90, "")}</div>'
+        f'<span>{esc(product(rng)).title()}</span><b>{esc(price(rng))}</b></li>'
+        for _ in range(rng.randrange(3, 5))
+    )
+    inner = f'{_label("Recommended", "merch-tag")}<h3>You may also like</h3><ul class="merch-strip">{cards}</ul>'
+    return Fragment("section", f"merch {ptype}", inner, "related-product strip", "Recommended")
+
+
+# --------------------------------------------------------------------------- #
+# Featured listing / service
+# --------------------------------------------------------------------------- #
+@register("featured_listing", "featured_service")
+def family_featured(rng, ptype, location):
+    kind = "service" if ptype == "featured_service" else "listing"
+    inner = (
+        f'{_label("Featured", "feature-tag")}'
+        f'<h3>{esc(headline(rng))}</h3>'
+        f'<p>{esc(brand(rng))} — {esc(pick(rng, SOCIAL_PROOF)).lower()}.</p>'
+        f'<p class="feature-price">{esc(price(rng))}</p>{_button(rng)}'
+    )
+    return Fragment("article", f"featured {ptype}", inner, f"featured {kind}", "Featured")
+
+
+# --------------------------------------------------------------------------- #
+# Prize mechanics (giveaway / contest / sweepstakes / gamified)
+# --------------------------------------------------------------------------- #
+@register("giveaway", "contest", "sweepstakes", "gamified_promotion")
+def family_prize(rng, ptype, location):
+    label = ptype.replace("_", " ").title()
+    prize = pick(rng, ("a year of " + product(rng), product(rng) + " bundle", price(rng) + " gift card"))
+    extra = '<div class="wheel" aria-hidden="true">🎯 Spin to win</div>' if ptype == "gamified_promotion" else ""
+    inner = (
+        f'{_label(label, "prize-tag")}<h3>Win {esc(prize)}</h3>{extra}'
+        f'<p>Enter before {esc(pick(rng, SCARCITY)).lower()}.</p>'
+        f'<form action="#" onsubmit="return false"><input type="email" placeholder="Email to enter">'
+        f'<button type="submit">{esc(cta(rng))}</button></form>'
+    )
+    return Fragment("section", f"prize-box {ptype}", inner, f"{label} entry", label)
+
+
+# --------------------------------------------------------------------------- #
+# Programs (loyalty / referral / membership)
+# --------------------------------------------------------------------------- #
+@register("loyalty_program", "referral_program", "membership_promotion")
+def family_program(rng, ptype, location):
+    title = {"loyalty_program": "Earn points on every order",
+             "referral_program": f"Refer a friend, both get {discount(rng)}",
+             "membership_promotion": "Become a member"}[ptype]
+    inner = (
+        f'{_label("Members save", "program-tag")}<h3>{esc(title)}</h3>'
+        f'<p>{esc(pick(rng, SOCIAL_PROOF))}.</p>{_button(rng)}'
+    )
+    return Fragment("section", f"program {ptype}", inner, ptype.replace("_", " "), "Members save")
+
+
+# --------------------------------------------------------------------------- #
+# Cause-based appeals (promotional, non-commercial)
+# --------------------------------------------------------------------------- #
+@register("donation_appeal", "fundraising_campaign")
+def family_cause(rng, ptype, location):
+    org = f"{brand(rng)} Foundation"
+    goal = price(rng).replace(".99", "") + ",000"
+    inner = (
+        f'{_label("Support our work", "cause-tag")}'
+        f'<h3>Help {esc(org)} reach {esc(goal)}</h3>'
+        f'<p>{esc(city(rng))} needs your support. {esc(pick(rng, SCARCITY))}.</p>'
+        f'<div class="progress" role="progressbar" aria-label="Fundraising progress"></div>'
+        f'{_button(rng, "cause-cta")}'
+    )
+    return Fragment("section", f"cause {ptype}", inner, f"{ptype.replace('_', ' ')} for {org}", "Support our work")
+
+
+# --------------------------------------------------------------------------- #
+# Content marketing / gated content (webinar / course / ebook / whitepaper)
+# --------------------------------------------------------------------------- #
+@register("webinar_promotion", "course_promotion", "ebook_promotion", "whitepaper_promotion")
+def family_content(rng, ptype, location):
+    noun = {"webinar_promotion": "webinar", "course_promotion": "course",
+            "ebook_promotion": "ebook", "whitepaper_promotion": "whitepaper"}[ptype]
+    action = "Reserve your place" if noun == "webinar" else "Download the guide"
+    inner = (
+        f'{_label("Free " + noun, "content-tag")}<h3>{esc(headline(rng))}</h3>'
+        f'<p>A {esc(noun)} from {esc(brand(rng))} on {esc(product(rng))}.</p>'
+        f'<form action="#" onsubmit="return false"><input type="email" placeholder="Work email">'
+        f'<button type="submit">{esc(action)}</button></form>'
+    )
+    return Fragment("section", f"content-promo {ptype}", inner, f"{noun} lead-gen promo", "Free " + noun)
+
+
+# --------------------------------------------------------------------------- #
+# Promoted event
+# --------------------------------------------------------------------------- #
+@register("promoted_event")
+def family_event(rng, ptype, location):
+    inner = (
+        f'{_label("Promoted", "event-tag")}'
+        f'<h3>{esc(brand(rng))} {esc(pick(rng, ("Summit", "Expo", "Conference", "Festival")))}</h3>'
+        f'<p class="event-when">Live in {esc(city(rng))} · {esc(pick(rng, SCARCITY))}</p>'
+        f'{_button(rng, "event-cta")}'
+    )
+    return Fragment("article", f"event-promo {ptype}", inner, f"promoted event in {city(rng)}", "Promoted")
+
+
+# --------------------------------------------------------------------------- #
+# App install banner / promoted app
+# --------------------------------------------------------------------------- #
+@register("promoted_app", "app_install_banner")
+def family_app(rng, ptype, location):
+    stars = "★" * rng.randrange(3, 6)
+    inner = (
+        f'{_label("Ad", "app-tag")}<div class="app-icon">{svg_creative(rng, 64, 64, "")}</div>'
+        f'<div class="app-meta"><b>{esc(brand(rng))}</b>'
+        f'<span class="app-rating" aria-label="rating">{stars}</span></div>'
+        f'{_button(rng, "app-cta")}'
+    )
+    return Fragment("div", f"app-install {ptype}", inner, f"app install promo for {brand(rng)}", "Ad")
+
+
+# --------------------------------------------------------------------------- #
+# Testimonial / influencer endorsement
+# --------------------------------------------------------------------------- #
+@register("influencer_promotion", "testimonial_promotion")
+def family_testimonial(rng, ptype, location):
+    who = person(rng)
+    disclosure = "Paid partnership" if ptype == "influencer_promotion" else "Sponsored"
+    inner = (
+        f'{_label(disclosure, "quote-tag")}'
+        f'<blockquote class="quote">“The {esc(product(rng))} from {esc(brand(rng))} '
+        f'changed my routine.”</blockquote>'
+        f'<p class="quote-by">— {esc(who)}</p>{_button(rng)}'
+    )
+    return Fragment("figure", f"testimonial {ptype}", inner, f"{ptype.replace('_', ' ')} from {who}", disclosure)
+
+
+# --------------------------------------------------------------------------- #
+# Sticky bars (top/bottom) and floating widget — visible, position-fixed
+# --------------------------------------------------------------------------- #
+@register("sticky_header_ad", "sticky_footer_ad")
+def family_sticky(rng, ptype, location):
+    pos = "top" if ptype == "sticky_header_ad" else "bottom"
+    inner = (
+        f'{_label("Ad", "sticky-tag")}<span>{esc(headline(rng))}</span>'
+        f'{_button(rng, "sticky-cta")}'
+        f'<button class="sticky-close" type="button" aria-label="Dismiss">×</button>'
+    )
+    return Fragment("div", f"promo-sticky {pos} {ptype}", inner, f"{pos} sticky ad bar", "Ad")
+
+
+@register("floating_ad")
+def family_floating(rng, ptype, location):
+    inner = (
+        f'{_label("Sponsored", "floating-tag")}'
+        f'<p>{esc(discount(rng))} on {esc(product(rng))}</p>{_button(rng)}'
+        f'<button class="floating-close" type="button" aria-label="Dismiss">×</button>'
+    )
+    return Fragment("div", f"promo-floating {ptype}", inner, "floating corner ad", "Sponsored")
+
+
+# --------------------------------------------------------------------------- #
+# Vertical-specific offers (classified / job / real estate / travel / etc.)
+# --------------------------------------------------------------------------- #
+@register("classified_ad", "job_promotion", "real_estate_promotion", "travel_deal",
+          "restaurant_special", "financial_product_promotion", "insurance_promotion",
+          "credit_card_promotion")
+def family_vertical(rng, ptype, location):
+    copy = {
+        "classified_ad": ("Classified", f"For sale: {product(rng)} — {price(rng)}"),
+        "job_promotion": ("Featured job", f"{pick(rng, ('Senior', 'Lead', 'Junior'))} role at {brand(rng)}"),
+        "real_estate_promotion": ("Featured listing", f"{rng.randrange(1,5)}-bed home in {city(rng)} — {price(rng)}k"),
+        "travel_deal": ("Travel deal", f"Flights to {city(rng)} from {price(rng)}"),
+        "restaurant_special": ("Today's special", f"{brand(rng)} — {discount(rng)} lunch"),
+        "financial_product_promotion": ("Sponsored", f"{brand(rng)} savings — {rng.randrange(2,6)}.5% APY"),
+        "insurance_promotion": ("Ad", f"Cover from {price(rng)}/mo with {brand(rng)}"),
+        "credit_card_promotion": ("Ad", f"{brand(rng)} card — {discount(rng)} back"),
+    }[ptype]
+    tag, line = copy
+    inner = f'{_label(tag, "vert-tag")}<h3>{esc(line)}</h3><p>{esc(pick(rng, SOCIAL_PROOF))}.</p>{_button(rng)}'
+    return Fragment("article", f"vertical-promo {ptype}", inner, ptype.replace("_", " "), tag)
+
+
+# --------------------------------------------------------------------------- #
+# Comparison / pricing table with one tier actively promoted
+# --------------------------------------------------------------------------- #
+@register("comparison_table_promotion")
+def family_comparison(rng, ptype, location):
+    tiers = ("Starter", "Pro", "Team")
+    promoted = pick(rng, tiers)
+    cols = "".join(
+        f'<div class="tier{" promoted" if t == promoted else ""}">'
+        f'<h4>{esc(t)}</h4><p class="tier-price">{esc(price(rng))}<span>/mo</span></p>'
+        + (f'{_label("Most popular", "tier-tag")}{_button(rng, "tier-cta")}' if t == promoted
+           else '<button type="button">Choose</button>')
+        + "</div>"
+        for t in tiers
+    )
+    inner = f'<h3>Compare {esc(brand(rng))} plans</h3><div class="tiers">{cols}</div>'
+    return Fragment("section", f"pricing-compare {ptype}", inner,
+                    f"pricing table promoting the {promoted} tier", "Most popular")
+
+
+# --------------------------------------------------------------------------- #
+# Audio ad and in-game style ad
+# --------------------------------------------------------------------------- #
+@register("audio_ad")
+def family_audio(rng, ptype, location):
+    inner = (
+        f'{_label("Advertisement", "audio-tag")}'
+        f'<div class="audio-player"><button type="button" aria-label="Play">▶</button>'
+        f'<span class="audio-wave" aria-hidden="true">▁▃▅▇▅▃▁</span></div>'
+        f'<p>{esc(brand(rng))} — {esc(product(rng))}.</p>'
+    )
+    return Fragment("figure", f"audio-promo {ptype}", inner, f"audio ad for {brand(rng)}", "Advertisement")
+
+
+@register("in_game_style_ad")
+def family_ingame(rng, ptype, location):
+    inner = (
+        f'{_label("Ad", "game-tag")}<div class="game-banner">{svg_creative(rng, 300, 100, brand(rng))}</div>'
+        f'<p>{esc(headline(rng))}</p>{_button(rng)}'
+    )
+    return Fragment("aside", f"ingame-ad {ptype}", inner, "in-game style banner", "Ad")
+
+
+# --------------------------------------------------------------------------- #
+# Chrome-level micro promotions (nav item / badge / notification / chat)
+# --------------------------------------------------------------------------- #
+@register("sponsored_navigation_item")
+def family_nav_item(rng, ptype, location):
+    inner = f'{esc(brand(rng))} {_label("Ad", "nav-ad-tag")}'
+    return Fragment("a", "nav-promo", inner, "sponsored navigation item", "Ad")
+
+
+@register("promotional_badge")
+def family_badge(rng, ptype, location):
+    inner = f'{esc(pick(rng, ("Deal", "Sale", "New", "-" + str(pick(rng, (10, 20, 30))) + "%")))}'
+    return Fragment("span", "promo-badge", inner, "promotional badge on an item", "")
+
+
+@register("promotional_notification")
+def family_notification(rng, ptype, location):
+    inner = (
+        f'{_label("Offer", "note-tag")}<span>{esc(discount(rng))} on {esc(product(rng))} — '
+        f'{esc(pick(rng, SCARCITY)).lower()}</span>'
+        f'<button class="note-close" type="button" aria-label="Dismiss">×</button>'
+    )
+    return Fragment("div", "promo-notification", inner, "promotional toast notification", "Offer")
+
+
+@register("promotional_chat_message")
+def family_chat(rng, ptype, location):
+    inner = (
+        f'<span class="chat-avatar" aria-hidden="true"></span>'
+        f'<div class="chat-bubble"><b>{esc(brand(rng))}</b> {_label("Sponsored", "chat-tag")}'
+        f'<p>Hi! Want {esc(discount(rng))} off your first {esc(product(rng))}?</p>'
+        f'{_button(rng, "chat-cta")}</div>'
+    )
+    return Fragment("div", "promo-chat", inner, "sponsored chat message", "Sponsored")

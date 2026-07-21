@@ -1,0 +1,92 @@
+{
+  "counts_by_type": {
+    "affiliate_link": 1,
+    "donation_appeal": 1,
+    "exit_intent_popup": 1,
+    "leaderboard_ad": 1,
+    "pre_roll_ad": 1
+  },
+  "html_file": "pages/page-0015.html",
+  "instances": [
+    {
+      "brief_description": "728x90 display banner for fictional Coppertone Roasters",
+      "css_selector": "#promo-001",
+      "disclosure_text": "Advertisement",
+      "id": "promo-001",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "aside",
+      "type": "leaderboard_ad",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "exit intent popup revealed by local script",
+      "css_selector": "#promo-002",
+      "disclosure_text": "Paid partnership",
+      "id": "promo-002",
+      "inserted_dynamically": false,
+      "location": "overlay",
+      "tag_name": "div",
+      "type": "exit_intent_popup",
+      "visible_on_initial_load": false
+    },
+    {
+      "brief_description": "affiliate link to a wireless earbuds inside body text",
+      "css_selector": "#promo-003",
+      "disclosure_text": "We may earn a commission",
+      "id": "promo-003",
+      "inserted_dynamically": false,
+      "location": "header",
+      "tag_name": "a",
+      "type": "affiliate_link",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "donation appeal for Orbita Foundation",
+      "css_selector": "#promo-004",
+      "disclosure_text": "Support our work",
+      "id": "promo-004",
+      "inserted_dynamically": false,
+      "location": "sidebar",
+      "tag_name": "section",
+      "type": "donation_appeal",
+      "visible_on_initial_load": true
+    },
+    {
+      "brief_description": "video ad spot for Driftwood Digital",
+      "css_selector": "#promo-005",
+      "disclosure_text": "Ad",
+      "id": "promo-005",
+      "inserted_dynamically": false,
+      "location": "main_feed",
+      "tag_name": "figure",
+      "type": "pre_roll_ad",
+      "visible_on_initial_load": true
+    }
+  ],
+  "layout": "dashboard",
+  "negative_distractors": [
+    {
+      "css_selector": "#pager",
+      "kind": "pagination",
+      "reason_not_promotional": "Navigation between pages of content; not promotional"
+    },
+    {
+      "css_selector": "#login-form",
+      "kind": "login_form",
+      "reason_not_promotional": "Authenticates existing users; does not market anything"
+    },
+    {
+      "css_selector": "#contact-form",
+      "kind": "contact_form",
+      "reason_not_promotional": "Lets readers get in touch; no marketing"
+    }
+  ],
+  "page_category": "real_estate",
+  "page_id": "page-0015",
+  "promotional_content_present": true,
+  "schema_version": "1.0",
+  "seed": 20260720,
+  "theme": "muted",
+  "total_promotional_instances": 5
+}
