@@ -134,16 +134,18 @@ than an on-disk asset: a standalone `.svg` would need an `xmlns` containing
 `assets/frames/creative.html`, which `write_assets()` emits at generation time so
 a corpus generated into any directory stays self-contained.
 
-One type, `iframe_srcdoc_ad`, is frame-isolated: the creative is a complete HTML
-document carried in the root element's `srcdoc` attribute rather than in the host
-DOM. A consumer that reads only the host subtree sees an empty element, so this
-type is the corpus's probe for whether an extractor descends into frames. Two
-constraints keep it inside the corpus invariants — the inner document must never
-contain the literal `data-promo-type` (the count check regexes the raw file), and
-it carries no `src` (the validator resolves every `src` against `pages/` on disk).
+The frame types carry their creative in a `srcdoc` attribute, which imposes two
+constraints on any similar type you add: the inner document must never contain
+the literal `data-promo-type` (the count check regexes the raw file, so a second
+occurrence reads as a second instance), and it must contain no absolute URL (the
+no-external-resources check scans attribute values too).
+
+### Instance roots
+
 The root element of every promotional instance carries the canonical value in a
 `data-promo-type` attribute and a unique `id="promo-NNN"`. Annotations may use
-**only** these canonical values.
+**only** these canonical values. Roots that are HTML void elements (`<img>`) take
+no closing tag and must leave `inner_html` empty; `render_promo` enforces this.
 
 ## Counting rules
 
