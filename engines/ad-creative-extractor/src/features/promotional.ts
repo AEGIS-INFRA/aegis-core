@@ -1,6 +1,7 @@
 export interface PromotionalFeatures {
   ctaDensity: number;              // 0–1: saturates at 1.0 when CTA phrases are present
   recommendationLanguage: boolean; // recommendation-widget phrases detected
+  promotionalLanguage: boolean;    // offer / urgency / social-proof phrasing
 }
 
 const CTA_PHRASES = [
@@ -36,11 +37,64 @@ const REC_PHRASES = [
   "promoted stories",
 ];
 
+/**
+ * Offer, urgency and social-proof phrasing.
+ *
+ * Many promotions carry no disclosure at all — they are recognisable as
+ * promotional because of how they talk, not because they are labelled. Over the
+ * corpus this is the dominant residue after the vocabulary work in 12.1:
+ * newsletter_promotion, discount_offer, social_proof_promotion,
+ * limited_time_offer, coupon_offer, countdown_promotion and bundle_offer between
+ * them account for several hundred instances with nothing to disclose.
+ *
+ * Grouped by rhetorical move rather than lumped together, so the list stays
+ * auditable and a false positive is traceable to the family that caused it.
+ */
+const PROMO_PATTERN = new RegExp(
+  [
+    // Price and discount
+    "\\b\\d{1,3}%\\s*off\\b",
+    "\\bsave\\s+(?:up\\s+to\\s+)?[$€£]?\\d",
+    "\\b(?:was|now|reg(?:ularly)?)\\s*[$€£]\\s*\\d",
+    "\\bhalf\\s+price\\b",
+    "\\bbuy\\s+one[, ]\\s*get\\s+one\\b",
+    "\\bbogo\\b",
+    "\\bfree\\s+shipping\\b",
+    "\\b(?:promo|coupon|discount)\\s+code\\b",
+    "\\buse\\s+code\\b",
+    // Urgency and scarcity
+    "\\blimited[- ]time\\b",
+    "\\bwhile\\s+(?:stocks?|supplies)\\s+last\\b",
+    "\\bends?\\s+(?:today|tonight|soon|in)\\b",
+    "\\btoday\\s+only\\b",
+    "\\bhurry\\b",
+    "\\bonly\\s+\\d+\\s+(?:left|remaining|in\\s+stock)\\b",
+    "\\blast\\s+chance\\b",
+    "\\bdon'?t\\s+miss\\b",
+    "\\bact\\s+(?:now|fast)\\b",
+    // Social proof
+    "\\b(?:best|top)[- ]sell(?:er|ing)\\b",
+    "\\bmost\\s+popular\\b",
+    "\\btrusted\\s+by\\b",
+    "\\bjoin\\s+(?:over\\s+)?[\\d,]+\\s+(?:customers|subscribers|members|readers)\\b",
+    "\\brated\\s+\\d(?:\\.\\d)?\\s*(?:\\/\\s*5|stars?|out\\s+of)\\b",
+    "\\b[\\d,]+\\+?\\s+(?:happy\\s+)?(?:customers|reviews|subscribers)\\b",
+    // Subscription and lead capture
+    "\\bnewsletter\\b",
+    "\\bmailing\\s+list\\b",
+    "\\bsign\\s+up\\s+(?:for|to)\\b",
+    "\\bmembers?\\s+(?:save|only|get)\\b",
+  ].join("|"),
+  "i"
+);
+
 export function extractPromotionalFeatures(node: Element): PromotionalFeatures {
-  const text = (node.textContent ?? "").toLowerCase();
+  const raw = node.textContent ?? "";
+  const text = raw.toLowerCase();
   const matchCount = CTA_PHRASES.filter((phrase) => text.includes(phrase)).length;
   const ctaDensity = Math.min(1, matchCount);
   const recommendationLanguage = REC_PHRASES.some((phrase) => text.includes(phrase));
+  const promotionalLanguage = PROMO_PATTERN.test(raw);
 
-  return { ctaDensity, recommendationLanguage };
+  return { ctaDensity, recommendationLanguage, promotionalLanguage };
 }

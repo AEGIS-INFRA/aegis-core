@@ -132,7 +132,7 @@ describe("CandidateDetector — fixture surfaces", () => {
     detector.stop();
   });
 
-  it("emits a candidate for #sticky-promo (score in [0.40, 0.69])", () => {
+  it("emits a candidate for #sticky-promo (score in [0.70, 0.89])", () => {
     loadFixture();
     const detector = new CandidateDetector(
       { detection: { adLikelihoodThreshold: 0.40 } },
@@ -142,10 +142,10 @@ describe("CandidateDetector — fixture surfaces", () => {
     detector.onCandidate((c) => candidates.push(c));
     detector.start();
 
-    const possible = candidates.filter(
-      (c) => c.adLikelihood >= 0.40 && c.adLikelihood <= 0.69
+    const likely = candidates.filter(
+      (c) => c.adLikelihood >= 0.70 && c.adLikelihood <= 0.89
     );
-    expect(possible.length).toBeGreaterThan(0);
+    expect(likely.length).toBeGreaterThan(0);
     detector.stop();
   });
 

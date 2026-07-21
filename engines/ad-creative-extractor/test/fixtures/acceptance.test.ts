@@ -111,10 +111,11 @@ describe("golden fixture acceptance — per-surface scoring", () => {
     expect(r.snapshotType).toBe("dom_text_and_image");
   });
 
-  it("sticky promo scores in the possible band (broad-recall only)", () => {
+  it("sticky promo scores in the likely band", () => {
+    // 12.4: promotional_language lifted this from 0.45 to 0.70.
     const r = evaluateSurface(document.getElementById("sticky-promo")!);
-    expect(r.score).toBeGreaterThanOrEqual(0.40);
-    expect(r.score).toBeLessThanOrEqual(0.69);
+    expect(r.score).toBeGreaterThanOrEqual(0.70);
+    expect(r.score).toBeLessThanOrEqual(0.89);
     expect(r.accessMode).toBe("dom_subtree_accessible");
   });
 
@@ -141,7 +142,7 @@ describe("golden fixture acceptance — end-to-end orchestrator", () => {
     expect(types).toEqual(["dom_text_and_image", "dom_text_and_image", "iframe_region"]);
   });
 
-  it("high-precision (threshold 0.70) extracts only the 2 high-confidence surfaces", async () => {
+  it("high-precision (threshold 0.70) extracts the 3 surfaces at or above the band", async () => {
     const consumer = makeConsumer();
     const orch = new AegisDetectionOrchestrator(
       consumer,
@@ -150,8 +151,14 @@ describe("golden fixture acceptance — end-to-end orchestrator", () => {
     );
     await orch.scan();
 
+    // sticky-promo joined this set in 12.4: promotional_language lifted it from
+    // 0.45 to 0.70, so high-precision now also sees the sticky banner.
     const types = consumer.snapshots.map((s) => s.snapshotType).sort();
-    expect(types).toEqual(["dom_text_and_image", "iframe_region"]);
+    expect(types).toEqual([
+      "dom_text_and_image",
+      "dom_text_and_image",
+      "iframe_region",
+    ]);
   });
 
   it("editorial recommendations never produce a snapshot at any sane threshold", async () => {

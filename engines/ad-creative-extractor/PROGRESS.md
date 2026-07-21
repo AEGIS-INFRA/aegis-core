@@ -9,14 +9,14 @@
 ## Current state
 
 - **Status:** **Milestone F complete.** 10.1 (orchestrator + acceptance), 10.2 (browser demo), 10.3 (perf budgets) all shipped. MVP feature-complete.
-- **Measured detection accuracy: 33.6%** (578/1722 instances across 300 corpus pages), precision 83.1%, zero false positives on declared distractors. Run `npm run corpus:scan`; report in `test/corpus/results.md`. This is the first time the corpus has been pointed at the extractor.
-- **Next ticket: `12.0 — Disclosure-proximity precision fix`**, then `12.1 — Expand the disclosure vocabulary` (projected 33.6% → 83.3%). See Milestone G. 11.1–11.3 remain open but are lower leverage.
+- **Measured detection accuracy: 66.3%** (1141/1722 instances across 300 corpus pages), precision 94.9%, zero false positives on declared distractors. Was 33.6%/83.1% before Milestone G. Run `npm run corpus:scan`; report in `test/corpus/results.md`. This is the first time the corpus has been pointed at the extractor.
+- **Next ticket: `12.2 — Tier disclosure strength`**, then `12.3 — close the 0.35 gap`. 12.0, 12.1 and 12.4 are done; 66.3% of the 90% target. 11.1 and 11.2 remain open.
 
 ---
 
 ## Open blockers / notes
 
-- **Sponsored-card calibration (from 10.1):** the card honestly scores **0.80** (disclosure +0.45, ad tokens +0.20, CTA +0.15), but `expected.json` lists 0.91 assuming `recommendation_language` fires from the "Sponsored content" aria-label. That aria-label is already credited once as the disclosure signal, so crediting it again would double-count. Decision/access-mode/snapshot-type are all correct; only the band differs. The acceptance test asserts **decision** (confident extract ≥0.70) rather than the 0.90 band. Revisit during **11.3 reconciliation** — either recalibrate `expected.json` to ~0.80 or add a genuine `promotional_language` signal.
+- ~~**Sponsored-card calibration (from 10.1)**~~ — **resolved.** `expected.json` was recalibrated from the unreachable 0.91 to the honest 0.80 (the aria-label credited twice was the cause), and 12.4's `promotional_language` subsequently lifted the card to 1.00 on its own merits. Closes 11.3.
 - **Detection is effectively a single-signal system (from the corpus baseline).** Across 300 pages, `explicit_disclosure_label` fires on **100% of detected instances and 0% of missed ones** — a perfect separator. The cause is arithmetic: at +0.45 it is the only signal that clears the 0.40 threshold alone, and the combinations that actually occur top out at **0.35** (`ad_attr_tokens` 0.20 + `cta_density` 0.15). Four signals never fire at all over the whole corpus: `sticky_placement` and `standard_ad_dimensions` (happy-dom has no layout engine), `cross_origin_iframe`, and `late_mutation` (registered and weighted but never computed — see 11.2). Addressed by Milestone G.
 - **Vocabulary is the binding constraint, not the scoring model.** The detector knows three disclosure keywords (`sponsored`, `advertisement`, `promoted`); the corpus uses **50 distinct disclosure strings**, of which **1170 / 1633 instances** carry wording the detector cannot see — `Ad` (194), `Paid partnership` (85), `Subscribe` (56), `Special offer` (55), `Paid content` (51), `We may earn a commission` (21). These are real-world forms, not corpus artefacts: `Paid partnership` is Instagram's exact label and `We may earn a commission` is standard FTC affiliate wording.
 - **Precision risk on 12.1 — do not ship it alone.** All **83** spurious detections in the baseline share one cause: `checkNearbyDisclosure` reads sibling text and fires if it contains a keyword, guarded only by `isLabelLike` (≤80 chars). A *compact ad* is also under 80 chars, so an ad's innocent neighbour inherits +0.45 and crosses the threshold by itself. 17 of the 83 are `<script>` elements. Every keyword added in 12.1 becomes a new way for this to misfire, so unfixed it could push false positives past 300. Fixtures pinning the behaviour are in `test/fixtures/disclosure/`. The parent-`aria-label` path has **no length guard at all**.
@@ -79,18 +79,18 @@
 **Milestone — Hardening (post-MVP)**
 - [ ] 11.1 Mobile extractor contract
 - [ ] 11.2 Config-exposed signal weights
-- [ ] 11.3 Reconciliation pass
+- [x] 11.3 Reconciliation pass (resolved by the golden-fixture recalibration)
 
 **Milestone G — Detection recall (target: >90% corpus accuracy)**
 
 Measured baseline **33.6%** (578/1722 instances over 300 corpus pages). Ordered by
 leverage; run `npm run corpus:scan` after each and commit the updated `results.md`.
 
-- [ ] 12.0 Disclosure-proximity precision fix — **must land before or with 12.1**
-- [ ] 12.1 Expand the disclosure vocabulary → projected **83.3%**
+- [x] 12.0 Disclosure-proximity precision fix — spurious 83 -> 0, precision 83.1% -> 95.5%
+- [x] 12.1 Expand the disclosure vocabulary — accuracy 26.9% -> **56.3%**
 - [ ] 12.2 Tier disclosure strength (strong / weak terms)
 - [ ] 12.3 Close the 0.35 threshold gap → projected **~88%**
-- [ ] 12.4 `promotional_language` signal for the no-disclosure residue → **90%+**
+- [x] 12.4 `promotional_language` signal — accuracy 56.3% -> **66.3%**
 - [ ] 12.5 Geometry validation in a real browser (Playwright)
 
 ---
@@ -99,14 +99,24 @@ leverage; run `npm run corpus:scan` after each and commit the updated `results.m
 
 `test/fixtures/news-page.html` + `expected.json` — the layer is "done" when ticket 10.1 makes this pass:
 
-| Surface | Expected adLikelihood | Decision | Access mode | Snapshot type |
+| Surface | adLikelihood | Decision | Access mode | Snapshot type |
 |---|--:|---|---|---|
-| Sidebar iframe ad | ≈ 0.94 | extract | `cross_origin_iframe_metadata_only` | `iframe_region` |
-| Sponsored native card | ≈ 0.91 | extract | `dom_subtree_accessible` | `dom_text_and_image` |
-| Sticky bottom promo | ≈ 0.68 | extract (broad-recall only) | `dom_subtree_accessible` | `dom_text_and_image` |
-| Editorial recommendation | ≈ 0.22 | ignore | `dom_subtree_accessible` | — |
+| Sidebar iframe ad | 0.93 | extract | `cross_origin_iframe_metadata_only` | `iframe_region` |
+| Sponsored native card | 1.00 | extract | `dom_subtree_accessible` | `dom_text_and_image` |
+| Sticky bottom promo | 0.70 | extract | `dom_subtree_accessible` | `dom_text_and_image` |
+| Editorial recommendation | 0.00 | ignore | `dom_subtree_accessible` | — |
 
 Do **not** weaken the fixture to make code pass — fix the code.
+
+These figures were corrected in Milestone G. Three of the four originally stated
+values were never achievable and every assertion passed anyway, because the tests
+check the likelihood *band* rather than the number. Sticky-promo's stated 0.68
+included a "late-mutation hint (+0.08)" from a signal that is registered but never
+computed; its real score was 0.45. Sponsored-card's 0.91 double-counted an
+aria-label already credited as the disclosure signal; its real score was 0.80.
+Editorial's 0.22 implied a positive signal that does not fire. 12.4 then moved
+sticky-promo to 0.70 and sponsored-card to 1.00 legitimately, by adding
+`promotional_language`.
 
 ---
 

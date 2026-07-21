@@ -141,9 +141,11 @@
 
   <!--
     Surface: sticky-promo
-    Expected adLikelihood: 0.45 (possible — extract in broad-recall mode only)
-    Signals: ad attribute tokens (+0.20), sticky placement (+0.10), CTA density (+0.15),
-             no explicit disclosure label
+    Expected adLikelihood: 0.70 (likely — extracted in high-precision mode too)
+    Signals: ad attribute tokens (+0.20), promotional language (+0.25), CTA density
+             (+0.15), sticky placement (+0.10), no explicit disclosure label
+    Copy is "Limited time: Professional plan at half price", which is both urgency
+    and price phrasing — promotional_language (12.4) fires on it legitimately.
     Was stated as ~0.68. That figure included a "late-mutation hint (+0.08)", but
     late_mutation is registered and weighted in SIGNAL_REGISTRY and never computed
     by extract-features — it cannot fire. Even with it the sum would be 0.53, not
