@@ -14,7 +14,7 @@
  * a pass/fail threshold here would produce a permanently red test that everyone
  * learns to ignore.
  *
- * The useful output is the per-type table written to test/corpus/baseline/:
+ * The useful output is the per-type table written to test/corpus/results.md:
  * a ranked list of which promotional types are currently undetectable, which is
  * a signal-development backlog derived from data rather than guesswork.
  *
@@ -35,7 +35,7 @@ import type { AdCandidate } from "../../src/contracts";
 const corpusRoot = join(__dirname, "..", "..", "promotion-test-corpus");
 const pagesDir = join(corpusRoot, "pages");
 const annotationsDir = join(corpusRoot, "annotations");
-const outDir = join(__dirname, "baseline");
+const outDir = join(__dirname);
 
 interface Instance {
   id: string;
@@ -293,9 +293,9 @@ beforeAll(() => {
 
   const { md, json } = buildReport();
   mkdirSync(outDir, { recursive: true });
-  writeFileSync(join(outDir, "detection.md"), md, "utf-8");
+  writeFileSync(join(outDir, "results.md"), md, "utf-8");
   writeFileSync(
-    join(outDir, "detection.json"),
+    join(outDir, "results.json"),
     JSON.stringify(json, null, 2) + "\n",
     "utf-8"
   );
@@ -321,7 +321,7 @@ describe("corpus detection baseline", () => {
   });
 
   it("writes the baseline report", () => {
-    const report = readFileSync(join(outDir, "detection.md"), "utf-8");
+    const report = readFileSync(join(outDir, "results.md"), "utf-8");
     expect(report).toContain("# Corpus detection baseline");
     expect(report).toContain("## Recall by type");
   });

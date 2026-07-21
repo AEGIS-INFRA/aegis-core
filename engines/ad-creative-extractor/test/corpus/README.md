@@ -4,7 +4,7 @@ Runs the real detector over all 300 pages of `promotion-test-corpus/` and scores
 what it finds against the corpus's own annotations.
 
 ```bash
-npm run corpus:scan     # writes baseline/detection.{md,json}
+npm run corpus:scan     # writes results.md + results.json in this directory
 ```
 
 Before this existed the corpus had never been pointed at the extractor it was
@@ -24,6 +24,21 @@ backlog derived from data rather than guesswork.
 
 It runs behind its own config (`vitest.corpus.config.ts`) so `npm run check`
 stays fast; the default config excludes `test/corpus/**`.
+
+## Where results land
+
+| file | contents |
+|---|---|
+| `results.md` | human-readable report: totals, undetectable types, per-type recall |
+| `results.json` | same data machine-readable, for diffing runs |
+
+Both are **committed**, so a change in detection behaviour shows up as a diff in
+review rather than having to be reproduced locally. Re-run the scan and commit
+the updated `results.md` whenever detection changes.
+
+They deliberately do **not** live in `promotion-test-corpus/reports/` —
+`clean_output()` wipes that directory on every regeneration and would delete
+them.
 
 ## How matching works
 
