@@ -87,19 +87,22 @@ def assign_density_buckets(n: int, rng: random.Random) -> list[str]:
 
 
 def build_type_pool(total: int, rng: random.Random) -> list[str]:
-    """A shuffled pool of `total` promo types with every type ≥2 and common types weighted."""
+    """A shuffled pool of `total` promo types.
+
+    Aims for 2x coverage of every type (guaranteed whenever ``total >= 2 * types``,
+    which holds for the canonical corpus); degrades gracefully for smaller counts
+    so tests can generate mini-corpora. Remaining slots favour common types.
+    """
     types = registered_types()
     pool: list[str] = []
-    for t in types:  # mandatory coverage: two of every type
-        pool += [t, t]
-    if len(pool) > total:
-        raise SystemExit(
-            f"--count too small: need >= {len(pool)} promo slots for 2x coverage of "
-            f"{len(types)} types but only {total} available. Increase --count."
-        )
+    for _ in range(2):  # two passes: aim for two of each type, budget permitting
+        for t in types:
+            if len(pool) < total:
+                pool.append(t)
     weighted = [t for t in types for _ in range(5 if t in _COMMON else 1)]
     while len(pool) < total:
         pool.append(weighted[rng.randrange(len(weighted))])
+    pool = pool[:total]
     rng.shuffle(pool)
     return pool
 
