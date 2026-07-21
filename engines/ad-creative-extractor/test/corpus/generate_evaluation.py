@@ -172,7 +172,7 @@ def collect() -> dict:
 
 def type_row(t: dict) -> str:
     name = t["type"]
-    shown = name if len(name) <= 22 else name[:22]
+    shown = name if len(name) <= 22 else name[:21] + "…"
     da = f"{t['detected']}/{t['annotated']}"
     return (f"    {(shown + ' ').ljust(24, '.')}  {da:>7}   "
             f"{t['accuracy'] * 100:>5.1f}%   {bar(t['accuracy'])}")
@@ -345,11 +345,11 @@ def render(d: dict) -> str:
     full_pct = agg["pagesFullRecall"] / run["pagesScanned"]
     zero_pct = agg["pagesZeroRecall"] / run["pagesScanned"]
     A(dotted("pages at 100% recall",
-             f"{agg['pagesFullRecall']} / {run['pagesScanned']}   "
-             f"({full_pct * 100:.1f}%)  {bar(full_pct)}"))
+             f"{agg['pagesFullRecall']:>3} / {run['pagesScanned']}   "
+             f"({full_pct * 100:>4.1f}%)  {bar(full_pct)}"))
     A(dotted("pages at   0% recall",
-             f"{agg['pagesZeroRecall']} / {run['pagesScanned']}   "
-             f"({zero_pct * 100:.1f}%)  {bar(zero_pct)}"))
+             f"{agg['pagesZeroRecall']:>3} / {run['pagesScanned']}   "
+             f"({zero_pct * 100:>4.1f}%)  {bar(zero_pct)}"))
     A(dotted("types covered", agg["typesCovered"]))
     A(dotted("types never detected", agg["typesNeverDetected"]))
     A("")
