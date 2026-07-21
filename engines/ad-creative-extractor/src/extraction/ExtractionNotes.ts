@@ -24,6 +24,10 @@ export const EXTRACTION_NOTES = [
 
   // Provenance / identity
   "cross_origin_iframe",
+  // Content was read from a frame's own document rather than the host subtree
+  // (srcdoc, or a loaded same-origin frame). Marks the snapshot's provenance so
+  // a consumer can tell frame content apart from host content.
+  "frame_content_read",
 
   // Legacy (stub extractor, removed when 10.1 ships)
   "stub_extraction",

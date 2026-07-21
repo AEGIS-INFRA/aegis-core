@@ -61,6 +61,38 @@ function htmlToText(html: string): string {
 }
 
 /**
+ * The body element of a frame's own document, or null when there is nothing
+ * readable — not a frame, an empty frame, or a cross-origin one.
+ *
+ * Returned as an `Element` so the existing subtree extractors
+ * (`extractDomText` / `extractLinkUrls` / `extractImageRefs`) can be pointed at
+ * it unchanged; they only ever call `textContent` and `querySelectorAll`.
+ *
+ * For `srcdoc` the document is parsed detached, so nothing is executed and
+ * nothing is attached to the live page. Never throws.
+ */
+export function frameRoot(node: Element): Element | null {
+  if (node.tagName !== "IFRAME" && node.tagName !== "FRAME") return null;
+
+  const srcdoc = node.getAttribute("srcdoc");
+  if (srcdoc !== null && srcdoc !== "") {
+    try {
+      const doc = new DOMParser().parseFromString(srcdoc, "text/html");
+      return doc.body ?? null;
+    } catch {
+      return null;
+    }
+  }
+
+  try {
+    return (node as HTMLIFrameElement).contentDocument?.body ?? null;
+  } catch {
+    // Cross-origin: inaccessible by design (D1).
+    return null;
+  }
+}
+
+/**
  * Text carried inside a frame element, or "" for anything that is not a readable
  * frame. Never throws.
  */

@@ -101,7 +101,7 @@ no longer about vocabulary. See the Milestone H section for the evidence.
 - [ ] H0 Config-exposed signal weights (= 11.2) — **prerequisite, do first**
 - [ ] H1 Signal aggregation: let independent weak signals corroborate
 - [ ] H2 Real-browser geometry (Playwright) — unblocks 2 dead signals
-- [~] H3 Frame descent — **detection** done (77.5% -> 77.8%); extraction still not frame-aware
+- [x] H3 Frame descent — detection **and** extraction now frame-aware
 - [ ] H4 Link-target analysis — outbound domain, affiliate parameters
 - [ ] H5 Image and alt-text analysis
 - [x] H6 Understand the SECTION concentration — **not dilution; it is a vocabulary tier**
@@ -273,11 +273,23 @@ word boundary the disclosure patterns depend on vanished. The signal appeared to
 work — `nested_frame_ad` went straight to 100% — while `iframe_srcdoc_ad` sat at
 52.9%. Fixed by walking text nodes and joining with a space, which took it to 100%.
 
-**Still open: extraction is not frame-aware.** `CreativeExtractor` continues to
-route a srcdoc frame to the DOM subtree extractor, which reads the host and
-returns empty `domText`, zero links and zero images with no note. Detection and
-extraction now disagree *more* sharply than before H3, not less. Pinned by E33 in
-`test/fixtures/access-modes/`.
+**Extraction is now frame-aware too.** `DomSubtreeExtractor` reads the frame's own
+document via `frameRoot()` and merges its text, links and images into the
+snapshot, emitting the new `frame_content_read` note to mark provenance. E33 and
+E39 in `test/fixtures/access-modes/` no longer carry a `target` — the gap they
+were written to pin is closed, and each keeps a `before_H3` field recording what
+it used to do.
+
+The note means "frame content is in this snapshot", not "this element was a
+frame": an empty frame contributes nothing and is reported as an ordinary host
+extraction. Cross-origin frames are untouched — `frameRoot()` returns null for
+them and the detector routes them to `cross_origin_iframe_metadata_only` anyway,
+so their content stays unavailable by design (D1).
+
+Known cosmetic issue, pre-existing and not introduced here: `extractDomText`
+reads `textContent`, which concatenates across element boundaries, so extracted
+text reads "AdvertisementNorthsound Winter Sale". This affects host extraction
+identically and would need a shared fix rather than a frame-only one.
 
 **H4 — Link-target analysis.** Ads point outward. No signal currently reads link
 destinations: outbound domain, affiliate parameters (`tag=`, `ref=`, `aff=`,

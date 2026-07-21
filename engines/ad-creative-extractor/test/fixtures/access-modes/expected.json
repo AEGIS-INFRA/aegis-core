@@ -197,16 +197,14 @@
       ],
       "accessMode": "dom_subtree_accessible",
       "snapshotType": "dom_text_and_image",
-      "hasDomText": false,
-      "linkCount": 0,
-      "extractionNotes": []
-    },
-    "target": {
+      "hasDomText": true,
+      "linkCount": 1,
       "extractionNotes": [
-        "frame_not_traversed"
-      ],
-      "gap": "H3 made the frame's text visible to DETECTION: the srcdoc document is read via a tree walk, so this now scores 1.0 instead of 0.28 and the ad is found. EXTRACTION is still not frame-aware — CreativeExtractor routes this to the DOM subtree extractor, which reads the host and returns empty domText, zero links and zero images with no note recording the loss. Detection and extraction now disagree more sharply than before, not less."
-    }
+        "frame_content_read"
+      ]
+    },
+    "target": null,
+    "before_H3": "Scored 0.28 and produced an empty snapshot: no text, no links, no images, and no note recording the loss. A srcdoc frame has no src, so it was classified dom_subtree_accessible and the DOM extractor read the HOST subtree of an element whose children live in the frame document. H3 fixed both halves — detection now reads the frame (score 1.00) and extraction now reads it too, emitting frame_content_read to mark the snapshot's provenance."
   },
   {
     "caseId": "E35-frame-srcdoc-sandboxed",
@@ -223,9 +221,11 @@
       ],
       "accessMode": "dom_subtree_accessible",
       "snapshotType": "dom_text_and_image",
-      "hasDomText": false,
-      "linkCount": 0,
-      "extractionNotes": []
+      "hasDomText": true,
+      "linkCount": 1,
+      "extractionNotes": [
+        "frame_content_read"
+      ]
     },
     "target": {
       "accessMode": "cross_origin_iframe_metadata_only",
@@ -315,15 +315,13 @@
       ],
       "accessMode": "dom_subtree_accessible",
       "snapshotType": "dom_text_and_image",
-      "hasDomText": false,
-      "linkCount": 0,
-      "extractionNotes": []
-    },
-    "target": {
+      "hasDomText": true,
+      "linkCount": 1,
       "extractionNotes": [
-        "frame_not_traversed"
-      ],
-      "gap": "The worst shape of the srcdoc gap. The host-level disclosure label pushes this to 0.73 — comfortably past the 0.70 high-precision threshold — so a consumer receives a confidently-flagged ad whose snapshot contains no text, no links and no images, with nothing indicating the content was unreachable. Detection and extraction disagree silently."
-    }
+        "frame_content_read"
+      ]
+    },
+    "target": null,
+    "before_H3": "The sharpest form of the old defect: a host-level disclosure label scored this 0.73 — past the high-precision threshold — while extraction returned nothing at all, so a consumer received a confidently-flagged ad with an entirely empty snapshot. Detection and extraction now agree."
   }
 ]
