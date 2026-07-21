@@ -1,0 +1,121 @@
+[
+  {
+    "caseId": "G1-sibling-compact-ad",
+    "file": "disc-sibling-compact-ad.html",
+    "surfaceId": "innocent-post",
+    "description": "Editorial post beside a compact ad — inherits the neighbour's disclosure",
+    "expected": {
+      "score": 0.45,
+      "detected": true,
+      "firedSignals": ["explicit_disclosure_label"],
+      "disclosure": { "own": false, "aria": false, "nearby": true }
+    },
+    "target": {
+      "detected": false,
+      "gap": "The element contains no disclosure of its own. It scores 0.45 purely because its sibling is an advertisement whose text happens to be under 80 characters, which isLabelLike() cannot distinguish from a disclosure label. 0.45 clears the 0.40 threshold on its own, so this becomes a real candidate and is extracted."
+    }
+  },
+  {
+    "caseId": "G2-sibling-script",
+    "file": "disc-sibling-script.html",
+    "surfaceId": "page-script",
+    "description": "A <script> element scored as an advertisement because a promo sits beside it",
+    "expected": {
+      "score": 0.45,
+      "detected": true,
+      "firedSignals": ["explicit_disclosure_label"],
+      "disclosure": { "own": false, "aria": false, "nearby": true }
+    },
+    "target": {
+      "detected": false,
+      "gap": "A script tag has no visual presence and cannot be an advertisement. 17 of the 83 false positives in the corpus scan are exactly this: the corpus appends its behaviour script directly after the fixed-position promos, so the script becomes their sibling. Non-rendered elements (script, style, template, link, meta) should never be candidates regardless of score."
+    }
+  },
+  {
+    "caseId": "G3-sibling-true-label",
+    "file": "disc-sibling-true-label.html",
+    "surfaceId": "labelled-ad",
+    "description": "Genuine ad whose disclosure sits in a separate sibling label — firing is correct",
+    "expected": {
+      "score": 0.65,
+      "detected": true,
+      "firedSignals": ["explicit_disclosure_label", "ad_attr_tokens"],
+      "disclosure": { "own": false, "aria": false, "nearby": true }
+    },
+    "target": null
+  },
+  {
+    "caseId": "G4-sibling-long-ad",
+    "file": "disc-sibling-long-ad.html",
+    "surfaceId": "innocent-post-long",
+    "description": "Same shape as G1 but the neighbouring ad exceeds 80 chars — correctly suppressed",
+    "expected": {
+      "score": 0.0,
+      "detected": false,
+      "firedSignals": [],
+      "disclosure": { "own": false, "aria": false, "nearby": false }
+    },
+    "target": null
+  },
+  {
+    "caseId": "G5-boundary-79",
+    "file": "disc-boundary-79.html",
+    "surfaceId": "neighbour-79",
+    "description": "Sibling text exactly 79 chars — inside the isLabelLike guard, so it fires",
+    "expected": {
+      "score": 0.45,
+      "detected": true,
+      "firedSignals": ["explicit_disclosure_label"],
+      "disclosure": { "own": false, "aria": false, "nearby": true }
+    },
+    "target": {
+      "detected": false,
+      "gap": "Pairs with G6. The two fixtures are structurally identical and differ by a single character of sibling text, yet score 0.45 and 0.00 — proving text length is the sole discriminator between 'disclosure label' and 'not a disclosure label'. Length is a proxy for the wrong thing: what matters is whether the sibling IS a label, not how long it is."
+    }
+  },
+  {
+    "caseId": "G6-boundary-81",
+    "file": "disc-boundary-81.html",
+    "surfaceId": "neighbour-81",
+    "description": "Sibling text exactly 81 chars — one over the guard, so it does not fire",
+    "expected": {
+      "score": 0.0,
+      "detected": false,
+      "firedSignals": [],
+      "disclosure": { "own": false, "aria": false, "nearby": false }
+    },
+    "target": null
+  },
+  {
+    "caseId": "G7-parent-aria",
+    "file": "disc-parent-aria.html",
+    "surfaceId": "child-a",
+    "description": "Every child of a container with a disclosure aria-label inherits the score",
+    "expected": {
+      "score": 0.45,
+      "detected": true,
+      "firedSignals": ["explicit_disclosure_label"],
+      "disclosure": { "own": false, "aria": false, "nearby": true }
+    },
+    "target": {
+      "detected": false,
+      "gap": "The parent-aria-label path in checkNearbyDisclosure has NO length guard at all — unlike the sibling paths it never calls isLabelLike. So every descendant-level child of a disclosed container scores 0.45, and the count scales with how many children the container has. Both children in this fixture fire."
+    }
+  },
+  {
+    "caseId": "G8-feed-flanked",
+    "file": "disc-feed-flanked.html",
+    "surfaceId": "flanked-post",
+    "description": "Feed post between two promos — the commonest false-positive shape in the corpus",
+    "expected": {
+      "score": 0.45,
+      "detected": true,
+      "firedSignals": ["explicit_disclosure_label"],
+      "disclosure": { "own": false, "aria": false, "nearby": true }
+    },
+    "target": {
+      "detected": false,
+      "gap": "29 of the 83 corpus false positives are this shape: article.card.post woven between promos in a feed template. The grouper does not remove them — it merges only on DOM lineage, and a post is a SIBLING of the promo beside it, not an ancestor or descendant. So these survive grouping and reach the consumer."
+    }
+  }
+]

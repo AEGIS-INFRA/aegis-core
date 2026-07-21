@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>G2 script adjacent to a promo</title></head>
+<body>
+  <!-- 17 of the corpus's 83 false positives are <script> elements. A script
+       tag has no visual presence and cannot be an advertisement. -->
+  <div class="wrap">
+    <div class="promo" data-ad-unit="sticky-1">Sponsored - save 70% today</div>
+    <script id="page-script">document.addEventListener('click', function () {});</script>
+  </div>
+</body></html>

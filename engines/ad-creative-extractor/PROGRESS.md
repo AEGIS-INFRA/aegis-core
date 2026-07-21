@@ -9,13 +9,18 @@
 ## Current state
 
 - **Status:** **Milestone F complete.** 10.1 (orchestrator + acceptance), 10.2 (browser demo), 10.3 (perf budgets) all shipped. MVP feature-complete.
-- **Next ticket: `11.1 — Mobile extractor contract`** (Hardening, post-MVP). Also pending: **11.3 reconciliation** (sponsored-card calibration — see Open notes).
+- **Measured detection accuracy: 33.6%** (578/1722 instances across 300 corpus pages), precision 83.1%, zero false positives on declared distractors. Run `npm run corpus:scan`; report in `test/corpus/results.md`. This is the first time the corpus has been pointed at the extractor.
+- **Next ticket: `12.0 — Disclosure-proximity precision fix`**, then `12.1 — Expand the disclosure vocabulary` (projected 33.6% → 83.3%). See Milestone G. 11.1–11.3 remain open but are lower leverage.
 
 ---
 
 ## Open blockers / notes
 
 - **Sponsored-card calibration (from 10.1):** the card honestly scores **0.80** (disclosure +0.45, ad tokens +0.20, CTA +0.15), but `expected.json` lists 0.91 assuming `recommendation_language` fires from the "Sponsored content" aria-label. That aria-label is already credited once as the disclosure signal, so crediting it again would double-count. Decision/access-mode/snapshot-type are all correct; only the band differs. The acceptance test asserts **decision** (confident extract ≥0.70) rather than the 0.90 band. Revisit during **11.3 reconciliation** — either recalibrate `expected.json` to ~0.80 or add a genuine `promotional_language` signal.
+- **Detection is effectively a single-signal system (from the corpus baseline).** Across 300 pages, `explicit_disclosure_label` fires on **100% of detected instances and 0% of missed ones** — a perfect separator. The cause is arithmetic: at +0.45 it is the only signal that clears the 0.40 threshold alone, and the combinations that actually occur top out at **0.35** (`ad_attr_tokens` 0.20 + `cta_density` 0.15). Four signals never fire at all over the whole corpus: `sticky_placement` and `standard_ad_dimensions` (happy-dom has no layout engine), `cross_origin_iframe`, and `late_mutation` (registered and weighted but never computed — see 11.2). Addressed by Milestone G.
+- **Vocabulary is the binding constraint, not the scoring model.** The detector knows three disclosure keywords (`sponsored`, `advertisement`, `promoted`); the corpus uses **50 distinct disclosure strings**, of which **1170 / 1633 instances** carry wording the detector cannot see — `Ad` (194), `Paid partnership` (85), `Subscribe` (56), `Special offer` (55), `Paid content` (51), `We may earn a commission` (21). These are real-world forms, not corpus artefacts: `Paid partnership` is Instagram's exact label and `We may earn a commission` is standard FTC affiliate wording.
+- **Precision risk on 12.1 — do not ship it alone.** All **83** spurious detections in the baseline share one cause: `checkNearbyDisclosure` reads sibling text and fires if it contains a keyword, guarded only by `isLabelLike` (≤80 chars). A *compact ad* is also under 80 chars, so an ad's innocent neighbour inherits +0.45 and crosses the threshold by itself. 17 of the 83 are `<script>` elements. Every keyword added in 12.1 becomes a new way for this to misfire, so unfixed it could push false positives past 300. Fixtures pinning the behaviour are in `test/fixtures/disclosure/`. The parent-`aria-label` path has **no length guard at all**.
+- **Do not over-fit Milestone G to the corpus.** The 50 disclosure strings come from `content.py`'s `DISCLOSURES_*` pools — a fixed synthetic vocabulary. Copying all 50 into the detector would score ~100% here and prove nothing about real pages. Justify the vocabulary from real-world disclosure convention (FTC guidance, platform labels) and use the corpus as *verification*, not as the source.
 - D1–D6 are locked. Record any new blocker or proposed deviation here *before* acting on it.
 
 ---
@@ -76,6 +81,18 @@
 - [ ] 11.2 Config-exposed signal weights
 - [ ] 11.3 Reconciliation pass
 
+**Milestone G — Detection recall (target: >90% corpus accuracy)**
+
+Measured baseline **33.6%** (578/1722 instances over 300 corpus pages). Ordered by
+leverage; run `npm run corpus:scan` after each and commit the updated `results.md`.
+
+- [ ] 12.0 Disclosure-proximity precision fix — **must land before or with 12.1**
+- [ ] 12.1 Expand the disclosure vocabulary → projected **83.3%**
+- [ ] 12.2 Tier disclosure strength (strong / weak terms)
+- [ ] 12.3 Close the 0.35 threshold gap → projected **~88%**
+- [ ] 12.4 `promotional_language` signal for the no-disclosure residue → **90%+**
+- [ ] 12.5 Geometry validation in a real browser (Playwright)
+
 ---
 
 ## Golden acceptance target
@@ -93,8 +110,65 @@ Do **not** weaken the fixture to make code pass — fix the code.
 
 ---
 
+## Milestone G — Detection recall
+
+Baseline **33.6%** (578/1722). Where the 1192 missed instances sit today:
+
+| score band | count | share | meaning |
+|---|--:|--:|---|
+| exactly 0.00 | 326 | 27.3% | no signal fires at all |
+| 0.15 – 0.25 | 632 | 53.0% | one signal only |
+| 0.25 – 0.35 | 44 | 3.7% | |
+| **0.35 – 0.40** | **190** | **15.9%** | `ad_attr + cta`, just short |
+
+Simulated headroom: **905 of 1192** missed instances (75.9%) already contain their
+annotated disclosure string in their own DOM text, and **all 905** cross 0.40 once
+the vocabulary recognises it. The remaining 287 have no usable disclosure; 104 of
+those fire nothing at all.
+
+**12.0 — Disclosure-proximity precision fix.** Sibling proximity must distinguish a
+disclosure *label* from a compact *advertisement*. Length is a proxy for the wrong
+thing. Candidate approach: require the sibling to be label-shaped (inline element,
+no interactive descendants, no own ad attributes) rather than merely short; exclude
+non-rendered elements (`script`, `style`, `template`, `link`, `meta`) from
+candidacy outright; apply a guard to the parent-`aria-label` path, which has none.
+Target: 83 spurious → near zero, precision 83.1% → ~96%, recall unchanged.
+Fixtures already written: `test/fixtures/disclosure/` (8 cases, G1–G8).
+
+**12.1 — Expand the disclosure vocabulary.** The single highest-leverage change.
+`matchesDisclosure` must move from `includes()` to word-boundary regex: `Ad` is 194
+instances but a substring match hits "re**ad**", "down**load**", "he**ad**line".
+Projected **33.6% → 83.3%**.
+
+**12.2 — Tier disclosure strength.** `Sponsored` is unambiguous; `Featured`,
+`Recommended`, `Subscribe` are weak and common in non-promotional UI. A flat +0.45
+for `Subscribe` would wreck precision. Suggest ~0.45 for explicit legal/paid
+disclosure and ~0.25 for commercial-intent phrasing, so weak terms need
+corroboration from `ad_attr_tokens` or `cta_density` to cross.
+
+**12.3 — Close the 0.35 gap.** 190 instances sit at exactly `ad_attr + cta = 0.35`.
+Two independent commercial signals landing 0.05 short is weight miscalibration, not
+a detection limit. Nudge a weight or add a small co-occurrence bonus; converts all
+190. Do this via 11.2 (config-exposed weights) so it is tunable, not hardcoded.
+Projected **~88%**.
+
+**12.4 — `promotional_language` signal.** The ~287 no-disclosure residue is
+dominated by `discount_offer` (48), `social_proof_promotion` (43),
+`limited_time_offer` (32), `countdown_promotion`, `price_anchor_promotion` — all
+detectable from price-anchoring, scarcity and urgency phrasing. This is the same
+signal 11.3 proposes for the sponsored-card calibration, so the two should be
+designed together. Projected **90%+**.
+
+**12.5 — Geometry in a real browser.** `sticky_placement` and
+`standard_ad_dimensions` cannot fire under happy-dom and are unvalidated. Needs a
+Playwright run over a corpus subset; the corpus README already flags geometry as
+separately-checkable.
+
+---
+
 ## Session log (newest first)
 
+- **2026-07-20** — **Milestone G opened: detection recall.** First corpus-vs-extractor measurement (`npm run corpus:scan`, 300 pages, ~20 ms/page): **33.6% accuracy** (578/1722), 83.1% precision, **0** false positives on declared distractors, 11 of 97 types never detected once. Detection is effectively single-signal — `explicit_disclosure_label` fires on 100% of found and 0% of missed — because at +0.45 it is the only signal clearing 0.40 alone, while `ad_attr + cta` tops out at 0.35. Root cause is vocabulary: 3 known keywords vs 50 in the corpus, leaving 1170/1633 instances with unrecognised wording. Simulated fix: 905 of 1192 misses already carry their disclosure in their own DOM text and all 905 cross once recognised → **projected 83.3%** from 12.1 alone. All 83 spurious detections trace to one bug — sibling proximity cannot tell a compact ad from a disclosure label — so 12.0 must land before or with 12.1. Corpus grew 220→300 pages and 90→97 types (non-DOM surfaces: srcdoc/same-origin/nested frames, canvas, video, shadow DOM, image-only). New test surfaces: `test/fixtures/access-modes/` (14 cases) and `test/fixtures/disclosure/` (8 cases), both using the `target`/`documents gap:` convention where fixing a defect deliberately fails the test. 438/438 tests green.
 - **2026-06-26** — **Milestone F complete.** Ticket 10.3 shipped. Performance budget tests (`test/perf/perf-budget.test.ts`): busy ~100-node page scan < 300ms, large ~250-node page < 600ms (generous CI-safe ceilings; observed local runtime well under), backpressure cap bounds extraction under a 60-ad flood (cap 10 → ≤10 extracted), and unchanged-page re-scan does no extraction work. 363/363 tests green. MVP feature-complete.
 - **2026-06-26** — Ticket 10.2 shipped. Browser demo harness under `demo/` (Vite, `npm run demo`). Loads the golden fixture, runs `AegisDetectionOrchestrator`, draws likelihood-banded overlays over extracted surfaces, lists each in a side panel (access mode + notes), and exposes an `adLikelihoodThreshold` slider to show broad-recall vs high-precision live. `vite.demo.config.ts` serves `demo/` with fs access to engine source; `demo:build` bundles for a browser-free compile check (48 modules, clean). Demo excluded from `tsconfig`/vitest so `npm run check` is unaffected (359/359). Vite added as explicit devDependency. **Needs a manual browser smoke test.**
 - **2026-06-26** — Ticket 10.1 shipped. `AegisDetectionOrchestrator` (the single public entry) wires `CandidateDetector` → `CreativeDetectionPipeline`; `scan()` does a one-shot body scan and resolves once all extractions settle. Golden-fixture acceptance test: per-surface (sidebar → cross-origin iframe_region high-confidence, sponsored → dom_text_and_image confident extract, sticky → possible band, editorial → unlikely/ignored) + end-to-end (broad-recall 0.40 extracts 3 surfaces, high-precision 0.70 extracts 2, editorial never extracts). Real cross-origin iframe src restored with happy-dom iframe loading disabled to avoid network. Sponsored-card scores 0.80 not 0.91 — asserted by decision, calibration noted for 11.3. 359/359 tests green.
