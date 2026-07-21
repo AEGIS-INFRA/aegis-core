@@ -9,7 +9,7 @@
 ## Current state
 
 - **Status:** **Milestone F complete.** 10.1 (orchestrator + acceptance), 10.2 (browser demo), 10.3 (perf budgets) all shipped. MVP feature-complete.
-- **Measured detection accuracy: 77.8%** (1340/1722 instances across 300 corpus pages), precision 95.6%, zero false positives on declared distractors. Was 33.6%/83.1% before Milestone G. Run `npm run corpus:scan`; report in `test/corpus/results.md`. This is the first time the corpus has been pointed at the extractor.
+- **Measured detection accuracy: 85.9%** (1480/1722 instances across 300 corpus pages), precision 92.4%, zero false positives on declared distractors. Was 33.6%/83.1% before Milestone G. Run `npm run corpus:scan`; report in `test/corpus/results.md`. This is the first time the corpus has been pointed at the extractor.
 - **Next: the 90% target needs work beyond the original Milestone G plan.** 12.0-12.4 are all done and land at 71.7%. The remaining residue is structural rather than lexical — see the Milestone G section. 11.1, 11.2 and 12.5 remain open.
 
 ---
@@ -98,8 +98,8 @@ leverage; run `npm run corpus:scan` after each and commit the updated `results.m
 Milestone G is exhausted. Every lexical lever has been pulled and the residue is
 no longer about vocabulary. See the Milestone H section for the evidence.
 
-- [ ] H0 Config-exposed signal weights (= 11.2) — **prerequisite, do first**
-- [ ] H1 Signal aggregation: let independent weak signals corroborate
+- [ ] H0 Config-exposed signal weights (= 11.2) — **not a prerequisite; deferred**
+- [ ] H1 Signal aggregation — **re-scope: helps only ~25 instances, not ~225**
 - [ ] H2 Real-browser geometry (Playwright) — unblocks 2 dead signals
 - [x] H3 Frame descent — detection **and** extraction now frame-aware
 - [ ] H4 Link-target analysis — outbound domain, affiliate parameters
@@ -230,18 +230,50 @@ So the primary work is **how signals combine**, not how many exist.
 
 ### Tickets
 
-**H0 — Config-exposed signal weights (= 11.2). Do this first.** Two weights are
-now compiled-in constants tuned to hit a compiled-in threshold. Any further
-tuning without this is guesswork that cannot be varied per deployment or swept
-experimentally.
+**H0 — Config-exposed signal weights (= 11.2). Deferred, not a prerequisite.**
+The original claim was that H1 could not be experimented with until weights were
+configurable. That is false: weights have been swept three times by editing the
+constant and re-running (12.3 compared three options, 12.4 compared three
+weights). H0 delivers no accuracy on its own, and doing it before H1 risks
+designing the config around a scoring model H1 may restructure. Do it after the
+aggregation model is settled, when it is clear what actually needs exposing.
 
-**H1 — Signal aggregation.** The core ticket. Replace or supplement the linear
-sum so that N independent weak signals can corroborate — a co-occurrence bonus, a
-noisy-OR combination, or an explicit "two independent families" rule. Target: the
-212 cta-only and 51 ad-attr-only elements become reachable when a second
-independent signal is present, without lowering the threshold globally (which
-would reintroduce false positives). Must be measured against precision, currently
-95.3%, on every variant.
+**Element-boundary text fix (found while scoping H1): 77.8% -> 85.9%.** The
+largest single gain of either milestone, and it was a bug rather than a feature.
+`textContent` concatenates across element boundaries, so
+`<h3>Join our newsletter</h3><p>Editor favorite</p>` reads as
+"Join our newsletterEditor favorite". Every disclosure and promotional pattern is
+``-anchored, so a term ending one element and a word starting the next fuse
+into a token that matches nothing.
+
+This was found inside frames during H3, where it held `iframe_srcdoc_ad` at 52.9%,
+and recorded then as a "cosmetic" issue affecting host extraction identically.
+That judgement was wrong: in the host DOM it was suppressing detection across the
+whole corpus. Of 403 missed instances, 243 fired exactly one signal, and the
+sample was dominated by run-on text of exactly this shape — "Support our workHelp",
+"Bestseller" against a `best[- ]seller` pattern.
+
+`readableText()` now walks text nodes and joins with a space for host content as
+well as frame content. Precision reads 92.4% against 95.6%, but genuine false
+positives went *down* (spurious 18 -> 17, distractor still 0). The change is
+entirely in granularity: 90 detections now land on an ancestor of the annotated
+root rather than the root itself, because ancestors match the patterns properly
+once boundaries survive. The ad is still found, at a coarser boundary. Worth a
+follow-up on preferring the innermost match.
+
+**H1 — Signal aggregation. Re-scoped, and much smaller than first written.**
+
+The original sizing was wrong. Measured directly: of the 403 missed instances,
+**243 fire exactly one signal and only 25 fire two or more**. A co-occurrence or
+corroboration rule rewards having several signals, so it can only reach the 25.
+It cannot help a single-signal element by construction.
+
+Reaching the 243 requires giving them a *second* signal — which is new signal
+types (H2 geometry, H4 link targets, H5 images), not a new aggregation rule — or
+lowering the threshold, which trades precision globally.
+
+H1 is therefore a small ticket, not the core one. Re-measure the single-vs-multi
+split before building it: the boundary fix above changed the population.
 
 **H2 — Real-browser geometry (Playwright).** `sticky_placement` and
 `standard_ad_dimensions` cannot fire under happy-dom, so two registered signals

@@ -122,8 +122,37 @@ export function frameText(node: Element): string {
  * `textContent` directly, so frame awareness is added in one place instead of
  * being reimplemented per signal.
  */
+/**
+ * An element's own text, with element boundaries preserved as whitespace.
+ *
+ * `textContent` concatenates across boundaries, so
+ * `<h3>Join our newsletter</h3><p>Editor's favorite</p>` collapses to
+ * "Join our newsletterEditor's favorite". Every disclosure and promotional
+ * pattern is `\b`-anchored, and there is no word boundary between "newsletter"
+ * and "Editor" — so the term silently stops matching.
+ *
+ * This was first found inside frames, where it held `iframe_srcdoc_ad` at 52.9%.
+ * It affects the host DOM identically and suppresses signals across the whole
+ * corpus: of 403 missed instances, 243 fired exactly one signal, and the sample
+ * was dominated by run-on text of precisely this shape.
+ */
+function ownText(node: Element): string {
+  const doc = node.ownerDocument;
+  if (doc === null) return node.textContent ?? "";
+
+  const parts: string[] = [];
+  const walker = doc.createTreeWalker(node, 4 /* NodeFilter.SHOW_TEXT */);
+  let n = walker.nextNode();
+  while (n !== null) {
+    const t = (n.nodeValue ?? "").trim();
+    if (t !== "") parts.push(t);
+    n = walker.nextNode();
+  }
+  return parts.join(" ");
+}
+
 export function readableText(node: Element): string {
-  const own = node.textContent ?? "";
+  const own = ownText(node);
   const framed = frameText(node);
   if (framed === "") return own;
   return own === "" ? framed : `${own} ${framed}`;
