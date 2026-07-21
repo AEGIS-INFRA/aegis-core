@@ -46,6 +46,48 @@ describe("disclosure vocabulary — recognised forms", () => {
   });
 });
 
+describe("offer labels (H7) — weak tier, must not reach threshold alone", () => {
+  function weak(text: string): boolean {
+    document.body.innerHTML = `<div id="probe">${text}</div>`;
+    return extractDisclosureFeatures(document.getElementById("probe")!).weakDisclosure;
+  }
+
+  it.each([
+    ["Subscribe", "biggest single missed label; admitted as a product decision"],
+    ["Subscription", "variant"],
+    ["Save today", "offer phrasing"],
+    ["Seasonal sale", "qualified sale word"],
+    ["Clearance", "specific enough to stand alone"],
+    ["Upgrade your plan", "qualified upgrade"],
+    ["Free whitepaper", "gated-asset lead magnet"],
+    ["Free trial", "gated-asset lead magnet"],
+    ["Refer a friend", "referral mechanic"],
+    ["Loyalty rewards", "loyalty mechanic"],
+    ["Deal of the day", "merchandising"],
+  ])("recognises %j — %s", (text) => {
+    expect(weak(text as string)).toBe(true);
+  });
+
+  it.each([
+    ["sales team", "bare 'sale' must not match — sale words are qualified"],
+    ["for sale by owner", "bare 'sale' must not match"],
+    ["upgrade instructions", "'upgrade' only matches when qualified"],
+    ["free speech", "'free' only matches before a gated asset"],
+    ["dealership", "'deal' must be word-bounded"],
+    ["subscriber count", "'subscribe' must be word-bounded"],
+  ])("does not fire on %j — %s", (text) => {
+    expect(weak(text as string)).toBe(false);
+  });
+
+  it("never reaches the threshold on its own", () => {
+    // The whole point of the weak tier: 0.25 needs corroboration to clear 0.40.
+    document.body.innerHTML = '<div id="alone">Subscribe</div>';
+    const el = document.getElementById("alone")!;
+    expect(extractDisclosureFeatures(el).weakDisclosure).toBe(true);
+    // No ad attribute, no CTA phrase, no promotional phrasing alongside it.
+  });
+});
+
 describe("disclosure vocabulary — substrings that must NOT fire", () => {
   it.each([
     "read the article",

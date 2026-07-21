@@ -9,7 +9,7 @@
 ## Current state
 
 - **Status:** **Milestone F complete.** 10.1 (orchestrator + acceptance), 10.2 (browser demo), 10.3 (perf budgets) all shipped. MVP feature-complete.
-- **Measured detection accuracy: 71.7%** (1235/1722 instances across 300 corpus pages), precision 95.3%, zero false positives on declared distractors. Was 33.6%/83.1% before Milestone G. Run `npm run corpus:scan`; report in `test/corpus/results.md`. This is the first time the corpus has been pointed at the extractor.
+- **Measured detection accuracy: 76.6%** (1319/1722 instances across 300 corpus pages), precision 95.4%, zero false positives on declared distractors. Was 33.6%/83.1% before Milestone G. Run `npm run corpus:scan`; report in `test/corpus/results.md`. This is the first time the corpus has been pointed at the extractor.
 - **Next: the 90% target needs work beyond the original Milestone G plan.** 12.0-12.4 are all done and land at 71.7%. The remaining residue is structural rather than lexical — see the Milestone G section. 11.1, 11.2 and 12.5 remain open.
 
 ---
@@ -104,7 +104,8 @@ no longer about vocabulary. See the Milestone H section for the evidence.
 - [ ] H3 Frame descent — srcdoc, same-origin, nested
 - [ ] H4 Link-target analysis — outbound domain, affiliate parameters
 - [ ] H5 Image and alt-text analysis
-- [ ] H6 Understand the SECTION concentration
+- [x] H6 Understand the SECTION concentration — **not dilution; it is a vocabulary tier**
+- [x] H7 Offer-label vocabulary tier — accuracy 71.7% -> **76.6%**
 
 ---
 
@@ -263,12 +264,52 @@ real-page validation. Scope that before building.
 carries its message in the bitmap and the `alt` attribute, which no signal reads.
 Cheap; small.
 
-**H6 — Understand the SECTION concentration.** 279 of the 487 missed roots (57%)
-are `<section>` elements, against 81 ARTICLE and 69 DIV. That is a strong pattern
-and nobody has explained it. Possibly large containers diluting signals, possibly
-a corpus rendering artefact. **Investigate before building anything on H1** — it
-may change what aggregation rule is right, or reveal the corpus is
-over-representing one shape.
+**H6 — Understand the SECTION concentration. DONE, and it corrected this plan.**
+
+The dilution hypothesis is refuted. Missed and found `<section>` roots are
+statistically identical in shape: average text length 90.9 vs 90.3 characters,
+average child count 3.9 vs 4.1. Size has nothing to do with it.
+
+The root tag is a proxy for promotional *family*, and miss rate tracks family:
+
+| tag | missed / total | rate | families |
+|---|--:|--:|---|
+| `iframe` | 29/32 | 90.6% | frame types |
+| `section` | 279/457 | 61.1% | newsletter, discount, limited-time, lead-gen |
+| `div` | 69/340 | 20.3% | affiliate cards, social proof |
+| `article` | 81/440 | 18.4% | native ads, sponsored articles |
+| `aside` | 4/232 | 1.7% | leaderboard, display, sidebar |
+| `figure` | 0/99 | 0.0% | video and audio ads |
+
+`<aside>` and `<figure>` are the classic display and media families — conventional
+disclosures, near-perfect detection. `<section>` is what the generator assigns to
+offer and subscription families.
+
+Decisively: **all 279 missed sections carry a disclosure in their annotation.**
+None are label-free, and 187 have that text present in the DOM. They are missed
+because the vocabulary does not recognise their labels — `Subscribe` (39),
+`Save today` (27), `Seasonal sale` (12), `Free whitepaper` (12), `Upgrade` (11),
+`Clearance` (10). Of the ten commonest such strings, 111 instances are uncovered
+against 63 covered.
+
+**Correction to this milestone.** The framing above — "adding more signals will
+not close this gap" — is partly wrong, and H6 is why the ticket was scheduled
+first. A substantial slice of the residue is still vocabulary: a third tier of
+*offer-type labels* that are neither legal disclosures (12.1) nor weak commercial
+terms (12.2). The arithmetic argument still holds for the 212 CTA-only elements,
+which no linear sum can reach — but they are not the whole residue, and H1 should
+be sized only after H7 has taken the vocabulary gain.
+
+**H7 — Offer-label vocabulary tier. DONE: 71.7% -> 76.6%, precision 95.3% -> 95.4%.**
+The third tier H6 uncovered: subscription,
+sale, clearance, upgrade and free-asset labels. Scored in the existing weak tier
+at 0.25 so it still requires corroboration rather than standing alone.
+
+Product decision recorded: `Subscribe` counts as promotional. It is the single
+largest label at 39 instances and was deliberately excluded in 12.2 as an ordinary
+UI action. A publisher's own newsletter box is first-party promotion, which the
+corpus classes as `newsletter_promotion`, so it is in scope. Expect this to be the
+term most likely to over-fire on ordinary UI; watch precision on it specifically.
 
 ### Honest note on the 90% target
 
