@@ -7,7 +7,7 @@
       "format": "html",
       "sourceUrl": "http://localhost/",
       "scannedNodes": 43,
-      "scanMs": 25,
+      "scanMs": 29,
       "counters": {
         "emitted": 3,
         "belowThreshold": 0,
@@ -61,7 +61,7 @@
         },
         {
           "index": 1,
-          "score": 0.8,
+          "score": 0.85,
           "accessMode": "dom_subtree_accessible",
           "snapshotType": "dom_text_and_image",
           "tag": "div",
@@ -82,8 +82,8 @@
             {
               "name": "cta_density",
               "value": 1,
-              "weight": 0.15,
-              "contribution": 0.15
+              "weight": 0.2,
+              "contribution": 0.2
             }
           ],
           "domText": "Sponsored Cut Your Cloud Bill by 40% with CloudPro Join thousands of enterprises already saving with intelligent cloud cost optimization. Get a Free Quote",
@@ -98,7 +98,7 @@
         },
         {
           "index": 2,
-          "score": 0.45,
+          "score": 0.75,
           "accessMode": "dom_subtree_accessible",
           "snapshotType": "dom_text_and_image",
           "tag": "div",
@@ -111,10 +111,16 @@
               "contribution": 0.2
             },
             {
+              "name": "promotional_language",
+              "value": 1,
+              "weight": 0.25,
+              "contribution": 0.25
+            },
+            {
               "name": "cta_density",
               "value": 1,
-              "weight": 0.15,
-              "contribution": 0.15
+              "weight": 0.2,
+              "contribution": 0.2
             },
             {
               "name": "sticky_placement",
@@ -138,15 +144,67 @@
       "format": "mhtml",
       "sourceUrl": "https://www.sfgate.com/",
       "scannedNodes": 2381,
-      "scanMs": 379,
+      "scanMs": 341,
       "counters": {
-        "emitted": 9,
+        "emitted": 22,
         "belowThreshold": 0,
-        "extracted": 5
+        "extracted": 17
       },
       "detections": [
         {
           "index": 0,
+          "score": 0.88,
+          "accessMode": "dom_subtree_accessible",
+          "snapshotType": "dom_text_and_image",
+          "tag": "div",
+          "frameOrigin": null,
+          "signals": [
+            {
+              "name": "recommendation_language",
+              "value": 1,
+              "weight": 0.18,
+              "contribution": 0.18
+            },
+            {
+              "name": "promotional_language",
+              "value": 1,
+              "weight": 0.25,
+              "contribution": 0.25
+            },
+            {
+              "name": "weak_disclosure_label",
+              "value": 1,
+              "weight": 0.25,
+              "contribution": 0.25
+            },
+            {
+              "name": "cta_density",
+              "value": 1,
+              "weight": 0.2,
+              "contribution": 0.2
+            }
+          ],
+          "domText": "Your Daily PuzzlesPile-Up PokerCross|wordTypeshiftFlipartRecommended for you: The DailyStay informed, and entertained, with the Bay Area's best free local newsletter.EmailSign UpYour websiteBy signing up, you agree to our Terms Of Use and acknowledge that your information will be used as described in our Privacy Policy. Sponsor Content How to easily get your vehicle cleaned up and ready for spring By:",
+          "accessibleText": null,
+          "linkUrls": [
+            "https://www.puzzmo.com/+/sfgate/play/pile-up-poker",
+            "https://www.puzzmo.com/+/sfgate/play/crossword/",
+            "https://www.puzzmo.com/+/sfgate/play/typeshift",
+            "https://www.puzzmo.com/+/sfgate/play/flipart",
+            "https://www.sfgate.com/terms/",
+            "https://www.sfgate.com/privacy-policy/",
+            "https://storystudio.sfchronicle.com/2026/01/16/2026-san-francisco-chronicle-wine-competition-winners-are-in/",
+            "https://jadserve.postrelease.com/trk?ntv_at=3&ntv_ui=885bf385-0629-4932-b278-639e167e7491&ntv_a=Rm0KAgDZ5APcgSA&ntv_fl=Z8qdofwzSgrFAyzwiJxCtIhb1fqToSYLQQ81XaHox194UtVemgCyL2Dbooov8zmMnd9BIff4tHmROTMK4wPZa15zRobVJgzcbSaXb1J7TM5dbpWEVGjooGT4h_ezA5Y1litRPNGAqPdwy0UOZbkj2LjUld_jX50i3Ln-jCTQXtJLpK0FADKOS4sDp_DPH8tV2Byo4tCehAhyrMKRa_8njF3Yhxsu4myn_RGB_br-OfS6TkPssvQCfdZASPxVmegn_EiCKnVsJ73OxkBqVIRCbLeSZyJpjrN_9v24mbUxi8mGrxDB-eo5qww7lZPXPfqNCbaFHgfd94HyeRlolHn6mMckqDru9BTgN-i0RlueZsFNta5iks3ETcS_xAaRfaHKQFMU58A6yyFQJa3THYXg8H5fIZcd13s37iXb_m3IcS-d065tMb_vWLnE9BifHyfZSMhF2SBO6MFIbo8xhtMrDn5N52dY4GVt40wVKmDZf9sI66Y710ahi94lp-VEv1N7BRn4SQVOklmeI9xjMrbv4P8RGvm5a6vapCCHsFG6rne_qP4T2CIM46tVhGURAdSDHqz8RCwKmfY7yTDCprT2-djOZabEJlP6GUS0KLpWcvngwjlBWem_fC0uIIG0bHrYxJQFGGxuVKu_eN-209E9wp3ioErju8WfAuIq740BsrOip7ciJljWW84UXlsJI-0Odgj_luQkjOmfn1mlFUBVnQkvXfnkv87xdXTYFqKwoDh3N_uAAaLard9XCHIGFIJTNl4Zw5Z2bt7LrSWSqz_y_47ry7j7ilSnyfGKzbuB6QtXqaHV1q1H19gv30hbz07FEVciFHrXAF61wFgrM2_IGOnt_qK3Mml6eqXsedl2w1yfgk5yspQhrrvBuMBE2kNFvy7LdYXGa7ZN3w2Ku_V0m9gCWllzVI5eYTuJv4bYKdTMA-MThzr58Ss5YZB03vgqhdCKsOWtht6Bi0BEikrvfBr0wno57Zsk8soeVoUs77bhUs8tzUTgneTmHifpqhYJnTaVwAncBlysgfRNgRoBx7qqnlzppMeLykfG-CbLAt8vy0J8NKs33iP3YCO7Z16bGqlM9JQ3M9g_yj6ag5chosP-ZTYPsxan_EHALSutInQIiZPWuIhIwhtwXP4K6jJm5AYi6j7csLqE_16jL5sT2DA5EQuqGIJoWITWP1FPpBXqnV_h9kShKZWCirM1orI8-IDEdyhHwLoqMxpR4dKBO5aGiGqDub4lGaP38Z6i0EsDwd3a0wIlem7_ciLNA52GFrUAqxdC6UJALYAjFWDWybv_tvRXWvGcyPPCMeS7pRTMqvoLd1Fe6HWoALrPEByqxrGZC7aULMqP3m3tdm4A9Ir6wyqk8fbRsw7azDWuziPFv_60YARvKyKgjbEowTSQlZgqFJPzHH8mHKoPIrtW-Msa-B7OmZ9XN5HPAc8cgOFMcmKxCunlY4wC2-3HwZk93JKuy6lQ6kJiFjE1ozGMxl-dDR9TL4Rm9qj0CzvbiqfWNBbm5kEznRR1ldref0nHKpij6_ARrGFjnRU-6JDvk-ypoTFQKiGH3TVPIvYP9Z8PCpuY-HS46iDF4A6fWBZvk7F4av50K5XYZU5NvrDOB_iGbmAOkVTLVbqbO8uPUiGu1CddvMv88WqeI_zcHeyZeqX3IH7PEmEBe5asWRRw16-v34Nj2DX7kMx7qUlaEow9K9Rt0oDwwd_OWKMQ9y5Orti9fadZW59cac09mh-Y_ANrod14A7h1m3UeoWANg7kX6mf9h97JJaE-8IRbO5ACU0wUtNnVZIXUB3dLt6qsAek5bn5VouAE-glSpuM2Ru4oS-af5Z2YHccGi82-pYsp7DhTYI7dM-Tj9pZ4TodU-jqY4J3yNVKkVl2qucILqnqqn-4t3oL-Dlt21vXmDUVHaVCIt9murd0A9ybtIsI5M8rWLNv8WVwIUc33VB_eXr1kqzDK_jCF00LSw6xGZs8-cKtuGvQtsr0jKdn45BqdIoJ_GVF1VUNsmbOGAn5os6jwQG8BN0-qycGpz070R_CTbmvsD6hKAUNppRmxMT_Hk0HGHosAuA-zDq852VRX8G8fc0NJPkwhmxdoFkojwn9-ARgQhWkZZfpRDdyw4ZywSH0eoroAyw3ma3UyXgmZcU2RnsANQrP1KXsF1GWxtBB8OT3kMLcZzu4pkKQrU8BkjCRJZqSVA0J-CbSDYJVv6YPxrCtw6KVEHSjmzFipFrs_YGxfw8M29Pgm-DUNX2rJuFtUGICCTDDF-O-MVh31ySmsWJe---dxnNsjasGsxZ86g--zU3i-fRKDx4Q8Jf0vqqIOTMkcyg9YKvnAsWIjNEpToaBEWxT94RPi8HLZZx2hjt43L5P18aF5IP3CNelugROdiCZHA3FP4qVMh3hd5t7IXz_a3J91G0lFmX4NmDr0vUnkib7t8H-Lt0xixcQHpM4JgIUDlJfFdEbUFi_8rGaweTLF5SF4ZZCEnUkdU_FGuYkKi40azFSfZUPQWIbwM6-RFhKhRnp_0ZPHxGuSf7pVM8MwH1DTehumS8_AVTHFE16zzTA7eUckrcjHwP4jkZhSPnXj5u1zRmdRkQ19CUC09CnIZhioww_tFmd7vAwgkDQYbKSl-dd6TSkD69FpFjAX0IfITmAXS_OUF6a_6_c12OxJ0ruuQ7wnoILh8fCYJsicUfFopN473RqUsV-Hw4gDQix7mvwBXSf4mfuw5lObQkw4kxxCWIx0IMZr9JcDjDvUUQiLyTaYKtRQIamgq9WU9mEOF-QTX-oFxGyOI3-tTI_rHGulSi4m6dYDKFtWslCQLAUiXmYeFCFP4KoErNjKE1CHPEKH7u9zcYwpqGYi9DQ1lfDqtv_ICtoz4HqATguzv8f0q_9Kje2G-k2MujtadcKHbxBwU3_VLNNk0DPphU4AZ8lie5dKFkTcDqJAIufkpO7QFJeD4LDctlpZOoCMMVFAxl39UKHbIknZo4jj1_SnBGdIEEbAGj-AYaLHqnhbKyIaKM28iKxnMm9JZ2tL_OxQzUtBOlC2D61o7NPTO4TBTZa-MUzwWShuR9cwJ2q49AAePhjy1rVV0lGzP7CBTXHQp9-7dD-FLaiiXWR76gkKZFguyLfz2f0qlRzxAOUHyrwB90pLg3CyuKUGjiLXM4w9ZKXvrQexEjreC1ohSWCGSZctFTG3sS91akMjGbA5v61pHwVrXEXInnq_xFqcDgpIaZ_r_LFVxV1k_0RAgmuq9e74Ww9RCC82P3u3V48WDZBHB0DaG5BLv_M2TlaX9Eqw3fabibHJaX0Za2HLrVJniBLEUdPQ732g7r5oGFuJ5RPp9eYlTXWvf4Or8fllR0yqpt6o8-BtVqQ5Hz9olS_nJU_QzKz3hUJ2Dxzt9Knln0OEaHgfz-AhN9kp5UxKiV0A065gaezwkZkm6qdDOk-nHnWlmHxTSTzhftwRFLbpBm-vvkEFr-zczrKWJQ3uKyWhZkJJ_GdNtb2OH9Z1lVRJ0bI1ymLggzJ0ahmOC4UaZQMcvO5I9RaDfBxZCAwLt3yTOldo0JF7tzQKy6pXVZYRjK6tBoFPmHf8ctho2zaXKj5AXUREG2MZAKXUTk1zNLAQ6wPUb2ruyuA2lISsj9eCwti_OdyHRFV_ootWDsCnx_Q54d3BlImo-6QhGMAnUDfS7awxm7FtOW8qEbwZLdCLm5HoCuICAxU7or3r2Zj169UERT-_wZOwWMKC4GTzW2xwURMH_Pz6ausc2_bKaugJNq8-ZL4QJ-9TeBwzoFNOFQdw8x3xBu3XDVDgIWcqIm1kUKyLfDBv79h9bvgGeCGaTznXFnUJIH9_rwQhoCoCpx4EiITadcyMMIVT61zpSBZ0-O40QV1RW5yiwJEqTMBCT6SiGodVF54ExdYJfkcdS_6sxnHwTD05rJ61-ZZj9K4xIEHhBiufsh357aP1L3NMA_MUKw8nmgoyfgL_piLGlSHRZdFe_nH1y7iBxWEZEeiJTHYe3CItpyu_OQALMo-CJb_K1xwRnlU2OEn9M6TXUHgG3vL498aHSemDEspTlrqeE0Kpd02sv92dXu9iRl1rF2SRU_hBLC37oxHN5GAHcBWl1nD6j36Xzzvzw3sE3jj_8t0YWVkwO3Y3qkMqjfDz4HBehuV2U5vj6rRWYwUEMS2x71R7wkn-11fpNmwvhhxUv9m3KywG7m3KFaSifGVDTC3GUq0smv7I7Rm1U3zZPV75IWoYdwm1MLWdoaSM9f1e7bXqGxl9IWVXR-YW8y7o8kjeaAesB4xvuO2MKs_zZ6a3SHfQLAKMc8OVXKqFH6RXVb9UukArNUo_0jzLF37NGwymTZfmscHq0linY9_p3M6pTE06n7OhwxUiCK-xpKBuZ8jRmu12rlEk5bxhg2MAL-OwPH1Pjs_vd8CxdQGxnngqjbkIaQg66i8vJnELNYLZtCcQtK7rqNOgW_qPYO4qgIrtxFj_vGR0TDhe&ord=-1904049201&ntv_ht=tfI-agA&prx_referrer=https%3A%2F%2Fwww.sfgate.com%2F&ntv_rad=16&ntv_r=https://storystudio.houstonchronicle.com/2026/05/27/how-to-easily-get-your-vehicle-cleaned-up-and-ready-for-spring/?utm_source=hearst&utm_medium=native&utm_campaign=ros"
+          ],
+          "imageRefs": [
+            "https://s.hdnux.com/photos/01/55/61/65/28777816/3/rawImage.jpg",
+            "https://ntvcld-a.akamaihd.net/image/upload/w_840,h_560,c_fill,g_auto:text,f_auto/assets/F0A87790C26243F89E951B0A681136AB.jpg",
+            "https://ntvcld-a.akamaihd.net/image/upload/w_200,h_60,c_fit,f_auto,fl_lossy,e_sharpen:70/assets/8099EF0B171D404588706808CB0A30DE.png"
+          ],
+          "extractionNotes": []
+        },
+        {
+          "index": 1,
           "score": 0.73,
           "accessMode": "cross_origin_iframe_metadata_only",
           "snapshotType": "iframe_region",
@@ -185,7 +243,139 @@
           ]
         },
         {
-          "index": 1,
+          "index": 2,
+          "score": 0.65,
+          "accessMode": "cross_origin_iframe_metadata_only",
+          "snapshotType": "iframe_region",
+          "tag": "iframe",
+          "frameOrigin": "cid:frame-082502A474DBB023D4146A5138648CD7@mhtml.blink",
+          "signals": [
+            {
+              "name": "explicit_disclosure_label",
+              "value": 1,
+              "weight": 0.45,
+              "contribution": 0.45
+            },
+            {
+              "name": "cross_origin_iframe",
+              "value": 1,
+              "weight": 0.2,
+              "contribution": 0.2
+            }
+          ],
+          "domText": null,
+          "accessibleText": null,
+          "linkUrls": [
+            "cid:frame-082502A474DBB023D4146A5138648CD7@mhtml.blink"
+          ],
+          "imageRefs": [],
+          "extractionNotes": [
+            "cross_origin_iframe",
+            "dom_not_accessible",
+            "capture_unavailable_cross_origin"
+          ]
+        },
+        {
+          "index": 3,
+          "score": 0.65,
+          "accessMode": "cross_origin_iframe_metadata_only",
+          "snapshotType": "iframe_region",
+          "tag": "iframe",
+          "frameOrigin": "cid:frame-89BA8AFD1C6CBDC470426FFE95349641@mhtml.blink",
+          "signals": [
+            {
+              "name": "explicit_disclosure_label",
+              "value": 1,
+              "weight": 0.45,
+              "contribution": 0.45
+            },
+            {
+              "name": "cross_origin_iframe",
+              "value": 1,
+              "weight": 0.2,
+              "contribution": 0.2
+            }
+          ],
+          "domText": null,
+          "accessibleText": null,
+          "linkUrls": [
+            "cid:frame-89BA8AFD1C6CBDC470426FFE95349641@mhtml.blink"
+          ],
+          "imageRefs": [],
+          "extractionNotes": [
+            "cross_origin_iframe",
+            "dom_not_accessible",
+            "capture_unavailable_cross_origin"
+          ]
+        },
+        {
+          "index": 4,
+          "score": 0.65,
+          "accessMode": "cross_origin_iframe_metadata_only",
+          "snapshotType": "iframe_region",
+          "tag": "iframe",
+          "frameOrigin": "cid:frame-334BA6ABA17E54C9F4882AA35A24D0F1@mhtml.blink",
+          "signals": [
+            {
+              "name": "explicit_disclosure_label",
+              "value": 1,
+              "weight": 0.45,
+              "contribution": 0.45
+            },
+            {
+              "name": "cross_origin_iframe",
+              "value": 1,
+              "weight": 0.2,
+              "contribution": 0.2
+            }
+          ],
+          "domText": null,
+          "accessibleText": null,
+          "linkUrls": [
+            "cid:frame-334BA6ABA17E54C9F4882AA35A24D0F1@mhtml.blink"
+          ],
+          "imageRefs": [],
+          "extractionNotes": [
+            "cross_origin_iframe",
+            "dom_not_accessible",
+            "capture_unavailable_cross_origin"
+          ]
+        },
+        {
+          "index": 5,
+          "score": 0.65,
+          "accessMode": "cross_origin_iframe_metadata_only",
+          "snapshotType": "iframe_region",
+          "tag": "iframe",
+          "frameOrigin": "cid:frame-7862D8D3F93930ADA68146CF229D6847@mhtml.blink",
+          "signals": [
+            {
+              "name": "explicit_disclosure_label",
+              "value": 1,
+              "weight": 0.45,
+              "contribution": 0.45
+            },
+            {
+              "name": "cross_origin_iframe",
+              "value": 1,
+              "weight": 0.2,
+              "contribution": 0.2
+            }
+          ],
+          "domText": null,
+          "accessibleText": null,
+          "linkUrls": [
+            "cid:frame-7862D8D3F93930ADA68146CF229D6847@mhtml.blink"
+          ],
+          "imageRefs": [],
+          "extractionNotes": [
+            "cross_origin_iframe",
+            "dom_not_accessible",
+            "capture_unavailable_cross_origin"
+          ]
+        },
+        {
+          "index": 6,
           "score": 0.65,
           "accessMode": "dom_subtree_accessible",
           "snapshotType": "dom_text_and_image",
@@ -212,7 +402,105 @@
           "extractionNotes": []
         },
         {
-          "index": 2,
+          "index": 7,
+          "score": 0.65,
+          "accessMode": "dom_subtree_accessible",
+          "snapshotType": "dom_text_and_image",
+          "tag": "div",
+          "frameOrigin": null,
+          "signals": [
+            {
+              "name": "explicit_disclosure_label",
+              "value": 1,
+              "weight": 0.45,
+              "contribution": 0.45
+            },
+            {
+              "name": "cta_density",
+              "value": 1,
+              "weight": 0.2,
+              "contribution": 0.2
+            }
+          ],
+          "domText": "Best OfBest OfChosen by the Bay.The winners and finalists of Best of Bay Area 2026 have been revealed. Meet the winners!Best OfThe best moving companies in the East BayBest OfThe best moving companies in San FranciscoBest OfThe best moving companies in San FranciscoBest OfWhy homeowners use USA Bath for bathroom upgrades Check out our researched and recommended local businesses. All advertising is disclosed. Curators are independent of our newsroom. To flag errors or issues, contact support.bestof@hearst.com. Learn More Around The WebNeurologists Beg Seniors With Neuropathy: Stop Doing This NowHealth WeeklyAfter 60, Leg Strength Comes From One Simple Daily MoveApexLabsWhy is Everyone in California Buying This Eagle Wreath in 2026?RibiliLoad More",
+          "accessibleText": null,
+          "linkUrls": [
+            "https://www.sfgate.com/best/",
+            "https://www.sfgate.com/bestofbayarea-winners/#//",
+            "https://www.sfgate.com/best/map/best-moving-companies-east-bay/",
+            "https://www.sfgate.com/best/map/best-moving-companies-san-francisco/",
+            "https://www.sfgate.com/best/map/best-bathroom-remodeling-companies-sacramento/#usabath",
+            "https://www.sfgate.com/best/about",
+            "https://smeagol.revcontent.com/cv/v3/HVCUJIEU8k-6V_Rhr35V0fHTqSPVe_HEAR-_21GKCp67FsRDAIEpvRZT5-uQFreHn0drfJIZz2TE3OSCoJ3joeeXlI3iI1MSC_F09v6yUB1Bk3eoA6bb41MuKUaVNwFKyl3sdapRWUn39m6jULGy5sho2OXr6wnqV8CmrQcrhmFhSuKclVJHAPTAwKcbNfQ-q_iIHchFUrvfzJHIB_uPhQTLM4Kc70TuJ9MKNRy9kiFrpNjrReJj1bibvN0bk2OzoYJZKQF_WqQpHkylNzruXzIT8o6RornvqXC78zNmCWHUjtEfw2bgGJjb6mpDXEmJxnXtpQQJAYJCfdtAxu75IypQugcmf80raxxNmqp2JQxpceUeutq08hIM3_YnH_Zh08uWULJiH0eLzsGywH7NTJUX3jWV9Z8RfeaOuhNPGPu4QLqgb3Yg7cxsJr9tpiJlp0boJ3XQ1eXuQaKFBOtWpqRM-31LGt0YHRKYlwOzmId2arpYkfziM0BsgaiFWHq4tvXsr9M5wi6dHkUwGjYlQWA0dTrDku-WJa-AX3h-1Hc9Sc156vzHHfNCOIKd9pR9E5l7qu6jPq89mN71wLvRM6wV80UcRxixfPq88RkD6x9PUnk3ToSTXLLfStPc-Wle55M_LxBiTii3xM9oShGkINRHg7c?p=GgFDMLTl-9EGOiQyZjk3ZjQ4My1hNDFjLTQ4MzEtYTg0MS0wZDdhMDMzYTZjMzFCJGY4NWNhNWYyLWY0YzUtNDYyZS04NTQ5LTg4ZDRiMWI3NDM4MEoLd2hpZS13YWxrZXJQqr4LWLqNEWIKc2ZnYXRlLmNvbWoHZGVza3RvcJABAdgBso7wAZECmpmZmZmZ2T-qAgs3Ni4xMDIuNTIuNOoCFwoOdXBzY2FsZWRfaW1hZ2USBWZhbHNl6gIRCghncmF5X2ltcBIFZmFsc2XqAhIKCXRlc3RfbW9kZRIFZmFsc2U",
+            "https://smeagol.revcontent.com/v3/vYTO4XZX9nJOPUdmysFify5M3QsoR5etvoyiwAVznzNBjOuNBXN503tQDd6DWklV2CxIZ8V1M7UTBLph2YD9rDHj8glOIWMJ_RfRuMgu0quj-btcI2T5Lx1hcdxTur0RXooKVk9bfpQhCQEZir6J6aCPw52eOSXTUJPZEMq4CmzpsYB9uXuVet-8Z-GXmhHRukaOrhaLfcM3DUVPswAHJPAPxK_V8V4GdeH8zeCK8uYhMFbAVW9NFOAWVzH00YmFHnL9lvP-3R5Cpn2lxv8bcxx6STxPEz1gPWIVs5FwCYq9g5V-lLXPkm0osAr79ivbi-sZqL339XwSV_xyJ_brPdE8SNXBHCSaUS32qSqUWS5DIeXuAm2TVSAv-OESLV6vM5nu4jkE_Rr_UA-SI5j9INnOkFo_ZXDbFeWWBw2-2ybXnOwrylMFZr1zFbKf37JO4onMCd4jWCQg32rEPvlyYKDQzifst2av591a7KiyENFbyr2ZyQMjcXuKVJQXFIJXHjH9kfqXxoYrxzbGQCjjKoNoFQjEWb-avaGf9SfI17CGvTdoDC-0OnQJXDbfRVGbB6iMF90MzRokha8vP2ipaQXV5lhLPTTDf-gf0xxPb82MaY82qjxjxC9L0H320TVk2Ft2TP4sDdw-VzvcPmLCosX-OMvWdxtWuWpqs7qHtbzodf5DyV6UeswiGyFcR71a88QVjke49xWSKPgLZNMGEmVOgNsUsMebNVPtOuqrjharGwnXvO8b28M?p=GgFDMLTl-9EGOiQyZjk3ZjQ4My1hNDFjLTQ4MzEtYTg0MS0wZDdhMDMzYTZjMzFCJGY4NWNhNWYyLWY0YzUtNDYyZS04NTQ5LTg4ZDRiMWI3NDM4MEoLd2hpZS13YWxrZXJQqr4LWLqNEWIKc2ZnYXRlLmNvbWoHZGVza3RvcJABAtgBso7wAZECmpmZmZmZ2T-qAgs3Ni4xMDIuNTIuNOoCEQoIZ3JheV9pbXASBWZhbHNl6gISCgl0ZXN0X21vZGUSBWZhbHNl6gIXCg51cHNjYWxlZF9pbWFnZRIFZmFsc2U",
+            "https://smeagol.revcontent.com/v3/VXUgV8Hnp3nFf7jpMkUtLG0qx1rI6Qn33d_5dHNODI6CYgvuu0cC8AUBLBNofAL0XeqjpbmjnjuGqAOojfOSO55UWElkZiecJZW1gtPrwFHgMjdKOSBIcNKR7lkL7IjCxep40AaCblbLyVo_eDCvCkKn4Gv9NUIxAuzwcoOlvlvTmhJbshtj1SuYEpK8xxi76_r5ekdbtOTK9GkYNUW6oijpuocC1ZV43sZFYgU5uSc6_UMRFHacFkZ_9JuyyuRshgntHpGe8xGDS9tshW2iBeUgd-kIxW3G4uNwhQfT4N5CiaKli8pn0JBbuKGmFmkzvpm0p70fU8baa0EKOqeClEgMTXaidZ9BtUmEDPs9wnJaTfZWVknoK2g5l9FrRsoYMHSBJdAS0uvkkO8SPOmVVHl9tqoLgz2uRYxL8RNtCffA5IKRsmEyMMkWm9mVRlDd44GC5z0UpD1m6DfCHuCY98bLbi7cJpNW1Fx_qR_R47-GQshSfwCEkMf555jLdhP56OJGvJFAM9L1m4GpWjig250in0exYPfEHMZ5poQLb196mhANjWMOiae2v6YFhiknEVyaq5_yZp5M9-oiHhNRHMs4Y6ka2hUDC3uQMVZjZ2l3YN_6TW1B_1ba3sjfpDEKVFMLo3113Zrtzs-7KTAytB8wLfcMYJOtXEwV8jn3zaF03rM-1p0i4wBqe0z1x76ym3qyJ4-EQB5dURt5fcBhZWR1HcPkq74BAbaQwEuCxxJ_zd-CbaNw3g?p=GgFDMLTl-9EGOiQyZjk3ZjQ4My1hNDFjLTQ4MzEtYTg0MS0wZDdhMDMzYTZjMzFCJGY4NWNhNWYyLWY0YzUtNDYyZS04NTQ5LTg4ZDRiMWI3NDM4MEoLd2hpZS13YWxrZXJQqr4LWLqNEWIKc2ZnYXRlLmNvbWoHZGVza3RvcJABA9gBso7wAZECmpmZmZmZ2T-qAgs3Ni4xMDIuNTIuNOoCEgoJdGVzdF9tb2RlEgVmYWxzZeoCFwoOdXBzY2FsZWRfaW1hZ2USBWZhbHNl6gIRCghncmF5X2ltcBIFZmFsc2U"
+          ],
+          "imageRefs": [
+            "https://img.revcontent.com/?url=https://cdn.revcontent.com/assets/img/full_color_name.png&static=true"
+          ],
+          "extractionNotes": []
+        },
+        {
+          "index": 8,
+          "score": 0.45,
+          "accessMode": "dom_subtree_accessible",
+          "snapshotType": "dom_text_and_image",
+          "tag": "header",
+          "frameOrigin": null,
+          "signals": [
+            {
+              "name": "explicit_disclosure_label",
+              "value": 1,
+              "weight": 0.45,
+              "contribution": 0.45
+            },
+            {
+              "name": "cta_density",
+              "value": 1,
+              "weight": 0.2,
+              "contribution": 0.2
+            },
+            {
+              "name": "nav_or_header_penalty",
+              "value": 1,
+              "weight": 0.2,
+              "contribution": -0.2
+            }
+          ],
+          "domText": "CA MINI CROSSWORDHomeClassifiedsStandards & PracticesAdvertise With UsPrivacy NoticeTerms of UseAd ChoicesYour Privacy ChoicesAbout SFGATECareersContact SFGATENewslettersNewsBay AreaCalifornia WildfiresEducationNorth CoastPoliticsWeatherSports49ersGiantsA'sWarriorsBay AreaSF HistoryTravelCalifornia ParksCentral CoastHawaiiMonterey-CarmelTahoeWine CountryFood + DrinkCultureTechLos AngelesCaliforniaNational ParksReal EstateNew Homes(Virtual) Open HomesLuxuryRentalsPlace a Real Estate AdNeighborhood GuidesHome & GardenMoversObitsObituariesPlace an ObituaryBest OfSFGATE StoreShoppingPuzzlesSponsor ContentStoryStudioPaid Press ReleasesSenior LivingSponsor Content: BusinessSF Gate LogoCA MINI CROSSWORDSign inNewsSportsLocalFoodTravelCultureTahoeCalif.National ParksReal EstatePuzzlesShopping",
+          "accessibleText": null,
+          "linkUrls": [
+            "https://www.sfgate.com/california-mini-crossword-puzzle-puzzmo/?utm_source=masthead&utm_medium=button&utm_campaign=campaignname&utm_term=camini",
+            "https://www.sfgate.com/",
+            "http://sfc.ipublishmarketplace.com/sf-marketplace/",
+            "https://www.sfgate.com/standards/",
+            "https://marketing.sfgate.com/advertise-with-us-today?utm_source=sfgate",
+            "https://www.sfgate.com/privacy/",
+            "https://www.sfgate.com/terms/",
+            "http://www.aboutads.info/choices/",
+            "https://www.sfgate.com/yourdata/",
+            "https://www.sfgate.com/home/article/about-sfgate-15613713.php",
+            "https://eevd.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_11007/requisitions?keyword=SFGATE&mode=location",
+            "https://www.sfgate.com/home/article/sfgate-staff-15734829.php",
+            "https://link.sfgate.com/join/signup-sfgate",
+            "https://www.sfgate.com/news/",
+            "https://www.sfgate.com/bayarea/",
+            "https://www.sfgate.com/california-wildfires/",
+            "https://www.sfgate.com/education/",
+            "https://www.sfgate.com/northcoast/",
+            "https://www.sfgate.com/politics/",
+            "https://www.sfgate.com/weather/",
+            "https://www.sfgate.com/sports/",
+            "https://www.sfgate.com/49ers/",
+            "https://www.sfgate.com/giants/",
+            "https://www.sfgate.com/athletics/",
+            "https://www.sfgate.com/warriors/"
+          ],
+          "imageRefs": [],
+          "extractionNotes": []
+        },
+        {
+          "index": 9,
           "score": 0.45,
           "accessMode": "dom_subtree_accessible",
           "snapshotType": "dom_text_and_image",
@@ -233,7 +521,126 @@
           "extractionNotes": []
         },
         {
-          "index": 3,
+          "index": 10,
+          "score": 0.45,
+          "accessMode": "dom_subtree_accessible",
+          "snapshotType": "dom_text_and_image",
+          "tag": "a",
+          "frameOrigin": null,
+          "signals": [
+            {
+              "name": "explicit_disclosure_label",
+              "value": 1,
+              "weight": 0.45,
+              "contribution": 0.45
+            }
+          ],
+          "domText": "Sponsor Content The quiet impact hearing loss has on independence — and what helps By:",
+          "accessibleText": null,
+          "linkUrls": [],
+          "imageRefs": [
+            "https://ntvassets-a.akamaihd.net/3EB00EAA897746F1A3417C9CEE8A95B6.png"
+          ],
+          "extractionNotes": []
+        },
+        {
+          "index": 11,
+          "score": 0.45,
+          "accessMode": "dom_subtree_accessible",
+          "snapshotType": "dom_text_and_image",
+          "tag": "video",
+          "frameOrigin": null,
+          "signals": [
+            {
+              "name": "explicit_disclosure_label",
+              "value": 1,
+              "weight": 0.45,
+              "contribution": 0.45
+            }
+          ],
+          "domText": null,
+          "accessibleText": null,
+          "linkUrls": [],
+          "imageRefs": [],
+          "extractionNotes": []
+        },
+        {
+          "index": 12,
+          "score": 0.45,
+          "accessMode": "dom_subtree_accessible",
+          "snapshotType": "dom_text_and_image",
+          "tag": "div",
+          "frameOrigin": null,
+          "signals": [
+            {
+              "name": "explicit_disclosure_label",
+              "value": 1,
+              "weight": 0.45,
+              "contribution": 0.45
+            }
+          ],
+          "domText": "0:40/0:45Skip AdKeep Watching",
+          "accessibleText": null,
+          "linkUrls": [],
+          "imageRefs": [],
+          "extractionNotes": []
+        },
+        {
+          "index": 13,
+          "score": 0.45,
+          "accessMode": "dom_subtree_accessible",
+          "snapshotType": "dom_text_and_image",
+          "tag": "div",
+          "frameOrigin": null,
+          "signals": [
+            {
+              "name": "promotional_language",
+              "value": 1,
+              "weight": 0.25,
+              "contribution": 0.25
+            },
+            {
+              "name": "cta_density",
+              "value": 1,
+              "weight": 0.2,
+              "contribution": 0.2
+            }
+          ],
+          "domText": "Editor's PicksSF investor linked to billionaire family buys 92 acres in HawaiiSF's giant naked woman statue is officially on the marketBay Area sandwich shop and bistro owner 'blacked out' after Michelin star win",
+          "accessibleText": null,
+          "linkUrls": [
+            "https://www.sfgate.com/hawaii/article/oahu-land-sale-gund-22320634.php",
+            "https://www.sfgate.com/local/article/r-evolution-naked-statue-sale-22320523.php",
+            "https://www.sfgate.com/food/article/healdsburg-restaurant-michelin-star-22321119.php"
+          ],
+          "imageRefs": [],
+          "extractionNotes": []
+        },
+        {
+          "index": 14,
+          "score": 0.45,
+          "accessMode": "dom_subtree_accessible",
+          "snapshotType": "dom_text_and_image",
+          "tag": "a",
+          "frameOrigin": null,
+          "signals": [
+            {
+              "name": "explicit_disclosure_label",
+              "value": 1,
+              "weight": 0.45,
+              "contribution": 0.45
+            }
+          ],
+          "domText": "Sponsor Content How to easily get your vehicle cleaned up and ready for spring By:",
+          "accessibleText": null,
+          "linkUrls": [],
+          "imageRefs": [
+            "https://ntvassets-a.akamaihd.net/8099EF0B171D404588706808CB0A30DE.png"
+          ],
+          "extractionNotes": []
+        },
+        {
+          "index": 15,
           "score": 0.45,
           "accessMode": "dom_subtree_accessible",
           "snapshotType": "dom_text_and_image",
@@ -254,7 +661,7 @@
           "extractionNotes": []
         },
         {
-          "index": 4,
+          "index": 16,
           "score": 0.45,
           "accessMode": "dom_subtree_accessible",
           "snapshotType": "dom_text_and_image",
@@ -268,17 +675,36 @@
               "contribution": 0.45
             }
           ],
-          "domText": "Sponsor ContentThree Distinctive Hawaii Resorts - Which One Fits Your Trip?Adaptive reuse and the challenge of modern plumbing in existing buildingsInsurance Solutions Built for Multifamily Housing ProvidersGolden Hours and Warm Nights in Paso Robles: A Summer 2026 GuideA Personalized Online Learning Option for Missouri FamiliesREAL ESTATESFGATE Homes: Open houses & new listings",
+          "domText": "CaliforniaNew fault capable of massive earthquakes discovered in California\"We needed to go explore by excavating it.\"California's coastal expansion has come at a tremendous costThe past 165 years have been devastating for the coast.Zizians member charged with murdering parentsMassive, mile-wide mega pod of dolphins spotted off Calif. coastFBI exhumes dead animals at NorCal rescue, hundreds more feared missing\"We are thinking worst-case scenario,\" Sheriff William Honsal said. Temperatures to plummet in Tahoe this weekend, chance of snowThose with plans to recreate outdoors this weekend may want to think twice.New fault capable of massive earthquakes discovered in California\"We needed to go explore by excavating it.\"California's coastal expansion has come at a tremendous costThe past 165 years have been devastating for the coast.Zizians member charged with murdering parentsFBI exhumes dead animals at NorCal rescue, hundreds more feared missing\"We are thinking worst-case scenario,\" Sheriff William Honsal said. Temperatures to plummet in Tahoe this weekend, chance of snowThose with plans to recreate outdoors this weekend may want to think twice.Massive, mile-wide mega pod of dolphins spotted off Calif. coastSportsSF Giants offer no explanation for why Buster Posey bailed on KNBR interviewKNBR announced the switch less than 90 minutes before the scheduled interview time.FIFA is letting its most valuable Bay Area World Cup seats go unusedWhen FIFA claimed one match was full, over a dozen Levi's Stadium suites sat empty.MLB blames SF Giants for Pride Night backlash in note to Republican senatorWarriors keep draft pick, select Michigan's Yaxel Lendeborg at No. 11Fans chew out SF Giants for team's 'weak' response to Pride Night saga\"You broke my heart and my heart needs to heal,\" one gay Giants fan said.Buster Posey refuses to answer questions about SF Giants' Pride Night sagaIt's the first time any Giants executive has addressed the Pride Night protest.SF Giants offer no e",
           "accessibleText": null,
           "linkUrls": [
-            "https://storystudio.sfgate.com/ritz-carlton-hawaii/?utm_source=hearst&utm_medium=native&utm_campaign=homepage",
-            "https://storystudio.sfgate.com/2026/05/13/adaptive-reuse-and-the-challenge-of-modern-plumbing-in-existing-buildings/?utm_source=hearst&utm_medium=native&utm_campaign=homepage",
-            "https://storystudio.sfgate.com/insurance-solutions-built-for-multifamily-housing-providers/?utm_source=hearst&utm_medium=native&utm_campaign=homepage",
-            "https://storystudio.sfgate.com/golden-hours-and-warm-nights-in-paso-robles-a-summer-2026-guide/?utm_source=hearst&utm_medium=native&utm_campaign=homepage",
-            "https://storystudio.sfgate.com/2026/05/21/stellar-hollow-virtual-academy-a-personalized-online-learning-option-for-missouri-families/?utm_source=hearst&utm_medium=native&utm_campaign=homepage",
-            "http://realestate.sfgate.com/"
+            "https://www.sfgate.com/bayarea",
+            "https://www.sfgate.com/bayarea/article/california-earthquake-activity-22319073.php",
+            "https://www.sfgate.com/california/article/dune-loss-study-22319407.php",
+            "https://www.sfgate.com/bayarea/article/zizians-cult-murder-charge-22319113.php",
+            "https://www.sfgate.com/centralcoast/article/massive-pod-dolphins-california-22317789.php",
+            "https://www.sfgate.com/bayarea/article/fbi-dead-animals-rescue-22319130.php",
+            "https://www.sfgate.com/renotahoe/article/tahoe-weather-cold-front-22318958.php",
+            "https://www.sfgate.com/sports/",
+            "https://www.sfgate.com/giants/article/buster-posey-bails-knbr-22320678.php",
+            "https://www.sfgate.com/sports/article/world-cup-levis-stadium-suites-22317600.php",
+            "https://www.sfgate.com/giants/article/manfred-sf-giants-pride-night-22316032.php",
+            "https://www.sfgate.com/warriors/article/warriros-yaxel-lendeborg-draft-22317973.php",
+            "https://www.sfgate.com/giants/article/sf-giants-fans-pride-response-22318144.php",
+            "https://www.sfgate.com/giants/article/buster-posey-pride-refuse-22317603.php",
+            "https://jadserve.postrelease.com/trk?ntv_at=3&ntv_ui=7b43a116-2128-4c5c-8107-80b7561a627e&ntv_a=Q20KAfTZ5APMgSA&ntv_fl=_hfV5qQivBFwuDGQ86RQiInlzufjzeBpqvf_V3RlCYyz2JIN97iYUcdKhUAobSF6Bf5H03V750LYoNPLFNq9cS0S7Duvtp9CE6I32RsO_N5X5SeNi-slECQKJXI5-0F8vG7wkpU4YH8tsB2Upf-tqTKamFwS5zR219RxRnRD5q1CQFL2RNi8f96JDPmXiF71hFByeM-tgFdIk-4MT_gZgwayL386_FTMGxHs6j3OFhXa-0mAOJYqVXboQCT7Wfpku9xJd6DXGFabCBzQYs040t2yU9OIMDBuB-pmY-F_SbWXQGoQd51f-0lgFof0j-fxYvLwINqEkeKz95dCrmTcKeXO4EDoXKt0Pj6wqlcR-4cHpPWbhxS5fVot1k4NE5lqbiuUTb4ryOiIaDAB3ITjEMZxfU8IB3f_w0WKx_TC4lOOBZ7zCEcJ7CWbfg1iN-cRVcn7gjUIWTV6spOdqRf_X19RYFsSXwuhrTgQSCQiU_nwKBp6Oanj48DXpBhp08k-81JG263nCzM9IVE7_GqKArn8tnDDzVcxfIdVUZ5Hb-lo3713-L56QVzYWBlozt2oPKlltUlNRGALYHgaUr7g0x7uiseDYV3VuPMB12NUmdg1NwU9cUHZM2N_EMMWhRuCnL9Qt4WmuaQmwLRfpJV0qpcfhvidv1yMC2LSvrnhSQcAEpJo9iKjfW53pCw2De-4xa8mvOVhynS_dFiyq7OmOjheoHs1eabJCqHuotkQUb_L5FM58s2ZDJ8fy2r8AXT7eJsxMS9jya4rH9qL63S70zaYt9C1Qy2r6cxswpSHrk5dow-KzpuqizbneMJrtM1LxuvUwF9KKWrxAA2ag6ATXAALAx_YtRZudO7cONaBdaeP3tnvUMTPYaKVGoqJ_wfkSfVUx23XrD_WobGuTZA-XgOjOjehBCGboXP_591NpT5z9ZSs5TIt7FQtlGkz83uxsH550WxIva4heRH4hPJJ9qWScCRPkjumH650wNbpkl0WVkSBfeyyvS73sMWtgbiqXepMDBnAxhxkEvB2jQYz-ow3cD-Dl3nJBj3D2CkGAttDgYki4u8wOiHe5fYUgvXhkSWXm6C6DDH4d5str0shh2SrGy1LQQCEoPNCDrA6ZrPjbltGxSE0jga4B6eT1dMJ4Nq5v8w3G11XVfNnonGDdVQEuMxOQBPNhqce_9lHZXGDF298Sj5I8ML4SEvjZkXB8NkscUrsegA3W99I4kbtfKactJA7Q-b7YuOPdIaU4Yq126YXtLD4EHRgQS1WI3tIzDE8T9_YxAeVWevXfiqqOUE6ayBthB42Zr1YddvPitaWqXg9zc5UkGyTLkq5rKiWmWDwQpbbOQZEhenqO_Yfadekf6nQsWOPNiA0VHuBrApyJbdT-0nh9sVOkDyMEsGA1MSk3Yso_rnemHGbc0-mXIjzEkOUnpuh17wCb522yBWD7grjB71QE7a1p4wvEXTmIGoMTWI6Z_5-IbROx1aOltMOmC6bskJeQmoz_f2bpeoo1b0ioFTdRF0RFGuNFoO9OMQLEddyjlssvq7F8-GwB0kU9cF4GvUMRIgtxKmgjk6yMPn2yhnvfBDVaaaIJ5NnWfAdhAA27bz2w0Vk-NoudW3nvpzGs3xYIjav58CHGlV-hS9HdS2i1COhSdgmTYJXItVOAotoDc3WgAnwitFG3gP1z1pi33hNXnGR8LEn5FfEH11NQ1ssdfFBmagcu70nP1LURHzG4tzWZDUFQYnv8NWnmNexmwxN0_qUSVKdskOK2pcdpwnALZUaVfB5j8i18z2aW5TZZGzl-ZU9XNGy5vt5nB_LunDbwrwC8RPPWQLU68ychH_mQhxyPvNzMvzGfTweUW1ody8uaLbAxlIPKg4_ECZW-DwNd62apAIJFCAhuENyVVxjNuabDMrF3UDeJjXAFSauD0nQ3ufYGsNSEk0LsmxUjojjNVcFill5QwbQa1e6EErDNtfrqXjhz-YTQQ41XSmqm1CYamyYieqpYKOEXF88B76J4_bgiZRgCgvfnEPD3CoW0MVP2R4fJKNTJLBOrCYEu02fPbYlnzS7drVypfGX3LQARS2Pzwkia4I5rft9LD8YH3d3FjmQoHRJyZ3pDcCkB802VebnWQOBGa5YFv2CNLmvsfsieq5GsHayL45JuNLW8_j9BD9qZWIn1vk6aF5L3YOEaZaOw0UFd-OoLVuaCSF8WWVsZ29LBlNGtGUOif8PyWiLybWLPXF8wh8E3L3eHTmO47RSBdvClRDNWobpNl0XTJFWCSSSUbN2GYdWLX85xgVJ5kFXO7ZQ4j_NsTuui4ynmHYyvjNpV2yxIIr3dyrrQOyKgIz2D5VHx-Np52J0WoQ4ae_9GraLgftGrDv6MJ649fizqWSm-EcvmQ7GUVMd86MRi5if08orn8ipWIrOr6GTdgUM4kY8SPvFz-JsHhIOQ0NlxgCTiGp3csT4pNgibYvv1qBf_HpgmfZdS6B-0cieIaFFp0GiWX8a-vsFGA7JCR2OHGZlqJbwYBEY1QZ2aRnPqU4rNOrCBB7lRbNrSYK-sxhA5Z_gGqt-MCoPaVtk_OFB2Emg6jwq-ymXD8fCk1WIx3qh5pu7Etn5r50qLnrk1fAIzPWhxQRDyt62Ms8lNu7K8etW3QSLS8zORWIfEmAs3K1ZmL3vy5uNvdhiJmbZqYzDdDlEYHQWICP9cUYmBBo0kmb1NGXOi1354pdoLfDObupocxXknD9iqthV01jQMD2B6zmomspenBm-Q7Wex8EVHBnc4Kw8lnJktw5QEk9pqfN3ajCLMuoTMm4C9mnL614SdzjEQaGWViDY9j-WO6Q-w_ZO4egWUNh_YHjd-LajMp7Lzji4fgA5KyPyp6oXW2Z1PLRGWi4x8e-Q8R6ifpdHh5XdqTatnIORVSNUHMYvJS4sszslrwhYMBlv_lmqFEyEQcCabkgiuvOpswYJniqxz1qFNoZvUPpu0B-2LRn3O8jzBBpl-KHNUFe8sjg_p4M3xdsTzrrBTYFlcvEM0lw6ZItJAEgmjBVykurnutcsdiykeiD28J5P1xdOjr3KBPAWVNm2LyaBQbG_AESxVEm6p78AkhB1tflHtkw0a7GtT2Re9qJ2t4dedNwwb_1vyk9RCsTx2MTZu-BLdf8g1I1Eu11822MlFLlYdgRToF5Dk97dc1k_aymm2WlGM29RiGGdebtZdeVCRDyfXJD_3CbAgvn3f-536BdRIIOLPrZbSm5aJkiuurPvzCbsOXA3-rndhn0qgMoJ9UAlC6DPx2PbtYxBB-YataaukLUpUCzdY50TMG8Pf297winPETdmxrejC-_x7-XdiUjQvi0AHej7GJ7_tRUl9FYTCgYb2h5cqqCiGx06wjcmA0oiOsRsAEv1m5xSqPrHXbmi1HmMuB5_mcM04JFrjSWmxyo6FR7h0R91mK9-6A_XjaOGlz9XB-cS9zDY1UR2cf31mAsQ7YcFQcjWYzzrmn9GvqltmhmuP0HYx57Wj_rs9fP1xklkTQjNEoH8DlcGVEskrrV8tHFFpS5OnNT7w_6vqgd3WEUdDuQjL7yl4hFvB53tZHa4bvP5az8WF0Xrz2rfoPk71knKQk5HTFR1uqq311olr9iBQw6nobIPNEyZRW9C4fPxW6LsIJRdrRxYV-NZQKFD2QMrIqF4S3zqysIhnWQJskehm0SYHkGsvPDKONCN6GA-SOzjw2EqV_pmLvtmS0DUEQwrGdS2MbPAQEOB2raxjw1G_ycIIxXQJnelV4GJFWp0ZPFC8gqblEIaOCVPMLsn9cYLRYTjxST1wP6hII3Qa67n0LJOxUSl-co_e3d3FG3KIWiY4Sn_ZjYR0sQv4aqn8SP22NsqBsGeT50HiepwOTCuQ0r4WIL9VjH4ifnOs6Ah6yp77odT0-uTOi_iDL8PByNm5IDKrZBFTDFVAZAPyBHPadS8YxHFalFXPg_0WRgZjZl15UYJZaKKUIm-sTe3bOQcwpk33Os4Adgq4oEU5c_mi8OidZGfadRNcRxsHEftHg3crpHACMeMTt_FFfobUlwwQ3qN0rnxnEbeM4ZkiJLKz63Tp8fJtNRZAXEDnFBAbsaEFdDGA1kSrGJpfthKDPYyzPbUszybngIGWMrubq32x15PpjQuuzvRz21AJh1whPvpbPr3-G7B2D_VMdBEmZnnWBVOLkI5MIQRo41jJZanwMe16mRG4GXAa0u4CkiVDDo8sYs8idpdlhwhbcnUY2WsZEGSud5Esc28zbw1bzcYGDTcSL9cTzR-lucq87Sc0YRDB1ohvEcuTJSdSnk9hBA7U_7MrsvWcp4Q1NwK7PDqfkE3VyBIkaw3kdI77HTNVM53gXOt-9rEOSUlOxL0oWXq9loySqCqAoy5ZTSZtQcLPC7ZavJ20rpN4n76HSGpQWm_HKt7BOUXPMrQ78e6vFEfCtYiWOvbB8YDBox0OdgOSur7DtUXGhWFIy9Z-gl-sFlSGtrm4NqEp4FnkZuRwv4Yld4Vgj0MjaP__sPlLaiFgCnbyM9IJ_dp4iKVq4A22P2fRLKhDxLHmcEHaYSIk79xI-utGE_25-3OG0SIayjInCmRMFLwbY8vnqKzXbGC4Cyu6z1A&ord=1301647154&ntv_ht=tfI-agA&prx_referrer=https%3A%2F%2Fwww.sfgate.com%2F&ntv_rad=16&ntv_r=https://storystudio.wcvb.com/2026/05/27/how-to-easily-get-your-vehicle-cleaned-up-and-ready-for-spring/?utm_source=hearst&utm_medium=native&utm_campaign=ros",
+            "https://www.sfgate.com/terms/",
+            "https://www.sfgate.com/privacy-policy/",
+            "https://www.sfgate.com/shopping/",
+            "https://www.sfgate.com/shopping/article/best-prime-day-anker-deals-chargers-22322439.php",
+            "https://www.sfgate.com/shopping/article/best-prime-day-audio-deals-22320951.php",
+            "https://www.sfgate.com/shopping/article/best-amazon-device-prime-day-deals-22322284.php",
+            "https://www.sfgate.com/shopping/article/best-prime-day-apple-deals-22322378.php"
           ],
-          "imageRefs": [],
+          "imageRefs": [
+            "https://ntvcld-a.akamaihd.net/image/upload/w_840,h_560,c_fill,g_auto:text,f_auto/assets/F0A87790C26243F89E951B0A681136AB.jpg",
+            "https://ntvcld-a.akamaihd.net/image/upload/w_200,h_60,c_fit,f_auto,fl_lossy,e_sharpen:70/assets/8099EF0B171D404588706808CB0A30DE.png"
+          ],
           "extractionNotes": []
         }
       ]
