@@ -38,7 +38,7 @@ describe("SIGNAL_REGISTRY", () => {
         {
           "kind": "positive",
           "name": "cta_density",
-          "weight": 0.15,
+          "weight": 0.2,
         },
         {
           "kind": "positive",

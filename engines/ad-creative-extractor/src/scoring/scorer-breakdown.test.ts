@@ -27,7 +27,7 @@ describe("scoreWithBreakdown", () => {
   });
 
   it("contributions reconcile when clamping kicks in", () => {
-    // All positives: 0.45+0.20+0.20+0.18+0.15+0.10+0.08+0.08 = 1.44 → clamped to 1.0
+    // All positives: 0.45+0.20+0.20+0.18+0.20+0.10+0.08+0.08 = 1.49 → clamped to 1.0
     const features = {
       explicit_disclosure_label: 1,
       ad_attr_tokens: 1,
@@ -42,7 +42,7 @@ describe("scoreWithBreakdown", () => {
     const contributionSum = signals.reduce((acc, s) => acc + s.contribution, 0);
 
     expect(score).toBe(1);
-    expect(contributionSum).toBeCloseTo(1.44); // raw sum before clamping
+    expect(contributionSum).toBeCloseTo(1.49); // raw sum before clamping
   });
 
   it("each fired signal has a non-empty explanation", () => {

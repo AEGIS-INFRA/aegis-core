@@ -9,8 +9,8 @@
 ## Current state
 
 - **Status:** **Milestone F complete.** 10.1 (orchestrator + acceptance), 10.2 (browser demo), 10.3 (perf budgets) all shipped. MVP feature-complete.
-- **Measured detection accuracy: 66.3%** (1141/1722 instances across 300 corpus pages), precision 94.9%, zero false positives on declared distractors. Was 33.6%/83.1% before Milestone G. Run `npm run corpus:scan`; report in `test/corpus/results.md`. This is the first time the corpus has been pointed at the extractor.
-- **Next ticket: `12.2 — Tier disclosure strength`**, then `12.3 — close the 0.35 gap`. 12.0, 12.1 and 12.4 are done; 66.3% of the 90% target. 11.1 and 11.2 remain open.
+- **Measured detection accuracy: 71.7%** (1235/1722 instances across 300 corpus pages), precision 95.3%, zero false positives on declared distractors. Was 33.6%/83.1% before Milestone G. Run `npm run corpus:scan`; report in `test/corpus/results.md`. This is the first time the corpus has been pointed at the extractor.
+- **Next: the 90% target needs work beyond the original Milestone G plan.** 12.0-12.4 are all done and land at 71.7%. The remaining residue is structural rather than lexical — see the Milestone G section. 11.1, 11.2 and 12.5 remain open.
 
 ---
 
@@ -88,8 +88,8 @@ leverage; run `npm run corpus:scan` after each and commit the updated `results.m
 
 - [x] 12.0 Disclosure-proximity precision fix — spurious 83 -> 0, precision 83.1% -> 95.5%
 - [x] 12.1 Expand the disclosure vocabulary — accuracy 26.9% -> **56.3%**
-- [ ] 12.2 Tier disclosure strength (strong / weak terms)
-- [ ] 12.3 Close the 0.35 threshold gap → projected **~88%**
+- [x] 12.2 Tier disclosure strength — accuracy 66.3% -> **68.1%**
+- [x] 12.3 Close the 0.35 threshold gap — accuracy 68.1% -> **71.7%**
 - [x] 12.4 `promotional_language` signal — accuracy 56.3% -> **66.3%**
 - [ ] 12.5 Geometry validation in a real browser (Playwright)
 
