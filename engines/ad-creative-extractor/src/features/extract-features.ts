@@ -35,6 +35,7 @@ export function extractFeatures(node: Element): FeatureSet {
   if (attrs.crossOriginHint)      features["cross_origin_iframe"]       = 1;
   if (promo.recommendationLanguage) features["recommendation_language"] = 1;
   if (promo.promotionalLanguage) features["promotional_language"] = 1;
+  if (disclosure.weakDisclosure) features["weak_disclosure_label"] = 1;
   if (promo.ctaDensity > 0)       features["cta_density"]               = promo.ctaDensity;
   if (geo.sticky)                 features["sticky_placement"]          = 1;
   if (geo.standardAdSize)         features["standard_ad_dimensions"]    = 1;

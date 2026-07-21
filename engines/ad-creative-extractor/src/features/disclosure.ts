@@ -1,7 +1,10 @@
+import { readableText } from "./frame-content";
+
 export interface DisclosureFeatures {
   explicitDisclosure: boolean;  // disclosure keyword found in the node's visible text
   accessibilityLabel: boolean;  // aria-label on the node contains a disclosure keyword
   nearbyDisclosure: boolean;    // sibling or parent carries a disclosure label
+  weakDisclosure: boolean;      // commercial-placement wording, not a legal disclosure
 }
 
 /**
@@ -52,6 +55,54 @@ const DISCLOSURE_PATTERN = new RegExp(
 
 function matchesDisclosure(text: string): boolean {
   return DISCLOSURE_PATTERN.test(text);
+}
+
+/**
+ * Weak commercial-placement wording (ticket 12.2).
+ *
+ * These label paid or promoted placement in practice — "Featured", "Recommended",
+ * "Our pick", "Members save" — but unlike the strong list they also occur
+ * constantly in ordinary non-promotional UI: a featured article, a recommended
+ * setting, a subscribe button on a newsletter the reader already wants.
+ *
+ * They are therefore scored as a separate, lower-weighted signal that cannot
+ * reach the detection threshold alone. It has to be corroborated by an ad
+ * attribute, a call to action, or promotional phrasing before the element is
+ * treated as promotional. Scoring these at the strong +0.45 would flood the
+ * detector with false positives from ordinary page furniture.
+ */
+// Written as a literal rather than assembled from strings: the strong pattern
+// above needs "\\b" to survive the string layer, and mixing the two conventions
+// in one file is how a silently-broken "\b" (a backspace character, matching
+// nothing) gets introduced.
+const WEAK_DISCLOSURE_PATTERN =
+  /\b(?:featured(?:\s+(?:listing|product|partner))?|recommended(?:\s+for\s+you)?|members?\s+save|special\s+offer|today'?s\s+special|exclusive\s+offer|classified|support\s+our\s+work|giveaway|promotion)\b/i;
+
+/**
+ * Offer labels (ticket H7).
+ *
+ * A third tier, found by investigating why 61% of `<section>`-rooted promotions
+ * were missed while `<aside>` and `<figure>` were detected almost perfectly. The
+ * root tag turned out to be a proxy for promotional family: `<aside>` carries the
+ * classic display ads with conventional disclosures, `<section>` carries the offer
+ * and subscription families. All 279 missed sections *did* carry a disclosure —
+ * the vocabulary simply had no term for it.
+ *
+ * These name the offer rather than declaring the placement paid, which is why they
+ * belong in the weak tier alongside 12.2 rather than with the legal disclosures in
+ * 12.1: they need corroboration before an element is called promotional.
+ *
+ * `subscribe` is deliberately included and is the riskiest term here — it is an
+ * ordinary UI action as often as a promotion. It was excluded in 12.2 for that
+ * reason and admitted now as a product decision: a publisher's own newsletter box
+ * is first-party promotion. Sale words are qualified (`seasonal sale`, `on sale`)
+ * rather than matching a bare "sale", which appears in "sales team" and "for sale".
+ */
+const OFFER_LABEL_PATTERN =
+  /\b(?:subscribe|subscription|save\s+(?:today|now)|(?:seasonal|summer|winter|spring|holiday|flash|clearance|closing[- ]down)\s+sale|on\s+sale\s+now|clearance|upgrade\s+(?:your|to|now|today)|premium\s+upgrade|free\s+(?:trial|whitepaper|ebook|e-book|guide|download|sample|quote|consultation)|refer\s+a\s+friend|referral\s+(?:program|bonus)|loyalty\s+(?:program|rewards)|earn\s+(?:points|rewards)|bundle\s+(?:deal|offer|and\s+save)|coupon|promo\s+code|daily\s+deal|deal\s+of\s+the\s+(?:day|week))\b/i;
+
+function matchesWeakDisclosure(text: string): boolean {
+  return WEAK_DISCLOSURE_PATTERN.test(text) || OFFER_LABEL_PATTERN.test(text);
 }
 
 // Disclosure labels are short inline elements, not large page sections.
@@ -118,11 +169,21 @@ function checkNearbyDisclosure(node: Element): boolean {
 }
 
 export function extractDisclosureFeatures(node: Element): DisclosureFeatures {
-  const explicitDisclosure = matchesDisclosure(node.textContent ?? "");
+  // Frame-aware: an ad served in a srcdoc or same-origin frame keeps its
+  // disclosure inside the frame document (H3).
+  const text = readableText(node);
+  const explicitDisclosure = matchesDisclosure(text);
   const accessibilityLabel = matchesDisclosure(
     node.getAttribute("aria-label") ?? ""
   );
   const nearbyDisclosure = checkNearbyDisclosure(node);
+  // Only meaningful when no strong disclosure was found — otherwise the strong
+  // signal already covers the element and this would double-count the same text.
+  const weakDisclosure =
+    !explicitDisclosure &&
+    !accessibilityLabel &&
+    !nearbyDisclosure &&
+    matchesWeakDisclosure(text);
 
-  return { explicitDisclosure, accessibilityLabel, nearbyDisclosure };
+  return { explicitDisclosure, accessibilityLabel, nearbyDisclosure, weakDisclosure };
 }

@@ -14,13 +14,13 @@ describe("score", () => {
   });
 
   describe("possible band (0.40–0.69)", () => {
-    it("recommendation + cta + sticky = 0.43", () => {
-      // 0.18 + 0.15 + 0.10
+    it("recommendation + cta + sticky = 0.48", () => {
+      // 0.18 + 0.20 + 0.10 — cta_density raised from 0.15 in ticket 12.3
       expect(score({
         recommendation_language: 1,
         cta_density: 1,
         sticky_placement: 1,
-      })).toBeCloseTo(0.43);
+      })).toBeCloseTo(0.48);
     });
   });
 

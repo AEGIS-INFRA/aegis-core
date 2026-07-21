@@ -9,8 +9,8 @@
 ## Current state
 
 - **Status:** **Milestone F complete.** 10.1 (orchestrator + acceptance), 10.2 (browser demo), 10.3 (perf budgets) all shipped. MVP feature-complete.
-- **Measured detection accuracy: 66.3%** (1141/1722 instances across 300 corpus pages), precision 94.9%, zero false positives on declared distractors. Was 33.6%/83.1% before Milestone G. Run `npm run corpus:scan`; report in `test/corpus/results.md`. This is the first time the corpus has been pointed at the extractor.
-- **Next ticket: `12.2 — Tier disclosure strength`**, then `12.3 — close the 0.35 gap`. 12.0, 12.1 and 12.4 are done; 66.3% of the 90% target. 11.1 and 11.2 remain open.
+- **Measured detection accuracy: 85.9%** (1480/1722 instances across 300 corpus pages), precision 92.4%, zero false positives on declared distractors. Was 33.6%/83.1% before Milestone G. Run `npm run corpus:scan`; report in `test/corpus/results.md`. This is the first time the corpus has been pointed at the extractor.
+- **Next: the 90% target needs work beyond the original Milestone G plan.** 12.0-12.4 are all done and land at 71.7%. The remaining residue is structural rather than lexical — see the Milestone G section. 11.1, 11.2 and 12.5 remain open.
 
 ---
 
@@ -88,10 +88,24 @@ leverage; run `npm run corpus:scan` after each and commit the updated `results.m
 
 - [x] 12.0 Disclosure-proximity precision fix — spurious 83 -> 0, precision 83.1% -> 95.5%
 - [x] 12.1 Expand the disclosure vocabulary — accuracy 26.9% -> **56.3%**
-- [ ] 12.2 Tier disclosure strength (strong / weak terms)
-- [ ] 12.3 Close the 0.35 threshold gap → projected **~88%**
+- [x] 12.2 Tier disclosure strength — accuracy 66.3% -> **68.1%**
+- [x] 12.3 Close the 0.35 threshold gap — accuracy 68.1% -> **71.7%**
 - [x] 12.4 `promotional_language` signal — accuracy 56.3% -> **66.3%**
-- [ ] 12.5 Geometry validation in a real browser (Playwright)
+- [ ] 12.5 Geometry validation in a real browser (Playwright) — moved into Milestone H as H2
+
+**Milestone H — Closing the last 18pp (71.7% -> 90%)**
+
+Milestone G is exhausted. Every lexical lever has been pulled and the residue is
+no longer about vocabulary. See the Milestone H section for the evidence.
+
+- [ ] H0 Config-exposed signal weights (= 11.2) — **not a prerequisite; deferred**
+- [ ] H1 Signal aggregation — **re-scope: helps only ~25 instances, not ~225**
+- [ ] H2 Real-browser geometry (Playwright) — unblocks 2 dead signals
+- [x] H3 Frame descent — detection **and** extraction now frame-aware
+- [ ] H4 Link-target analysis — outbound domain, affiliate parameters
+- [ ] H5 Image and alt-text analysis
+- [x] H6 Understand the SECTION concentration — **not dilution; it is a vocabulary tier**
+- [x] H7 Offer-label vocabulary tier — accuracy 71.7% -> **76.6%**
 
 ---
 
@@ -173,6 +187,207 @@ designed together. Projected **90%+**.
 `standard_ad_dimensions` cannot fire under happy-dom and are unvalidated. Needs a
 Playwright run over a corpus subset; the corpus README already flags geometry as
 separately-checkable.
+
+---
+
+## Milestone H — closing the last 18pp
+
+Measured after 12.3, at **71.7%** (1235/1722). **487 instances remain missed.**
+
+### Where they sit
+
+| band | count | note |
+|---|--:|---|
+| exactly 0.00 | 122 | nothing fires at all |
+| 0.01 - 0.39 | 362 | **near-miss — one signal short** |
+| >= 0.40 | 3 | scored, then removed by grouping |
+
+74% are near-misses, and their signal combinations are extremely concentrated:
+
+| fired signals | count | score |
+|---|--:|--:|
+| `cta_density` alone | **212** | 0.20 |
+| `ad_attr_tokens` alone | 51 | 0.20 |
+| `promotional_language` alone | 48 | 0.25 |
+| `ad_attr_tokens` + `standard_ad_dimensions` | 42 | 0.28 |
+| `weak_disclosure_label` alone | 5 | 0.25 |
+
+### The finding that reframes the milestone
+
+**Adding more signals will not close this gap.** Take the largest bucket: 212
+elements whose only trait is a call to action. Even if real-browser geometry (H2)
+gave every one of them *both* dead signals, they would reach
+`cta 0.20 + dims 0.08 + sticky 0.10 = 0.38` — still under threshold.
+
+The weight table cannot express "several independent weak signals together mean
+confidence". Every detection currently hinges on one dominant signal:
+`explicit_disclosure_label` at 0.45 is the only one that clears 0.40 unaided, and
+Milestone G's remaining wins came from hand-tuning two weights (12.4's 0.25,
+12.3's 0.20) to land exactly on the threshold when paired. That is arithmetic
+coincidence, not calibration.
+
+So the primary work is **how signals combine**, not how many exist.
+
+### Tickets
+
+**H0 — Config-exposed signal weights (= 11.2). Deferred, not a prerequisite.**
+The original claim was that H1 could not be experimented with until weights were
+configurable. That is false: weights have been swept three times by editing the
+constant and re-running (12.3 compared three options, 12.4 compared three
+weights). H0 delivers no accuracy on its own, and doing it before H1 risks
+designing the config around a scoring model H1 may restructure. Do it after the
+aggregation model is settled, when it is clear what actually needs exposing.
+
+**Element-boundary text fix (found while scoping H1): 77.8% -> 85.9%.** The
+largest single gain of either milestone, and it was a bug rather than a feature.
+`textContent` concatenates across element boundaries, so
+`<h3>Join our newsletter</h3><p>Editor favorite</p>` reads as
+"Join our newsletterEditor favorite". Every disclosure and promotional pattern is
+``-anchored, so a term ending one element and a word starting the next fuse
+into a token that matches nothing.
+
+This was found inside frames during H3, where it held `iframe_srcdoc_ad` at 52.9%,
+and recorded then as a "cosmetic" issue affecting host extraction identically.
+That judgement was wrong: in the host DOM it was suppressing detection across the
+whole corpus. Of 403 missed instances, 243 fired exactly one signal, and the
+sample was dominated by run-on text of exactly this shape — "Support our workHelp",
+"Bestseller" against a `best[- ]seller` pattern.
+
+`readableText()` now walks text nodes and joins with a space for host content as
+well as frame content. Precision reads 92.4% against 95.6%, but genuine false
+positives went *down* (spurious 18 -> 17, distractor still 0). The change is
+entirely in granularity: 90 detections now land on an ancestor of the annotated
+root rather than the root itself, because ancestors match the patterns properly
+once boundaries survive. The ad is still found, at a coarser boundary. Worth a
+follow-up on preferring the innermost match.
+
+**H1 — Signal aggregation. Re-scoped, and much smaller than first written.**
+
+The original sizing was wrong. Measured directly: of the 403 missed instances,
+**243 fire exactly one signal and only 25 fire two or more**. A co-occurrence or
+corroboration rule rewards having several signals, so it can only reach the 25.
+It cannot help a single-signal element by construction.
+
+Reaching the 243 requires giving them a *second* signal — which is new signal
+types (H2 geometry, H4 link targets, H5 images), not a new aggregation rule — or
+lowering the threshold, which trades precision globally.
+
+H1 is therefore a small ticket, not the core one. Re-measure the single-vs-multi
+split before building it: the boundary fix above changed the population.
+
+**H2 — Real-browser geometry (Playwright).** `sticky_placement` and
+`standard_ad_dimensions` cannot fire under happy-dom, so two registered signals
+are unvalidated and the 42 elements at `ad_attr + dims` are the only evidence
+either works. Also the only way to test the roadmap's viewport assumptions.
+Valuable but, per the arithmetic above, not sufficient alone.
+
+**H3 — Frame descent. Detection DONE (76.6% -> 77.8%); extraction still open.**
+
+`readableText()` in `src/features/frame-content.ts` gives every text-based signal
+the frame's own document: `srcdoc` synchronously from the attribute, and
+`contentDocument` for a loaded same-origin frame (try/catch, since a cross-origin
+frame throws and legitimately yields nothing — the D1 position).
+
+| type | before | after |
+|---|--:|--:|
+| `iframe_srcdoc_ad` | 5.9% | **100%** |
+| `nested_frame_ad` | 0% | **100%** |
+| `same_origin_frame_ad` | 0% | 20% |
+
+`same_origin_frame_ad` stays low because it uses `src` to a local document, which
+needs `contentDocument` — unavailable under happy-dom with iframe loading
+disabled. It should work in a real browser; verifying that belongs with H2.
+
+Note the bug found while building this, because it is the kind that hides: reading
+the parsed frame with `textContent` concatenates across element boundaries, so
+`<p>Advertisement</p><h3>Northsound</h3>` became `AdvertisementNorthsound` and the
+word boundary the disclosure patterns depend on vanished. The signal appeared to
+work — `nested_frame_ad` went straight to 100% — while `iframe_srcdoc_ad` sat at
+52.9%. Fixed by walking text nodes and joining with a space, which took it to 100%.
+
+**Extraction is now frame-aware too.** `DomSubtreeExtractor` reads the frame's own
+document via `frameRoot()` and merges its text, links and images into the
+snapshot, emitting the new `frame_content_read` note to mark provenance. E33 and
+E39 in `test/fixtures/access-modes/` no longer carry a `target` — the gap they
+were written to pin is closed, and each keeps a `before_H3` field recording what
+it used to do.
+
+The note means "frame content is in this snapshot", not "this element was a
+frame": an empty frame contributes nothing and is reported as an ordinary host
+extraction. Cross-origin frames are untouched — `frameRoot()` returns null for
+them and the detector routes them to `cross_origin_iframe_metadata_only` anyway,
+so their content stays unavailable by design (D1).
+
+Known cosmetic issue, pre-existing and not introduced here: `extractDomText`
+reads `textContent`, which concatenates across element boundaries, so extracted
+text reads "AdvertisementNorthsound Winter Sale". This affects host extraction
+identically and would need a shared fix rather than a frame-only one.
+
+**H4 — Link-target analysis.** Ads point outward. No signal currently reads link
+destinations: outbound domain, affiliate parameters (`tag=`, `ref=`, `aff=`,
+`utm_*`), redirect shapes. **Caveat: the corpus cannot validate this.** It is
+deliberately free of external URLs, so H4 needs either a corpus extension or
+real-page validation. Scope that before building.
+
+**H5 — Image and alt-text analysis.** 13 missed roots are IMG. `image_only_ad`
+carries its message in the bitmap and the `alt` attribute, which no signal reads.
+Cheap; small.
+
+**H6 — Understand the SECTION concentration. DONE, and it corrected this plan.**
+
+The dilution hypothesis is refuted. Missed and found `<section>` roots are
+statistically identical in shape: average text length 90.9 vs 90.3 characters,
+average child count 3.9 vs 4.1. Size has nothing to do with it.
+
+The root tag is a proxy for promotional *family*, and miss rate tracks family:
+
+| tag | missed / total | rate | families |
+|---|--:|--:|---|
+| `iframe` | 29/32 | 90.6% | frame types |
+| `section` | 279/457 | 61.1% | newsletter, discount, limited-time, lead-gen |
+| `div` | 69/340 | 20.3% | affiliate cards, social proof |
+| `article` | 81/440 | 18.4% | native ads, sponsored articles |
+| `aside` | 4/232 | 1.7% | leaderboard, display, sidebar |
+| `figure` | 0/99 | 0.0% | video and audio ads |
+
+`<aside>` and `<figure>` are the classic display and media families — conventional
+disclosures, near-perfect detection. `<section>` is what the generator assigns to
+offer and subscription families.
+
+Decisively: **all 279 missed sections carry a disclosure in their annotation.**
+None are label-free, and 187 have that text present in the DOM. They are missed
+because the vocabulary does not recognise their labels — `Subscribe` (39),
+`Save today` (27), `Seasonal sale` (12), `Free whitepaper` (12), `Upgrade` (11),
+`Clearance` (10). Of the ten commonest such strings, 111 instances are uncovered
+against 63 covered.
+
+**Correction to this milestone.** The framing above — "adding more signals will
+not close this gap" — is partly wrong, and H6 is why the ticket was scheduled
+first. A substantial slice of the residue is still vocabulary: a third tier of
+*offer-type labels* that are neither legal disclosures (12.1) nor weak commercial
+terms (12.2). The arithmetic argument still holds for the 212 CTA-only elements,
+which no linear sum can reach — but they are not the whole residue, and H1 should
+be sized only after H7 has taken the vocabulary gain.
+
+**H7 — Offer-label vocabulary tier. DONE: 71.7% -> 76.6%, precision 95.3% -> 95.4%.**
+The third tier H6 uncovered: subscription,
+sale, clearance, upgrade and free-asset labels. Scored in the existing weak tier
+at 0.25 so it still requires corroboration rather than standing alone.
+
+Product decision recorded: `Subscribe` counts as promotional. It is the single
+largest label at 39 instances and was deliberately excluded in 12.2 as an ordinary
+UI action. A publisher's own newsletter box is first-party promotion, which the
+corpus classes as `newsletter_promotion`, so it is in scope. Expect this to be the
+term most likely to over-fire on ordinary UI; watch precision on it specifically.
+
+### Honest note on the 90% target
+
+Milestone G projected ~90% and delivered 71.7%. That projection was built on a
+simulation that measured element scores in isolation and did not account for
+grouping or the emission path. Milestone H should not carry a projected number
+until H6 explains the SECTION concentration and H1 has a measured prototype.
+Text-poverty is **not** the obstacle it was assumed to be: only 11% of missed
+instances have under 20 characters of text.
 
 ---
 
