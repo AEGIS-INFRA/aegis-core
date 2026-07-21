@@ -251,9 +251,10 @@ def _t_magazine(rng, spec, slots, distractors, site):
 
 
 def _t_docs(rng, spec, slots, distractors, site):
+    body_promos = "".join(slots.get("article_body", []))
     sections = "".join(
         f"<h2>{esc(x)}</h2><p>{esc(paragraph(rng, rng.randrange(2,4)))}</p>"
-        + (slots.get("article_body", [""])[0] if x == "Usage" and slots.get("article_body") else "")
+        + (body_promos if x == "Usage" else "")
         for x in ("Overview", "Install", "Usage", "API", "FAQ")
     )
     body = (
