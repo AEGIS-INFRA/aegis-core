@@ -1,4 +1,4 @@
-import { readableText } from "./frame-content";
+import { creativeText } from "./frame-content";
 
 export interface PromotionalFeatures {
   ctaDensity: number;              // 0–1: saturates at 1.0 when CTA phrases are present
@@ -131,8 +131,8 @@ const PROMO_PATTERN = new RegExp(
 );
 
 export function extractPromotionalFeatures(node: Element): PromotionalFeatures {
-  // Frame-aware, same reasoning as the disclosure extractor (H3).
-  const raw = readableText(node);
+  // Frame- and size-aware, same as the disclosure extractor.
+  const raw = creativeText(node);
   const text = raw.toLowerCase();
   const matchCount = CTA_PHRASES.filter((phrase) => text.includes(phrase)).length;
   const ctaDensity = Math.min(1, matchCount);

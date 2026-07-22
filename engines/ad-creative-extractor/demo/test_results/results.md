@@ -6,26 +6,38 @@ Each row is a saved page in `demo/pages/` scanned by the real `AegisDetectionOrc
 | Page | Format | Threshold | Nodes | Detections | Extracted |
 |------|--------|----------:|------:|-----------:|----------:|
 | `demo/pages/news-page.html` | html | 0.40 | 43 | 3 | 3 |
-| `demo/pages/sfgate.mhtml` | mhtml | 0.40 | 2381 | 5 | 5 |
+| `demo/pages/sfgate.mhtml` | mhtml | 0.40 | 2381 | 17 | 17 |
 
 ## `demo/pages/news-page.html`
 
-html, origin `http://localhost/` · 43 nodes in 25ms · **3 detection(s)** (emitted 3, below threshold 0, extracted 3).
+html, origin `http://localhost/` · 43 nodes in 29ms · **3 detection(s)** (emitted 3, below threshold 0, extracted 3).
 
 | # | Score | Snapshot type | Access mode | Tag | Signals | Text / label |
 |---|------:|---------------|-------------|-----|---------|--------------|
 | 0 | 0.93 | `iframe_region` | `cross_origin_iframe_metadata_only` | `iframe` | +0.45 explicit_disclosure_label, +0.20 ad_attr_tokens, +0.20 cross_origin_iframe, +0.08 standard_ad_dimensions | Advertisement |
-| 1 | 0.80 | `dom_text_and_image` | `dom_subtree_accessible` | `div` | +0.45 explicit_disclosure_label, +0.20 ad_attr_tokens, +0.15 cta_density | Sponsored Cut Your Cloud Bill by 40% with CloudPro Join thou… |
-| 2 | 0.45 | `dom_text_and_image` | `dom_subtree_accessible` | `div` | +0.20 ad_attr_tokens, +0.15 cta_density, +0.10 sticky_placement | Limited time: Professional plan at half price Claim 50% Off |
+| 1 | 0.85 | `dom_text_and_image` | `dom_subtree_accessible` | `div` | +0.45 explicit_disclosure_label, +0.20 ad_attr_tokens, +0.20 cta_density | Sponsored Cut Your Cloud Bill by 40% with CloudPro Join thou… |
+| 2 | 0.75 | `dom_text_and_image` | `dom_subtree_accessible` | `div` | +0.25 promotional_language, +0.20 ad_attr_tokens, +0.20 cta_density, +0.10 sticky_placement | Limited time: Professional plan at half price Claim 50% Off |
 
 ## `demo/pages/sfgate.mhtml`
 
-mhtml, origin `https://www.sfgate.com/` · 2381 nodes in 379ms · **5 detection(s)** (emitted 9, below threshold 0, extracted 5).
+mhtml, origin `https://www.sfgate.com/` · 2381 nodes in 341ms · **17 detection(s)** (emitted 22, below threshold 0, extracted 17).
 
 | # | Score | Snapshot type | Access mode | Tag | Signals | Text / label |
 |---|------:|---------------|-------------|-----|---------|--------------|
-| 0 | 0.73 | `iframe_region` | `cross_origin_iframe_metadata_only` | `iframe` | +0.45 explicit_disclosure_label, +0.20 cross_origin_iframe, +0.08 standard_ad_dimensions | Advertisement |
-| 1 | 0.65 | `dom_text_and_image` | `dom_subtree_accessible` | `div` | +0.45 explicit_disclosure_label, +0.20 ad_attr_tokens | — |
-| 2 | 0.45 | `dom_text_and_image` | `dom_subtree_accessible` | `iframe` | +0.45 explicit_disclosure_label | — |
-| 3 | 0.45 | `dom_text_and_image` | `dom_subtree_accessible` | `div` | +0.45 explicit_disclosure_label | Advertisement |
-| 4 | 0.45 | `dom_text_and_image` | `dom_subtree_accessible` | `div` | +0.45 explicit_disclosure_label | Sponsor ContentThree Distinctive Hawaii Resorts - Which One … |
+| 0 | 0.88 | `dom_text_and_image` | `dom_subtree_accessible` | `div` | +0.25 promotional_language, +0.25 weak_disclosure_label, +0.20 cta_density, +0.18 recommendation_language | Your Daily PuzzlesPile-Up PokerCross|wordTypeshiftFlipartRec… |
+| 1 | 0.73 | `iframe_region` | `cross_origin_iframe_metadata_only` | `iframe` | +0.45 explicit_disclosure_label, +0.20 cross_origin_iframe, +0.08 standard_ad_dimensions | Advertisement |
+| 2 | 0.65 | `iframe_region` | `cross_origin_iframe_metadata_only` | `iframe` | +0.45 explicit_disclosure_label, +0.20 cross_origin_iframe | — |
+| 3 | 0.65 | `iframe_region` | `cross_origin_iframe_metadata_only` | `iframe` | +0.45 explicit_disclosure_label, +0.20 cross_origin_iframe | — |
+| 4 | 0.65 | `iframe_region` | `cross_origin_iframe_metadata_only` | `iframe` | +0.45 explicit_disclosure_label, +0.20 cross_origin_iframe | — |
+| 5 | 0.65 | `iframe_region` | `cross_origin_iframe_metadata_only` | `iframe` | +0.45 explicit_disclosure_label, +0.20 cross_origin_iframe | — |
+| 6 | 0.65 | `dom_text_and_image` | `dom_subtree_accessible` | `div` | +0.45 explicit_disclosure_label, +0.20 ad_attr_tokens | — |
+| 7 | 0.65 | `dom_text_and_image` | `dom_subtree_accessible` | `div` | +0.45 explicit_disclosure_label, +0.20 cta_density | Best OfBest OfChosen by the Bay.The winners and finalists of… |
+| 8 | 0.45 | `dom_text_and_image` | `dom_subtree_accessible` | `header` | +0.45 explicit_disclosure_label, +0.20 cta_density, −0.20 nav_or_header_penalty | CA MINI CROSSWORDHomeClassifiedsStandards & PracticesAdverti… |
+| 9 | 0.45 | `dom_text_and_image` | `dom_subtree_accessible` | `iframe` | +0.45 explicit_disclosure_label | — |
+| 10 | 0.45 | `dom_text_and_image` | `dom_subtree_accessible` | `a` | +0.45 explicit_disclosure_label | Sponsor Content The quiet impact hearing loss has on indepen… |
+| 11 | 0.45 | `dom_text_and_image` | `dom_subtree_accessible` | `video` | +0.45 explicit_disclosure_label | — |
+| 12 | 0.45 | `dom_text_and_image` | `dom_subtree_accessible` | `div` | +0.45 explicit_disclosure_label | 0:40/0:45Skip AdKeep Watching |
+| 13 | 0.45 | `dom_text_and_image` | `dom_subtree_accessible` | `div` | +0.25 promotional_language, +0.20 cta_density | Editor's PicksSF investor linked to billionaire family buys … |
+| 14 | 0.45 | `dom_text_and_image` | `dom_subtree_accessible` | `a` | +0.45 explicit_disclosure_label | Sponsor Content How to easily get your vehicle cleaned up an… |
+| 15 | 0.45 | `dom_text_and_image` | `dom_subtree_accessible` | `div` | +0.45 explicit_disclosure_label | Advertisement |
+| 16 | 0.45 | `dom_text_and_image` | `dom_subtree_accessible` | `div` | +0.45 explicit_disclosure_label | CaliforniaNew fault capable of massive earthquakes discovere… |

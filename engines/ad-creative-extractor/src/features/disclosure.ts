@@ -1,4 +1,4 @@
-import { readableText } from "./frame-content";
+import { creativeText } from "./frame-content";
 
 export interface DisclosureFeatures {
   explicitDisclosure: boolean;  // disclosure keyword found in the node's visible text
@@ -169,9 +169,9 @@ function checkNearbyDisclosure(node: Element): boolean {
 }
 
 export function extractDisclosureFeatures(node: Element): DisclosureFeatures {
-  // Frame-aware: an ad served in a srcdoc or same-origin frame keeps its
-  // disclosure inside the frame document (H3).
-  const text = readableText(node);
+  // Frame- and size-aware: reads the node's own creative content, not the
+  // flattened subtree of a large container (H3 for frames; SFGATE size gate).
+  const text = creativeText(node);
   const explicitDisclosure = matchesDisclosure(text);
   const accessibilityLabel = matchesDisclosure(
     node.getAttribute("aria-label") ?? ""

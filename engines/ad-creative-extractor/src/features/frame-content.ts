@@ -186,3 +186,48 @@ export function readableText(node: Element): string {
     .filter((s) => s !== "")
     .join(" ");
 }
+
+/**
+ * The text a *scoring signal* should read for `node` — its own creative content,
+ * bounded so a large page-section container does not accumulate promotional
+ * phrasing from many unrelated descendants.
+ *
+ * This is the SFGATE editorial-card failure: on a real news homepage, a big
+ * section that merely *encloses* a nested ad (or an "Advertisement" divider)
+ * flattens to thousands of characters, and reading that whole subtree lit up
+ * `explicit_disclosure_label`, `promotional_language` and `cta_density` on the
+ * editorial container — 5 clean detections became 17 with editorial articles
+ * scoring above the real ads. The corpus never caught it because synthetic promos
+ * scope their disclosure to the ad root; real pages scatter it.
+ *
+ * What still counts regardless of size, because each is itself bounded to one
+ * creative: the node's frame document, and (when creative-sized) its own text and
+ * description attributes. Above the cap only the node's own `alt`/`title` are
+ * read — never a nested ad's.
+ *
+ * `readableText` (whole subtree) is unchanged and still used by *extraction*,
+ * where capturing everything inside the detected element is correct.
+ */
+const MAX_CREATIVE_TEXT_LENGTH = 1200;
+
+export function creativeText(node: Element): string {
+  const parts: string[] = [];
+
+  const frame = frameText(node);
+  if (frame !== "") parts.push(frame);
+
+  const own = ownText(node);
+  if (own.trim().length <= MAX_CREATIVE_TEXT_LENGTH) {
+    if (own !== "") parts.push(own);
+    const desc = descriptionAttributes(node);
+    if (desc !== "") parts.push(desc);
+  } else {
+    // Large container: only its own alt/title, never a descendant's.
+    for (const attr of ["alt", "title"]) {
+      const v = node.getAttribute(attr);
+      if (v !== null && v.trim() !== "") parts.push(v.trim());
+    }
+  }
+
+  return parts.join(" ");
+}
