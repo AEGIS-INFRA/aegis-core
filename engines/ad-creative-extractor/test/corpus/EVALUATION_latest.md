@@ -7,9 +7,9 @@
 ║   █▄▄█ █▀▀ █ ▀█  █  ▀▀█       evaluation dump                                ║
 ║   ▀  ▀ ▀▀▀ ▀▀▀▀ ▀▀▀ ▀▀▀                                                      ║
 ║                                                                              ║
-║   generated   2026-07-23T16:41:21Z                                           ║
+║   generated   2026-07-23T17:09:47Z                                           ║
 ║   branch      feat/corpus-iframe-srcdoc                                      ║
-║   commit      38ffd4d                                                        ║
+║   commit      84b0060                                                        ║
 ║   corpus      promotion-test-corpus · 300 pages · 97 promo types               ║
 ║                                                                              ║
 ╚══════════════════════════════════════════════════════════════════════════════╝
@@ -45,7 +45,7 @@ $ python --version
 Python 3.13.14
 
 $ git rev-parse --short HEAD
-38ffd4d
+84b0060
 
 
 ┌──────────────────────────────────────────────────────────────────────────────┐
@@ -62,7 +62,7 @@ VALIDATION PASSED · 16665 checks across 300 pages.
 
 $ python -m pytest tests/ -q
 .................                                      [100%]
-17 passed in 118.10s
+17 passed in 107.20s
 
 
 ┌──────────────────────────────────────────────────────────────────────────────┐
@@ -74,39 +74,39 @@ $ npx tsc --noEmit
 
 $ npx vitest run --exclude "**/perf/**"
 
- ✓ test/fixtures/access-modes/access-modes.test.…  (73 tests)  1193ms
- ✓ test/fixtures/disclosure/vocabulary.test.ts     (49 tests)   200ms
- ✓ test/fixtures/disclosure/disclosure.test.ts     (41 tests)   730ms
- ✓ src/features/geometry.test.ts                   (29 tests)   166ms
- ✓ src/features/cta-and-prize.test.ts              (22 tests)   173ms
- ✓ src/pipeline/CreativeDetectionPipeline.test.ts  (22 tests)   105ms
- ✓ src/features/social-proof.test.ts               (20 tests)   267ms
- ✓ src/grouper/CandidateGrouper.test.ts            (19 tests)   589ms
- ✓ src/features/extract-features.test.ts           (19 tests)   296ms
- ✓ src/extraction/cross-origin-iframe/CrossOrigi…  (15 tests)   655ms
- ✓ src/extraction/dom-subtree/DomSubtreeExtracto…  (13 tests)   438ms
- ✓ test/fixtures/fixture.test.ts                   (13 tests)   218ms
- ✓ src/resolver/AccessModeResolver.test.ts         (12 tests)    32ms
- ✓ src/features/attributes.test.ts                 (11 tests)   161ms
- ✓ src/capture/RegionCaptureService.test.ts        (11 tests)    19ms
- ✓ src/features/disclosure.test.ts                 ( 9 tests)   228ms
- ✓ src/features/promotional.test.ts                ( 9 tests)   214ms
- ✓ src/features/frame-content.test.ts              ( 9 tests)   128ms
- ✓ src/scoring/scorer.test.ts                      ( 9 tests)    34ms
- ✓ src/config/resolve.test.ts                      ( 9 tests)    34ms
- ✓ src/detector/CandidateDetector.test.ts          ( 8 tests)   657ms
- ✓ src/observer/PageObserver.test.ts               ( 8 tests)   159ms
- ✓ src/extraction/dom-subtree/extractLinkUrls.te…  ( 8 tests)   105ms
- ✓ src/scoring/scorer-breakdown.test.ts            ( 8 tests)    73ms
- ✓ src/extraction/dom-subtree/extractDomText.tes…  ( 8 tests)    60ms
- ✓ src/extraction/remaining/VideoContainerExtrac…  ( 8 tests)    41ms
- ✓ src/store/SnapshotStore.test.ts                 ( 8 tests)    18ms
- ✓ test/fixtures/acceptance.test.ts                ( 7 tests)   715ms
+ ✓ test/fixtures/access-modes/access-modes.test.…  (73 tests)   781ms
+ ✓ test/fixtures/disclosure/vocabulary.test.ts     (49 tests)   120ms
+ ✓ test/fixtures/disclosure/disclosure.test.ts     (41 tests)   346ms
+ ✓ src/features/geometry.test.ts                   (29 tests)   149ms
+ ✓ src/pipeline/CreativeDetectionPipeline.test.ts  (22 tests)    92ms
+ ✓ src/features/cta-and-prize.test.ts              (22 tests)    82ms
+ ✓ src/features/social-proof.test.ts               (20 tests)   108ms
+ ✓ src/grouper/CandidateGrouper.test.ts            (19 tests)   402ms
+ ✓ src/features/extract-features.test.ts           (19 tests)   226ms
+ ✓ src/extraction/cross-origin-iframe/CrossOrigi…  (15 tests)   326ms
+ ✓ src/extraction/dom-subtree/DomSubtreeExtracto…  (13 tests)   302ms
+ ✓ test/fixtures/fixture.test.ts                   (13 tests)   122ms
+ ✓ src/resolver/AccessModeResolver.test.ts         (12 tests)    38ms
+ ✓ src/features/attributes.test.ts                 (11 tests)   104ms
+ ✓ src/capture/RegionCaptureService.test.ts        (11 tests)    21ms
+ ✓ src/features/promotional.test.ts                ( 9 tests)   197ms
+ ✓ src/features/disclosure.test.ts                 ( 9 tests)   153ms
+ ✓ src/features/frame-content.test.ts              ( 9 tests)   103ms
+ ✓ src/config/resolve.test.ts                      ( 9 tests)    35ms
+ ✓ src/scoring/scorer.test.ts                      ( 9 tests)    32ms
+ ✓ src/detector/CandidateDetector.test.ts          ( 8 tests)   442ms
+ ✓ src/observer/PageObserver.test.ts               ( 8 tests)    86ms
+ ✓ src/extraction/dom-subtree/extractLinkUrls.te…  ( 8 tests)    75ms
+ ✓ src/extraction/dom-subtree/extractDomText.tes…  ( 8 tests)    40ms
+ ✓ src/store/SnapshotStore.test.ts                 ( 8 tests)    37ms
+ ✓ src/scoring/scorer-breakdown.test.ts            ( 8 tests)    33ms
+ ✓ src/extraction/remaining/VideoContainerExtrac…  ( 8 tests)    25ms
+ ✓ test/fixtures/acceptance.test.ts                ( 7 tests)   552ms
    … 21 further files
 
  Test Files  49 passed (49)
       Tests  577 passed (577)
-   Duration  81.40s
+   Duration  42.11s
 
 
 ┌──────────────────────────────────────────────────────────────────────────────┐
@@ -115,20 +115,20 @@ $ npx vitest run --exclude "**/perf/**"
 
 $ npm run corpus:scan
 
- ✓ test/corpus/detection-baseline.test.ts  (5 tests)  29078ms
+ ✓ test/corpus/detection-baseline.test.ts  (5 tests)  24979ms
 
  Test Files  1 passed (1)
       Tests  5 passed (5)
-   Duration  35.86s
+   Duration  29.44s
 
 
   RUN ──────────────────────────────────────────────────────────────────────────
     pages scanned ...................  300
     corpus size .....................  3069.5 KB
-    wall clock ......................  28.59 s
-    detector total ..................  20.51 s
-    per page  mean / median / max ...  68.4 / 59.7 / 299.8 ms
-    per page  p75 / p90 / p95 .......  83.0 / 115.8 / 142.9 ms
+    wall clock ......................  24.59 s
+    detector total ..................  17.58 s
+    per page  mean / median / max ...  58.6 / 56.5 / 225.1 ms
+    per page  p75 / p90 / p95 .......  68.7 / 82.4 / 97.2 ms
     environment .....................  happy-dom (no layout engine)
 
   ACCURACY ─────────────────────────────────────────────────────────────────────
@@ -183,49 +183,49 @@ $ npm run corpus:scan
 └──────────────────────────────────────────────────────────────────────────────┘
 
   PAGE        CATEGORY                 SIZE     DUR   EXP  DET    ACC
-  page-0001   news_publication      11.8 KB  300 ms   12   11    92%
-  page-0002   blog                   9.6 KB  100 ms    2    2   100%
-  page-0003   online_store          10.6 KB  183 ms   10    9    90%
-  page-0004   product_review         8.7 KB   72 ms    4    3    75%
-  page-0005   search_engine         14.2 KB  184 ms    9    9   100%
-  page-0006   social_media_feed     11.4 KB  154 ms    7    6    86%
-  page-0007   video_platform         7.3 KB   91 ms    2    2   100%
-  page-0008   streaming_service      7.9 KB   79 ms    2    2   100%
-  page-0009   recipe                 7.2 KB   44 ms    1    1   100%
-  page-0010   travel_booking        12.6 KB  116 ms    7    7   100%
-  page-0011   hotel                 12.5 KB   90 ms    7    5    71%
-  page-0012   airline               11.1 KB   76 ms    6    6   100%
-  page-0013   restaurant             6.9 KB   70 ms    3    3   100%
-  page-0014   food_delivery         10.7 KB   69 ms   10   10   100%
-  page-0015   real_estate           13.6 KB  202 ms   14   14   100%
-  page-0016   job_board              9.1 KB   76 ms    4    4   100%
-  page-0017   university            15.3 KB  145 ms   14   12    86%
-  page-0018   online_course         11.5 KB   95 ms    3    3   100%
-  page-0019   documentation          9.5 KB  245 ms    3    3   100%
-  page-0020   developer_blog         7.0 KB   41 ms    1    1   100%
-  page-0021   saas_landing          11.1 KB   53 ms    8    8   100%
-  page-0022   business_dashboard     8.4 KB  125 ms    4    4   100%
-  page-0023   banking                8.9 KB  117 ms    1    0     0%
-  page-0024   insurance              8.7 KB   78 ms    4    4   100%
-  page-0025   personal_finance_bl   10.1 KB   97 ms    2    2   100%
-  page-0026   healthcare_info        8.2 KB   96 ms    2    2   100%
-  page-0027   fitness                6.4 KB   28 ms    1    1   100%
-  page-0028   sports_news            9.9 KB   93 ms    5    5   100%
-  page-0029   gaming_community       7.7 KB   48 ms    2    2   100%
-  page-0030   forum                 14.4 KB  153 ms   12   11    92%
+  page-0001   news_publication      11.8 KB  225 ms   12   11    92%
+  page-0002   blog                   9.6 KB  111 ms    2    2   100%
+  page-0003   online_store          10.6 KB   97 ms   10    9    90%
+  page-0004   product_review         8.7 KB   57 ms    4    3    75%
+  page-0005   search_engine         14.2 KB  101 ms    9    9   100%
+  page-0006   social_media_feed     11.4 KB  107 ms    7    6    86%
+  page-0007   video_platform         7.3 KB   56 ms    2    2   100%
+  page-0008   streaming_service      7.9 KB   50 ms    2    2   100%
+  page-0009   recipe                 7.2 KB   43 ms    1    1   100%
+  page-0010   travel_booking        12.6 KB   95 ms    7    7   100%
+  page-0011   hotel                 12.5 KB   98 ms    7    5    71%
+  page-0012   airline               11.1 KB   70 ms    6    6   100%
+  page-0013   restaurant             6.9 KB   59 ms    3    3   100%
+  page-0014   food_delivery         10.7 KB   77 ms   10   10   100%
+  page-0015   real_estate           13.6 KB  114 ms   14   14   100%
+  page-0016   job_board              9.1 KB   61 ms    4    4   100%
+  page-0017   university            15.3 KB  117 ms   14   12    86%
+  page-0018   online_course         11.5 KB   73 ms    3    3   100%
+  page-0019   documentation          9.5 KB   93 ms    3    3   100%
+  page-0020   developer_blog         7.0 KB   44 ms    1    1   100%
+  page-0021   saas_landing          11.1 KB   67 ms    8    8   100%
+  page-0022   business_dashboard     8.4 KB   69 ms    4    4   100%
+  page-0023   banking                8.9 KB   81 ms    1    0     0%
+  page-0024   insurance              8.7 KB   51 ms    4    4   100%
+  page-0025   personal_finance_bl   10.1 KB   74 ms    2    2   100%
+  page-0026   healthcare_info        8.2 KB   50 ms    2    2   100%
+  page-0027   fitness                6.4 KB   34 ms    1    1   100%
+  page-0028   sports_news            9.9 KB   66 ms    5    5   100%
+  page-0029   gaming_community       7.7 KB   43 ms    2    2   100%
+  page-0030   forum                 14.4 KB   83 ms   12   11    92%
        ⋯
        ⋯
        ⋯
-  page-0291   book_review           10.5 KB   59 ms    7    6    86%
-  page-0292   magazine              11.0 KB   49 ms    5    4    80%
-  page-0293   classifieds           11.9 KB   58 ms    5    4    80%
-  page-0294   comparison            10.8 KB   41 ms    6    6   100%
-  page-0295   news_publication       9.4 KB   42 ms    6    6   100%
-  page-0296   blog                   9.2 KB   39 ms    4    4   100%
-  page-0297   online_store          11.5 KB   39 ms    8    8   100%
-  page-0298   product_review         8.4 KB   38 ms    3    3   100%
-  page-0299   search_engine         12.2 KB   47 ms   10    9    90%
-  page-0300   social_media_feed      5.9 KB   27 ms    1    1   100%
+  page-0291   book_review           10.5 KB   55 ms    7    6    86%
+  page-0292   magazine              11.0 KB   59 ms    5    4    80%
+  page-0293   classifieds           11.9 KB   52 ms    5    4    80%
+  page-0294   comparison            10.8 KB   51 ms    6    6   100%
+  page-0295   news_publication       9.4 KB   39 ms    6    6   100%
+  page-0296   blog                   9.2 KB   55 ms    4    4   100%
+  page-0297   online_store          11.5 KB   78 ms    8    8   100%
+  page-0298   product_review         8.4 KB   54 ms    3    3   100%
+  page-0299   search_engine         12.2 KB   60 ms   10    9    90%
+  page-0300   social_media_feed      5.9 KB   46 ms    1    1   100%
 
 
 ┌──────────────────────────────────────────────────────────────────────────────┐
