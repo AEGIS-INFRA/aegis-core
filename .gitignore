@@ -5,3 +5,4 @@ demo-dist/
 .env
 coverage/
 memory/
+__pycache__/
