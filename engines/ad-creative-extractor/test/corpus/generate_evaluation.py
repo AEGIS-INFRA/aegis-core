@@ -383,10 +383,6 @@ def render(d: dict) -> str:
     for t in weakest:
         A(type_row(t))
     A("")
-    A('    promotional_badge instances are two-word spans reading "New", "Sale" or')
-    A('    "Deal". Detecting those would cost more precision than it is worth; they')
-    A("    should probably be accepted as out of reach.")
-    A("")
     A("")
 
     # --- 6 per-page ---

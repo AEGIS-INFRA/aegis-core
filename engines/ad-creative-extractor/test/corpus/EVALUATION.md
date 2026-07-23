@@ -188,9 +188,6 @@ $ npm run corpus:scan
     sponsored_navigation_… .      1/4    25.0%   ██▌
     promotional_badge ......      1/9    11.1%   █▏
 
-    promotional_badge instances are two-word spans reading "New", "Sale" or
-    "Deal". Detecting those would cost more precision than it is worth; they
-    should probably be accepted as out of reach.
 
 
 ┌──────────────────────────────────────────────────────────────────────────────┐
