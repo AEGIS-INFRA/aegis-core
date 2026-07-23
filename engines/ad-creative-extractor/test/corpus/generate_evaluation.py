@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenerate test/corpus/EVALUATION.md from a live run.
+"""Write a timestamped evaluation dump from a live run.
 
 Runs the corpus validator, pytest, the vitest suite and the 300-page detection
 scan, captures their real output, and renders the evaluation dump. The section
@@ -27,7 +27,6 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent           # …/test/corpus
 ENGINE = HERE.parent.parent                       # …/ad-creative-extractor
 CORPUS = ENGINE / "promotion-test-corpus"
-OUT = HERE / "EVALUATION.md"
 
 ANSI = re.compile(r"\x1b\[[0-9;]*m")
 BOX_W = 80          # full box width
@@ -173,11 +172,11 @@ def collect() -> dict:
     }
 
     res = json.loads((HERE / "results.json").read_text(encoding="utf-8"))
-    now = datetime.datetime.now(datetime.timezone.utc).strftime(
-        "%Y-%m-%dT%H:%M:%SZ"
-    )
+    dt = datetime.datetime.now(datetime.timezone.utc)
     return {
-        "now": now, "env": env, "checks": checks, "vpages": vpages,
+        "now": dt.strftime("%Y-%m-%dT%H:%M:%SZ"),   # ISO, shown in the header
+        "stamp": dt.strftime("%Y_%m_%d_%H_%M_%S"),  # underscored, for the filename
+        "env": env, "checks": checks, "vpages": vpages,
         "pyt_pass": pyt_pass, "pyt_time": pyt_time,
         "check": check, "scan": scan_info, "res": res,
     }
@@ -432,10 +431,13 @@ def render(d: dict) -> str:
 
 def main() -> int:
     data = collect()
-    OUT.write_text(render(data), encoding="utf-8", newline="\n")
+    # One timestamped file per run rather than overwriting a single dump, so each
+    # run is kept as its own snapshot.
+    out = HERE / f"EVALUATION_{data['stamp']}.md"
+    out.write_text(render(data), encoding="utf-8", newline="\n")
     agg = data["res"]["aggregate"]
     print(
-        f"wrote {OUT.relative_to(ENGINE)} — "
+        f"wrote {out.relative_to(ENGINE)} — "
         f"{agg['accuracy'] * 100:.2f}% accuracy, "
         f"{agg['precision'] * 100:.2f}% precision",
         file=sys.stderr,
