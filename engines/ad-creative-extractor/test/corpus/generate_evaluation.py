@@ -266,7 +266,7 @@ def render(d: dict) -> str:
     A("")
 
     # --- 2 corpus integrity ---
-    A(box("2 · CORPUS INTEGRITY", "does the dataset describe itself correctly?"))
+    A(box("2 · CORPUS INTEGRITY"))
     A("")
     A("$ cd promotion-test-corpus && python generator/validators.py")
     A(f"VALIDATION PASSED · {d['checks']} checks across {d['vpages']} pages.")
@@ -280,13 +280,10 @@ def render(d: dict) -> str:
     A("." * int(d["pyt_pass"]) + " " * max(1, 55 - int(d["pyt_pass"])) + "[100%]")
     A(f"{d['pyt_pass']} passed in {d['pyt_time']}s")
     A("")
-    A("   This proves only that the CORPUS is self-consistent. It says nothing about")
-    A("   the extractor. Section 4 is the part that tests the extractor.")
-    A("")
     A("")
 
     # --- 3 unit suite ---
-    A(box("3 · UNIT & INTEGRATION SUITE", "does the code behave?"))
+    A(box("3 · UNIT & INTEGRATION SUITE"))
     A("")
     A("$ npx tsc --noEmit")
     A("(clean — no type errors)" if d["check"]["tsc_ok"]
@@ -306,14 +303,10 @@ def render(d: dict) -> str:
     A(f"      Tests  {d['check']['tests']} passed ({d['check']['tests']})")
     A(f"   Duration  {d['check']['duration']}s")
     A("")
-    A("   The wall-clock perf-budget suite is excluded here — it is a timing")
-    A("   benchmark, not a correctness check, and flakes under load. The full")
-    A("   commit gate is `npm run check`, which adds it.")
-    A("")
     A("")
 
     # --- 4 detection scan ---
-    A(box("4 · CORPUS DETECTION SCAN", "does it find real ads?"))
+    A(box("4 · CORPUS DETECTION SCAN"))
     A("")
     A("$ npm run corpus:scan")
     A("")
@@ -340,18 +333,13 @@ def render(d: dict) -> str:
     A(dotted("detected ads", agg["detected"]))
     A(dotted("ACCURACY (recall)",
              f"{agg['accuracy'] * 100:.2f}%   {bar(agg['accuracy'])}"))
-    A(f"{'':45}└ {missed} instances missed")
     A("")
     A(rule("PRECISION"))
     A(dotted("detections emitted", agg["emitted"]))
-    A(dotted("  exact", f"{k['exact']:<6}   on, or inside, an annotated root"))
-    A(dotted("  container",
-             f"{k['container']:<6}   encloses a root — right region,"))
-    A(f"{'':47}too coarse, not a false positive")
-    A(dotted("  distractor",
-             f"{k['distractor']:<6}   fired on a declared NON-ad"))
-    A(dotted("  spurious",
-             f"{k['spurious']:<6}   matched nothing annotated"))
+    A(dotted("  exact", k["exact"]))
+    A(dotted("  container", k["container"]))
+    A(dotted("  distractor", k["distractor"]))
+    A(dotted("  spurious", k["spurious"]))
     A(dotted("PRECISION (exact / emitted)",
              f"{agg['precision'] * 100:.2f}%   {bar(agg['precision'])}"))
     A("")
