@@ -9,7 +9,7 @@ Spec lives in `docs/project-plan/Ad_Creative_Extractor_Roadmap.md`; current tick
 state in `PROGRESS.md`.
 
 **Evaluating this engine?** Start with
-the newest [`test/corpus/EVALUATION_*.md`](test/corpus/) — a terminal-style dump of
+[`test/corpus/EVALUATION_latest.md`](test/corpus/EVALUATION_latest.md) — a terminal-style dump of
 a real evaluation run: every command, its output, and detection accuracy and
 precision over 300 corpus pages. Regenerate it with:
 
@@ -51,11 +51,11 @@ in-process and reports pass/fail through vitest.
 
 | file | contents |
 |---|---|
-| [`test/corpus/EVALUATION_<timestamp>.md`](test/corpus/) | **shareable evaluation dump** — a terminal-style transcript with headline metrics, per-type and per-page breakdowns. One timestamped file per run of `generate_evaluation.py`. |
+| [`test/corpus/EVALUATION_latest.md`](test/corpus/EVALUATION_latest.md) | **shareable evaluation dump** — a terminal-style transcript with headline metrics, per-type and per-page breakdowns. Each run of `generate_evaluation.py` also writes a timestamped `EVALUATION_<timestamp>.md` snapshot. |
 | `test/corpus/results.md` | run summary, aggregate table, per-page table (300 rows), undetectable-type backlog, accuracy by type |
 | `test/corpus/results.json` | the same data, machine-readable for diffing runs |
 
-The newest `EVALUATION_*.md` is the one to send someone assessing the extractor; `results.md`
+`EVALUATION_latest.md` is the one to send someone assessing the extractor; `results.md`
 is the raw report the scan writes.
 
 ### Regenerating the evaluation dump
@@ -66,10 +66,10 @@ python test/corpus/generate_evaluation.py
 
 `generate_evaluation.py` runs the whole evaluation — the corpus validator, the
 pytest suite, `npm run check`, and the 300-page `npm run corpus:scan` — captures
-their real output, reads `results.json`, and writes a new timestamped `EVALUATION_<timestamp>.md` (it does not overwrite earlier runs). The section
+their real output, reads `results.json`, and writes a timestamped `EVALUATION_<timestamp>.md` snapshot plus a stable `EVALUATION_latest.md` mirror of the newest run. The section
 structure is fixed in the script; only the numbers come from the run, so the dump
 cannot silently drift from reality. Run it after any change that moves the metrics,
-then commit the new `EVALUATION_*.md`. It takes ~80 seconds and needs the
+then commit the new `EVALUATION_*.md` files. It takes ~80 seconds and needs the
 full toolchain (Node/npm plus a Python venv with the corpus `requirements.txt`).
 
 Both are committed. Re-run `npm run corpus:scan` and commit the updated

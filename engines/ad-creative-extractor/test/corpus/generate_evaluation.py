@@ -431,13 +431,16 @@ def render(d: dict) -> str:
 
 def main() -> int:
     data = collect()
-    # One timestamped file per run rather than overwriting a single dump, so each
-    # run is kept as its own snapshot.
+    content = render(data)
+    # One timestamped file per run keeps each run as its own snapshot; a stable
+    # EVALUATION_latest.md always mirrors the most recent run, so a link (README,
+    # a bookmark) never goes stale.
     out = HERE / f"EVALUATION_{data['stamp']}.md"
-    out.write_text(render(data), encoding="utf-8", newline="\n")
+    out.write_text(content, encoding="utf-8", newline="\n")
+    (HERE / "EVALUATION_latest.md").write_text(content, encoding="utf-8", newline="\n")
     agg = data["res"]["aggregate"]
     print(
-        f"wrote {out.relative_to(ENGINE)} — "
+        f"wrote {out.relative_to(ENGINE)} (+ EVALUATION_latest.md) — "
         f"{agg['accuracy'] * 100:.2f}% accuracy, "
         f"{agg['precision'] * 100:.2f}% precision",
         file=sys.stderr,
