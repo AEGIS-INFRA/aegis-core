@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write a timestamped evaluation dump from a live run.
+"""Write a timestamped evaluation dump (plain text) from a live run.
 
 Runs the corpus validator, pytest, the vitest suite and the 300-page detection
 scan, captures their real output, and renders the evaluation dump. The section
@@ -221,9 +221,6 @@ def render(d: dict) -> str:
     A = L.append
 
     # --- front matter ---
-    A("# AEGIS · Ad Creative Extractor — Evaluation Dump")
-    A("")
-    A("```")
     A("╔══════════════════════════════════════════════════════════════════════════════╗")
     A("║                                                                              ║")
     A("║   █▀▀█ █▀▀ █▀▀▀ ▀█▀ █▀▀       AD CREATIVE EXTRACTOR                          ║")
@@ -424,7 +421,6 @@ def render(d: dict) -> str:
     A("")
     A("  The corpus is deterministic. Regenerate it byte-for-byte with:")
     A("    python generator/generate.py --count 300 --seed 20260720 --validate")
-    A("```")
     A("")
     return "\n".join(L)
 
@@ -435,12 +431,12 @@ def main() -> int:
     # One timestamped file per run keeps each run as its own snapshot; a stable
     # EVALUATION_latest.md always mirrors the most recent run, so a link (README,
     # a bookmark) never goes stale.
-    out = HERE / f"EVALUATION_{data['stamp']}.md"
+    out = HERE / f"EVALUATION_{data['stamp']}.txt"
     out.write_text(content, encoding="utf-8", newline="\n")
-    (HERE / "EVALUATION_latest.md").write_text(content, encoding="utf-8", newline="\n")
+    (HERE / "EVALUATION_latest.txt").write_text(content, encoding="utf-8", newline="\n")
     agg = data["res"]["aggregate"]
     print(
-        f"wrote {out.relative_to(ENGINE)} (+ EVALUATION_latest.md) — "
+        f"wrote {out.relative_to(ENGINE)} (+ EVALUATION_latest.txt) — "
         f"{agg['accuracy'] * 100:.2f}% accuracy, "
         f"{agg['precision'] * 100:.2f}% precision",
         file=sys.stderr,
