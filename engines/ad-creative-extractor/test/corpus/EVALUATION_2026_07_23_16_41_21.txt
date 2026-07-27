@@ -1,6 +1,3 @@
-# AEGIS · Ad Creative Extractor — Evaluation Dump
-
-```
 ╔══════════════════════════════════════════════════════════════════════════════╗
 ║                                                                              ║
 ║   █▀▀█ █▀▀ █▀▀▀ ▀█▀ █▀▀       AD CREATIVE EXTRACTOR                          ║
@@ -255,4 +252,4 @@ $ npm run corpus:scan
 
   The corpus is deterministic. Regenerate it byte-for-byte with:
     python generator/generate.py --count 300 --seed 20260720 --validate
-```
+
