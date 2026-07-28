@@ -28,3 +28,7 @@ public/assets/*.litertlm
 
 # MediaPipe WASM runtime — copied from node_modules at setup
 public/wasm/
+
+# MediaPipe IIFE build — copied from node_modules at setup, loaded by the
+# classic worker via importScripts
+public/mediapipe/

@@ -60,6 +60,20 @@ header p {
   font-size: 14px;
 }
 
+/* Empty until the worker reports the adapter, so it collapses rather than
+   leaving a gap on load. */
+header p.adapter {
+  margin: 6px 0 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text-h);
+  opacity: 0.7;
+}
+
+header p.adapter:empty {
+  display: none;
+}
+
 header code {
   font-family: var(--mono);
   font-size: 13px;

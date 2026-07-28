@@ -8,7 +8,9 @@
     "build": "vite build",
     "preview": "vite preview",
     "setup:wasm": "node -e \"require('fs').cpSync('node_modules/@mediapipe/tasks-genai/wasm','public/wasm',{recursive:true})\"",
-    "postinstall": "npm run setup:wasm"
+    "setup:mediapipe": "node -e \"require('fs').cpSync('node_modules/@mediapipe/tasks-genai/genai_bundle.js','public/mediapipe/genai_bundle.js')\"",
+    "setup": "npm run setup:wasm && npm run setup:mediapipe",
+    "postinstall": "npm run setup"
   },
   "devDependencies": {
     "vite": "^8.1.1"
