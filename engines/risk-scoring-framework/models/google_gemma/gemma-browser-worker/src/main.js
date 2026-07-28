@@ -4,6 +4,7 @@ document.querySelector("#app").innerHTML = `
   <header>
     <h1>Gemma in the browser</h1>
     <p>Runs <code>gemma-3n-E2B-it-int4-Web</code> on-device via MediaPipe + WebGPU, off the main thread.</p>
+    <p id="adapter" class="adapter"></p>
   </header>
 
   <textarea id="prompt" placeholder="Ask Gemma something..."></textarea>
@@ -24,6 +25,7 @@ const input = document.querySelector("#prompt");
 const button = document.querySelector("#run");
 const output = document.querySelector("#output");
 const status = document.querySelector("#status");
+const adapter = document.querySelector("#adapter");
 
 // Centralised so "ready", "done" and "error" all flip the same state.
 function setBusy(busy, statusText) {
@@ -35,6 +37,10 @@ worker.onmessage = (event) => {
   const message = event.data;
 
   switch (message.type) {
+    case "adapter":
+      adapter.textContent = `GPU: ${message.text}`;
+      break;
+
     case "ready":
       setBusy(false, "Model ready");
       break;

@@ -14,6 +14,34 @@ importScripts("/mediapipe/genai_bundle.js");
 
 const { FilesetResolver, LlmInference } = GenAI;
 
+// Report which GPU we actually landed on, before the model load buries it.
+// On Windows, Chrome ignores requestAdapter's powerPreference entirely
+// (crbug.com/369219127), so a laptop with a discrete card can still be handed
+// integrated graphics — worth knowing before blaming the model for being slow.
+// Also turns "no WebGPU at all" into a readable message rather than whatever
+// MediaPipe throws several layers down.
+async function describeAdapter() {
+  if (!navigator.gpu) {
+    throw new Error("WebGPU is unavailable in this browser — check chrome://gpu");
+  }
+
+  const adapter = await navigator.gpu.requestAdapter();
+  if (!adapter) {
+    throw new Error("No WebGPU adapter available — check chrome://gpu");
+  }
+
+  const { vendor = "?", architecture = "?" } = adapter.info ?? {};
+  const { maxBufferSize, maxStorageBufferBindingSize } = adapter.limits;
+  const gib = (n) => `${(n / 1024 ** 3).toFixed(2)} GiB`;
+
+  const summary =
+    `${vendor} ${architecture} · maxBuffer ${gib(maxBufferSize)} · ` +
+    `maxStorageBinding ${gib(maxStorageBufferBindingSize)}`;
+
+  console.info(`[gemma] WebGPU adapter: ${summary}`);
+  self.postMessage({ type: "adapter", text: summary });
+}
+
 let llm = null;
 // Holds the in-flight load Promise (null when idle). Using a Promise instead of a
 // boolean flag de-dupes concurrent load calls AND lets callers await the same load,
@@ -25,6 +53,8 @@ async function loadModel() {
   if (loading) return loading;
 
   loading = (async () => {
+    await describeAdapter();
+
     // Serve the WASM locally from public/wasm (copied verbatim from
     // node_modules/@mediapipe/tasks-genai/wasm) so the binary always matches the
     // JS glue. Re-copy via `npm run setup` after upgrading the package.
