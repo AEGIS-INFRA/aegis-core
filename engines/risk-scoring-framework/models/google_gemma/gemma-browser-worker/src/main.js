@@ -60,6 +60,19 @@ worker.onmessage = (event) => {
   }
 };
 
+// The worker reports its own failures over postMessage, but a worker that never
+// starts — bad URL, syntax error, importScripts 404 — cannot report anything.
+// Without these the UI sits on "Loading model..." forever and nothing surfaces.
+worker.onerror = (event) => {
+  // event.message is empty for cross-origin failures; fall back to the filename.
+  const detail = event.message || event.filename || "failed to start";
+  setBusy(false, `Error: worker ${detail}`);
+};
+
+worker.onmessageerror = () => {
+  setBusy(false, "Error: worker sent an undeserialisable message");
+};
+
 // Disabled until the (3 GB) model has finished loading.
 setBusy(true, "Loading model...");
 worker.postMessage({ type: "load" });
