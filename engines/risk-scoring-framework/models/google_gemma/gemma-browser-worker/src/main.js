@@ -27,8 +27,35 @@ const output = document.querySelector("#output");
 const status = document.querySelector("#status");
 const adapter = document.querySelector("#adapter");
 
-// Centralised so "ready", "done" and "error" all flip the same state.
+// A cold load pulls ~2.8 GB of weights and MediaPipe exposes no progress
+// callback, so the only honest signal we can give is a running clock. Without
+// it a slow load is indistinguishable from a hung one.
+let tickerId = null;
+let startedAt = 0;
+
+const secondsSince = () => ((performance.now() - startedAt) / 1000).toFixed(1);
+
+function startTicker(label) {
+  stopTicker();
+  startedAt = performance.now();
+  const tick = () => (status.textContent = `${label} ${secondsSince()}s`);
+  tick();
+  tickerId = setInterval(tick, 500);
+}
+
+// Returns the final elapsed reading so callers can bake it into their message.
+function stopTicker() {
+  if (tickerId !== null) {
+    clearInterval(tickerId);
+    tickerId = null;
+  }
+  return secondsSince();
+}
+
+// Centralised so "ready", "done" and "error" all flip the same state. Always
+// stops the ticker first, otherwise the next tick overwrites statusText.
 function setBusy(busy, statusText) {
+  stopTicker();
   button.disabled = busy;
   if (statusText !== undefined) status.textContent = statusText;
 }
@@ -42,12 +69,12 @@ worker.onmessage = (event) => {
       break;
 
     case "ready":
-      setBusy(false, "Model ready");
+      setBusy(false, `Model ready in ${stopTicker()}s`);
       break;
 
     case "start":
       output.textContent = "";
-      status.textContent = "Generating...";
+      startTicker("Generating...");
       break;
 
     case "token":
@@ -57,7 +84,7 @@ worker.onmessage = (event) => {
 
     case "done":
       // Re-enable only now, so a second prompt can't overlap an in-flight one.
-      setBusy(false, "Done");
+      setBusy(false, `Done in ${stopTicker()}s`);
       break;
 
     case "error":
@@ -79,8 +106,9 @@ worker.onmessageerror = () => {
   setBusy(false, "Error: worker sent an undeserialisable message");
 };
 
-// Disabled until the (3 GB) model has finished loading.
-setBusy(true, "Loading model...");
+// Disabled until the (2.8 GB) model has finished loading.
+setBusy(true);
+startTicker("Loading model...");
 worker.postMessage({ type: "load" });
 
 button.addEventListener("click", () => {
