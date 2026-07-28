@@ -1,24 +1,31 @@
 # aegis-core
 
-The shared detection and moderation engine used by all AEGIS products.
+The shared detection and moderation engine used by all AEGIS products. Open source, local-first: all inference runs on-device by default.
 
 ## Overview
 
-`aegis-core` evaluates content against rule-based policies and AI signal outputs, returning consistent moderation outcomes: `allow`, `label`, `blur`, `block`, or `report`.
+`aegis-core` evaluates advertising and promotional content against rule-based
+policies and AI signal outputs, returning a consistent moderation outcome:
+`allow`, `label`, `blur`, `block`, `escalate`, or `report`.
+
+This repository is the engine. The integration SDK that embeds it ships
+separately as `@aegis/sdk`.
 
 ## Packages
+
+Listed in pipeline order.
 
 | Package | Description |
 |---|---|
 | `@aegis-core/shared-types` | Core interfaces and types used across all packages |
-| `@aegis-core/safety-taxonomy` | Harm category definitions and risk tier mappings |
-| `@aegis-core/rules` | Declarative rule definitions and default ruleset |
-| `@aegis-core/policy-engine` | Evaluates content against rules to produce moderation outcomes |
-| `@aegis-core/risk-scoring` | Aggregates signals into a numeric risk score |
-| `@aegis-core/explainability` | Generates human-readable reasons for moderation decisions |
+| `@aegis-core/safety-taxonomy` | Harm category definitions and risk tier mappings; canonical source of `HarmCategory` |
 | `@aegis-core/text-signals` | Text-based content detectors |
 | `@aegis-core/image-signals` | Image-based content detectors |
 | `@aegis-core/domain-reputation` | Domain and URL risk lookup |
+| `@aegis-core/risk-scoring` | Hosts detection modules, fuses their results into a risk score |
+| `@aegis-core/rules` | Declarative rule definitions and default ruleset |
+| `@aegis-core/policy-engine` | Maps risk to a binding moderation decision |
+| `@aegis-core/explainability` | Generates human-readable reasons for moderation decisions |
 
 ## Getting Started
 
@@ -28,9 +35,10 @@ npm run build
 npm test
 ```
 
-## Architecture
+## Documentation
 
-See [docs/architecture](./docs/architecture) for system design and decision records.
+- [Wiki](https://github.com/AEGIS-INFRA/.github/wiki) — architecture, contracts, and component deep-dives
+- [docs/architecture](./docs/architecture) — system design and decision records
 
 ## License
 
