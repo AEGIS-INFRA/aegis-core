@@ -16,9 +16,9 @@ document.querySelector("#app").innerHTML = `
   <div id="output"></div>
 `;
 
-const worker = new Worker(new URL("./gemma.worker.js", import.meta.url), {
-  type: "module",
-});
+// Deliberately a classic worker (no `type: "module"`) — MediaPipe's WASM glue
+// only reaches the global scope via importScripts. See gemma.worker.js.
+const worker = new Worker(new URL("./gemma.worker.js", import.meta.url));
 
 const input = document.querySelector("#prompt");
 const button = document.querySelector("#run");

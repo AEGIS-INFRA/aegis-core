@@ -1,4 +1,18 @@
-import { FilesetResolver, LlmInference } from "@mediapipe/tasks-genai";
+// This is a CLASSIC worker, not a module worker, and that is load-bearing.
+//
+// MediaPipe loads its WASM glue by calling importScripts(), and then reads the
+// factory off the global as `self.ModuleFactory`. The glue declares it as a
+// bare `var ModuleFactory = ...` with no ESM export, so it only reaches the
+// global when evaluated as a classic script. In a module worker importScripts()
+// exists but throws TypeError, and MediaPipe falls back to import() — where the
+// `var` stays module-scoped, self.ModuleFactory is never set, and loading dies
+// with "ModuleFactory not set."
+//
+// So: no ESM imports in this file. Pull the library in as a classic script too,
+// via its IIFE build, which exposes the global `GenAI`.
+importScripts("/mediapipe/genai_bundle.js");
+
+const { FilesetResolver, LlmInference } = GenAI;
 
 let llm = null;
 // Holds the in-flight load Promise (null when idle). Using a Promise instead of a
@@ -12,9 +26,13 @@ async function loadModel() {
 
   loading = (async () => {
     // Serve the WASM locally from public/wasm (copied verbatim from
-    // node_modules/@mediapipe/tasks-genai/wasm). This guarantees the WASM matches
-    // the bundled JS glue exactly — a CDN version drift was throwing
-    // "ModuleFactory not set". Re-copy via `npm run setup:wasm` after upgrades.
+    // node_modules/@mediapipe/tasks-genai/wasm) so the binary always matches the
+    // JS glue. Re-copy via `npm run setup` after upgrading the package.
+    //
+    // These files must stay OUT of the module graph: importScripts() fetches
+    // them as plain URLs, whereas an import() of anything under public/ makes
+    // Vite append `?import` and answer 500 ("should not be imported from source
+    // code"). Classic worker + public/ is the combination that works.
     const genai = await FilesetResolver.forGenAiTasks("/wasm");
 
     return LlmInference.createFromOptions(genai, {
