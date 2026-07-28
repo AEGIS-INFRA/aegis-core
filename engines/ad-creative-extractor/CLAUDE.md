@@ -38,5 +38,5 @@ npm run build      # dist/ (ESM + CJS + d.ts)
 
 - One ticket (or one sub-step) per session. Don't wander into adjacent tickets.
 - Every commit must pass `npm run check`. Never commit red.
-- Commit format: `type(scope): summary` — e.g. `feat(contracts): add AdCandidate interface`.
-- End of session: update `PROGRESS.md`, then commit the doc update as `docs(progress): …`.
+- Commit format: `type[scope]: summary` — e.g. `feat[contracts]: add AdCandidate interface`. Square brackets, not parentheses.
+- End of session: update `PROGRESS.md`, then commit the doc update as `docs[progress]: …`.

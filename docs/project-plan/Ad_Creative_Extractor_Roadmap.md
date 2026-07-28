@@ -293,7 +293,7 @@ The build follows the execution plan in §10, in order, as a series of **small, 
 
 - **One ticket sub-step per commit.** If a ticket is large, split it across commits. A reviewer should understand any diff in ~2 minutes.
 - **Every commit must pass `npm run check`** (typecheck + tests). A pre-commit hook enforces this (`git config core.hooksPath .githooks` once per clone). **Never commit red.**
-- **Conventional Commits:** `type(scope): summary`, where `type ∈ feat|fix|test|refactor|docs|chore|perf` and `scope` is the module (`contracts`, `scoring`, `detection`, `pipeline`, …). Reference the ticket in the body, e.g. `Ticket 2.2`.
+- **Commit format:** `type[scope]: summary` — square brackets, not parentheses — where `type ∈ feat|fix|test|refactor|docs|chore|perf` and `scope` is the module (`contracts`, `scoring`, `detection`, `pipeline`, …). Reference the ticket in the body, e.g. `Ticket 2.2`.
 - **Working code only.** No WIP commits, no commented-out code, no stray `console.log`.
 
 ### Definition of "shipped" (every ticket)
@@ -314,7 +314,7 @@ Merged, behind a green check, with unit tests for the new behavior, exported fro
 
 **End of session (or when a ticket completes)**
 1. Update §9: tick the ticket, move the **next-ticket pointer**, add a one-line session-log entry (date · what shipped · any decision/blocker).
-2. Commit that doc update: `docs(progress): …`.
+2. Commit that doc update: `docs[progress]: …`.
 3. Safe to stop here. The next session reconstructs all context from this file + git history.
 
 ### Commands

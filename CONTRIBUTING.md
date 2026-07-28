@@ -46,4 +46,12 @@ Never introduce circular dependencies between packages.
 
 ## Commit Style
 
-Use conventional commits: `feat:`, `fix:`, `docs:`, `chore:`, `test:`.
+Format is `type[scope]: summary` — square brackets, not parentheses — where
+`type ∈ feat|fix|test|refactor|docs|chore|perf` and `scope` is the module or
+engine the change touches. The scope is optional for repo-wide changes.
+
+```
+feat[contracts]: add AdCandidate interface
+fix[detector]: disclosure proximity — spurious 83 -> 0
+docs: correct dependency order
+```
