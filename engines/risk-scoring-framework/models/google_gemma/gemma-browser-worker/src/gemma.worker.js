@@ -97,7 +97,12 @@ self.onmessage = async (event) => {
     }
 
     if (type === "generate") {
-      await loadModel();
+      // Use the returned instance rather than the `llm` global. Both are the
+      // same object today, but only because the initiating call assigns the
+      // global in a continuation that happens to be queued before this one —
+      // a microtask-ordering detail, not a guarantee. A "generate" arriving
+      // mid-load takes the `return loading` path and must not depend on it.
+      const model = await loadModel();
 
       self.postMessage({ type: "start" });
 
@@ -106,7 +111,7 @@ self.onmessage = async (event) => {
       // only streams chunks; completion is signalled once, after it resolves.
       // NOTE: `partialResult` is the new chunk (a delta), not the full text —
       // the main thread must append chunks, not replace.
-      await llm.generateResponse(prompt, (partialResult, done) => {
+      await model.generateResponse(prompt, (partialResult, done) => {
         self.postMessage({ type: "token", text: partialResult, done });
       });
 
