@@ -1,0 +1,8 @@
+# Only what the repository root .gitignore does not already cover.
+# Root already ignores: node_modules/, dist/, *.tsbuildinfo, .env, coverage/, __pycache__/
+
+.venv/
+
+# Generated intermediates. Production artifacts under artifacts/classifier/ are
+# committed deliberately when a milestone releases them.
+training/artifacts/
