@@ -1,0 +1,19 @@
+[project]
+name = "scam-classifier-training"
+version = "0.1.0"
+description = "Training, evaluation, and export pipeline for the AEGIS scam classifier"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.14",
+    "pandas>=2.2",
+    "scikit-learn>=1.5",
+    "onnx>=1.17",
+    "onnxruntime>=1.20",
+]
+
+# Nothing here is published or installed as a distribution. Scripts run as
+# `python -m training.scripts.<name>` from this directory, so uv only needs to
+# manage the environment.
+[tool.uv]
+package = false

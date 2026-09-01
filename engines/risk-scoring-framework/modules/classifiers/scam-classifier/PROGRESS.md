@@ -5,15 +5,34 @@ to read `CLAUDE.md` and this file and know exactly where the project stands.
 
 ## Current milestone
 
-**Milestone 0 — Engineering Contract.**
+**Milestone 1 — Repository and Browser Skeleton.**
 
-Define what is being built, before any model or optimization code exists.
+Establish the smallest practical development environment. No classifier yet.
 
 ## Status
 
-Approved 2026-09-01.
+Ready for review.
 
 ## Completed
+
+### Milestone 1
+
+- `pyproject.toml` — Python 3.12+, uv-managed, with numpy, scipy, pandas,
+  scikit-learn, onnx, and onnxruntime. Marked `package = false`; nothing is published,
+  scripts run as `python -m training.scripts.<name>`.
+- `training/` package skeleton — `src/` for the importable library, `scripts/` for thin
+  CLI entry points, `data/` for source datasets and frozen splits. No logic yet.
+- Project `.gitignore` adding only what the repository root misses (`.venv/`,
+  `training/artifacts/`).
+- Web workspace — `package.json`, `tsconfig.json`, `vite.config.ts`. Vite 8 and
+  TypeScript, no ONNX Runtime until it is needed.
+- `web/index.html` and `web/src/ui/main.ts` — minimal page with a textarea and a
+  result area.
+- `web/src/worker/protocol.ts` and `web/src/worker/classifier.worker.ts` — the Worker
+  message contract and a placeholder classifier returning a fixed result.
+- `README.md`, and the `Commands` section of `CLAUDE.md`.
+
+### Milestone 0
 
 - Created the project at
   `engines/risk-scoring-framework/modules/classifiers/scam-classifier`.
@@ -37,6 +56,22 @@ No code, no dependencies, no package configuration. Milestone 0 is documentation
 
 ## Acceptance checks
 
+### Milestone 1
+
+| Check | Result |
+|---|---|
+| `python -c "import training, training.src, training.scripts"` | package imports OK |
+| `npm run typecheck` | clean |
+| `npm run build` | built in 150 ms — `index.html` 1.66 kB, page chunk 1.41 kB, worker chunk 0.18 kB |
+| `npm audit` | 0 vulnerabilities |
+| `npm run dev` → `http://localhost:5173/` | serves page, UI module, and worker module (HTTP 200) |
+| Browser: type text into the page | Worker responds; page renders `label: legitimate`, `probability: 0.500`, `total: 0.00 ms` |
+
+The browser check was run in Chrome against the dev server. This is the milestone
+acceptance criterion and it passes.
+
+### Milestone 0
+
 Milestone 0 is accepted if the documentation alone answers these questions. Each is
 answerable from the file listed.
 
@@ -53,6 +88,28 @@ answerable from the file listed.
 No executable checks exist at this milestone; there is nothing to run yet.
 
 ## Decisions
+
+### Milestone 1
+
+- **Not wired into the root build.** Root `workspaces` is `packages/*`, `engines/*`,
+  which does not match this nested path, and root `tsconfig.json` references only
+  `packages/*` — `ad-creative-extractor` is already excluded. Staying self-contained
+  follows existing precedent rather than inventing one. `npm install` runs here.
+- **Vite 8, not Vite 5.** Vite 5 pulls an esbuild version with a dev-server advisory
+  (GHSA-67mh-4wv8-2f99). Upgrading cleared it: `npm audit` reports 0 vulnerabilities.
+- **`uv` + `pyproject.toml`, not `requirements.txt`.** The repository's only other
+  Python (`promotion-test-corpus/generator/`) uses `requirements.txt`, but that is a
+  script folder; this is a real training package and the project spec prefers uv.
+- **Worker scope typed locally.** TypeScript's `DOM` and `WebWorker` libs cannot both
+  be enabled, so `classifier.worker.ts` declares the narrow interface it uses instead.
+  This is stricter than the real global — `postMessage` only accepts a response.
+- **Requests carry an id.** Typing fires many requests and `postMessage` gives no
+  ordering guarantee, so the page ignores responses that are not the newest request.
+- **Commit prefix.** This project prefixes every commit with
+  `[risk_scoring][classifiers][scam]`. Milestone 0's commits predate the convention
+  and were not rewritten.
+
+### Milestone 0
 
 - **Project location.** Lives under `modules/classifiers/` inside the existing
   `risk-scoring-framework` engine rather than as a new top-level repository. The
@@ -84,6 +141,9 @@ No executable checks exist at this milestone; there is nothing to run yet.
 
 ## Known issues
 
+- **The privacy acceptance check has not been run.** Milestone 8 owns it: with a
+  production build and assets loaded, classifying text must issue no network request.
+  A dev-server check would be meaningless — Vite fetches modules on every change.
 - **Case-conversion parity is asserted, not proven.** Python's `str.lower()` and
   JavaScript's `toLowerCase()` are believed to agree, including on final sigma, but
   this has not been tested. Fixtures must cover `İ` (U+0130), `ß`, `Σ`/`ς`, and Turkish
@@ -105,18 +165,23 @@ asset size < 500 KiB (~280 KiB stretch), warm P90 < 15 ms (~10 ms stretch), star
 
 ## Next milestone
 
-**Milestone 1 — Repository and Browser Skeleton.**
+**Milestone 2 — Dataset and Evaluation Pipeline.**
 
-Smallest practical development environment: Python workspace, TypeScript/Vite web
-workspace, Web Worker, minimal page, `.gitignore`, development commands. No classifier
-— the Worker returns a placeholder result.
+Reproducible data handling and metrics before serious model work. Schema
+`id, text, label, source, category, split`; stable train/validation/test splits plus a
+dedicated hard-negative evaluation set; splits must not silently reshuffle between
+runs.
 
-Acceptance: the dev command launches the app, and typing text returns a dummy
-classification through the Worker.
+Acceptance: a dataset report command prints useful corpus statistics. No trained model
+required.
 
-Not started. Milestone 0 is approved, so Milestone 1 is unblocked.
+Not started. Awaiting approval of Milestone 1.
 
 ## Session log (newest first)
+
+**2026-09-01 — Milestone 1.** Built the training and web workspaces, the minimal page,
+and the placeholder Worker round-trip. Verified in Chrome against the dev server.
+Five commits, presented for review.
 
 **2026-09-01 — Milestone 0 approved.** Verified the branch is fully synced with
 `origin/feat/risk-scoring/scam-classifier-contract` before approval.

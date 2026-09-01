@@ -60,6 +60,9 @@ Full text in the roadmap, §5.
 - The IDF formula — scikit-learn smoothed, so exported values match training.
 - Dataset splits. Do not reshuffle between runs.
 - The manifest as the single home for threshold, temperature, feature counts, and scales.
+- The `tsconfig.json` lib list. TypeScript's `DOM` and `WebWorker` libs conflict, so
+  only `DOM` is enabled and the Worker declares the narrow global shape it uses.
+  Adding `WebWorker` to fix a missing Worker type will break the page build instead.
 
 ## Parity requirement
 
@@ -131,22 +134,46 @@ stabilizes.
 
 ## Commits
 
-Short human titles: `Add character n-gram features`, `Prune text features`,
-`Export linear model to ONNX`.
+Every commit in this project is prefixed, then a short human title:
 
-Not `Milestone 4 complete`, not `feat: implement comprehensive architecture`, not
-`Updates`.
+```
+[risk_scoring][classifiers][scam] Add character n-gram features
+[risk_scoring][classifiers][scam] Prune text features
+[risk_scoring][classifiers][scam] Export linear model to ONNX
+```
 
-This project uses plain titles rather than the conventional-commit prefixes used
-elsewhere in `aegis-core`. Roughly 1–4 commits per milestone — one coherent change
-each, neither one giant commit nor dozens of mechanical ones. Do not rewrite or squash
-approved commits.
+After the prefix, write an imperative summary of what changed. Not
+`Milestone 4 complete`, not `feat: implement comprehensive architecture`, not
+`Updates`. Do not put milestone numbers in the title unless the number genuinely
+adds clarity.
+
+The prefix is specific to this project; the rest of `aegis-core` uses
+conventional-commit or `type[scope]:` styles. The Milestone 0 commits predate this
+convention and keep their plain titles — approved commits are not rewritten.
+
+Roughly 1–5 commits per milestone, each a single coherent change that a reviewer can
+read in about two minutes. Neither one giant commit nor dozens of mechanical ones.
 
 Commits are authored by the repository owner. Do not add co-author trailers.
 
 ## Commands
 
-Established in Milestone 1. This section is updated as commands land — leave it
-accurate or empty, never aspirational.
+Run from this directory. It is **not** an npm workspace member — the root
+`workspaces` globs (`packages/*`, `engines/*`) do not reach this path — so `npm
+install` here creates a local `node_modules`.
 
-_None yet; Milestone 0 is documentation only._
+```bash
+npm install        # browser toolchain
+uv sync            # Python training environment
+
+npm run dev        # Vite dev server for the classifier page
+npm run build      # production build into dist/
+npm run preview    # serve the production build
+npm run typecheck  # tsc --noEmit
+npm run check      # gate before committing
+```
+
+Python entry points run as `python -m training.scripts.<name>` from this directory.
+None exist yet.
+
+This section is updated as commands land — leave it accurate, never aspirational.
