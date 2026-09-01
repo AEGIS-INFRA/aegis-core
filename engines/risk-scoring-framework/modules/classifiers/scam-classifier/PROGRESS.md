@@ -60,7 +60,8 @@ No code, no dependencies, no package configuration. Milestone 0 is documentation
 
 | Check | Result |
 |---|---|
-| `python -c "import training, training.src, training.scripts"` | package imports OK |
+| `uv sync` | resolved and installed 18 packages into `.venv` |
+| `uv run python -c "import numpy, scipy, pandas, sklearn, onnx, onnxruntime, training, ..."` | all import — Python 3.13.14, numpy 2.5.2, scipy 1.18.1, pandas 3.0.5, scikit-learn 1.9.0, onnx 1.22.0, onnxruntime 1.29.0 |
 | `npm run typecheck` | clean |
 | `npm run build` | built in 150 ms — `index.html` 1.66 kB, page chunk 1.41 kB, worker chunk 0.18 kB |
 | `npm audit` | 0 vulnerabilities |

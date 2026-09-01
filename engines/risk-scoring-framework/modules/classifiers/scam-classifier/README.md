@@ -34,8 +34,11 @@ uv sync         # Python training environment
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run check` | Typecheck (gate before committing) |
 
-Python entry points run as `python -m training.scripts.<name>` from this directory.
-None exist yet — they arrive with the dataset pipeline.
+Python entry points run as `uv run python -m training.scripts.<name>` from this
+directory. None exist yet — they arrive with the dataset pipeline.
+
+`uv.lock` is committed. Use `uv sync` to reproduce the exact environment; only run
+`uv lock` when deliberately changing dependencies.
 
 ## Layout
 
