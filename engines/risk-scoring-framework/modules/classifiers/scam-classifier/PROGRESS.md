@@ -11,7 +11,7 @@ Define what is being built, before any model or optimization code exists.
 
 ## Status
 
-Ready for review.
+Approved 2026-09-01.
 
 ## Completed
 
@@ -114,9 +114,12 @@ workspace, Web Worker, minimal page, `.gitignore`, development commands. No clas
 Acceptance: the dev command launches the app, and typing text returns a dummy
 classification through the Worker.
 
-Not started. Awaiting approval of Milestone 0.
+Not started. Milestone 0 is approved, so Milestone 1 is unblocked.
 
 ## Session log (newest first)
+
+**2026-09-01 — Milestone 0 approved.** Verified the branch is fully synced with
+`origin/feat/risk-scoring/scam-classifier-contract` before approval.
 
 **2026-09-01 — Milestone 0 rebased onto the real history.** The first attempt was
 committed on a local `main` that shares no ancestry with `origin/main` and nests the
