@@ -179,7 +179,12 @@ Python entry points run as `uv run python -m training.scripts.<name>` from this
 directory.
 
 ```bash
-uv run python -m training.scripts.dataset_report   # corpus statistics; non-zero if unfit to train on
+uv run python -m training.scripts.download_sources  # fetch the public corpora into training/data/raw/
+uv run python -m training.scripts.build_dataset     # build training/data/corpus.jsonl (offline)
+uv run python -m training.scripts.dataset_report    # corpus statistics; non-zero if unfit to train on
 ```
+
+Raw archives and the built corpus are gitignored. The build is deterministic, so
+rebuilding from the same archives reproduces the corpus byte for byte.
 
 This section is updated as commands land — leave it accurate, never aspirational.

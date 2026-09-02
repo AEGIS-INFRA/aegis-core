@@ -39,7 +39,14 @@ directory.
 
 | Command | What it does |
 |---|---|
+| `uv run python -m training.scripts.download_sources` | Fetch the public corpora into `training/data/raw/`, verifying SHA-256. |
+| `uv run python -m training.scripts.build_dataset` | Build `training/data/corpus.jsonl`. Offline and deterministic. |
 | `uv run python -m training.scripts.dataset_report` | Corpus statistics. Exits non-zero if the corpus has duplicates, conflicting labels, or split leakage. |
+
+The raw archives and the built corpus are gitignored — run the first two commands
+after cloning. The corpus is 9,203 rows from four public research corpora: the UCI
+SMS Spam Collection, and SpamAssassin's spam, easy_ham and hard_ham. `hard_ham` is
+the dedicated hard-negative evaluation set.
 
 `uv.lock` is committed. Use `uv sync` to reproduce the exact environment; only run
 `uv lock` when deliberately changing dependencies.

@@ -5,15 +5,32 @@ to read `CLAUDE.md` and this file and know exactly where the project stands.
 
 ## Current milestone
 
-**Milestone 1 — Repository and Browser Skeleton.**
+**Milestone 2 — Dataset and Evaluation Pipeline.**
 
-Establish the smallest practical development environment. No classifier yet.
+Reproducible data handling and honest corpus statistics. No model yet.
 
 ## Status
 
-Approved 2026-09-02.
+Ready for review. Milestone 1 was approved 2026-09-02.
 
 ## Completed
+
+### Milestone 2
+
+- `training/src/dataset.py` — the schema (`id, text, label, source, category, split`),
+  JSONL reader and writer, and `validate()`. JSONL rather than CSV so raw text survives
+  storage byte for byte; structural features are measured on the raw string.
+- `training/src/splits.py` — split assignment from a SHA-256 of the message content,
+  duplicate collapse, label-conflict detection, leakage detection, and per-split
+  fingerprints.
+- `training/src/sources/` — loaders for four public corpora, archives pinned by SHA-256.
+- `training/scripts/download_sources.py` — fetches the raw archives, verifies digests.
+- `training/scripts/build_dataset.py` — loads, checks conflicts, collapses duplicates,
+  assigns splits, validates, writes `training/data/corpus.jsonl`.
+- `training/scripts/dataset_report.py` and `training/src/report.py` — the acceptance
+  check. Exits non-zero when the corpus is unfit to train on.
+- `.gitattributes` pinning `*.jsonl` to LF, and `.gitignore` entries for the raw
+  archives and the generated corpus.
 
 ### Milestone 1
 
@@ -56,6 +73,29 @@ No code, no dependencies, no package configuration. Milestone 0 is documentation
 
 ## Acceptance checks
 
+### Milestone 2
+
+| Check | Result |
+|---|---|
+| `download_sources` | four archives fetched, all SHA-256 digests match |
+| `build_dataset` | 9,724 rows loaded, 521 duplicates collapsed, 9,203 written (7,279,520 bytes) |
+| `dataset_report` | prints split, label, source, hard-negative and length tables; exit 0 |
+| Splits are stable | rebuild byte-identical, sha256 `ab747a09…b090d1` |
+| Line endings | no CRLF in `corpus.jsonl`, on Windows |
+| No leakage | zero texts in more than one split, zero label conflicts, zero duplicates |
+| Report gates | on a deliberately broken corpus all three integrity checks fire, exit 1 |
+| Missing corpus | exits 2 with a pointer to `build_dataset` |
+| Nothing regressed | `npm run typecheck` and `npm run build` still clean |
+
+Corpus as built:
+
+| Split | Rows | Scam % |
+|---|---|---|
+| train | 7,152 | 22.0% |
+| validation | 903 | 21.2% |
+| test | 899 | 22.4% |
+| hard_negative | 249 | 0.0% |
+
 ### Milestone 1
 
 | Check | Result |
@@ -89,6 +129,34 @@ answerable from the file listed.
 No executable checks exist at this milestone; there is nothing to run yet.
 
 ## Decisions
+
+### Milestone 2
+
+- **Splits come from a content hash, not a seeded shuffle.** A seed is stable only
+  while the input set is unchanged; adding rows reassigns unrelated ones and silently
+  invalidates every metric compared across the change. Hashing content means adding
+  data never moves an existing row, and duplicates cannot straddle train and test.
+  Buckets are 0–79 train, 80–89 validation, 90–99 test.
+- **The dedup key is not the inference contract's normalization.** That pipeline is
+  `schemaVersion`-versioned and arrives in Milestone 3; binding split assignment to it
+  would reshuffle the whole corpus on every future contract change. The dedup key is a
+  frozen, deliberately dumb canonicalization: collapse whitespace, casefold.
+- **JSONL, not CSV.** Structural features are computed on the raw string, so text must
+  round-trip exactly. CSV quoting of embedded newlines corrupts in practice.
+- **Downloading is a separate command from building.** Builds never touch the network,
+  so the same raw archives always produce the same corpus.
+- **The corpus is not committed.** It is a deterministic intermediate, and the artifact
+  rules keep generated files out of the tree. Raw archives are gitignored too.
+- **Email keeps only Subject and body**, capped at 4,000 characters. Headers are
+  routing metadata; a classifier trained on them would learn 2002 mail infrastructure.
+  The cap stops one newsletter outweighing forty texts.
+- **`hard_ham` is the hard-negative set.** Upstream selected it as legitimate mail that
+  resembles spam, which is what `docs/metrics.md` section 3 asks for — real messages
+  rather than invented ones. Membership is a property of the source, not of a row.
+- **`category` records the medium (`sms`, `email`), not a harm taxonomy.** None exists
+  yet; Milestone 12 builds one from real failures rather than guesses frozen in now.
+- **Commit prefix switched to `[risk-scoring]`** from `[risk_scoring]`, at the project
+  owner's request. Approved Milestone 0 and 1 commits keep the forms they shipped with.
 
 ### Milestone 1
 
@@ -142,6 +210,19 @@ No executable checks exist at this milestone; there is nothing to run yet.
 
 ## Known issues
 
+- **Medium is correlated with label, and length separates the classes.** 67.3% of scam
+  rows are email against 37.6% of legitimate ones, and median length is 61 characters
+  for SMS against 993 for email — so scam sits at p50 718 characters and legitimate at
+  p50 107. A Milestone 3 baseline could score well by learning "long" rather than
+  "scam". Compare the baseline against a length-only control before believing it.
+- **The hard-negative set is entirely email**, while 56% of training rows are SMS, so
+  hard-negative FPR currently measures medium shift as much as hard-negative
+  difficulty. Accepted deliberately — real hard negatives beat invented ones — but
+  Milestone 12 should add SMS-medium hard negatives.
+- **SpamAssassin mail is from 2002–2003.** Vocabulary, formatting and scam tactics have
+  moved on. Fine for establishing a baseline; not evidence about present-day scams.
+- **Corpus reproducibility depends on upstream availability.** Archives are pinned by
+  SHA-256, which detects a change but cannot recover data if a host disappears.
 - **The privacy acceptance check has not been run.** Milestone 8 owns it: with a
   production build and assets loaded, classifying text must issue no network request.
   A dev-server check would be meaningless — Vite fetches modules on every change.
@@ -158,7 +239,8 @@ No executable checks exist at this milestone; there is nothing to run yet.
 
 ## Metrics
 
-None. No dataset, model, or artifact exists yet.
+No model, so no quality metrics yet. The corpus is 9,203 rows: 1,964 scam (21.3%) and
+7,239 legitimate, across four sources and two media.
 
 Targets are recorded in `docs/metrics.md` §1 and roadmap §6:
 asset size < 500 KiB (~280 KiB stretch), warm P90 < 15 ms (~10 ms stretch), startup
@@ -166,19 +248,20 @@ asset size < 500 KiB (~280 KiB stretch), warm P90 < 15 ms (~10 ms stretch), star
 
 ## Next milestone
 
-**Milestone 2 — Dataset and Evaluation Pipeline.**
+**Milestone 3 — FP32 baseline.**
 
-Reproducible data handling and metrics before serious model work. Schema
-`id, text, label, source, category, split`; stable train/validation/test splits plus a
-dedicated hard-negative evaluation set; splits must not silently reshuffle between
-runs.
+Boring and correct: word unigrams and bigrams, TF-IDF, Logistic Regression. No size
+optimization. Deliver train, evaluate and CLI predict commands. Establishes the
+baseline every later implementation is compared against.
 
-Acceptance: a dataset report command prints useful corpus statistics. No trained model
-required.
-
-Not started. Milestone 1 is approved, so Milestone 2 is unblocked.
+Not started. Awaiting approval of Milestone 2.
 
 ## Session log (newest first)
+
+**2026-09-02 — Milestone 2.** Built the dataset pipeline: schema and JSONL I/O,
+content-hash splits, ingestion of four public corpora, and the report command. The
+corpus is 9,203 rows with a 249-row hard-negative set from SpamAssassin `hard_ham`.
+Rebuild verified byte-identical. Five commits, presented for review.
 
 **2026-09-02 — Milestone 1 approved.** Re-ran the acceptance checks from a clean
 `main` before approval: `uv sync` 18 packages, imports clean, `npm run typecheck`
