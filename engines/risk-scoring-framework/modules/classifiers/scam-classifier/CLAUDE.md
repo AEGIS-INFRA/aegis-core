@@ -175,7 +175,11 @@ npm run typecheck  # tsc --noEmit
 npm run check      # gate before committing
 ```
 
-Python entry points run as `python -m training.scripts.<name>` from this directory.
-None exist yet.
+Python entry points run as `uv run python -m training.scripts.<name>` from this
+directory.
+
+```bash
+uv run python -m training.scripts.dataset_report   # corpus statistics; non-zero if unfit to train on
+```
 
 This section is updated as commands land — leave it accurate, never aspirational.
