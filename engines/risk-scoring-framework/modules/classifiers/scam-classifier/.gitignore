@@ -6,3 +6,11 @@
 # Generated intermediates. Production artifacts under artifacts/classifier/ are
 # committed deliberately when a milestone releases them.
 training/artifacts/
+
+# Downloaded public corpora. Large, and redistributing them is not this
+# repository's job — fetch with training.scripts.download_sources.
+training/data/raw/
+
+# The corpus is a generated intermediate: deterministic from the pinned raw
+# archives, so rebuilding reproduces it byte for byte. Rebuild rather than commit.
+training/data/*.jsonl
