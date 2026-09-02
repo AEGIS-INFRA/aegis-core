@@ -11,7 +11,7 @@ Establish the smallest practical development environment. No classifier yet.
 
 ## Status
 
-Ready for review.
+Approved 2026-09-02.
 
 ## Completed
 
@@ -176,9 +176,15 @@ runs.
 Acceptance: a dataset report command prints useful corpus statistics. No trained model
 required.
 
-Not started. Awaiting approval of Milestone 1.
+Not started. Milestone 1 is approved, so Milestone 2 is unblocked.
 
 ## Session log (newest first)
+
+**2026-09-02 — Milestone 1 approved.** Re-ran the acceptance checks from a clean
+`main` before approval: `uv sync` 18 packages, imports clean, `npm run typecheck`
+clean, `npm run build` 374 ms, `npm audit` 0 vulnerabilities, and the Chrome
+round-trip against the dev server returning the placeholder
+`legitimate` / `0.500` / `0.00 ms`.
 
 **2026-09-01 — Milestone 1.** Built the training and web workspaces, the minimal page,
 and the placeholder Worker round-trip. Verified in Chrome against the dev server.
