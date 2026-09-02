@@ -137,9 +137,9 @@ stabilizes.
 Every commit in this project is prefixed, then a short human title:
 
 ```
-[risk_scoring][classifiers][scam] Add character n-gram features
-[risk_scoring][classifiers][scam] Prune text features
-[risk_scoring][classifiers][scam] Export linear model to ONNX
+[risk-scoring][classifiers][scam] Add character n-gram features
+[risk-scoring][classifiers][scam] Prune text features
+[risk-scoring][classifiers][scam] Export linear model to ONNX
 ```
 
 After the prefix, write an imperative summary of what changed. Not
@@ -148,8 +148,10 @@ After the prefix, write an imperative summary of what changed. Not
 adds clarity.
 
 The prefix is specific to this project; the rest of `aegis-core` uses
-conventional-commit or `type[scope]:` styles. The Milestone 0 commits predate this
-convention and keep their plain titles — approved commits are not rewritten.
+conventional-commit or `type[scope]:` styles. Approved commits are not rewritten, so
+the history carries two earlier forms: the Milestone 0 commits predate the convention
+and keep their plain titles, and the Milestone 1 commits use an underscore
+(`[risk_scoring]`). Hyphens are correct from Milestone 2 onward.
 
 Roughly 1–5 commits per milestone, each a single coherent change that a reviewer can
 read in about two minutes. Neither one giant commit nor dozens of mechanical ones.
