@@ -258,6 +258,13 @@ Not started. Awaiting approval of Milestone 2.
 
 ## Session log (newest first)
 
+**2026-09-03 — Paused.** Milestone 2 is pushed to
+`feat/risk-scoring/scam-classifier-dataset` and awaiting review; no pull request
+opened yet. Working tree clean, nothing uncommitted. To resume: `npm install`,
+`uv sync`, then `download_sources` and `build_dataset` — the raw archives and the
+corpus are gitignored, so a fresh clone has to rebuild them. A correct rebuild gives
+sha256 `ab747a09…b090d1`.
+
 **2026-09-02 — Milestone 2.** Built the dataset pipeline: schema and JSONL I/O,
 content-hash splits, ingestion of four public corpora, and the report command. The
 corpus is 9,203 rows with a 249-row hard-negative set from SpamAssassin `hard_ham`.
