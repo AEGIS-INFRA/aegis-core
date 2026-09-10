@@ -31,7 +31,7 @@ def _percentile(values: list[int], point: int) -> int:
     return values[index]
 
 
-def _table(headers: tuple[str, ...], rows: list[tuple[str, ...]]) -> str:
+def render_table(headers: tuple[str, ...], rows: list[tuple[str, ...]]) -> str:
     """Left-align the first column, right-align the rest."""
     if not rows:
         return "  (none)"
@@ -65,13 +65,13 @@ def _split_section(rows: list[Row]) -> str:
                 split_fingerprint(rows, split),
             )
         )
-    return _table(("split", "rows", "share", "scam", "scam %", "fingerprint"), table)
+    return render_table(("split", "rows", "share", "scam", "scam %", "fingerprint"), table)
 
 
 def _label_section(rows: list[Row]) -> str:
     counts = Counter(row.label for row in rows)
     table = [(label, str(counts.get(label, 0)), _share(counts.get(label, 0), len(rows))) for label in sorted(LABELS)]
-    return _table(("label", "rows", "share"), table)
+    return render_table(("label", "rows", "share"), table)
 
 
 def _source_section(rows: list[Row]) -> str:
@@ -84,7 +84,7 @@ def _source_section(rows: list[Row]) -> str:
         labels = sorted({row.label for row in group})
         splits = sorted({row.split for row in group}, key=SPLITS.index)
         table.append((source, str(len(group)), ",".join(labels), ",".join(splits)))
-    return _table(("source", "rows", "labels", "splits"), table)
+    return render_table(("source", "rows", "labels", "splits"), table)
 
 
 def _category_section(rows: list[Row]) -> str:
@@ -92,7 +92,7 @@ def _category_section(rows: list[Row]) -> str:
     hard = [row for row in rows if row.split == "hard_negative"]
     counts = Counter(row.category for row in hard)
     table = [(category, str(count), _share(count, len(hard))) for category, count in counts.most_common()]
-    return _table(("hard-negative category", "rows", "share"), table)
+    return render_table(("hard-negative category", "rows", "share"), table)
 
 
 def _length_section(rows: list[Row]) -> str:
@@ -117,7 +117,7 @@ def _length_section(rows: list[Row]) -> str:
             )
         )
     headers = ("label", "rows", "min", *(f"p{point}" for point in PERCENTILES), "max")
-    return _table(headers, table)
+    return render_table(headers, table)
 
 
 def integrity_problems(rows: list[Row]) -> list[str]:

@@ -13,13 +13,16 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 from dataclasses import dataclass
 from pathlib import Path
 
 import joblib
+import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import FunctionTransformer
 
 from training.src.dataset import POSITIVE_LABEL, Row
 from training.src.features import word_analyzer
@@ -121,3 +124,28 @@ def load(directory: Path) -> tuple[Pipeline, dict[str, object]]:
     pipeline = joblib.load(directory / MODEL_FILE)
     metadata = json.loads((directory / METADATA_FILE).read_text(encoding="utf-8"))
     return pipeline, metadata
+
+
+def _length_features(texts: list[str]) -> np.ndarray:
+    """One feature per document: log1p of its raw character length."""
+    return np.array([[math.log1p(len(text))] for text in texts], dtype=np.float64)
+
+
+def build_length_control() -> Pipeline:
+    """A Logistic Regression that sees message length and nothing else.
+
+    This is a control, not a candidate. PROGRESS.md records that the corpus
+    correlates medium with label -- scam sits at p50 718 characters against 107
+    for legitimate -- so a word model can score well by learning "long" rather
+    than "scam".
+
+    Reporting the baseline without this number next to it would be reporting a
+    result we cannot interpret. If the baseline does not clearly beat the
+    control, the headline figure is measuring medium.
+    """
+    return Pipeline(
+        [
+            ("length", FunctionTransformer(_length_features)),
+            ("clf", LogisticRegression(solver=SOLVER, max_iter=MAX_ITER)),
+        ]
+    )
