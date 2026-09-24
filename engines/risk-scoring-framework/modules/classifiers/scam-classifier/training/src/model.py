@@ -39,9 +39,8 @@ from training.src.structural import STRUCTURAL_COUNT, structural_features
 MODEL_FILE = "model.joblib"
 METADATA_FILE = "metadata.json"
 
-# Inverse regularization strength. 1.0 is scikit-learn's default and is left
-# there on purpose: tuning it is a Milestone 4+ concern, and a baseline that has
-# been quietly tuned is not a baseline.
+# Inverse regularization strength. 1.0 is scikit-learn's default and what the
+# Milestone 3 baseline was fitted with.
 DEFAULT_C = 1.0
 
 # lbfgs over liblinear because liblinear's dual solver introduces run-to-run
@@ -49,16 +48,33 @@ DEFAULT_C = 1.0
 SOLVER = "lbfgs"
 MAX_ITER = 1000
 
-# `metaFeatureScale` from contract section 11. 1.0 for Milestone 4 on purpose:
-# neutral, so that the measured effect of adding structural features is the
-# features' own and not a weighting choice made at the same time. Milestone 12
-# tunes it if structure dominates text incorrectly, which is where the contract
-# parks that decision.
-DEFAULT_META_SCALE = 1.0
+# `metaFeatureScale` from contract section 11, chosen by `training.scripts.tune`
+# against validation. Re-derive it with that command rather than editing it here.
+#
+# 1.0 is emphatically not the neutral value it looks like. The text block is
+# L2-normalized to unit norm by definition (contract section 6.3) and the
+# structural block is normalized by nothing at all -- log1p of a 4,000-character
+# message is 8.3 -- so at 1.0 the sixteen structural features carried 6.8x the
+# norm of the entire text block and the model stopped being a text classifier.
+# Equalizing the two norms would be 0.147; validation prefers slightly less
+# structure than that. Milestone 12 tunes it again against the shipped artifact.
+DEFAULT_META_SCALE = 0.1
 
 WORD_FEATURES = "word"
 FULL_FEATURES = "full"
 FEATURE_SETS = (WORD_FEATURES, FULL_FEATURES)
+
+# Default C per feature set, both chosen by `training.scripts.tune` on validation
+# except `word`, which is deliberately frozen at scikit-learn's default.
+#
+# The Milestone 3 baseline artifact *is* the word model at C = 1.0; changing this
+# default would silently redefine the reference every later milestone is compared
+# against, and the artifact would stop refitting byte-identically. The tuned word
+# model, C = 32, is a separate thing and is produced explicitly with --c-value.
+#
+# `full` carries its tuned value because nothing downstream is pinned to an
+# untuned version of it.
+DEFAULT_C_VALUES = {WORD_FEATURES: DEFAULT_C, FULL_FEATURES: 64.0}
 
 # Contract section 3. Recorded in the manifest as `wordNgrams`; the sizes
 # themselves are fixed inside `features.word_ngrams`.
@@ -120,7 +136,7 @@ class StructuralFeatures(BaseEstimator, TransformerMixin):
         return block * self.scale
 
 
-def _classifier(c_value: float) -> LogisticRegression:
+def build_classifier(c_value: float = DEFAULT_C) -> LogisticRegression:
     """Logistic Regression, identical across both feature sets.
 
     `class_weight` is left at None despite the corpus being 21.3% scam. Balancing
@@ -131,7 +147,7 @@ def _classifier(c_value: float) -> LogisticRegression:
     return LogisticRegression(solver=SOLVER, max_iter=MAX_ITER, C=c_value)
 
 
-def _vectorizer(analyzer, min_df: int) -> TfidfVectorizer:
+def build_text_vectorizer(analyzer, min_df: int = 1) -> TfidfVectorizer:
     """TF-IDF with the settings contract section 6 fixes.
 
     The analyzer bypasses scikit-learn's own lowercasing and `token_pattern`
@@ -177,8 +193,8 @@ def build_pipeline(
     if features == WORD_FEATURES:
         return Pipeline(
             [
-                ("tfidf", _vectorizer(word_analyzer, min_df)),
-                ("clf", _classifier(c_value)),
+                ("tfidf", build_text_vectorizer(word_analyzer, min_df)),
+                ("clf", build_classifier(c_value)),
             ]
         )
 
@@ -188,12 +204,12 @@ def build_pipeline(
                 "features",
                 FeatureUnion(
                     [
-                        ("text", _vectorizer(full_analyzer, min_df)),
+                        ("text", build_text_vectorizer(full_analyzer, min_df)),
                         ("structural", StructuralFeatures(scale=meta_scale)),
                     ]
                 ),
             ),
-            ("clf", _classifier(c_value)),
+            ("clf", build_classifier(c_value)),
         ]
     )
 

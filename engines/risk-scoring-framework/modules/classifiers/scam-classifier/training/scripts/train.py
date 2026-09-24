@@ -21,7 +21,7 @@ from pathlib import Path
 
 from training.src.dataset import TRAIN, DatasetError, read_jsonl, validate
 from training.src.model import (
-    DEFAULT_C,
+    DEFAULT_C_VALUES,
     DEFAULT_META_SCALE,
     FEATURE_SETS,
     FULL_FEATURES,
@@ -67,7 +67,12 @@ def main(argv: list[str] | None = None) -> int:
         default=1,
         help="drop features seen in fewer than N training documents (default: 1, no pruning)",
     )
-    parser.add_argument("--c-value", type=float, default=DEFAULT_C)
+    parser.add_argument(
+        "--c-value",
+        type=float,
+        default=None,
+        help="inverse regularization; defaults to the tuned value for the feature set",
+    )
     parser.add_argument(
         "--meta-scale",
         type=float,
@@ -76,6 +81,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
     out = args.out if args.out is not None else OUTPUT_DIRECTORIES[args.features]
+    c_value = args.c_value if args.c_value is not None else DEFAULT_C_VALUES[args.features]
 
     if not args.corpus.exists():
         print(f"No corpus at {args.corpus}. Build it first with:", file=sys.stderr)
@@ -96,12 +102,14 @@ def main(argv: list[str] | None = None) -> int:
 
     targets = labels_to_targets(train_rows)
     print(f"features   {args.features}")
+    scale_note = f", metaFeatureScale {args.meta_scale}" if args.features == FULL_FEATURES else ""
+    print(f"settings   C {c_value:g}{scale_note}")
     print(f"fitting    {len(train_rows)} rows, {sum(targets)} scam")
 
     pipeline = build_pipeline(
         features=args.features,
         min_df=args.min_df,
-        c_value=args.c_value,
+        c_value=c_value,
         meta_scale=args.meta_scale,
     )
     pipeline.fit([row.text for row in train_rows], targets)
@@ -121,7 +129,7 @@ def main(argv: list[str] | None = None) -> int:
         vocabulary_size=counts["text"],
         features=counts,
         feature_space=feature_space(features=args.features, meta_scale=args.meta_scale),
-        params={"min_df": args.min_df, "C": args.c_value},
+        params={"min_df": args.min_df, "C": c_value},
     )
 
     save(pipeline, metadata, out)
