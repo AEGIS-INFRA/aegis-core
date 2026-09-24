@@ -5,15 +5,62 @@ to read `CLAUDE.md` and this file and know exactly where the project stands.
 
 ## Current milestone
 
-**Milestone 1 — Repository and Browser Skeleton.**
+**Milestone 3 — FP32 Baseline.**
 
-Establish the smallest practical development environment. No classifier yet.
+Word unigrams and bigrams, TF-IDF, Logistic Regression. Train, evaluate and predict
+commands. No size or latency work. The reference every later milestone is measured
+against.
 
 ## Status
 
-Ready for review.
+Ready for review. Milestone 2's approval was never written down — the first
+Milestone 3 commit on 2026-09-10 is the only record that it was given.
 
 ## Completed
+
+### Milestone 3
+
+- `training/src/normalize.py` — the canonical implementation of inference-contract
+  section 1, and the **single source of truth for the placeholder regexes**. NFKC,
+  casefold, then the ordered placeholder rules, then whitespace collapse. Milestone 7
+  transliterates this file to TypeScript against a proving fixture; it is not
+  re-derived there.
+- `training/src/features.py` — contract sections 2 and 3: `\w+` tokenization and word
+  unigrams and bigrams, namespaced `w1:` and `w2:` so the character n-grams of
+  Milestone 4 cannot collide with them.
+- `training/src/model.py` — the pipeline. `TfidfVectorizer` pinned to the settings
+  contract section 6 fixes (raw-count TF, smoothed IDF, L2), `LogisticRegression` with
+  lbfgs, plus `TrainingMetadata`, save/load, the corpus digest, and the length-only
+  control.
+- `training/src/evaluate.py` — the metrics of `docs/metrics.md` section 2, and the
+  three tables. Every function takes the threshold explicitly; nothing defaults to 0.5
+  silently.
+- `training/scripts/train.py` — fits on `train` only and writes the model beside the
+  corpus digest and split fingerprints that produced it. Validation and test are never
+  touched.
+- `training/scripts/evaluate.py` — threshold-free metrics, metrics at a threshold, the
+  hard-negative FPR against its target, and the length-only comparison. Exits 1 when
+  the model was fitted on a different corpus than the one on disk.
+- `training/scripts/predict.py` — classifies arguments or stdin line by line.
+  `--json --explain` prints `normText` beside the probability, so a Milestone 7 parity
+  failure points at either normalization or the model rather than leaving both suspect.
+
+### Milestone 2
+
+- `training/src/dataset.py` — the schema (`id, text, label, source, category, split`),
+  JSONL reader and writer, and `validate()`. JSONL rather than CSV so raw text survives
+  storage byte for byte; structural features are measured on the raw string.
+- `training/src/splits.py` — split assignment from a SHA-256 of the message content,
+  duplicate collapse, label-conflict detection, leakage detection, and per-split
+  fingerprints.
+- `training/src/sources/` — loaders for four public corpora, archives pinned by SHA-256.
+- `training/scripts/download_sources.py` — fetches the raw archives, verifies digests.
+- `training/scripts/build_dataset.py` — loads, checks conflicts, collapses duplicates,
+  assigns splits, validates, writes `training/data/corpus.jsonl`.
+- `training/scripts/dataset_report.py` and `training/src/report.py` — the acceptance
+  check. Exits non-zero when the corpus is unfit to train on.
+- `.gitattributes` pinning `*.jsonl` to LF, and `.gitignore` entries for the raw
+  archives and the generated corpus.
 
 ### Milestone 1
 
@@ -56,6 +103,51 @@ No code, no dependencies, no package configuration. Milestone 0 is documentation
 
 ## Acceptance checks
 
+### Milestone 3
+
+| Check | Result |
+|---|---|
+| `train` | 7,152 rows, 1,572 scam, 265,801 features, 14.7 s |
+| Retraining is reproducible | same corpus refits byte-identical, sha256 `5c19c4d0…18d4cc` |
+| `evaluate` | test PR-AUC 0.9788, ROC-AUC 0.9938; validation 0.9894, 0.9962 |
+| At threshold 0.500 | test precision 0.9943, recall 0.8706, F1 0.9284, FPR 0.14% |
+| Length-only control | test PR-AUC 0.4392 against the baseline's 0.9788, +0.5396 |
+| Hard-negative FPR | 54.62% against a < 3% target — **misses**, see Known issues |
+| `predict` | arguments, stdin line by line, and `--json --explain` all classify |
+| Stale model | evaluate against a different corpus exits 1 and prints both digests |
+| Missing corpus or model | exits 2 with the command that produces it |
+| Nothing regressed | `dataset_report` exits 0, `npm run check` clean |
+
+Baseline as fitted:
+
+| Split | Rows | Scam | PR-AUC | ROC-AUC |
+|---|---|---|---|---|
+| validation | 903 | 191 | 0.9894 | 0.9962 |
+| test | 899 | 201 | 0.9788 | 0.9938 |
+
+### Milestone 2
+
+| Check | Result |
+|---|---|
+| `download_sources` | four archives fetched, all SHA-256 digests match |
+| `build_dataset` | 9,724 rows loaded, 521 duplicates collapsed, 9,203 written (7,279,520 bytes) |
+| `dataset_report` | prints split, label, source, hard-negative and length tables; exit 0 |
+| Splits are stable | rebuild byte-identical, sha256 `ab747a09…b090d1` |
+| Line endings | no CRLF in `corpus.jsonl`, on Windows |
+| No leakage | zero texts in more than one split, zero label conflicts, zero duplicates |
+| Report gates | on a deliberately broken corpus all three integrity checks fire, exit 1 |
+| Missing corpus | exits 2 with a pointer to `build_dataset` |
+| Nothing regressed | `npm run typecheck` and `npm run build` still clean |
+
+Corpus as built:
+
+| Split | Rows | Scam % |
+|---|---|---|
+| train | 7,152 | 22.0% |
+| validation | 903 | 21.2% |
+| test | 899 | 22.4% |
+| hard_negative | 249 | 0.0% |
+
 ### Milestone 1
 
 | Check | Result |
@@ -89,6 +181,62 @@ answerable from the file listed.
 No executable checks exist at this milestone; there is nothing to run yet.
 
 ## Decisions
+
+### Milestone 3
+
+- **The placeholder regexes live in `normalize.py` and nowhere else.** The contract
+  describes them by intent rather than writing them out, so this file is their
+  definition. Milestone 7 transliterates it against a proving fixture instead of
+  re-deriving the rules from prose.
+- **URLs are consumed before emails, and specific rules before the generic number
+  rule.** Otherwise a URL's host is read as an email domain, and any amount or phone
+  number is eaten by the number rule before its own rule can see it.
+- **lbfgs, not liblinear.** liblinear's dual solver varies run to run. A baseline that
+  cannot be refit byte for byte is not a reference, so reproducibility outranks the
+  small speed difference at this size.
+- **`C = 1.0` and `min_df = 1` are scikit-learn defaults, left alone deliberately.**
+  A quietly tuned baseline is not a baseline. Tuning belongs to Milestone 4 and later,
+  where it can be measured against this number.
+- **Train fits on `train` only.** Validation and test are untouched here, and threshold
+  selection and calibration are Milestone 9's. 0.5 is a reporting convention in these
+  tables, not a chosen operating point.
+- **The model records the corpus digest and split fingerprints that produced it**, and
+  evaluate refuses to run when they disagree with the corpus on disk. A stale metric
+  reported as a current one is the failure this exists to prevent.
+- **Every metric is reported beside a length-only control.** Known issues flagged that
+  length separates the classes in this corpus; a baseline that beats the control by a
+  wide margin is evidence it learned something else, and the comparison ships in the
+  command rather than living in a notebook.
+- **The model is not committed.** `training/artifacts/` is gitignored, like the corpus:
+  10 MB, deterministic from inputs already in the tree.
+
+### Milestone 2
+
+- **Splits come from a content hash, not a seeded shuffle.** A seed is stable only
+  while the input set is unchanged; adding rows reassigns unrelated ones and silently
+  invalidates every metric compared across the change. Hashing content means adding
+  data never moves an existing row, and duplicates cannot straddle train and test.
+  Buckets are 0–79 train, 80–89 validation, 90–99 test.
+- **The dedup key is not the inference contract's normalization.** That pipeline is
+  `schemaVersion`-versioned and arrives in Milestone 3; binding split assignment to it
+  would reshuffle the whole corpus on every future contract change. The dedup key is a
+  frozen, deliberately dumb canonicalization: collapse whitespace, casefold.
+- **JSONL, not CSV.** Structural features are computed on the raw string, so text must
+  round-trip exactly. CSV quoting of embedded newlines corrupts in practice.
+- **Downloading is a separate command from building.** Builds never touch the network,
+  so the same raw archives always produce the same corpus.
+- **The corpus is not committed.** It is a deterministic intermediate, and the artifact
+  rules keep generated files out of the tree. Raw archives are gitignored too.
+- **Email keeps only Subject and body**, capped at 4,000 characters. Headers are
+  routing metadata; a classifier trained on them would learn 2002 mail infrastructure.
+  The cap stops one newsletter outweighing forty texts.
+- **`hard_ham` is the hard-negative set.** Upstream selected it as legitimate mail that
+  resembles spam, which is what `docs/metrics.md` section 3 asks for — real messages
+  rather than invented ones. Membership is a property of the source, not of a row.
+- **`category` records the medium (`sms`, `email`), not a harm taxonomy.** None exists
+  yet; Milestone 12 builds one from real failures rather than guesses frozen in now.
+- **Commit prefix switched to `[risk-scoring]`** from `[risk_scoring]`, at the project
+  owner's request. Approved Milestone 0 and 1 commits keep the forms they shipped with.
 
 ### Milestone 1
 
@@ -142,6 +290,31 @@ No executable checks exist at this milestone; there is nothing to run yet.
 
 ## Known issues
 
+- **Medium is correlated with label, and length separates the classes.** 67.3% of scam
+  rows are email against 37.6% of legitimate ones, and median length is 61 characters
+  for SMS against 993 for email — so scam sits at p50 718 characters and legitimate at
+  p50 107. A Milestone 3 baseline could score well by learning "long" rather than
+  "scam". **Answered at Milestone 3**: the length-only control reaches 0.4392 PR-AUC on
+  test against the baseline's 0.9788, so the baseline is not a length detector. The
+  correlation is still in the corpus, so every later model ships the same comparison.
+- **The hard-negative set is entirely email**, while 56% of training rows are SMS, so
+  hard-negative FPR currently measures medium shift as much as hard-negative
+  difficulty. Accepted deliberately — real hard negatives beat invented ones — but
+  Milestone 12 should add SMS-medium hard negatives.
+- **Hard-negative FPR is 54.62% against a < 3% target.** The baseline is word n-grams
+  and nothing else, and SpamAssassin `hard_ham` is commercial mail that reads like
+  spam, so more than half of it trips the classifier at 0.5. This is the baseline's
+  headline weakness and the number Milestones 4 and 12 have to move: structural
+  features first, then a deliberate hard-negative pass. It is reported, not gated, and
+  it does not block Milestone 3.
+- **Recall is 87.1% at threshold 0.5**, so roughly one scam in eight is missed while
+  precision is 99.4%. The threshold is a reporting convention until Milestone 9 picks
+  an operating point from the precision/recall trade-off; expect recall to rise and
+  precision to fall when it does.
+- **SpamAssassin mail is from 2002–2003.** Vocabulary, formatting and scam tactics have
+  moved on. Fine for establishing a baseline; not evidence about present-day scams.
+- **Corpus reproducibility depends on upstream availability.** Archives are pinned by
+  SHA-256, which detects a change but cannot recover data if a host disappears.
 - **The privacy acceptance check has not been run.** Milestone 8 owns it: with a
   production build and assets loaded, classifying text must issue no network request.
   A dev-server check would be meaningless — Vite fetches modules on every change.
@@ -158,27 +331,69 @@ No executable checks exist at this milestone; there is nothing to run yet.
 
 ## Metrics
 
-None. No dataset, model, or artifact exists yet.
+First real numbers, from the Milestone 3 baseline on the 9,203-row corpus. Quality
+only — nothing about size or latency has been measured, and no optimization has been
+done.
 
-Targets are recorded in `docs/metrics.md` §1 and roadmap §6:
-asset size < 500 KiB (~280 KiB stretch), warm P90 < 15 ms (~10 ms stretch), startup
-< 200 ms, hard-negative FPR < 3%, ECE < 0.05.
+| Target | Goal | Baseline | Status |
+|---|---|---|---|
+| Hard-negative FPR | < 3% | 54.62% | misses, by a lot |
+| Calibration ECE | < 0.05 | not measured | Milestone 9 |
+| Classifier asset size | < 500 KiB | n/a — 10 MB joblib, not an asset | Milestones 6, 11 |
+| Warm P90 latency | < 15 ms | not measured | Milestone 10 |
+| Startup to READY | < 200 ms | not measured | Milestone 10 |
+
+Test split: PR-AUC 0.9788, ROC-AUC 0.9938. At 0.500: precision 0.9943, recall 0.8706,
+F1 0.9284, FPR 0.14%, FNR 12.94%. The length-only control reaches 0.4392 PR-AUC.
+
+Targets are recorded in `docs/metrics.md` §1 and roadmap §6. The 10 MB `model.joblib`
+is a training artifact and deliberately not comparable to the asset-size target, which
+counts `model.onnx + vocab.bin + idf.f32 + manifest.json` after Milestones 5 and 6
+prune 265,801 features down.
 
 ## Next milestone
 
-**Milestone 2 — Dataset and Evaluation Pipeline.**
+**Milestone 4 — Full feature system.**
 
-Reproducible data handling and metrics before serious model work. Schema
-`id, text, label, source, category, split`; stable train/validation/test splits plus a
-dedicated hard-negative evaluation set; splits must not silently reshuffle between
-runs.
+Add character 3/4/5-grams and the sixteen structural features of contract section 7,
+plus a feature inspection CLI showing what drove a prediction. Compare against this
+baseline and document the effect — particularly on hard-negative FPR, which word
+n-grams alone leave at 54.62%.
 
-Acceptance: a dataset report command prints useful corpus statistics. No trained model
-required.
-
-Not started. Awaiting approval of Milestone 1.
+Not started. Awaiting approval of Milestone 3.
 
 ## Session log (newest first)
+
+**2026-09-23 — Milestone 3 recorded.** Re-ran every acceptance check against the built
+corpus before writing them down: train, a byte-identical retrain, evaluate, predict in
+all three input modes, the stale-corpus and missing-file exits, `dataset_report` and
+`npm run check`. All pass. Documented the three new commands in `CLAUDE.md` and wrote
+up the milestone here. Two documentation commits; no code changed. Presented for
+review.
+
+**2026-09-10 — Milestone 3.** Built the baseline: contract normalization and word
+n-grams, the TF-IDF and Logistic Regression pipeline, train, evaluate with a
+length-only control, and CLI predict. Four commits. Test PR-AUC 0.9788 against the
+control's 0.4392, so the baseline is not reading length. Hard-negative FPR 54.62%
+misses its target and is left for Milestones 4 and 12.
+
+**2026-09-03 — Paused.** Milestone 2 is pushed to
+`feat/risk-scoring/scam-classifier-dataset` and awaiting review; no pull request
+opened yet. Working tree clean, nothing uncommitted. To resume: `npm install`,
+`uv sync`, then `download_sources` and `build_dataset` — the raw archives and the
+corpus are gitignored, so a fresh clone has to rebuild them. A correct rebuild gives
+sha256 `ab747a09…b090d1`.
+
+**2026-09-02 — Milestone 2.** Built the dataset pipeline: schema and JSONL I/O,
+content-hash splits, ingestion of four public corpora, and the report command. The
+corpus is 9,203 rows with a 249-row hard-negative set from SpamAssassin `hard_ham`.
+Rebuild verified byte-identical. Five commits, presented for review.
+
+**2026-09-02 — Milestone 1 approved.** Re-ran the acceptance checks from a clean
+`main` before approval: `uv sync` 18 packages, imports clean, `npm run typecheck`
+clean, `npm run build` 374 ms, `npm audit` 0 vulnerabilities, and the Chrome
+round-trip against the dev server returning the placeholder
+`legitimate` / `0.500` / `0.00 ms`.
 
 **2026-09-01 — Milestone 1.** Built the training and web workspaces, the minimal page,
 and the placeholder Worker round-trip. Verified in Chrome against the dev server.

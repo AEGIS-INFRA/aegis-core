@@ -1,0 +1,4 @@
+# The corpus is written with LF by training/src/dataset.py so that a rebuild is
+# byte-identical on every platform. Without this, git's autocrlf would hand
+# Windows checkouts CRLF and defeat that guarantee.
+*.jsonl text eol=lf

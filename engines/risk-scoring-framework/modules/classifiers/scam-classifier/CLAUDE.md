@@ -137,9 +137,9 @@ stabilizes.
 Every commit in this project is prefixed, then a short human title:
 
 ```
-[risk_scoring][classifiers][scam] Add character n-gram features
-[risk_scoring][classifiers][scam] Prune text features
-[risk_scoring][classifiers][scam] Export linear model to ONNX
+[risk-scoring][classifiers][scam] Add character n-gram features
+[risk-scoring][classifiers][scam] Prune text features
+[risk-scoring][classifiers][scam] Export linear model to ONNX
 ```
 
 After the prefix, write an imperative summary of what changed. Not
@@ -148,8 +148,10 @@ After the prefix, write an imperative summary of what changed. Not
 adds clarity.
 
 The prefix is specific to this project; the rest of `aegis-core` uses
-conventional-commit or `type[scope]:` styles. The Milestone 0 commits predate this
-convention and keep their plain titles — approved commits are not rewritten.
+conventional-commit or `type[scope]:` styles. Approved commits are not rewritten, so
+the history carries two earlier forms: the Milestone 0 commits predate the convention
+and keep their plain titles, and the Milestone 1 commits use an underscore
+(`[risk_scoring]`). Hyphens are correct from Milestone 2 onward.
 
 Roughly 1–5 commits per milestone, each a single coherent change that a reviewer can
 read in about two minutes. Neither one giant commit nor dozens of mechanical ones.
@@ -173,7 +175,23 @@ npm run typecheck  # tsc --noEmit
 npm run check      # gate before committing
 ```
 
-Python entry points run as `python -m training.scripts.<name>` from this directory.
-None exist yet.
+Python entry points run as `uv run python -m training.scripts.<name>` from this
+directory.
+
+```bash
+uv run python -m training.scripts.download_sources  # fetch the public corpora into training/data/raw/
+uv run python -m training.scripts.build_dataset     # build training/data/corpus.jsonl (offline)
+uv run python -m training.scripts.dataset_report    # corpus statistics; non-zero if unfit to train on
+
+uv run python -m training.scripts.train             # fit the baseline on the train split into training/artifacts/baseline/
+uv run python -m training.scripts.evaluate          # baseline metrics against the length-only control
+uv run python -m training.scripts.predict "<text>"  # classify arguments, or stdin line by line
+```
+
+Raw archives, the built corpus and `training/artifacts/` are gitignored. Both the
+corpus build and the training run are deterministic, so the same archives reproduce
+the corpus byte for byte and the same corpus reproduces the model byte for byte. A
+fresh clone has to run `build_dataset` before `train`, and `train` before `evaluate`
+or `predict`.
 
 This section is updated as commands land — leave it accurate, never aspirational.
