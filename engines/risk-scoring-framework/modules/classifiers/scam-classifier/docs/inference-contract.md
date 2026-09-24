@@ -264,6 +264,35 @@ Rules:
   structure, and it is tuned in Milestone 12 if structural features dominate
   incorrectly.
 
+Character classes, stated as Unicode general categories so that both implementations
+can be written from the same definition:
+
+| Feature | Class | TypeScript |
+|---|---|---|
+| `digitRatio` | `Nd` | `\p{Nd}` |
+| `uppercaseRatio` | `Lu` over `Lu`+`Ll`+`Lt` | `\p{Lu}` over `\p{Lu}\p{Ll}\p{Lt}` |
+| `punctuationRatio` | `P*` | `\p{P}` |
+| `currencySymbolCount` | `Sc` | `\p{Sc}` |
+
+`Nd` rather than "is a digit": Python's `str.isdigit()` is also true of superscripts
+and other `No` code points and has no JavaScript equivalent. `Sc` is a superset of the
+six symbols named above, which is intended — the category is the definition, the list
+is illustrative. `$` is `Sc` and therefore counts toward `currencySymbolCount`, not
+`punctuationRatio`.
+
+Two details of counting on the raw string, which §1.3 does not have to state because
+it only ever runs on lowercased text:
+
+- **`urlCount` and `emailCount` apply the §1.3 patterns case-insensitively.** Those
+  patterns use `[a-z]` classes because §1.2 has already run by the time they are
+  applied. On the raw string `HTTP://EXAMPLE.COM` is ordinary input, so the same
+  patterns are reused with an ignore-case flag rather than restated — a second
+  definition of what a URL is would defeat the point of §1.3 owning it.
+- **`domainLikeTokenCount` strips `.,;:!?"'()[]{}<>` from both ends of a token before
+  matching**, so a sentence-final `example.com.` and a parenthesised `(example.com)`
+  still read as domains. The match is then against the whole stripped token, so
+  `HTTP://EXAMPLE.COM` is a URL and not also a domain-like token.
+
 Adding, removing, or reordering a structural feature is a `schemaVersion` change.
 
 ---

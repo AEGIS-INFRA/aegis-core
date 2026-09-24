@@ -183,15 +183,33 @@ uv run python -m training.scripts.download_sources  # fetch the public corpora i
 uv run python -m training.scripts.build_dataset     # build training/data/corpus.jsonl (offline)
 uv run python -m training.scripts.dataset_report    # corpus statistics; non-zero if unfit to train on
 
-uv run python -m training.scripts.train             # fit the baseline on the train split into training/artifacts/baseline/
-uv run python -m training.scripts.evaluate          # baseline metrics against the length-only control
+uv run python -m training.scripts.train             # fit on the train split; --features word|full
+uv run python -m training.scripts.tune              # choose metaFeatureScale and C on validation
+uv run python -m training.scripts.evaluate          # metrics, control, and --against another model
 uv run python -m training.scripts.predict "<text>"  # classify arguments, or stdin line by line
+uv run python -m training.scripts.inspect "<text>"  # the features that drove one prediction
+```
+
+Two feature sets, each with its own artifact directory:
+
+| `--features` | Artifact | What it is |
+|---|---|---|
+| `word` | `training/artifacts/baseline/` | Milestone 3. Word n-grams, `C = 1.0`, frozen |
+| `full` | `training/artifacts/full/` | Milestone 4. Word and char n-grams, plus structure |
+
+`word` keeps `C = 1.0` as its default so the Milestone 3 reference artifact stays
+byte-identical. It is not that model's best setting — `tune` puts it at `C = 32` —
+and the tuned one is produced explicitly:
+
+```bash
+uv run python -m training.scripts.train --features word --c-value 32 \
+    --out training/artifacts/word-tuned
 ```
 
 Raw archives, the built corpus and `training/artifacts/` are gitignored. Both the
 corpus build and the training run are deterministic, so the same archives reproduce
 the corpus byte for byte and the same corpus reproduces the model byte for byte. A
-fresh clone has to run `build_dataset` before `train`, and `train` before `evaluate`
-or `predict`.
+fresh clone has to run `build_dataset` before `train`, and `train` before `evaluate`,
+`predict` or `inspect`.
 
 This section is updated as commands land — leave it accurate, never aspirational.

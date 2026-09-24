@@ -86,6 +86,10 @@ def _percent(value: float) -> str:
     return "-" if np.isnan(value) else f"{100 * value:.2f}%"
 
 
+def _delta(value: float) -> str:
+    return "-" if np.isnan(value) else f"{value:+.4f}"
+
+
 def render_threshold_free(metrics: list[SplitMetrics]) -> str:
     rows = [
         (m.split, str(m.rows), str(m.positives), _number(m.pr_auc), _number(m.roc_auc))
@@ -107,6 +111,51 @@ def render_at_threshold(metrics: list[SplitMetrics], *, threshold: float) -> str
         for m in metrics
     ]
     return render_table(("split", "precision", "recall", "F1", "FPR", "FNR"), rows)
+
+
+def render_model_comparison(
+    reference: list[SplitMetrics],
+    candidate: list[SplitMetrics],
+    *,
+    reference_name: str,
+    candidate_name: str,
+) -> str:
+    """Two models over the same splits, with the delta that decides the milestone.
+
+    Deltas are candidate minus reference, so a positive PR-AUC delta and a
+    negative FPR delta are both improvements. They are printed even when they are
+    embarrassing: a feature system that costs quality is a result, and hiding it
+    behind a table of absolutes is how a project ends up shipping the worse of
+    two models because the better one was never put next to it.
+    """
+    rows = []
+    for before, after in zip(reference, candidate):
+        assert before.split == after.split, "comparison must be split by split"
+        rows.append(
+            (
+                before.split,
+                _number(before.pr_auc),
+                _number(after.pr_auc),
+                _delta(after.pr_auc - before.pr_auc),
+                _percent(before.fpr),
+                _percent(after.fpr),
+                _number(before.recall),
+                _number(after.recall),
+            )
+        )
+    return render_table(
+        (
+            "split",
+            f"{reference_name} PR-AUC",
+            f"{candidate_name} PR-AUC",
+            "delta",
+            f"{reference_name} FPR",
+            f"{candidate_name} FPR",
+            f"{reference_name} recall",
+            f"{candidate_name} recall",
+        ),
+        rows,
+    )
 
 
 def render_control_comparison(
