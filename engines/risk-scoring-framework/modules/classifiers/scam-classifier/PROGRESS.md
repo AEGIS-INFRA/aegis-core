@@ -259,7 +259,10 @@ No executable checks exist at this milestone; there is nothing to run yet.
   section 4, so removing them is a `schemaVersion` change and a contract edit, and this
   corpus is 2002–2003 mail where the obfuscation they exist to catch is rare. Keeping
   a feature that does not help *on this corpus* is a different thing from keeping one
-  that does not help. The call is the project owner's.
+  that does not help. **Confirmed by the project owner on 2026-09-24**, so the feature
+  space is settled and Milestone 5 prunes all 793,289 text features. If pruning does
+  not close the 0.0028 gap against the word model, the question comes back with better
+  evidence than a 2002 corpus.
 - **Milestone 4's artifact is kept at scale 0.1 and `C = 64`** even though the word
   model scores better, because Milestones 5 to 11 are specified against the full
   feature space and pruning has not run yet.
@@ -479,11 +482,20 @@ Train large, rank text features by learned importance, then for each candidate c
 Truncating the final matrix does not count. Produce a comparison report and choose the
 count at the quality/size knee.
 
-Not started. Awaiting approval of Milestone 4, and a decision on whether character
-n-grams stay in the feature space given that they cost quality on this corpus —
-pruning 793,289 features is a different exercise from pruning 265,801.
+Not started. Awaiting approval of Milestone 4.
+
+The feature space is settled: character n-grams stay, so this prunes all 793,289 text
+features rather than the baseline's 265,801. Pruning is also the measurement that
+settles whether they earn their place — 527,488 character features over 7,152 training
+documents is where the overfitting would be, and ranking-and-retraining is what tests
+it. The word model at 0.9881 test PR-AUC is the number to beat.
 
 ## Session log (newest first)
+
+**2026-09-24 — Character n-grams kept.** The project owner confirmed the feature space
+stays as contract section 4 defines it, rather than dropping character n-grams over
+their cost on this corpus. Milestone 5 is unblocked on that question and still waiting
+on approval of Milestone 4.
 
 **2026-09-24 — Milestone 4.** Built character n-grams, the sixteen structural
 features, the assembled vector, a tuning command, `evaluate --against`, and the
