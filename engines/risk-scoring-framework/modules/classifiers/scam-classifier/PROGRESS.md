@@ -12,10 +12,11 @@ baseline, a tuning command, a model comparison, and a feature inspection command
 
 ## Status
 
-Ready for review, **with a result that needs a decision**. The full feature system
-does not beat the word baseline on this corpus: at each feature set's own best
-settings the full model is 0.0028 test PR-AUC behind. See Known issues and
-Decisions. Milestone 3 is also still unapproved.
+Ready for review, **with a result that needs reading before it is approved**. The full
+feature system does not beat the word baseline on this corpus: at each feature set's
+own best settings the full model is 0.0028 test PR-AUC behind. See Known issues and
+Decisions. The one decision it raised — whether character n-grams stay — was settled
+on 2026-09-24; they stay. Milestone 3 is still unapproved as well.
 
 ## Completed
 
@@ -491,6 +492,35 @@ documents is where the overfitting would be, and ranking-and-retraining is what 
 it. The word model at 0.9881 test PR-AUC is the number to beat.
 
 ## Session log (newest first)
+
+**2026-09-24 — Paused.** Milestones 2, 3 and 4 are all on
+`feat/risk-scoring/scam-classifier-dataset`, pushed through `0ee41ae`, with no pull
+request opened. Working tree clean, nothing uncommitted. Both Milestone 3 and
+Milestone 4 are awaiting approval, and Milestone 5 does not begin until Milestone 4
+has it.
+
+To resume from a fresh clone: `npm install`, `uv sync`, then `download_sources` and
+`build_dataset` — the raw archives, the corpus and `training/artifacts/` are all
+gitignored. A correct corpus rebuild gives sha256 `ab747a09…b090d1`.
+
+Then rebuild the three artifacts, none of which are in the repository:
+
+```bash
+uv run python -m training.scripts.train --features word     # ~15s, sha256 5c19c4d0…18d4cc
+uv run python -m training.scripts.train --features full     # a few minutes
+uv run python -m training.scripts.train --features word --c-value 32 \
+    --out training/artifacts/word-tuned
+```
+
+`word` must come out byte-identical or something has changed that should not have.
+The full fit was 2m23s at `C = 1.0`; the tuned `C = 64` default is slower. The
+`word-tuned` artifact is not produced by any default and is the model the Milestone 4
+comparison is read against, so rebuild it before quoting a number.
+
+Milestone 5 is planned but unstarted. Its sweep is the long pole: seven candidate
+feature counts plus the unpruned reference, each needing a genuine rebuild and
+retrain, because truncating the final matrix does not count as pruning. Budget around
+half an hour of fitting and run it in the background.
 
 **2026-09-24 — Character n-grams kept.** The project owner confirmed the feature space
 stays as contract section 4 defines it, rather than dropping character n-grams over
