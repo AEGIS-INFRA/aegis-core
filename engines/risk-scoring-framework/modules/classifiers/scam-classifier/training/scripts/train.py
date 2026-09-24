@@ -1,13 +1,15 @@
-"""Fit the baseline model on the train split.
+"""Fit a model on the train split.
 
-    uv run python -m training.scripts.train
+    uv run python -m training.scripts.train                     # full feature set
+    uv run python -m training.scripts.train --features word     # Milestone 3 baseline
 
-Reads the frozen corpus, fits on `train` only, and writes the model into
-training/artifacts/baseline/ alongside the corpus digest and split fingerprints
-that produced it.
+Reads the frozen corpus, fits on `train` only, and writes the model alongside the
+corpus digest and split fingerprints that produced it. Each feature set has its
+own output directory, so fitting one never overwrites the other and the two can
+be compared by `evaluate --against`.
 
 Validation and test are never touched here. Threshold selection and calibration
-belong to Milestone 9, and a baseline that has seen its own test set is not a
+belong to Milestone 9, and a model that has seen its own test set is not a
 baseline.
 """
 
@@ -20,22 +22,45 @@ from pathlib import Path
 from training.src.dataset import TRAIN, DatasetError, read_jsonl, validate
 from training.src.model import (
     DEFAULT_C,
+    DEFAULT_META_SCALE,
+    FEATURE_SETS,
+    FULL_FEATURES,
+    WORD_FEATURES,
     TrainingMetadata,
     build_pipeline,
     corpus_digest,
+    feature_counts,
+    feature_space,
     labels_to_targets,
     save,
 )
 from training.src.splits import split_fingerprint
 
 DEFAULT_CORPUS = Path("training/data/corpus.jsonl")
-DEFAULT_OUTPUT = Path("training/artifacts/baseline")
+
+# One directory per feature set. `baseline` keeps the name it was given in
+# Milestone 3 because PROGRESS.md and the evaluate output already refer to it.
+OUTPUT_DIRECTORIES = {
+    WORD_FEATURES: Path("training/artifacts/baseline"),
+    FULL_FEATURES: Path("training/artifacts/full"),
+}
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--corpus", type=Path, default=DEFAULT_CORPUS)
-    parser.add_argument("--out", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument(
+        "--features",
+        choices=FEATURE_SETS,
+        default=FULL_FEATURES,
+        help="word: the Milestone 3 baseline. full: word and char n-grams plus structure",
+    )
+    parser.add_argument(
+        "--out",
+        type=Path,
+        default=None,
+        help="defaults to the directory for the chosen feature set",
+    )
     parser.add_argument(
         "--min-df",
         type=int,
@@ -43,7 +68,14 @@ def main(argv: list[str] | None = None) -> int:
         help="drop features seen in fewer than N training documents (default: 1, no pruning)",
     )
     parser.add_argument("--c-value", type=float, default=DEFAULT_C)
+    parser.add_argument(
+        "--meta-scale",
+        type=float,
+        default=DEFAULT_META_SCALE,
+        help="metaFeatureScale, contract section 11 (default: 1.0, neutral)",
+    )
     args = parser.parse_args(argv)
+    out = args.out if args.out is not None else OUTPUT_DIRECTORIES[args.features]
 
     if not args.corpus.exists():
         print(f"No corpus at {args.corpus}. Build it first with:", file=sys.stderr)
@@ -63,12 +95,18 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     targets = labels_to_targets(train_rows)
+    print(f"features   {args.features}")
     print(f"fitting    {len(train_rows)} rows, {sum(targets)} scam")
 
-    pipeline = build_pipeline(min_df=args.min_df, c_value=args.c_value)
+    pipeline = build_pipeline(
+        features=args.features,
+        min_df=args.min_df,
+        c_value=args.c_value,
+        meta_scale=args.meta_scale,
+    )
     pipeline.fit([row.text for row in train_rows], targets)
 
-    vocabulary_size = len(pipeline.named_steps["tfidf"].vocabulary_)
+    counts = feature_counts(pipeline)
     metadata = TrainingMetadata(
         corpus_sha256=corpus_digest(args.corpus),
         corpus_rows=len(rows),
@@ -80,16 +118,18 @@ def main(argv: list[str] | None = None) -> int:
             split: split_fingerprint(rows, split)
             for split in sorted({row.split for row in rows})
         },
-        vocabulary_size=vocabulary_size,
+        vocabulary_size=counts["text"],
+        features=counts,
+        feature_space=feature_space(features=args.features, meta_scale=args.meta_scale),
         params={"min_df": args.min_df, "C": args.c_value},
     )
 
-    save(pipeline, metadata, args.out)
-    print(f"vocabulary {vocabulary_size} features")
-    print(f"wrote      {args.out}")
+    save(pipeline, metadata, out)
+    print(f"vocabulary {counts['text']} text + {counts['meta']} structural = {counts['total']}")
+    print(f"wrote      {out}")
     print()
     print("Next:")
-    print("  uv run python -m training.scripts.evaluate")
+    print(f"  uv run python -m training.scripts.evaluate --model {out.as_posix()}")
     return 0
 
 

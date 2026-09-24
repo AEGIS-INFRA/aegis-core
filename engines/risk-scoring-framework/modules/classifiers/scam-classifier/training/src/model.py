@@ -1,12 +1,19 @@
-"""The Milestone 3 baseline model: TF-IDF over word n-grams, Logistic Regression.
+"""The models: TF-IDF over contract text features, then Logistic Regression.
 
-Deliberately boring. This is the reference every later milestone is measured
-against, so it uses the plainest thing that fits the inference contract and no
-size or latency work at all — that is Milestones 11 and 13.
+Two feature sets, both fitted by the same code so that either can be reproduced
+from the current tree:
+
+- `word` — the Milestone 3 baseline. Word unigrams and bigrams only. The
+  reference every later milestone is measured against, which it can only be if it
+  stays refittable.
+- `full` — Milestone 4. Word and character n-grams in one vocabulary, plus the
+  sixteen structural features appended outside the L2 boundary.
 
 The vectorizer settings are not free choices. Contract section 6 fixes raw-count
 term frequency, scikit-learn's smoothed IDF, and L2 normalization, so that the
 IDF values exported later match what training computed.
+
+Neither model does any size or latency work. That is Milestones 5, 11 and 13.
 """
 
 from __future__ import annotations
@@ -19,13 +26,15 @@ from pathlib import Path
 
 import joblib
 import numpy as np
+from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
-from sklearn.pipeline import Pipeline
+from sklearn.pipeline import FeatureUnion, Pipeline
 from sklearn.preprocessing import FunctionTransformer
 
 from training.src.dataset import POSITIVE_LABEL, Row
-from training.src.features import word_analyzer
+from training.src.features import CHAR_SIZES, full_analyzer, word_analyzer
+from training.src.structural import STRUCTURAL_COUNT, structural_features
 
 MODEL_FILE = "model.joblib"
 METADATA_FILE = "metadata.json"
@@ -40,6 +49,21 @@ DEFAULT_C = 1.0
 SOLVER = "lbfgs"
 MAX_ITER = 1000
 
+# `metaFeatureScale` from contract section 11. 1.0 for Milestone 4 on purpose:
+# neutral, so that the measured effect of adding structural features is the
+# features' own and not a weighting choice made at the same time. Milestone 12
+# tunes it if structure dominates text incorrectly, which is where the contract
+# parks that decision.
+DEFAULT_META_SCALE = 1.0
+
+WORD_FEATURES = "word"
+FULL_FEATURES = "full"
+FEATURE_SETS = (WORD_FEATURES, FULL_FEATURES)
+
+# Contract section 3. Recorded in the manifest as `wordNgrams`; the sizes
+# themselves are fixed inside `features.word_ngrams`.
+WORD_SIZES: tuple[int, ...] = (1, 2)
+
 
 @dataclass(frozen=True, slots=True)
 class TrainingMetadata:
@@ -51,6 +75,8 @@ class TrainingMetadata:
     train_positives: int
     split_fingerprints: dict[str, str]
     vocabulary_size: int
+    features: dict[str, int]
+    feature_space: dict[str, object]
     params: dict[str, object]
 
     def to_json(self) -> str:
@@ -62,6 +88,8 @@ class TrainingMetadata:
                 "train_positives": self.train_positives,
                 "split_fingerprints": self.split_fingerprints,
                 "vocabulary_size": self.vocabulary_size,
+                "features": self.features,
+                "feature_space": self.feature_space,
                 "params": self.params,
             },
             indent=2,
@@ -69,37 +97,134 @@ class TrainingMetadata:
         )
 
 
-def build_pipeline(*, min_df: int = 1, c_value: float = DEFAULT_C) -> Pipeline:
-    """TF-IDF over contract word features, then Logistic Regression.
+class StructuralFeatures(BaseEstimator, TransformerMixin):
+    """The sixteen structural features as a dense block, scaled by `metaFeatureScale`.
 
-    `analyzer=word_analyzer` bypasses scikit-learn's own lowercasing and
-    `token_pattern` completely. Everything the model sees has been through
-    inference-contract.md sections 1-3 and nothing else.
+    Stateless: `fit` sees data and learns nothing, because contract section 7
+    defines every feature as a function of one message alone. There is
+    deliberately no standardization step either — a mean and variance fitted on
+    this corpus would be silent extra state the browser has to be told about, and
+    the log1p and ratio transforms already bound the values.
+
+    The scale is applied here, at the one place the block exists as a block.
+    """
+
+    def __init__(self, scale: float = DEFAULT_META_SCALE) -> None:
+        self.scale = scale
+
+    def fit(self, texts: list[str], targets: list[int] | None = None) -> "StructuralFeatures":
+        return self
+
+    def transform(self, texts: list[str]) -> np.ndarray:
+        block = np.array([structural_features(text) for text in texts], dtype=np.float64)
+        return block * self.scale
+
+
+def _classifier(c_value: float) -> LogisticRegression:
+    """Logistic Regression, identical across both feature sets.
 
     `class_weight` is left at None despite the corpus being 21.3% scam. Balancing
     would distort the predicted probabilities, and the headline metric is PR-AUC,
     which is threshold-free and does not need it. Calibration is Milestone 9's
     job and is fitted against the artifact that ships (D6).
     """
+    return LogisticRegression(solver=SOLVER, max_iter=MAX_ITER, C=c_value)
+
+
+def _vectorizer(analyzer, min_df: int) -> TfidfVectorizer:
+    """TF-IDF with the settings contract section 6 fixes.
+
+    The analyzer bypasses scikit-learn's own lowercasing and `token_pattern`
+    completely. Everything the model sees has been through
+    inference-contract.md sections 1-4 and nothing else.
+    """
+    return TfidfVectorizer(
+        analyzer=analyzer,
+        min_df=min_df,
+        # Contract section 6: raw counts, smoothed IDF, L2.
+        sublinear_tf=False,
+        smooth_idf=True,
+        norm="l2",
+    )
+
+
+def build_pipeline(
+    *,
+    features: str = FULL_FEATURES,
+    min_df: int = 1,
+    c_value: float = DEFAULT_C,
+    meta_scale: float = DEFAULT_META_SCALE,
+) -> Pipeline:
+    """The fitted model for one feature set.
+
+    `word` reproduces the Milestone 3 baseline exactly — same steps, same step
+    names, same analyzer — so that the number every later milestone is compared
+    against can still be refitted rather than quoted from PROGRESS.md.
+
+    `full` puts word and character features through **one** vectorizer, so they
+    share one vocabulary and one L2 normalization across the whole text block
+    (contract section 6.3). Two vectorizers behind the union would normalize each
+    block to unit length separately and produce a model the browser cannot
+    reproduce, with metrics that look perfectly healthy.
+
+    The structural block is unioned on *after* that vectorizer, which is what
+    keeps it outside the norm, and is scaled there. Union order fixes the index
+    layout of contract section 8: text at `[0, T)`, structural at `[T, T+16)`.
+    """
+    if features not in FEATURE_SETS:
+        raise ValueError(f"features must be one of {FEATURE_SETS}, got {features!r}")
+
+    if features == WORD_FEATURES:
+        return Pipeline(
+            [
+                ("tfidf", _vectorizer(word_analyzer, min_df)),
+                ("clf", _classifier(c_value)),
+            ]
+        )
+
     return Pipeline(
         [
             (
-                "tfidf",
-                TfidfVectorizer(
-                    analyzer=word_analyzer,
-                    min_df=min_df,
-                    # Contract section 6: raw counts, smoothed IDF, L2.
-                    sublinear_tf=False,
-                    smooth_idf=True,
-                    norm="l2",
+                "features",
+                FeatureUnion(
+                    [
+                        ("text", _vectorizer(full_analyzer, min_df)),
+                        ("structural", StructuralFeatures(scale=meta_scale)),
+                    ]
                 ),
             ),
-            (
-                "clf",
-                LogisticRegression(solver=SOLVER, max_iter=MAX_ITER, C=c_value),
-            ),
+            ("clf", _classifier(c_value)),
         ]
     )
+
+
+def text_vectorizer(pipeline: Pipeline) -> TfidfVectorizer:
+    """The TF-IDF step, whichever feature set the pipeline was built for."""
+    if "tfidf" in pipeline.named_steps:
+        return pipeline.named_steps["tfidf"]
+    return pipeline.named_steps["features"].transformer_list[0][1]
+
+
+def feature_counts(pipeline: Pipeline) -> dict[str, int]:
+    """Text, meta and total counts — the shape of the manifest's `features` block."""
+    text = len(text_vectorizer(pipeline).vocabulary_)
+    meta = STRUCTURAL_COUNT if "features" in pipeline.named_steps else 0
+    return {"text": text, "meta": meta, "total": text + meta}
+
+
+def feature_space(*, features: str, meta_scale: float) -> dict[str, object]:
+    """The manifest constants that describe the feature space, recorded at fit time.
+
+    Milestone 6 writes these into `manifest.json`. They are recorded now because
+    a model whose feature space is only described by the code that happened to be
+    checked out when it was fitted cannot be audited later.
+    """
+    return {
+        "featureSet": features,
+        "wordNgrams": list(WORD_SIZES),
+        "charNgrams": list(CHAR_SIZES) if features == FULL_FEATURES else [],
+        "metaFeatureScale": meta_scale if features == FULL_FEATURES else 0.0,
+    }
 
 
 def labels_to_targets(rows: list[Row]) -> list[int]:
