@@ -5,18 +5,46 @@ to read `CLAUDE.md` and this file and know exactly where the project stands.
 
 ## Current milestone
 
-**Milestone 3 — FP32 Baseline.**
+**Milestone 4 — Full feature system.**
 
-Word unigrams and bigrams, TF-IDF, Logistic Regression. Train, evaluate and predict
-commands. No size or latency work. The reference every later milestone is measured
-against.
+Character 3/4/5-grams and the sixteen structural features on top of the Milestone 3
+baseline, a tuning command, a model comparison, and a feature inspection command.
 
 ## Status
 
-Ready for review. Milestone 2's approval was never written down — the first
-Milestone 3 commit on 2026-09-10 is the only record that it was given.
+Ready for review, **with a result that needs a decision**. The full feature system
+does not beat the word baseline on this corpus: at each feature set's own best
+settings the full model is 0.0028 test PR-AUC behind. See Known issues and
+Decisions. Milestone 3 is also still unapproved.
 
 ## Completed
+
+### Milestone 4
+
+- `training/src/features.py` — character n-grams of sizes 3, 4 and 5 (contract
+  section 4), sliding one code point at a time, and `text_features()` as the single
+  entry point for a normalized string. `word_analyzer` keeps its name and its
+  word-only behaviour so the Milestone 3 artifact still loads and still refits.
+- `training/src/structural.py` — the sixteen structural features (contract section 7)
+  on the raw string, with `STRUCTURAL_NAMES` as the single source of their order.
+- `docs/inference-contract.md` — section 7 clarified in three places it could only
+  have been implemented by guessing: Unicode general categories for the character
+  classes, case-insensitive URL and email counting on raw text, and edge-punctuation
+  stripping before the domain-like test.
+- `training/src/model.py` — the assembled vector. One vectorizer over word and
+  character features, so they share one vocabulary and one L2 normalization; the
+  structural block unioned on after it, outside the norm, scaled by
+  `metaFeatureScale`. `build_pipeline` takes a feature set, so both models come from
+  one code path.
+- `training/scripts/train.py` — `--features word|full`, `--meta-scale`, per-feature-set
+  defaults for `C` and the output directory.
+- `training/scripts/tune.py` — fits the text block once and refits only the classifier
+  across a grid of `metaFeatureScale` and `C`, reporting validation metrics. This is
+  where the Milestone 4 defaults come from; test is never touched.
+- `training/scripts/evaluate.py` — `--against`, scoring a second model over the same
+  splits and printing deltas.
+- `training/scripts/inspect.py` — the signed contributions behind one prediction, and
+  the per-block summary that showed `metaFeatureScale` does not do what it looks like.
 
 ### Milestone 3
 
@@ -103,6 +131,35 @@ No code, no dependencies, no package configuration. Milestone 0 is documentation
 
 ## Acceptance checks
 
+### Milestone 4
+
+| Check | Result |
+|---|---|
+| Character n-grams | contract section 4 window, padding and code-point stepping verified, including an astral emoji |
+| Structural features | sixteen zeros on empty input; `Nd`, `Lu/Ll/Lt`, `P*`, `Sc` classes; `$` is currency not punctuation |
+| Baseline is untouched | `--features word` still refits byte-identically, sha256 `5c19c4d0…18d4cc` |
+| `train --features full` | 793,289 text + 16 structural = 793,305 features |
+| `tune` | 21 fits across scale and `C` on validation; test never loaded |
+| `evaluate --against` | deltas split by split, feature counts read from the pipelines |
+| `inspect` | contributions and block summary; exits 2 on a missing model |
+| Nothing regressed | `dataset_report` exits 0, `npm run check` clean |
+
+Validation, at each feature set's best setting:
+
+| Model | Setting | PR-AUC | Recall | FPR | Hard-neg FPR |
+|---|---|---|---|---|---|
+| word | `C = 32` | **0.9963** | 0.9476 | 0.14% | 62.65% |
+| full | scale 0.1, `C = 64` | 0.9938 | 0.9319 | 0.14% | 62.25% |
+| full, structure off | scale 0.0, `C = 64` | 0.9937 | 0.9215 | 0.14% | 63.86% |
+
+Test, for the two artifacts that were kept:
+
+| Model | PR-AUC | ROC-AUC | Precision | Recall | FPR |
+|---|---|---|---|---|---|
+| baseline (Milestone 3, `C = 1`) | 0.9788 | 0.9938 | 0.9943 | 0.8706 | 0.14% |
+| word-tuned (`C = 32`) | 0.9881 | 0.9961 | 0.9845 | 0.9502 | 0.43% |
+| full (scale 0.1, `C = 64`) | 0.9853 | 0.9949 | 0.9947 | 0.9403 | 0.14% |
+
 ### Milestone 3
 
 | Check | Result |
@@ -181,6 +238,31 @@ answerable from the file listed.
 No executable checks exist at this milestone; there is nothing to run yet.
 
 ## Decisions
+
+### Milestone 4
+
+- **Word and character features share one vectorizer.** Contract section 6.3 applies
+  L2 across the whole text block. Two vectorizers behind a `FeatureUnion` would
+  normalize each block to unit length separately and produce a model the browser
+  cannot reproduce, with metrics that look perfectly healthy.
+- **The structural block is unioned on after the vectorizer**, which is what keeps it
+  outside the norm, and union order fixes the section 8 index layout.
+- **`C` is tuned per feature set, and the word default is frozen at 1.0 anyway.** The
+  Milestone 3 artifact *is* the word model at `C = 1.0`; moving that default would
+  redefine the reference every later milestone is compared against. The tuned word
+  model is a separate artifact produced with an explicit flag.
+- **Both models are compared at their own best settings.** Comparing a tuned feature
+  set against an untuned one measures the tuning. This is what changed the Milestone 4
+  result: at `C = 1.0` the full system looked 0.0188 worse, and most of that was the
+  regularization handicap of a three-times-larger feature space.
+- **Character n-grams stay, despite not paying for themselves here.** They are contract
+  section 4, so removing them is a `schemaVersion` change and a contract edit, and this
+  corpus is 2002–2003 mail where the obfuscation they exist to catch is rare. Keeping
+  a feature that does not help *on this corpus* is a different thing from keeping one
+  that does not help. The call is the project owner's.
+- **Milestone 4's artifact is kept at scale 0.1 and `C = 64`** even though the word
+  model scores better, because Milestones 5 to 11 are specified against the full
+  feature space and pruning has not run yet.
 
 ### Milestone 3
 
@@ -301,6 +383,34 @@ No executable checks exist at this milestone; there is nothing to run yet.
   hard-negative FPR currently measures medium shift as much as hard-negative
   difficulty. Accepted deliberately — real hard negatives beat invented ones — but
   Milestone 12 should add SMS-medium hard negatives.
+- **The full feature system is worse than word n-grams alone on this corpus.** At
+  each feature set's own best setting, full is 0.9938 validation PR-AUC against the
+  word model's 0.9963, and 0.9853 test against 0.9881. Character n-grams account for
+  the loss: the text-only control at scale 0.0 scores 0.9937, statistically the same
+  as full, and both are below word alone. The sixteen structural features are worth
+  about +0.0015. Milestone 5 prunes the vocabulary and may change this, and the corpus
+  caveat below may explain all of it, but as measured today the extra 527,488 features
+  cost quality.
+- **`metaFeatureScale` does not rebalance the blocks.** Dropping it from 1.0 to 0.1
+  divided every structural value by ten and the fitted weights grew by ten to match:
+  `charLength` went from weight +2.25 to +10.29, and the structural block still
+  contributes |sum| 11.00 against 4.92 for all 793,289 text features on a typical
+  message. Under L2 the classifier undoes the scale at a small penalty cost, so the
+  knob shifts where the regularization burden falls rather than reweighting the
+  blocks. Contract section 7 calls it "the only knob for rebalancing text against
+  structure", which overstates it. Milestone 12 should not expect much from it.
+- **Both models miss present-day phishing.** Four hand-written probes: only
+  "Congratulations! You have won a FREE prize" is caught (0.99). A suspended-account
+  phish scores 0.42 on the tuned word model and 0.14 on full, a parcel-fee scam 0.09
+  and 0.04, and a "Hi mum, this is my new number" scam 0.02 and 0.04. Both models
+  recognise 2002 spam, which is what they were trained on. This is the corpus issue
+  below, demonstrated rather than asserted, and it is the strongest argument that the
+  headline PR-AUC is not a measure of production quality.
+- **Tuning for PR-AUC makes hard negatives worse.** The word model goes from 54.62%
+  hard-negative FPR at `C = 1` to 62.65% at `C = 32` while validation PR-AUC rises
+  from 0.9894 to 0.9963. No setting in the 21-point sweep put hard-negative FPR below
+  50%. The two objectives are in tension on this corpus, which matters before anyone
+  tries to fix hard negatives by tuning.
 - **Hard-negative FPR is 54.62% against a < 3% target.** The baseline is word n-grams
   and nothing else, and SpamAssassin `hard_ham` is commercial mail that reads like
   spam, so more than half of it trips the classifier at 0.5. This is the baseline's
@@ -331,38 +441,65 @@ No executable checks exist at this milestone; there is nothing to run yet.
 
 ## Metrics
 
-First real numbers, from the Milestone 3 baseline on the 9,203-row corpus. Quality
-only — nothing about size or latency has been measured, and no optimization has been
-done.
+Quality only — nothing about size or latency has been measured, and no optimization
+has been done. Best model so far is the tuned **word** model, not the full feature
+system.
 
-| Target | Goal | Baseline | Status |
+| Target | Goal | Best today | Status |
 |---|---|---|---|
-| Hard-negative FPR | < 3% | 54.62% | misses, by a lot |
+| Hard-negative FPR | < 3% | 62.25% | misses, and tuning makes it worse |
 | Calibration ECE | < 0.05 | not measured | Milestone 9 |
-| Classifier asset size | < 500 KiB | n/a — 10 MB joblib, not an asset | Milestones 6, 11 |
+| Classifier asset size | < 500 KiB | n/a — 9.5 MB and 25.6 MB joblibs, not assets | Milestones 6, 11 |
 | Warm P90 latency | < 15 ms | not measured | Milestone 10 |
 | Startup to READY | < 200 ms | not measured | Milestone 10 |
 
-Test split: PR-AUC 0.9788, ROC-AUC 0.9938. At 0.500: precision 0.9943, recall 0.8706,
-F1 0.9284, FPR 0.14%, FNR 12.94%. The length-only control reaches 0.4392 PR-AUC.
+Test, threshold 0.500:
 
-Targets are recorded in `docs/metrics.md` §1 and roadmap §6. The 10 MB `model.joblib`
-is a training artifact and deliberately not comparable to the asset-size target, which
-counts `model.onnx + vocab.bin + idf.f32 + manifest.json` after Milestones 5 and 6
-prune 265,801 features down.
+| Model | Features | PR-AUC | Recall | FPR |
+|---|---|---|---|---|
+| baseline, Milestone 3 | 265,801 | 0.9788 | 0.8706 | 0.14% |
+| word-tuned, `C = 32` | 265,801 | **0.9881** | 0.9502 | 0.43% |
+| full, scale 0.1, `C = 64` | 793,305 | 0.9853 | 0.9403 | 0.14% |
+
+The length-only control reaches 0.4392 PR-AUC, so every model above is measuring
+something other than length. None of them catches three of four hand-written modern
+phishing messages; see Known issues.
+
+Targets are recorded in `docs/metrics.md` §1 and roadmap §6. The joblib artifacts are
+training files and deliberately not comparable to the asset-size target, which counts
+`model.onnx + vocab.bin + idf.f32 + manifest.json` after Milestones 5 and 6 prune the
+vocabulary down.
 
 ## Next milestone
 
-**Milestone 4 — Full feature system.**
+**Milestone 5 — Feature pruning.**
 
-Add character 3/4/5-grams and the sixteen structural features of contract section 7,
-plus a feature inspection CLI showing what drove a prediction. Compare against this
-baseline and document the effect — particularly on hard-negative FPR, which word
-n-grams alone leave at 54.62%.
+Train large, rank text features by learned importance, then for each candidate count
+(50k, 40k, 30k, 25k, 20k, 15k, 10k) select, rebuild, **retrain** and evaluate.
+Truncating the final matrix does not count. Produce a comparison report and choose the
+count at the quality/size knee.
 
-Not started. Awaiting approval of Milestone 3.
+Not started. Awaiting approval of Milestone 4, and a decision on whether character
+n-grams stay in the feature space given that they cost quality on this corpus —
+pruning 793,289 features is a different exercise from pruning 265,801.
 
 ## Session log (newest first)
+
+**2026-09-24 — Milestone 4.** Built character n-grams, the sixteen structural
+features, the assembled vector, a tuning command, `evaluate --against`, and the
+inspection command. Seven commits.
+
+Two corrections happened along the way and both are recorded above rather than tidied
+away. `metaFeatureScale = 1.0` was assumed neutral and is not — the structural block
+carried 6.8x the norm of the text block, and the first full model was a sixteen-feature
+length detector. Then the tuned comparison showed that most of the apparent damage was
+regularization: `C = 1.0` under-fits a 793,289-feature space, and both feature sets
+improve substantially at higher `C`.
+
+The milestone's premise did not survive the measurement. At each feature set's own best
+setting the full system is behind the word baseline, 0.9853 test PR-AUC against 0.9881.
+Character n-grams do not pay for themselves on this corpus. Nothing was removed —
+they are contract section 4 — and the decision is the project owner's.
 
 **2026-09-23 — Milestone 3 recorded.** Re-ran every acceptance check against the built
 corpus before writing them down: train, a byte-identical retrain, evaluate, predict in
