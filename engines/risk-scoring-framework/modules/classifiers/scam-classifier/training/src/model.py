@@ -147,16 +147,29 @@ def build_classifier(c_value: float = DEFAULT_C) -> LogisticRegression:
     return LogisticRegression(solver=SOLVER, max_iter=MAX_ITER, C=c_value)
 
 
-def build_text_vectorizer(analyzer, min_df: int = 1) -> TfidfVectorizer:
+def build_text_vectorizer(
+    analyzer, min_df: int = 1, vocabulary: list[str] | None = None
+) -> TfidfVectorizer:
     """TF-IDF with the settings contract section 6 fixes.
 
     The analyzer bypasses scikit-learn's own lowercasing and `token_pattern`
     completely. Everything the model sees has been through
     inference-contract.md sections 1-4 and nothing else.
+
+    A fixed `vocabulary` is how a pruned model is rebuilt rather than truncated.
+    Keys outside it are dropped before weighting (contract section 5), so IDF is
+    fitted for the kept keys only and the L2 norm runs over the kept keys only --
+    which is what the browser will compute with the pruned `vocab.bin`. List
+    position becomes feature index.
     """
+    if vocabulary is not None and min_df != 1:
+        # scikit-learn ignores min_df under a fixed vocabulary; refuse rather
+        # than record a setting that did nothing.
+        raise ValueError("min_df has no effect with a fixed vocabulary")
     return TfidfVectorizer(
         analyzer=analyzer,
         min_df=min_df,
+        vocabulary=vocabulary,
         # Contract section 6: raw counts, smoothed IDF, L2.
         sublinear_tf=False,
         smooth_idf=True,
@@ -170,6 +183,7 @@ def build_pipeline(
     min_df: int = 1,
     c_value: float = DEFAULT_C,
     meta_scale: float = DEFAULT_META_SCALE,
+    vocabulary: list[str] | None = None,
 ) -> Pipeline:
     """The fitted model for one feature set.
 
@@ -186,6 +200,9 @@ def build_pipeline(
     The structural block is unioned on *after* that vectorizer, which is what
     keeps it outside the norm, and is scaled there. Union order fixes the index
     layout of contract section 8: text at `[0, T)`, structural at `[T, T+16)`.
+
+    `vocabulary` fixes the text keys, for a model rebuilt on a pruned vocabulary.
+    `None` lets the vectorizer learn every key it sees in training.
     """
     if features not in FEATURE_SETS:
         raise ValueError(f"features must be one of {FEATURE_SETS}, got {features!r}")
@@ -193,7 +210,7 @@ def build_pipeline(
     if features == WORD_FEATURES:
         return Pipeline(
             [
-                ("tfidf", build_text_vectorizer(word_analyzer, min_df)),
+                ("tfidf", build_text_vectorizer(word_analyzer, min_df, vocabulary)),
                 ("clf", build_classifier(c_value)),
             ]
         )
@@ -204,7 +221,7 @@ def build_pipeline(
                 "features",
                 FeatureUnion(
                     [
-                        ("text", build_text_vectorizer(full_analyzer, min_df)),
+                        ("text", build_text_vectorizer(full_analyzer, min_df, vocabulary)),
                         ("structural", StructuralFeatures(scale=meta_scale)),
                     ]
                 ),
@@ -258,6 +275,25 @@ def save(pipeline: Pipeline, metadata: TrainingMetadata, directory: Path) -> Non
     directory.mkdir(parents=True, exist_ok=True)
     joblib.dump(pipeline, directory / MODEL_FILE)
     (directory / METADATA_FILE).write_text(metadata.to_json() + "\n", encoding="utf-8", newline="")
+
+
+def write_vocabulary(keys: list[str], source: dict[str, object], path: Path) -> None:
+    """Write a fixed vocabulary, in index order, with where it came from.
+
+    Readable JSON until Milestone 11 serializes `vocab.bin` (contract section 5).
+    `source` records the model the keys were ranked from, so a pruned artifact can
+    be traced back to the fit that chose its features.
+    """
+    path.parent.mkdir(parents=True, exist_ok=True)
+    document = {"source": source, "keys": keys}
+    text = json.dumps(document, indent=1, ensure_ascii=False) + "\n"
+    path.write_text(text, encoding="utf-8", newline="")
+
+
+def read_vocabulary(path: Path) -> tuple[list[str], dict[str, object]]:
+    """Read back a vocabulary written by `write_vocabulary`: its keys and source."""
+    document = json.loads(path.read_text(encoding="utf-8"))
+    return document["keys"], document["source"]
 
 
 def load(directory: Path) -> tuple[Pipeline, dict[str, object]]:
