@@ -5,20 +5,36 @@ to read `CLAUDE.md` and this file and know exactly where the project stands.
 
 ## Current milestone
 
-**Milestone 4 — Full feature system.**
+**Milestone 5 — Feature pruning.**
 
-Character 3/4/5-grams and the sixteen structural features on top of the Milestone 3
-baseline, a tuning command, a model comparison, and a feature inspection command.
+Rank the full model's 793,289 text features by learned importance, rebuild and retrain
+at each candidate count, and keep the count at the quality/size knee.
 
 ## Status
 
-Ready for review, **with a result that needs reading before it is approved**. The full
-feature system does not beat the word baseline on this corpus: at each feature set's
-own best settings the full model is 0.0028 test PR-AUC behind. See Known issues and
-Decisions. The one decision it raised — whether character n-grams stay — was settled
-on 2026-09-24; they stay. Milestone 3 is still unapproved as well.
+Ready for review. The knee is **20,000 text keys at `C = 512`**: validation PR-AUC
+0.9959, test 0.9892, against the unpruned model's 0.9938 and 0.9853 at 1/40th of the
+features. Pruning closes the Milestone 4 gap to the word model: −0.0004 on validation
+and +0.0011 on test, which is a tie at these split sizes. Milestones 3 and 4 were
+approved on 2026-10-17.
 
 ## Completed
+
+### Milestone 5
+
+- `training/src/model.py` — `build_pipeline(vocabulary=...)` fits on a fixed key
+  list, so a pruned model is rebuilt: IDF and the L2 norm cover the kept keys only.
+  `write_vocabulary`/`read_vocabulary` hold it as readable JSON with the model it was
+  ranked from (contract section 5 allows this until Milestone 11).
+- `training/scripts/train.py` — `--vocabulary`, recording the vocabulary's path,
+  sha256, size and source in the artifact's params. Refuses `--min-df` alongside it,
+  because scikit-learn silently ignores it there.
+- `training/src/prune.py` — ranks text features by |coefficient| with ties broken by
+  key, selects the top *k* in sorted key order, and estimates FP32 asset size.
+- `training/scripts/prune.py` — the sweep. Analyzes every document once, then per
+  count rebuilds the vectorizer, retrains across a `C` grid, chooses `C` on
+  validation, and scores test and hard negatives at that `C` only. Writes each
+  count's vocabulary and `report.txt` to `training/artifacts/pruning/`.
 
 ### Milestone 4
 
@@ -132,6 +148,35 @@ No code, no dependencies, no package configuration. Milestone 0 is documentation
 
 ## Acceptance checks
 
+### Milestone 5
+
+| Check | Result |
+|---|---|
+| Rebuild, not truncate | fixed vocabulary: index equals list position, row norm 1.0 over kept keys, all-OOV row is zero |
+| Baseline is untouched | `--features word` still refits byte-identically, sha256 `5c19c4d0…18d4cc` |
+| Ranking | all 793,289 keys ranked; identical across calls; one magnitude tie at the 20k boundary broken by key |
+| Deterministic | `vocab-20000.json` identical across two sweeps, sha256 `d32bd322…61485`; the pruned model refits byte-identically, sha256 `97ecf9d1…02a015e` |
+| Sweep equals `train` | `train --vocabulary vocab-20000.json --c-value 512` reproduces the sweep's 0.9959 / 0.9892 / 60.64% exactly |
+| `C` grid brackets every count | 8–128 put five counts on its top edge; widened to 16–512, and 1024/2048 were tried on the two counts still at 512 and not preferred |
+| Test kept out of the choice | `C` and count chosen on validation; test scored at the chosen `C` only |
+| Nothing regressed | `dataset_report` exits 0, `npm run check` clean |
+
+The sweep, `C` chosen per count on validation from 16–512, metaFeatureScale 0.1,
+threshold 0.5. Size is key bytes plus FP32 IDF and weight per feature, an estimate for
+comparing rows and not the asset budget:
+
+| Text keys | `C` | Val PR-AUC | Test PR-AUC | Hard-neg FPR | Est. KiB |
+|---|---|---|---|---|---|
+| 793,289 (unpruned) | 64 | 0.9938 | 0.9853 | 62.25% | 14,726 |
+| 50,000 | 128 | **0.9959** | 0.9890 | 59.04% | 838 |
+| 40,000 | 128 | 0.9956 | 0.9876 | 59.04% | 667 |
+| 30,000 | 128 | 0.9956 | 0.9872 | 61.04% | 497 |
+| 25,000 | 512 | 0.9955 | 0.9868 | 63.05% | 412 |
+| **20,000** | 512 | **0.9959** | 0.9892 | 60.64% | **329** |
+| 15,000 | 256 | 0.9955 | 0.9901 | 60.24% | 246 |
+| 10,000 | 64 | 0.9948 | 0.9888 | 62.25% | 163 |
+| 265,801 (word-tuned) | 32 | 0.9963 | 0.9881 | 62.65% | 6,000 |
+
 ### Milestone 4
 
 | Check | Result |
@@ -239,6 +284,30 @@ answerable from the file listed.
 No executable checks exist at this milestone; there is nothing to run yet.
 
 ## Decisions
+
+### Milestone 5
+
+- **20,000 text keys is the knee.** It ties the best validation PR-AUC in the sweep
+  (50k, 0.9959) at 39% of its size. Below it validation falls — 0.9955 at 15k, 0.9948
+  at 10k. Above it, validation is flat to within 0.0005 while size grows 2.5x. The
+  roadmap's 20,000 hypothesis survived; it was not assumed.
+- **Chosen on validation, not test.** On test, 15k is best (0.9901), but the test
+  spread across 10k–50k is about ±0.001 with no trend, which is noise at 899 rows.
+- **Importance is plain |coefficient|** from the Milestone 4 full model. The text block
+  is one L2-normalized space, so its coefficients share a scale. Weighting by feature
+  spread, to demote the 442,258 features seen in a single training document, was the
+  alternative; it was not needed, since plain ranking already beats the unpruned model
+  at every count.
+- **`C` is re-chosen per count; `metaFeatureScale` is held at 0.1.** Fewer features
+  want much less regularization — the pruned optimum is 512 against the unpruned 64.
+  Re-tuning the scale too would double the sweep, and Milestone 12 tunes it against the
+  shipped artifact.
+- **Vocabulary order is sorted key order**, as the unpruned vectorizer assigns it, not
+  rank order. Indices then depend on which keys were kept, not on how close two keys'
+  weights were.
+- **The pruned artifact is produced explicitly**, like `word-tuned`, and no default
+  changed. `train --features full` still fits the Milestone 4 model, which is the model
+  the ranking is read from.
 
 ### Milestone 4
 
@@ -387,14 +456,13 @@ No executable checks exist at this milestone; there is nothing to run yet.
   hard-negative FPR currently measures medium shift as much as hard-negative
   difficulty. Accepted deliberately — real hard negatives beat invented ones — but
   Milestone 12 should add SMS-medium hard negatives.
-- **The full feature system is worse than word n-grams alone on this corpus.** At
-  each feature set's own best setting, full is 0.9938 validation PR-AUC against the
-  word model's 0.9963, and 0.9853 test against 0.9881. Character n-grams account for
-  the loss: the text-only control at scale 0.0 scores 0.9937, statistically the same
-  as full, and both are below word alone. The sixteen structural features are worth
-  about +0.0015. Milestone 5 prunes the vocabulary and may change this, and the corpus
-  caveat below may explain all of it, but as measured today the extra 527,488 features
-  cost quality.
+- **Pruned, the full feature system ties word n-grams alone; it does not beat them.**
+  Unpruned at Milestone 4 it was behind, 0.9938 validation PR-AUC against 0.9963.
+  Pruning to 20,000 keys recovers most of that, to 0.9959 validation and 0.9892 test
+  against the word model's 0.9963 and 0.9881, so the Milestone 4 loss was overfitting
+  793,289 features to 7,152 documents. What remains is a tie, not a win: character
+  n-grams buy a 13x smaller vocabulary than word-tuned's 265,801 keys rather than
+  better quality. The corpus caveat below may hide where they would help.
 - **`metaFeatureScale` does not rebalance the blocks.** Dropping it from 1.0 to 0.1
   divided every structural value by ten and the fitted weights grew by ten to match:
   `charLength` went from weight +2.25 to +10.29, and the structural block still
@@ -445,15 +513,15 @@ No executable checks exist at this milestone; there is nothing to run yet.
 
 ## Metrics
 
-Quality only — nothing about size or latency has been measured, and no optimization
-has been done. Best model so far is the tuned **word** model, not the full feature
-system.
+Quality, plus a size estimate — no asset exists yet and latency has not been measured.
+The model carried forward is **pruned**, 20,000 text keys; it ties the tuned word model
+on quality at a fraction of the vocabulary.
 
 | Target | Goal | Best today | Status |
 |---|---|---|---|
-| Hard-negative FPR | < 3% | 62.25% | misses, and tuning makes it worse |
+| Hard-negative FPR | < 3% | 59.04% (50k); 60.64% for pruned | misses; pruning does not move it |
 | Calibration ECE | < 0.05 | not measured | Milestone 9 |
-| Classifier asset size | < 500 KiB | n/a — 9.5 MB and 25.6 MB joblibs, not assets | Milestones 6, 11 |
+| Classifier asset size | < 500 KiB | ~329 KiB estimated for pruned, FP32, excluding graph and manifest | Milestones 6, 11 |
 | Warm P90 latency | < 15 ms | not measured | Milestone 10 |
 | Startup to READY | < 200 ms | not measured | Milestone 10 |
 
@@ -464,6 +532,7 @@ Test, threshold 0.500:
 | baseline, Milestone 3 | 265,801 | 0.9788 | 0.8706 | 0.14% |
 | word-tuned, `C = 32` | 265,801 | **0.9881** | 0.9502 | 0.43% |
 | full, scale 0.1, `C = 64` | 793,305 | 0.9853 | 0.9403 | 0.14% |
+| pruned, 20k keys, `C = 512` | 20,016 | **0.9892** | 0.9453 | 0.72% |
 
 The length-only control reaches 0.4392 PR-AUC, so every model above is measuring
 something other than length. None of them catches three of four hand-written modern
@@ -471,27 +540,43 @@ phishing messages; see Known issues.
 
 Targets are recorded in `docs/metrics.md` §1 and roadmap §6. The joblib artifacts are
 training files and deliberately not comparable to the asset-size target, which counts
-`model.onnx + vocab.bin + idf.f32 + manifest.json` after Milestones 5 and 6 prune the
-vocabulary down.
+`model.onnx + vocab.bin + idf.f32 + manifest.json`. The ~329 KiB estimate is the
+vocabulary, IDF and weights only, before Milestone 11 fixes the formats.
 
 ## Next milestone
 
-**Milestone 5 — Feature pruning.**
+**Milestone 6 — Minimal FP32 ONNX.**
 
-Train large, rank text features by learned importance, then for each candidate count
-(50k, 40k, 30k, 25k, 20k, 15k, 10k) select, rebuild, **retrain** and evaluate.
-Truncating the final matrix does not count. Produce a comparison report and choose the
-count at the quality/size knee.
+Export the linear classifier as `MatMul → Add → logit`. Deliver `model.fp32.onnx` and
+`manifest.json`, plus a parity command comparing scikit-learn against ONNX Runtime over
+representative examples. Numerical differences must be insignificant and documented.
 
-Not started. Awaiting approval of Milestone 4.
-
-The feature space is settled: character n-grams stay, so this prunes all 793,289 text
-features rather than the baseline's 265,801. Pruning is also the measurement that
-settles whether they earn their place — 527,488 character features over 7,152 training
-documents is where the overfitting would be, and ranking-and-retraining is what tests
-it. The word model at 0.9881 test PR-AUC is the number to beat.
+Not started. Awaiting approval of Milestone 5. It exports `training/artifacts/pruned`,
+20,016 features.
 
 ## Session log (newest first)
+
+**2026-10-18 — Milestone 5.** Milestones 3 and 4 were approved on 2026-10-17. Built a
+fixed-vocabulary fit, the |coefficient| ranking and the pruning sweep. Four commits.
+
+The first sweep, over `C` 8–128, put five of seven counts on the grid's top edge, so it
+was rerun at 16–512 and the two counts that landed on 512 were probed at 1024 and 2048.
+Those numbers are the ones recorded. Pruning helps at every count, which answers the
+Milestone 4 question: the full system was overfitting, not carrying useless features.
+At 20,000 keys it ties the word model rather than beating it.
+
+To reproduce from the Milestone 4 artifacts, about five minutes for the sweep and as
+long again for the refit:
+
+```bash
+uv run python -m training.scripts.prune
+uv run python -m training.scripts.train \
+    --vocabulary training/artifacts/pruning/vocab-20000.json --c-value 512 \
+    --out training/artifacts/pruned
+```
+
+The ranking depends on `training/artifacts/full` exactly, so a fresh clone rebuilds
+`full` first and checks it against sha256 `07ccd006…4a63f3`.
 
 **2026-09-24 — Paused.** Milestones 2, 3 and 4 are all on
 `feat/risk-scoring/scam-classifier-dataset`, pushed through `0ee41ae`, with no pull
