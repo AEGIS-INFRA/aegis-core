@@ -138,6 +138,22 @@ def build_manifest(metadata: dict[str, object]) -> dict[str, object]:
     }
 
 
+def onnx_logits(session, features) -> np.ndarray:
+    """Run an ONNX Runtime session over a feature matrix, one `[1, N]` row at a time.
+
+    One row per call because contract section 9 fixes the batch dimension at 1:
+    this is how the browser will call the model. `features` may be sparse; each
+    row is densified and cast to float32, as the browser's `Float32Array` will be.
+    """
+    logits = np.empty(features.shape[0], dtype=np.float32)
+    for index in range(features.shape[0]):
+        row = features[index]
+        dense = row.toarray() if hasattr(row, "toarray") else np.asarray(row).reshape(1, -1)
+        [output] = session.run([OUTPUT_NAME], {INPUT_NAME: dense.astype(np.float32)})
+        logits[index] = output[0, 0]
+    return logits
+
+
 def write_package(model: onnx.ModelProto, manifest: dict[str, object], directory: Path) -> None:
     """Write `model.fp32.onnx` and `manifest.json` into `directory`."""
     directory.mkdir(parents=True, exist_ok=True)
