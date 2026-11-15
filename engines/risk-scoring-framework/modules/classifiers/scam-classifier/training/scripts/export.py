@@ -1,12 +1,13 @@
-"""Export a fitted model as `model.fp32.onnx` and `manifest.json`.
+"""Export a fitted model as `model.fp32.onnx`, `manifest.json` and its vocabulary.
 
     uv run python -m training.scripts.export
     uv run python -m training.scripts.export --model training/artifacts/pruned \
         --out training/artifacts/onnx
 
 Writes the `MatMul -> Add -> logit` graph of contract section 9 and the manifest
-of contract section 11, checks the graph is exactly that, and prints each file's
-size and sha256. The same model always exports to the same bytes.
+of contract section 11, checks the graph is exactly that, and writes the
+vocabulary and IDF as readable JSON for the TypeScript extractor. Prints each
+file's size and sha256. The same model always exports to the same bytes.
 
 `training.scripts.parity` then checks the exported graph against the pipeline.
 """
@@ -19,11 +20,14 @@ import sys
 from pathlib import Path
 
 from training.src.export import (
+    IDF_FILE,
     MANIFEST_FILE,
     MODEL_FILE,
+    VOCAB_FILE,
     build_graph,
     build_manifest,
     check_graph,
+    text_features,
     write_package,
 )
 from training.src.model import feature_counts, load
@@ -58,11 +62,11 @@ def main(argv: list[str] | None = None) -> int:
 
     model = build_graph(pipeline)
     check_graph(model, counts["total"])
-    write_package(model, build_manifest(metadata), args.out)
+    write_package(model, build_manifest(metadata), text_features(pipeline), args.out)
 
     print(f"Exported {args.model} -> {args.out}")
     print(f"{counts['text']} text + {counts['meta']} meta = {counts['total']} features")
-    for name in (MODEL_FILE, MANIFEST_FILE):
+    for name in (MODEL_FILE, MANIFEST_FILE, VOCAB_FILE, IDF_FILE):
         data = (args.out / name).read_bytes()
         digest = hashlib.sha256(data).hexdigest()
         print(f"  {name:<16} {len(data):>8,} bytes  {len(data) / 1024:>6.1f} KiB  {digest}")

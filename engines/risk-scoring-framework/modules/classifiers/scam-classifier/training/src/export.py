@@ -24,9 +24,15 @@ from sklearn.pipeline import Pipeline
 
 from training.src.dataset import NEGATIVE_LABEL, POSITIVE_LABEL
 from training.src.evaluate import REPORTING_THRESHOLD
+from training.src.model import text_vectorizer
 
 MODEL_FILE = "model.fp32.onnx"
 MANIFEST_FILE = "manifest.json"
+
+# Contract section 5 allows a readable vocabulary until Milestone 11 serializes
+# `vocab.bin` and `idf.f32`. Milestone 7's TypeScript extractor reads these.
+VOCAB_FILE = "vocab.json"
+IDF_FILE = "idf.json"
 
 INPUT_NAME = "features"
 OUTPUT_NAME = "logit"
@@ -154,9 +160,37 @@ def onnx_logits(session, features) -> np.ndarray:
     return logits
 
 
-def write_package(model: onnx.ModelProto, manifest: dict[str, object], directory: Path) -> None:
-    """Write `model.fp32.onnx` and `manifest.json` into `directory`."""
+def text_features(pipeline: Pipeline) -> tuple[list[str], list[float]]:
+    """The vocabulary in index order, and the IDF value of each key.
+
+    List position is the feature index (contract section 5), so the keys are
+    ordered by the index the fitted vectorizer assigned rather than looked up by
+    name. IDF stays float64: Python's JSON writes the shortest repr that reads
+    back to the same double, so the browser sees exactly what training computed.
+    Narrowing to float32 is Milestone 11's change, measured when it is made.
+    """
+    vectorizer = text_vectorizer(pipeline)
+    keys = [""] * len(vectorizer.vocabulary_)
+    for key, index in vectorizer.vocabulary_.items():
+        keys[index] = key
+    return keys, [float(value) for value in vectorizer.idf_]
+
+
+def _write_json(document: object, path: Path, *, indent: int) -> None:
+    text = json.dumps(document, indent=indent, ensure_ascii=False) + "\n"
+    path.write_text(text, encoding="utf-8", newline="")
+
+
+def write_package(
+    model: onnx.ModelProto,
+    manifest: dict[str, object],
+    features: tuple[list[str], list[float]],
+    directory: Path,
+) -> None:
+    """Write the graph, manifest, vocabulary and IDF into `directory`."""
     directory.mkdir(parents=True, exist_ok=True)
     (directory / MODEL_FILE).write_bytes(model.SerializeToString(deterministic=True))
-    text = json.dumps(manifest, indent=2) + "\n"
-    (directory / MANIFEST_FILE).write_text(text, encoding="utf-8", newline="")
+    _write_json(manifest, directory / MANIFEST_FILE, indent=2)
+    keys, idf = features
+    _write_json(keys, directory / VOCAB_FILE, indent=0)
+    _write_json(idf, directory / IDF_FILE, indent=0)
