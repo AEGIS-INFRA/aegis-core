@@ -5,20 +5,35 @@ to read `CLAUDE.md` and this file and know exactly where the project stands.
 
 ## Current milestone
 
-**Milestone 5 — Feature pruning.**
+**Milestone 6 — Minimal FP32 ONNX.**
 
-Rank the full model's 793,289 text features by learned importance, rebuild and retrain
-at each candidate count, and keep the count at the quality/size knee.
+Export the pruned linear classifier as `MatMul → Add → logit`, with its manifest, and
+prove the exported graph scores like the scikit-learn pipeline it came from.
 
 ## Status
 
-Ready for review. The knee is **20,000 text keys at `C = 512`**: validation PR-AUC
-0.9959, test 0.9892, against the unpruned model's 0.9938 and 0.9853 at 1/40th of the
-features. Pruning closes the Milestone 4 gap to the word model: −0.0004 on validation
-and +0.0011 on test, which is a tie at these split sizes. Milestones 3 and 4 were
-approved on 2026-10-17.
+Ready for review. `model.fp32.onnx` is **80,274 bytes (78.4 KiB)** and exports
+byte-identically. Against scikit-learn over 2,058 rows the largest probability
+difference is **2.38e-06**, no label flips, and test PR-AUC is 0.989194 on both sides.
+Milestone 5 was approved on 2026-11-15.
 
 ## Completed
+
+### Milestone 6
+
+- `training/src/export.py` — builds the two-node graph by hand from `coef_` and
+  `intercept_`, cast once to float32. `check_graph` runs `onnx.checker` and asserts
+  exactly `MatMul → Add`, input `features [1, N]`, output `logit [1, 1]`.
+  `build_manifest` fills contract section 11 from the model's metadata.
+  `onnx_logits` runs a session one `[1, N]` row at a time.
+- `training/scripts/export.py` — writes `model.fp32.onnx` and `manifest.json` to
+  `training/artifacts/onnx/` and prints each file's size and sha256. Refuses a model
+  whose pipeline and metadata disagree on feature counts.
+- `training/scripts/parity.py` — scores the same Python feature vectors with
+  scikit-learn (float64) and ONNX Runtime (float32) over validation, test, hard
+  negatives, four probes and three edge cases, using the manifest's temperature and
+  threshold. Exits non-zero on |Δp| > 1e-5, any label flip, or a test PR-AUC
+  difference at four decimals.
 
 ### Milestone 5
 
@@ -147,6 +162,32 @@ approved on 2026-10-17.
 No code, no dependencies, no package configuration. Milestone 0 is documentation only.
 
 ## Acceptance checks
+
+### Milestone 6
+
+| Check | Result |
+|---|---|
+| Graph is the contract's | `onnx.checker` full check passes; nodes are exactly `MatMul`, `Add`; `features [1, 20016]` → `logit [1, 1]`; opset 17, IR 8 |
+| Deterministic | two exports give identical bytes: `model.fp32.onnx` sha256 `a750f6f3…def1a81`, `manifest.json` sha256 `72c0a619…601f7` |
+| Manifest matches the model | `features` 20,000 + 16 = 20,016, checked against the loaded pipeline before export; n-gram sizes and `metaFeatureScale` 0.1 copied from fit-time metadata |
+| Parity | `parity` passes: max \|Δp\| 2.38e-06 against a 1e-05 tolerance, 0 label flips, test PR-AUC 0.989194 on both sides |
+| Flips are out of reach | the closest row sits 3.1e-03 from the threshold, about 1,300x the largest \|Δp\| |
+| Edge cases | empty, whitespace-only and all-OOV inputs have zero active text features and still score within tolerance |
+| Source model unchanged | `pruned/model.joblib` still sha256 `97ecf9d1…02a015e` |
+| Nothing regressed | `dataset_report` exits 0, `npm run check` clean |
+
+`parity` output, ONNX Runtime 1.29.0, onnx 1.22.0:
+
+| Group | Rows | max \|Δlogit\| | p99 \|Δlogit\| | max \|Δp\| | Flips |
+|---|---|---|---|---|---|
+| validation | 903 | 2.641e-05 | 1.567e-05 | 1.843e-06 | 0 |
+| test | 899 | 2.627e-05 | 1.386e-05 | 1.418e-06 | 0 |
+| hard_negative | 249 | 1.499e-05 | 1.283e-05 | 2.375e-06 | 0 |
+| probes | 4 | 5.658e-06 | 5.621e-06 | 1.608e-07 | 0 |
+| edge cases | 3 | 8.488e-07 | 8.459e-07 | 3.199e-11 | 0 |
+
+The differences are float32 rounding of the weights and features, and they are
+insignificant: the largest moves a probability in its sixth decimal place.
 
 ### Milestone 5
 
@@ -284,6 +325,32 @@ answerable from the file listed.
 No executable checks exist at this milestone; there is nothing to run yet.
 
 ## Decisions
+
+### Milestone 6
+
+- **The graph is built by hand, not converted.** skl2onnx exports the whole pipeline
+  plus a probability output and ZipMap, which D3 keeps out of the graph. Two nodes
+  from `coef_` and `intercept_` are simpler than stripping a converted graph, and need
+  no new dependency.
+- **Opset 17, IR 8, pinned.** ONNX Runtime Web is not installed until Milestone 8, so
+  the choice is for compatibility: the onnx package would otherwise stamp its latest
+  IR, which older runtimes refuse.
+- **Batch dimension fixed at 1**, as contract section 9 states, and `parity` calls the
+  session one row at a time to match. A dynamic batch would be convenient for Python
+  and is not what the browser runs.
+- **The package is not committed.** It goes to the gitignored `training/artifacts/onnx/`
+  like every other intermediate; the versioned package under `artifacts/classifier/`
+  is Milestone 13. Export is deterministic, so the recorded sha256 makes it checkable.
+- **`modelVersion` is `0.6.0`, `schemaVersion` 1.** Pre-release until a production
+  package exists. `temperature` 1.0 and `threshold` 0.5 are placeholders that
+  Milestone 9 replaces.
+- **The tolerance is |Δp| ≤ 1e-5.** float32 holds about seven significant digits; a
+  gap larger than that would mean a wrong weight or index, not rounding.
+- **The four probes are rewritten, not recovered.** Milestone 4 recorded the probes'
+  scores but not their text. The new ones are the same four kinds of message, so their
+  scores differ: the parcel-fee probe scores 0.513 here against the 0.04 recorded
+  then. They exist to put mid-range probabilities in the parity check, not to
+  re-measure quality.
 
 ### Milestone 5
 
@@ -445,6 +512,10 @@ No executable checks exist at this milestone; there is nothing to run yet.
 
 ## Known issues
 
+- **`predict` does not read the manifest yet.** It still takes `--threshold` and a
+  hard-coded temperature of 1.0, although its own comment says both should come from
+  `manifest.json`. The values match today, so nothing is wrong yet; it becomes wrong
+  when Milestone 9 changes them. `parity` already reads them from the manifest.
 - **Medium is correlated with label, and length separates the classes.** 67.3% of scam
   rows are email against 37.6% of legitimate ones, and median length is 61 characters
   for SMS against 993 for email — so scam sits at p50 718 characters and legitimate at
@@ -513,15 +584,15 @@ No executable checks exist at this milestone; there is nothing to run yet.
 
 ## Metrics
 
-Quality, plus a size estimate — no asset exists yet and latency has not been measured.
-The model carried forward is **pruned**, 20,000 text keys; it ties the tuned word model
-on quality at a fraction of the vocabulary.
+Quality, plus a size estimate — one of the four assets exists and latency has not been
+measured. The model carried forward is **pruned**, 20,000 text keys; it ties the tuned
+word model on quality at a fraction of the vocabulary.
 
 | Target | Goal | Best today | Status |
 |---|---|---|---|
 | Hard-negative FPR | < 3% | 59.04% (50k); 60.64% for pruned | misses; pruning does not move it |
 | Calibration ECE | < 0.05 | not measured | Milestone 9 |
-| Classifier asset size | < 500 KiB | ~329 KiB estimated for pruned, FP32, excluding graph and manifest | Milestones 6, 11 |
+| Classifier asset size | < 500 KiB | `model.fp32.onnx` 78.4 KiB + `manifest.json` 0.3 KiB measured; ~251 KiB estimated for `vocab.bin` + `idf.f32` | Milestone 11 |
 | Warm P90 latency | < 15 ms | not measured | Milestone 10 |
 | Startup to READY | < 200 ms | not measured | Milestone 10 |
 
@@ -540,21 +611,35 @@ phishing messages; see Known issues.
 
 Targets are recorded in `docs/metrics.md` §1 and roadmap §6. The joblib artifacts are
 training files and deliberately not comparable to the asset-size target, which counts
-`model.onnx + vocab.bin + idf.f32 + manifest.json`. The ~329 KiB estimate is the
-vocabulary, IDF and weights only, before Milestone 11 fixes the formats.
+`model.onnx + vocab.bin + idf.f32 + manifest.json`. The graph and manifest are
+measured; the ~251 KiB for vocabulary and IDF is Milestone 5's estimate less the
+weights, before Milestone 11 fixes those formats. FP32 total is about 330 KiB.
 
 ## Next milestone
 
-**Milestone 6 — Minimal FP32 ONNX.**
+**Milestone 7 — TypeScript feature parity.**
 
-Export the linear classifier as `MatMul → Add → logit`. Deliver `model.fp32.onnx` and
-`manifest.json`, plus a parity command comparing scikit-learn against ONNX Runtime over
-representative examples. Numerical differences must be insignificant and documented.
+A readable browser feature extractor in small modules (`normalize`, `wordNgrams`,
+`charNgrams`, `metaFeatures`, `featureVector`), shared fixtures in `shared/fixtures/`,
+and tooling to compare Python and TypeScript vectors. Critical acceptance: matching
+active indices, values, structural values and ordering. Nothing proceeds while parity
+is unresolved.
 
-Not started. Awaiting approval of Milestone 5. It exports `training/artifacts/pruned`,
-20,016 features.
+Not started. Awaiting approval of Milestone 6. The TypeScript side needs the
+vocabulary and IDF in some readable form before Milestone 11 serializes them.
 
 ## Session log (newest first)
+
+**2026-11-15 — Milestone 6.** Milestone 5 approved. Built the hand-made two-node
+export, the manifest and the parity check. Three commits, each pushed as it landed.
+Parity held at the first run; nothing was tuned to make it pass.
+
+To reproduce from the Milestone 5 artifacts, under a minute:
+
+```bash
+uv run python -m training.scripts.export   # model.fp32.onnx sha256 a750f6f3…def1a81
+uv run python -m training.scripts.parity   # PASS, max |dp| 2.38e-06
+```
 
 **2026-10-18 — Milestone 5.** Milestones 3 and 4 were approved on 2026-10-17. Built a
 fixed-vocabulary fit, the |coefficient| ranking and the pruning sweep. Four commits.
