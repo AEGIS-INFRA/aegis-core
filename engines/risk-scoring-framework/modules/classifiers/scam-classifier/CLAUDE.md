@@ -185,9 +185,12 @@ uv run python -m training.scripts.dataset_report    # corpus statistics; non-zer
 
 uv run python -m training.scripts.train             # fit on the train split; --features word|full
 uv run python -m training.scripts.tune              # choose metaFeatureScale and C on validation
+uv run python -m training.scripts.prune             # rank, rebuild and retrain at each vocabulary size
 uv run python -m training.scripts.evaluate          # metrics, control, and --against another model
 uv run python -m training.scripts.predict "<text>"  # classify arguments, or stdin line by line
 uv run python -m training.scripts.inspect "<text>"  # the features that drove one prediction
+uv run python -m training.scripts.export            # model.fp32.onnx + manifest.json into training/artifacts/onnx/
+uv run python -m training.scripts.parity            # scikit-learn against ONNX Runtime; non-zero on drift
 ```
 
 Two feature sets, each with its own artifact directory:
@@ -205,6 +208,24 @@ and the tuned one is produced explicitly:
 uv run python -m training.scripts.train --features word --c-value 32 \
     --out training/artifacts/word-tuned
 ```
+
+The model carried forward from Milestone 5 is the full feature set on a pruned
+vocabulary, also produced explicitly. `prune` ranks from `training/artifacts/full`, so
+that artifact has to exist and be current first:
+
+```bash
+uv run python -m training.scripts.prune             # writes training/artifacts/pruning/
+uv run python -m training.scripts.train \
+    --vocabulary training/artifacts/pruning/vocab-20000.json --c-value 512 \
+    --out training/artifacts/pruned
+```
+
+A pruned model is rebuilt on its vocabulary, never cut down from a larger one: IDF and
+the L2 norm must cover the kept keys only, as the browser will compute them.
+
+`export` and `parity` default to `training/artifacts/pruned`, so that artifact has to
+exist first. Export is deterministic, and `parity` reads temperature and threshold from
+the exported manifest.
 
 Raw archives, the built corpus and `training/artifacts/` are gitignored. Both the
 corpus build and the training run are deterministic, so the same archives reproduce

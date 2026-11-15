@@ -2,6 +2,8 @@
 
     uv run python -m training.scripts.train                     # full feature set
     uv run python -m training.scripts.train --features word     # Milestone 3 baseline
+    uv run python -m training.scripts.train \
+        --vocabulary training/artifacts/pruning/vocab-20000.json --out training/artifacts/pruned
 
 Reads the frozen corpus, fits on `train` only, and writes the model alongside the
 corpus digest and split fingerprints that produced it. Each feature set has its
@@ -32,6 +34,7 @@ from training.src.model import (
     feature_counts,
     feature_space,
     labels_to_targets,
+    read_vocabulary,
     save,
 )
 from training.src.splits import split_fingerprint
@@ -68,6 +71,12 @@ def main(argv: list[str] | None = None) -> int:
         help="drop features seen in fewer than N training documents (default: 1, no pruning)",
     )
     parser.add_argument(
+        "--vocabulary",
+        type=Path,
+        default=None,
+        help="fit on this fixed vocabulary, as written by training.scripts.prune",
+    )
+    parser.add_argument(
         "--c-value",
         type=float,
         default=None,
@@ -95,6 +104,22 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Corpus is invalid:\n{error}", file=sys.stderr)
         return 1
 
+    vocabulary = None
+    params: dict[str, object] = {"min_df": args.min_df, "C": c_value}
+    if args.vocabulary is not None:
+        if args.min_df != 1:
+            print("--min-df has no effect with --vocabulary.", file=sys.stderr)
+            return 2
+        vocabulary, source = read_vocabulary(args.vocabulary)
+        # Only present for a pruned fit, so an unpruned artifact records exactly
+        # the params it always has.
+        params["vocabulary"] = {
+            "path": args.vocabulary.as_posix(),
+            "sha256": corpus_digest(args.vocabulary),
+            "keys": len(vocabulary),
+            "source": source,
+        }
+
     train_rows = [row for row in rows if row.split == TRAIN]
     if not train_rows:
         print(f"No rows in the {TRAIN!r} split.", file=sys.stderr)
@@ -104,6 +129,8 @@ def main(argv: list[str] | None = None) -> int:
     print(f"features   {args.features}")
     scale_note = f", metaFeatureScale {args.meta_scale}" if args.features == FULL_FEATURES else ""
     print(f"settings   C {c_value:g}{scale_note}")
+    if vocabulary is not None:
+        print(f"vocabulary {len(vocabulary)} keys fixed by {args.vocabulary.as_posix()}")
     print(f"fitting    {len(train_rows)} rows, {sum(targets)} scam")
 
     pipeline = build_pipeline(
@@ -111,6 +138,7 @@ def main(argv: list[str] | None = None) -> int:
         min_df=args.min_df,
         c_value=c_value,
         meta_scale=args.meta_scale,
+        vocabulary=vocabulary,
     )
     pipeline.fit([row.text for row in train_rows], targets)
 
@@ -129,7 +157,7 @@ def main(argv: list[str] | None = None) -> int:
         vocabulary_size=counts["text"],
         features=counts,
         feature_space=feature_space(features=args.features, meta_scale=args.meta_scale),
-        params={"min_df": args.min_df, "C": c_value},
+        params=params,
     )
 
     save(pipeline, metadata, out)

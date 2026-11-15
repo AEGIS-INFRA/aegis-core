@@ -5,19 +5,51 @@ to read `CLAUDE.md` and this file and know exactly where the project stands.
 
 ## Current milestone
 
-**Milestone 4 — Full feature system.**
+**Milestone 6 — Minimal FP32 ONNX.**
 
-Character 3/4/5-grams and the sixteen structural features on top of the Milestone 3
-baseline, a tuning command, a model comparison, and a feature inspection command.
+Export the pruned linear classifier as `MatMul → Add → logit`, with its manifest, and
+prove the exported graph scores like the scikit-learn pipeline it came from.
 
 ## Status
 
-Ready for review, **with a result that needs a decision**. The full feature system
-does not beat the word baseline on this corpus: at each feature set's own best
-settings the full model is 0.0028 test PR-AUC behind. See Known issues and
-Decisions. Milestone 3 is also still unapproved.
+Ready for review. `model.fp32.onnx` is **80,274 bytes (78.4 KiB)** and exports
+byte-identically. Against scikit-learn over 2,058 rows the largest probability
+difference is **2.38e-06**, no label flips, and test PR-AUC is 0.989194 on both sides.
+Milestone 5 was approved on 2026-11-15.
 
 ## Completed
+
+### Milestone 6
+
+- `training/src/export.py` — builds the two-node graph by hand from `coef_` and
+  `intercept_`, cast once to float32. `check_graph` runs `onnx.checker` and asserts
+  exactly `MatMul → Add`, input `features [1, N]`, output `logit [1, 1]`.
+  `build_manifest` fills contract section 11 from the model's metadata.
+  `onnx_logits` runs a session one `[1, N]` row at a time.
+- `training/scripts/export.py` — writes `model.fp32.onnx` and `manifest.json` to
+  `training/artifacts/onnx/` and prints each file's size and sha256. Refuses a model
+  whose pipeline and metadata disagree on feature counts.
+- `training/scripts/parity.py` — scores the same Python feature vectors with
+  scikit-learn (float64) and ONNX Runtime (float32) over validation, test, hard
+  negatives, four probes and three edge cases, using the manifest's temperature and
+  threshold. Exits non-zero on |Δp| > 1e-5, any label flip, or a test PR-AUC
+  difference at four decimals.
+
+### Milestone 5
+
+- `training/src/model.py` — `build_pipeline(vocabulary=...)` fits on a fixed key
+  list, so a pruned model is rebuilt: IDF and the L2 norm cover the kept keys only.
+  `write_vocabulary`/`read_vocabulary` hold it as readable JSON with the model it was
+  ranked from (contract section 5 allows this until Milestone 11).
+- `training/scripts/train.py` — `--vocabulary`, recording the vocabulary's path,
+  sha256, size and source in the artifact's params. Refuses `--min-df` alongside it,
+  because scikit-learn silently ignores it there.
+- `training/src/prune.py` — ranks text features by |coefficient| with ties broken by
+  key, selects the top *k* in sorted key order, and estimates FP32 asset size.
+- `training/scripts/prune.py` — the sweep. Analyzes every document once, then per
+  count rebuilds the vectorizer, retrains across a `C` grid, chooses `C` on
+  validation, and scores test and hard negatives at that `C` only. Writes each
+  count's vocabulary and `report.txt` to `training/artifacts/pruning/`.
 
 ### Milestone 4
 
@@ -131,6 +163,61 @@ No code, no dependencies, no package configuration. Milestone 0 is documentation
 
 ## Acceptance checks
 
+### Milestone 6
+
+| Check | Result |
+|---|---|
+| Graph is the contract's | `onnx.checker` full check passes; nodes are exactly `MatMul`, `Add`; `features [1, 20016]` → `logit [1, 1]`; opset 17, IR 8 |
+| Deterministic | two exports give identical bytes: `model.fp32.onnx` sha256 `a750f6f3…def1a81`, `manifest.json` sha256 `72c0a619…601f7` |
+| Manifest matches the model | `features` 20,000 + 16 = 20,016, checked against the loaded pipeline before export; n-gram sizes and `metaFeatureScale` 0.1 copied from fit-time metadata |
+| Parity | `parity` passes: max \|Δp\| 2.38e-06 against a 1e-05 tolerance, 0 label flips, test PR-AUC 0.989194 on both sides |
+| Flips are out of reach | the closest row sits 3.1e-03 from the threshold, about 1,300x the largest \|Δp\| |
+| Edge cases | empty, whitespace-only and all-OOV inputs have zero active text features and still score within tolerance |
+| Source model unchanged | `pruned/model.joblib` still sha256 `97ecf9d1…02a015e` |
+| Nothing regressed | `dataset_report` exits 0, `npm run check` clean |
+
+`parity` output, ONNX Runtime 1.29.0, onnx 1.22.0:
+
+| Group | Rows | max \|Δlogit\| | p99 \|Δlogit\| | max \|Δp\| | Flips |
+|---|---|---|---|---|---|
+| validation | 903 | 2.641e-05 | 1.567e-05 | 1.843e-06 | 0 |
+| test | 899 | 2.627e-05 | 1.386e-05 | 1.418e-06 | 0 |
+| hard_negative | 249 | 1.499e-05 | 1.283e-05 | 2.375e-06 | 0 |
+| probes | 4 | 5.658e-06 | 5.621e-06 | 1.608e-07 | 0 |
+| edge cases | 3 | 8.488e-07 | 8.459e-07 | 3.199e-11 | 0 |
+
+The differences are float32 rounding of the weights and features, and they are
+insignificant: the largest moves a probability in its sixth decimal place.
+
+### Milestone 5
+
+| Check | Result |
+|---|---|
+| Rebuild, not truncate | fixed vocabulary: index equals list position, row norm 1.0 over kept keys, all-OOV row is zero |
+| Baseline is untouched | `--features word` still refits byte-identically, sha256 `5c19c4d0…18d4cc` |
+| Ranking | all 793,289 keys ranked; identical across calls; one magnitude tie at the 20k boundary broken by key |
+| Deterministic | `vocab-20000.json` identical across two sweeps, sha256 `d32bd322…61485`; the pruned model refits byte-identically, sha256 `97ecf9d1…02a015e` |
+| Sweep equals `train` | `train --vocabulary vocab-20000.json --c-value 512` reproduces the sweep's 0.9959 / 0.9892 / 60.64% exactly |
+| `C` grid brackets every count | 8–128 put five counts on its top edge; widened to 16–512, and 1024/2048 were tried on the two counts still at 512 and not preferred |
+| Test kept out of the choice | `C` and count chosen on validation; test scored at the chosen `C` only |
+| Nothing regressed | `dataset_report` exits 0, `npm run check` clean |
+
+The sweep, `C` chosen per count on validation from 16–512, metaFeatureScale 0.1,
+threshold 0.5. Size is key bytes plus FP32 IDF and weight per feature, an estimate for
+comparing rows and not the asset budget:
+
+| Text keys | `C` | Val PR-AUC | Test PR-AUC | Hard-neg FPR | Est. KiB |
+|---|---|---|---|---|---|
+| 793,289 (unpruned) | 64 | 0.9938 | 0.9853 | 62.25% | 14,726 |
+| 50,000 | 128 | **0.9959** | 0.9890 | 59.04% | 838 |
+| 40,000 | 128 | 0.9956 | 0.9876 | 59.04% | 667 |
+| 30,000 | 128 | 0.9956 | 0.9872 | 61.04% | 497 |
+| 25,000 | 512 | 0.9955 | 0.9868 | 63.05% | 412 |
+| **20,000** | 512 | **0.9959** | 0.9892 | 60.64% | **329** |
+| 15,000 | 256 | 0.9955 | 0.9901 | 60.24% | 246 |
+| 10,000 | 64 | 0.9948 | 0.9888 | 62.25% | 163 |
+| 265,801 (word-tuned) | 32 | 0.9963 | 0.9881 | 62.65% | 6,000 |
+
 ### Milestone 4
 
 | Check | Result |
@@ -239,6 +326,56 @@ No executable checks exist at this milestone; there is nothing to run yet.
 
 ## Decisions
 
+### Milestone 6
+
+- **The graph is built by hand, not converted.** skl2onnx exports the whole pipeline
+  plus a probability output and ZipMap, which D3 keeps out of the graph. Two nodes
+  from `coef_` and `intercept_` are simpler than stripping a converted graph, and need
+  no new dependency.
+- **Opset 17, IR 8, pinned.** ONNX Runtime Web is not installed until Milestone 8, so
+  the choice is for compatibility: the onnx package would otherwise stamp its latest
+  IR, which older runtimes refuse.
+- **Batch dimension fixed at 1**, as contract section 9 states, and `parity` calls the
+  session one row at a time to match. A dynamic batch would be convenient for Python
+  and is not what the browser runs.
+- **The package is not committed.** It goes to the gitignored `training/artifacts/onnx/`
+  like every other intermediate; the versioned package under `artifacts/classifier/`
+  is Milestone 13. Export is deterministic, so the recorded sha256 makes it checkable.
+- **`modelVersion` is `0.6.0`, `schemaVersion` 1.** Pre-release until a production
+  package exists. `temperature` 1.0 and `threshold` 0.5 are placeholders that
+  Milestone 9 replaces.
+- **The tolerance is |Δp| ≤ 1e-5.** float32 holds about seven significant digits; a
+  gap larger than that would mean a wrong weight or index, not rounding.
+- **The four probes are rewritten, not recovered.** Milestone 4 recorded the probes'
+  scores but not their text. The new ones are the same four kinds of message, so their
+  scores differ: the parcel-fee probe scores 0.513 here against the 0.04 recorded
+  then. They exist to put mid-range probabilities in the parity check, not to
+  re-measure quality.
+
+### Milestone 5
+
+- **20,000 text keys is the knee.** It ties the best validation PR-AUC in the sweep
+  (50k, 0.9959) at 39% of its size. Below it validation falls — 0.9955 at 15k, 0.9948
+  at 10k. Above it, validation is flat to within 0.0005 while size grows 2.5x. The
+  roadmap's 20,000 hypothesis survived; it was not assumed.
+- **Chosen on validation, not test.** On test, 15k is best (0.9901), but the test
+  spread across 10k–50k is about ±0.001 with no trend, which is noise at 899 rows.
+- **Importance is plain |coefficient|** from the Milestone 4 full model. The text block
+  is one L2-normalized space, so its coefficients share a scale. Weighting by feature
+  spread, to demote the 442,258 features seen in a single training document, was the
+  alternative; it was not needed, since plain ranking already beats the unpruned model
+  at every count.
+- **`C` is re-chosen per count; `metaFeatureScale` is held at 0.1.** Fewer features
+  want much less regularization — the pruned optimum is 512 against the unpruned 64.
+  Re-tuning the scale too would double the sweep, and Milestone 12 tunes it against the
+  shipped artifact.
+- **Vocabulary order is sorted key order**, as the unpruned vectorizer assigns it, not
+  rank order. Indices then depend on which keys were kept, not on how close two keys'
+  weights were.
+- **The pruned artifact is produced explicitly**, like `word-tuned`, and no default
+  changed. `train --features full` still fits the Milestone 4 model, which is the model
+  the ranking is read from.
+
 ### Milestone 4
 
 - **Word and character features share one vectorizer.** Contract section 6.3 applies
@@ -259,7 +396,10 @@ No executable checks exist at this milestone; there is nothing to run yet.
   section 4, so removing them is a `schemaVersion` change and a contract edit, and this
   corpus is 2002–2003 mail where the obfuscation they exist to catch is rare. Keeping
   a feature that does not help *on this corpus* is a different thing from keeping one
-  that does not help. The call is the project owner's.
+  that does not help. **Confirmed by the project owner on 2026-09-24**, so the feature
+  space is settled and Milestone 5 prunes all 793,289 text features. If pruning does
+  not close the 0.0028 gap against the word model, the question comes back with better
+  evidence than a 2002 corpus.
 - **Milestone 4's artifact is kept at scale 0.1 and `C = 64`** even though the word
   model scores better, because Milestones 5 to 11 are specified against the full
   feature space and pruning has not run yet.
@@ -372,6 +512,10 @@ No executable checks exist at this milestone; there is nothing to run yet.
 
 ## Known issues
 
+- **`predict` does not read the manifest yet.** It still takes `--threshold` and a
+  hard-coded temperature of 1.0, although its own comment says both should come from
+  `manifest.json`. The values match today, so nothing is wrong yet; it becomes wrong
+  when Milestone 9 changes them. `parity` already reads them from the manifest.
 - **Medium is correlated with label, and length separates the classes.** 67.3% of scam
   rows are email against 37.6% of legitimate ones, and median length is 61 characters
   for SMS against 993 for email — so scam sits at p50 718 characters and legitimate at
@@ -383,14 +527,13 @@ No executable checks exist at this milestone; there is nothing to run yet.
   hard-negative FPR currently measures medium shift as much as hard-negative
   difficulty. Accepted deliberately — real hard negatives beat invented ones — but
   Milestone 12 should add SMS-medium hard negatives.
-- **The full feature system is worse than word n-grams alone on this corpus.** At
-  each feature set's own best setting, full is 0.9938 validation PR-AUC against the
-  word model's 0.9963, and 0.9853 test against 0.9881. Character n-grams account for
-  the loss: the text-only control at scale 0.0 scores 0.9937, statistically the same
-  as full, and both are below word alone. The sixteen structural features are worth
-  about +0.0015. Milestone 5 prunes the vocabulary and may change this, and the corpus
-  caveat below may explain all of it, but as measured today the extra 527,488 features
-  cost quality.
+- **Pruned, the full feature system ties word n-grams alone; it does not beat them.**
+  Unpruned at Milestone 4 it was behind, 0.9938 validation PR-AUC against 0.9963.
+  Pruning to 20,000 keys recovers most of that, to 0.9959 validation and 0.9892 test
+  against the word model's 0.9963 and 0.9881, so the Milestone 4 loss was overfitting
+  793,289 features to 7,152 documents. What remains is a tie, not a win: character
+  n-grams buy a 13x smaller vocabulary than word-tuned's 265,801 keys rather than
+  better quality. The corpus caveat below may hide where they would help.
 - **`metaFeatureScale` does not rebalance the blocks.** Dropping it from 1.0 to 0.1
   divided every structural value by ten and the fitted weights grew by ten to match:
   `charLength` went from weight +2.25 to +10.29, and the structural block still
@@ -441,15 +584,15 @@ No executable checks exist at this milestone; there is nothing to run yet.
 
 ## Metrics
 
-Quality only — nothing about size or latency has been measured, and no optimization
-has been done. Best model so far is the tuned **word** model, not the full feature
-system.
+Quality, plus a size estimate — one of the four assets exists and latency has not been
+measured. The model carried forward is **pruned**, 20,000 text keys; it ties the tuned
+word model on quality at a fraction of the vocabulary.
 
 | Target | Goal | Best today | Status |
 |---|---|---|---|
-| Hard-negative FPR | < 3% | 62.25% | misses, and tuning makes it worse |
+| Hard-negative FPR | < 3% | 59.04% (50k); 60.64% for pruned | misses; pruning does not move it |
 | Calibration ECE | < 0.05 | not measured | Milestone 9 |
-| Classifier asset size | < 500 KiB | n/a — 9.5 MB and 25.6 MB joblibs, not assets | Milestones 6, 11 |
+| Classifier asset size | < 500 KiB | `model.fp32.onnx` 78.4 KiB + `manifest.json` 0.3 KiB measured; ~251 KiB estimated for `vocab.bin` + `idf.f32` | Milestone 11 |
 | Warm P90 latency | < 15 ms | not measured | Milestone 10 |
 | Startup to READY | < 200 ms | not measured | Milestone 10 |
 
@@ -460,6 +603,7 @@ Test, threshold 0.500:
 | baseline, Milestone 3 | 265,801 | 0.9788 | 0.8706 | 0.14% |
 | word-tuned, `C = 32` | 265,801 | **0.9881** | 0.9502 | 0.43% |
 | full, scale 0.1, `C = 64` | 793,305 | 0.9853 | 0.9403 | 0.14% |
+| pruned, 20k keys, `C = 512` | 20,016 | **0.9892** | 0.9453 | 0.72% |
 
 The length-only control reaches 0.4392 PR-AUC, so every model above is measuring
 something other than length. None of them catches three of four hand-written modern
@@ -467,23 +611,91 @@ phishing messages; see Known issues.
 
 Targets are recorded in `docs/metrics.md` §1 and roadmap §6. The joblib artifacts are
 training files and deliberately not comparable to the asset-size target, which counts
-`model.onnx + vocab.bin + idf.f32 + manifest.json` after Milestones 5 and 6 prune the
-vocabulary down.
+`model.onnx + vocab.bin + idf.f32 + manifest.json`. The graph and manifest are
+measured; the ~251 KiB for vocabulary and IDF is Milestone 5's estimate less the
+weights, before Milestone 11 fixes those formats. FP32 total is about 330 KiB.
 
 ## Next milestone
 
-**Milestone 5 — Feature pruning.**
+**Milestone 7 — TypeScript feature parity.**
 
-Train large, rank text features by learned importance, then for each candidate count
-(50k, 40k, 30k, 25k, 20k, 15k, 10k) select, rebuild, **retrain** and evaluate.
-Truncating the final matrix does not count. Produce a comparison report and choose the
-count at the quality/size knee.
+A readable browser feature extractor in small modules (`normalize`, `wordNgrams`,
+`charNgrams`, `metaFeatures`, `featureVector`), shared fixtures in `shared/fixtures/`,
+and tooling to compare Python and TypeScript vectors. Critical acceptance: matching
+active indices, values, structural values and ordering. Nothing proceeds while parity
+is unresolved.
 
-Not started. Awaiting approval of Milestone 4, and a decision on whether character
-n-grams stay in the feature space given that they cost quality on this corpus —
-pruning 793,289 features is a different exercise from pruning 265,801.
+Not started. Awaiting approval of Milestone 6. The TypeScript side needs the
+vocabulary and IDF in some readable form before Milestone 11 serializes them.
 
 ## Session log (newest first)
+
+**2026-11-15 — Milestone 6.** Milestone 5 approved. Built the hand-made two-node
+export, the manifest and the parity check. Three commits, each pushed as it landed.
+Parity held at the first run; nothing was tuned to make it pass.
+
+To reproduce from the Milestone 5 artifacts, under a minute:
+
+```bash
+uv run python -m training.scripts.export   # model.fp32.onnx sha256 a750f6f3…def1a81
+uv run python -m training.scripts.parity   # PASS, max |dp| 2.38e-06
+```
+
+**2026-10-18 — Milestone 5.** Milestones 3 and 4 were approved on 2026-10-17. Built a
+fixed-vocabulary fit, the |coefficient| ranking and the pruning sweep. Four commits.
+
+The first sweep, over `C` 8–128, put five of seven counts on the grid's top edge, so it
+was rerun at 16–512 and the two counts that landed on 512 were probed at 1024 and 2048.
+Those numbers are the ones recorded. Pruning helps at every count, which answers the
+Milestone 4 question: the full system was overfitting, not carrying useless features.
+At 20,000 keys it ties the word model rather than beating it.
+
+To reproduce from the Milestone 4 artifacts, about five minutes for the sweep and as
+long again for the refit:
+
+```bash
+uv run python -m training.scripts.prune
+uv run python -m training.scripts.train \
+    --vocabulary training/artifacts/pruning/vocab-20000.json --c-value 512 \
+    --out training/artifacts/pruned
+```
+
+The ranking depends on `training/artifacts/full` exactly, so a fresh clone rebuilds
+`full` first and checks it against sha256 `07ccd006…4a63f3`.
+
+**2026-09-24 — Paused.** Milestones 2, 3 and 4 are all on
+`feat/risk-scoring/scam-classifier-dataset`, pushed through `0ee41ae`, with no pull
+request opened. Working tree clean, nothing uncommitted. Both Milestone 3 and
+Milestone 4 are awaiting approval, and Milestone 5 does not begin until Milestone 4
+has it.
+
+To resume from a fresh clone: `npm install`, `uv sync`, then `download_sources` and
+`build_dataset` — the raw archives, the corpus and `training/artifacts/` are all
+gitignored. A correct corpus rebuild gives sha256 `ab747a09…b090d1`.
+
+Then rebuild the three artifacts, none of which are in the repository:
+
+```bash
+uv run python -m training.scripts.train --features word     # ~15s, sha256 5c19c4d0…18d4cc
+uv run python -m training.scripts.train --features full     # a few minutes
+uv run python -m training.scripts.train --features word --c-value 32 \
+    --out training/artifacts/word-tuned
+```
+
+`word` must come out byte-identical or something has changed that should not have.
+The full fit was 2m23s at `C = 1.0`; the tuned `C = 64` default is slower. The
+`word-tuned` artifact is not produced by any default and is the model the Milestone 4
+comparison is read against, so rebuild it before quoting a number.
+
+Milestone 5 is planned but unstarted. Its sweep is the long pole: seven candidate
+feature counts plus the unpruned reference, each needing a genuine rebuild and
+retrain, because truncating the final matrix does not count as pruning. Budget around
+half an hour of fitting and run it in the background.
+
+**2026-09-24 — Character n-grams kept.** The project owner confirmed the feature space
+stays as contract section 4 defines it, rather than dropping character n-grams over
+their cost on this corpus. Milestone 5 is unblocked on that question and still waiting
+on approval of Milestone 4.
 
 **2026-09-24 — Milestone 4.** Built character n-grams, the sixteen structural
 features, the assembled vector, a tuning command, `evaluate --against`, and the
