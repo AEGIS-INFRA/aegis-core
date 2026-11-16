@@ -74,11 +74,18 @@ Two known parity hazards, both documented in the inference contract:
 
 - **Code points, not UTF-16 units.** Character n-grams slide by code point. Naive
   `charAt`/`slice` splits astral characters and silently breaks parity.
-- **Token class definitions differ.** Python's `\w` and JavaScript's
-  `[\p{L}\p{N}_]` are close but not identical. Fixtures must cover non-Latin scripts,
-  combining marks, and emoji.
+- **Regex shorthands mean different things.** JavaScript's `\d` and `\b` are ASCII
+  only, its `\s` differs from Python's in six code points, and Python's ignore-case
+  `[a-z]` also matches `İ` and `ı`. The TypeScript modules spell out what Python means
+  instead of using the shorthand. Never "simplify" one back to `\d`, `\s`, `\b` or
+  `.trim()`.
 
-Fixtures live in `shared/fixtures/` and are run by both implementations.
+When TypeScript and Python disagree, fix TypeScript. Changing Python changes the
+feature space.
+
+Fixtures live in `shared/fixtures/parity.jsonl`: inputs only, with Python computed
+live. Run `feature_parity` after any change to feature code on either side. It runs
+the whole corpus, because the corpus has caught what the fixtures missed.
 
 ## Artifact rules
 
@@ -189,8 +196,11 @@ uv run python -m training.scripts.prune             # rank, rebuild and retrain 
 uv run python -m training.scripts.evaluate          # metrics, control, and --against another model
 uv run python -m training.scripts.predict "<text>"  # classify arguments, or stdin line by line
 uv run python -m training.scripts.inspect "<text>"  # the features that drove one prediction
-uv run python -m training.scripts.export            # model.fp32.onnx + manifest.json into training/artifacts/onnx/
+uv run python -m training.scripts.export            # model.fp32.onnx, manifest.json, vocab.json, idf.json into training/artifacts/onnx/
 uv run python -m training.scripts.parity            # scikit-learn against ONNX Runtime; non-zero on drift
+uv run python -m training.scripts.feature_parity    # Python against TypeScript features, stage by stage; needs Node 22
+
+node web/tools/features.mjs training/artifacts/onnx --text "<text>"  # the TypeScript extractor's stages for one input
 ```
 
 Two feature sets, each with its own artifact directory:

@@ -5,19 +5,40 @@ to read `CLAUDE.md` and this file and know exactly where the project stands.
 
 ## Current milestone
 
-**Milestone 6 — Minimal FP32 ONNX.**
+**Milestone 7 — TypeScript feature parity.**
 
-Export the pruned linear classifier as `MatMul → Add → logit`, with its manifest, and
-prove the exported graph scores like the scikit-learn pipeline it came from.
+A readable TypeScript feature extractor, shared fixtures, and a check that it builds
+the same vectors as Python.
 
 ## Status
 
-Ready for review. `model.fp32.onnx` is **80,274 bytes (78.4 KiB)** and exports
-byte-identically. Against scikit-learn over 2,058 rows the largest probability
-difference is **2.38e-06**, no label flips, and test PR-AUC is 0.989194 on both sides.
-Milestone 5 was approved on 2026-11-15.
+Ready for review. **Parity holds on all 9,259 inputs** — every corpus row and 56
+fixtures — at every stage: normText, tokens, structural values, active indices, text
+values and vector length. Text values are bit-identical; the largest structural
+difference is 1.8e-15. Four regex differences between the languages were found and
+fixed in TypeScript; Python was not changed. Milestones 5 and 6 were approved on
+2026-11-15.
 
 ## Completed
+
+### Milestone 7
+
+- `training/src/export.py`, `training/scripts/export.py` — `export` also writes
+  `vocab.json` (keys in index order) and `idf.json` (float64), readable until
+  Milestone 11 serializes them.
+- `web/src/classifier/normalize.ts`, `wordNgrams.ts`, `charNgrams.ts` — contract
+  sections 1–4, with Python's whitespace, digit and word-boundary semantics written
+  out explicitly.
+- `web/src/classifier/metaFeatures.ts` — the sixteen structural features of section 7.
+- `web/src/classifier/featureVector.ts` — vocabulary lookup, TF-IDF, L2 over the text
+  block, assembly into a `Float32Array`. All constants arrive through `FeatureSpace`.
+- `web/tools/features.mjs` — runs the extractor under Node: every stage as JSONL for
+  the check, or one input readably with `--text`.
+- `training/scripts/feature_parity.py` — runs the corpus and fixtures through both
+  sides and reports each input's first differing stage.
+- `shared/fixtures/parity.jsonl` — 56 inputs, each naming the hazard it covers.
+- `tsconfig.json` — `.ts` import paths, `erasableSyntaxOnly`, `verbatimModuleSyntax`,
+  so Node 22 can run the modules and `tsc` rejects anything it cannot strip.
 
 ### Milestone 6
 
@@ -162,6 +183,43 @@ Milestone 5 was approved on 2026-11-15.
 No code, no dependencies, no package configuration. Milestone 0 is documentation only.
 
 ## Acceptance checks
+
+### Milestone 7
+
+| Check | Result |
+|---|---|
+| Feature parity | `feature_parity` passes: 9,259 of 9,259 inputs identical at every stage — 9,203 corpus rows across all four splits, 56 fixtures |
+| Values | text values bit-identical (max \|Δ\| 0.0); structural max \|Δ\| 1.8e-15 against a 1e-12 tolerance |
+| Vector length | 20,016 for every input, asserted against `features.total` inside `featureVector` |
+| Fixtures guard each fix | undoing each TypeScript fix fails at least one fixture at the expected stage — table below |
+| Vocabulary and IDF export | 20,000 keys at their original indices, IDF bit-identical on read-back; two exports byte-identical; graph and manifest hashes unchanged |
+| Inspection | `features.mjs --text` on the worked example matches Python's normText, tokens and structural values |
+| Nothing regressed | ONNX `parity` still passes; `npm run check` and `npm run build` clean |
+
+Code-point sweep, Python 3.13.14 (Unicode 15.1) against Node 22.20.0 (Unicode 16.0),
+over every code point both versions assign:
+
+| Property | Differences | Resolution |
+|---|---|---|
+| `\w` vs `[\p{L}\p{N}_]` | 0 | none needed |
+| `\d` vs `\p{Nd}` | 0 | `\p{Nd}` used; JavaScript's `\d` is ASCII-only |
+| `str.lower()` vs `toLowerCase()`, per code point | 0 | none needed; final sigma covered by a fixture |
+| NFKC, per code point | 0 | none needed |
+| General category | 1 (U+1171E, Mn → Mc) | neither category is counted |
+| `\s` / `str.split()` | 6: U+001C–U+001F, U+0085 Python-only; U+FEFF JavaScript-only | `PY_WHITESPACE` |
+| `[a-z]` under ignore-case | 2: U+0130, U+0131 Python-only | added to each range in the ignore-case patterns |
+| `\b` | ASCII-only in JavaScript | exact two-sided definition |
+
+Mutation check, fixtures only, each fix undone in turn:
+
+| Fix undone | Fixtures that fail |
+|---|---|
+| Python whitespace in normalization | `c0-separators`, `next-line`, `byte-order-mark` (normText) |
+| Python whitespace in the structural split | the same three (structural) |
+| `\p{Nd}` → `\d` | `arabic-indic-digits`, `devanagari-money` |
+| U+0130/U+0131 under ignore-case | `ignorecase-i-email`, `ignorecase-i-domain` |
+| exact `\b` → JavaScript `\b` | `devanagari-money`, `money-word-boundary` |
+| exact `\b` → "not followed by a word character" | `money-trailing-comma` |
 
 ### Milestone 6
 
@@ -325,6 +383,29 @@ answerable from the file listed.
 No executable checks exist at this milestone; there is nothing to run yet.
 
 ## Decisions
+
+### Milestone 7
+
+- **TypeScript changes to match Python, never the reverse.** Python is canonical (D2),
+  and changing it would change the feature space. Every divergence was fixed by
+  spelling out in TypeScript what the Python shorthand means.
+- **Divergences were found by sweeping code points, not by guessing fixtures.**
+  Comparing both languages' properties over all 1.1M code points named the four real
+  differences up front; fixtures were then written for each.
+- **`\b` is written as a word character on exactly one side.** The first version,
+  "not followed by a word character", passed all fixtures and failed 44 corpus rows:
+  an amount like `£500,` makes Python backtrack to keep the comma. Running the whole
+  corpus, not only fixtures, is what caught it.
+- **Fixtures are inputs only.** Python is computed live from the fitted pipeline, so
+  there is one source of truth and no expected values to go stale. The file is ASCII
+  JSON so no line or space character can hide in it.
+- **No new dependencies.** Node 22 strips types from the `.ts` modules directly. The
+  tool is plain `.mjs`, so it needs no `@types/node` and the `tsconfig` lib list is
+  untouched.
+- **Float64 throughout, float32 once at the end.** IDF ships as float64 JSON for now;
+  narrowing it is Milestone 11's change, to be measured then.
+- **The parity check runs the whole corpus, ~50 s.** Fast enough to run on every change
+  to feature code.
 
 ### Milestone 6
 
@@ -512,6 +593,12 @@ No executable checks exist at this milestone; there is nothing to run yet.
 
 ## Known issues
 
+- **The extractor depends on the runtime's Unicode version.** Python 3.13 implements
+  Unicode 15.1 and Node 22 implements 16.0; 5,185 code points assigned in 16.0 are
+  unassigned to Python, so they tokenize and categorize differently. None occur in the
+  corpus or fixtures. Browsers ship their own versions, so the same drift will exist in
+  production. The training side would have to move with them, or text could be
+  restricted to a pinned version; neither is needed while the characters are this rare.
 - **`predict` does not read the manifest yet.** It still takes `--threshold` and a
   hard-coded temperature of 1.0, although its own comment says both should come from
   `manifest.json`. The values match today, so nothing is wrong yet; it becomes wrong
@@ -571,16 +658,10 @@ No executable checks exist at this milestone; there is nothing to run yet.
 - **The privacy acceptance check has not been run.** Milestone 8 owns it: with a
   production build and assets loaded, classifying text must issue no network request.
   A dev-server check would be meaningless — Vite fetches modules on every change.
-- **Case-conversion parity is asserted, not proven.** Python's `str.lower()` and
-  JavaScript's `toLowerCase()` are believed to agree, including on final sigma, but
-  this has not been tested. Fixtures must cover `İ` (U+0130), `ß`, `Σ`/`ς`, and Turkish
-  dotless `ı` in Milestone 7.
-- **Token class parity is asserted, not proven.** Python's `\w` and JavaScript's
-  `[\p{L}\p{N}_]` are close but not identical by construction. Needs fixture coverage
-  for non-Latin scripts, combining marks, and emoji.
-- **Placeholder regexes are described by intent, not written out.** They are defined
-  once in Python at Milestone 3 and transliterated with a proving fixture, to avoid two
-  competing sources of truth in prose.
+- **Case conversion, token classes and placeholder regexes: answered at Milestone 7.**
+  Lowercasing and `\w` agree with JavaScript on every code point both versions assign,
+  and the regexes are transliterated with fixtures proving them. The four
+  differences found are fixed and recorded under Milestone 7's acceptance checks.
 
 ## Metrics
 
@@ -617,18 +698,32 @@ weights, before Milestone 11 fixes those formats. FP32 total is about 330 KiB.
 
 ## Next milestone
 
-**Milestone 7 — TypeScript feature parity.**
+**Milestone 8 — Offline browser inference.**
 
-A readable browser feature extractor in small modules (`normalize`, `wordNgrams`,
-`charNgrams`, `metaFeatures`, `featureVector`), shared fixtures in `shared/fixtures/`,
-and tooling to compare Python and TypeScript vectors. Critical acceptance: matching
-active indices, values, structural values and ordering. Nothing proceeds while parity
-is unresolved.
+The first real end-to-end browser classifier: the Worker loads the assets, extracts
+features with `web/src/classifier/`, runs ONNX Runtime Web, and the page shows label,
+probability, and feature-extraction, ONNX and total latency. Correctness first, no
+latency work. Privacy acceptance: with a production build and assets loaded,
+classifying issues no network request containing user input.
 
-Not started. Awaiting approval of Milestone 6. The TypeScript side needs the
-vocabulary and IDF in some readable form before Milestone 11 serializes them.
+Not started. Awaiting approval of Milestone 7. It adds the first browser runtime
+dependency, `onnxruntime-web`, and must reject an unknown `schemaVersion`.
 
 ## Session log (newest first)
+
+**2026-11-15 — Milestone 7.** Milestone 6 approved. Five commits, each pushed as it
+landed. A code-point sweep of both languages found the whitespace, digit, ignore-case
+and word-boundary differences before any fixture was written. The corpus then caught
+a wrong first fix for the word boundary that every fixture had passed. A first
+mutation run over the full corpus was stopped by the host for low memory; the
+fixtures-only rerun recorded above replaced it.
+
+To reproduce from the Milestone 6 artifacts, about a minute:
+
+```bash
+uv run python -m training.scripts.export           # now also vocab.json, idf.json
+uv run python -m training.scripts.feature_parity   # PASS, 9,259 inputs
+```
 
 **2026-11-15 — Milestone 6.** Milestone 5 approved. Built the hand-made two-node
 export, the manifest and the parity check. Three commits, each pushed as it landed.
