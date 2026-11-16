@@ -1,0 +1,56 @@
+{"id": "empty", "why": "empty input: no tokens, all-zero structural block", "text": ""}
+{"id": "whitespace-only", "why": "normalizes to empty; whitespace still counted structurally", "text": "  \t\n  "}
+{"id": "plain-ascii", "why": "baseline: nothing to normalize", "text": "Hello world, see you tomorrow"}
+{"id": "worked-example", "why": "inference-contract.md section 12", "text": "URGENT: confirm at http://bit.ly/x2 or lose $500!"}
+{"id": "single-token", "why": "one unigram, no bigrams; shorter than a 5-gram", "text": "hey"}
+{"id": "dotted-capital-i", "why": "U+0130 lowercases to i + U+0307 (two code points)", "text": "\u0130stanbul \u0130 \u0130\u0130"}
+{"id": "dotless-i", "why": "U+0131 has no lowercase change; uppercase I is ordinary", "text": "\u0131l\u0131k ISPARTA \u0131"}
+{"id": "sharp-s", "why": "\u00df stays, capital \u1e9e lowercases to \u00df", "text": "Stra\u00dfe STRASSE \u00df \u1e9e"}
+{"id": "final-sigma", "why": "context-dependent lowercasing of capital sigma", "text": "\u039f\u0394\u03a5\u03a3\u03a3\u0395\u03a5\u03a3 \u03a3\u0391\u03a3 \u03a3 \u03c3. A\u03a3."}
+{"id": "turkish-sentence", "why": "dotted and dotless i in running text", "text": "\u0130\u015eLEM ONAYI: hesab\u0131n\u0131z ask\u0131ya al\u0131nd\u0131, \u0130ade i\u00e7in t\u0131klay\u0131n"}
+{"id": "ignorecase-i-url", "why": "Python's ignore-case [a-z] matches U+0130/U+0131; scheme and host", "text": "\u0130TTP://\u0130STANBUL.COM h\u0131tp://x.y"}
+{"id": "ignorecase-i-email", "why": "ignore-case email whose TLD contains U+0130", "text": "USER@MAIL.\u0130T and user@mail.\u0131t"}
+{"id": "ignorecase-i-domain", "why": "domain-like token whose TLD contains U+0130/U+0131", "text": "visit example.\u0130T or example.c\u0131m today"}
+{"id": "kelvin-long-s", "why": "U+212A and U+017F fold into [a-z] under ignore-case in both languages", "text": "\u212aELVIN.COM \u017fecure HTTP://\u212a.COM"}
+{"id": "uppercase-url-email", "why": "structural counts on raw text, case-insensitively", "text": "HTTP://EXAMPLE.COM/LOGIN USER@EXAMPLE.COM WWW.EXAMPLE.ORG"}
+{"id": "fullwidth", "why": "NFKC folds fullwidth Latin and digits before placeholders", "text": "\uff35\uff32\uff27\uff25\uff2e\uff34 \uff57\uff57\uff57\uff0e\uff45\uff58\uff41\uff4d\uff50\uff4c\uff45\uff0e\uff43\uff4f\uff4d \uff11\uff12\uff13\uff14\uff15\uff16\uff17\uff18"}
+{"id": "math-alphanumerics", "why": "astral mathematical letters fold to ASCII under NFKC", "text": "\ud835\udc05\ud835\udc11\ud835\udc04\ud835\udc04 \ud835\udcc5\ud835\udcc7\ud835\udcbe\ud835\udccf\ud835\udc52"}
+{"id": "ligatures", "why": "NFKC expands ligatures", "text": "\ufb01nance \ufb02ow \ufb03ce"}
+{"id": "enclosed-and-compat", "why": "NFKC: circled digits merge into a number, squared units, parenthesized Hangul", "text": "\u2460\u2461\u2462 \u338f \u321c \u3231"}
+{"id": "roman-numerals", "why": "Nl letters fold to ASCII under NFKC", "text": "\u216b \u217b chapter \u2163"}
+{"id": "emoji", "why": "astral code points must not split into UTF-16 halves", "text": "Win \ud83c\udf81\ud83c\udf89 now \ud83d\udcb0\ud83d\udcb0!!"}
+{"id": "emoji-sequences", "why": "ZWJ sequence, skin tone modifier, variation selector", "text": "\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67 \ud83d\udc4d\ud83c\udffd \u2764\ufe0f ok"}
+{"id": "combining-marks", "why": "marks are not word characters; NFKC composes where it can", "text": "cafe\u0301 nai\u0308ve a\u0308\u0304 x\u0301\u0302"}
+{"id": "precomposed-vs-decomposed", "why": "both forms must normalize identically", "text": "caf\u00e9 cafe\u0301 CAF\u00c9"}
+{"id": "cjk", "why": "no spaces; every character a letter", "text": "\u606d\u559c\u60a8\u4e2d\u5956\u4e86\uff0c\u8bf7\u70b9\u51fb\u94fe\u63a5\u9886\u53d6\u5956\u91d1"}
+{"id": "cjk-fullwidth-phone", "why": "fullwidth digits after a fullwidth colon", "text": "\u7535\u8bdd\uff1a\uff11\uff13\uff18\uff10\uff10\uff11\uff13\uff18\uff10\uff10\uff10"}
+{"id": "arabic-indic-digits", "why": "Python's \\d is any Nd, JavaScript's is ASCII", "text": "\u0645\u0628\u0631\u0648\u0643 \u0631\u0628\u062d\u062a \u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668 \u062f\u0648\u0644\u0627\u0631 \u0661\u0662"}
+{"id": "devanagari-money", "why": "currency symbol before non-ASCII Nd digits", "text": "\u20b9\u096b\u0966\u0966\u0966 \u091c\u0940\u0924\u0947\u0902 \u0967"}
+{"id": "thai", "why": "combining vowel signs inside words", "text": "\u0e22\u0e34\u0e19\u0e14\u0e35\u0e14\u0e49\u0e27\u0e22 \u0e04\u0e38\u0e13\u0e44\u0e14\u0e49\u0e23\u0e31\u0e1a\u0e23\u0e32\u0e07\u0e27\u0e31\u0e25"}
+{"id": "cyrillic-homoglyphs", "why": "mixed scripts that look Latin", "text": "\u0420aypal \u0430ccount \u0412\u0410NK"}
+{"id": "hebrew-rtl", "why": "right-to-left text with a direction mark", "text": "\u05d6\u05db\u05d9\u05ea \u05d1\u05e4\u05e8\u05e1 \u200f100 \u05e9\u05f4\u05d7"}
+{"id": "c0-separators", "why": "U+001C-U+001F are whitespace to Python, not to JavaScript", "text": "a\u001cb\u001dc\u001ed\u001fe"}
+{"id": "next-line", "why": "U+0085 is whitespace to Python, not to JavaScript", "text": "line\u0085break here"}
+{"id": "byte-order-mark", "why": "U+FEFF is whitespace to JavaScript, not to Python", "text": "\ufeffhello\ufeffworld \ufeff"}
+{"id": "unicode-spaces", "why": "NBSP, em space, ideographic space, narrow NBSP", "text": "a\u00a0b\u2003c\u3000d\u202fe"}
+{"id": "zero-width", "why": "zero-width space and joiner are neither space nor word", "text": "free\u200bmoney click\u200dhere"}
+{"id": "line-separators", "why": "U+2028 and U+2029 are whitespace in both", "text": "first\u2028second\u2029third"}
+{"id": "control-whitespace", "why": "CR LF, tab, vertical tab, form feed", "text": "a\r\nb\tc\u000bd\fe\n\n\nf"}
+{"id": "urls", "why": "scheme and www forms, trailing punctuation kept in the match", "text": "Visit https://example.com/path?x=1, or www.test.org. Also ftp://files.example.net!"}
+{"id": "emails", "why": "plus addressing and multi-part TLD", "text": "contact john.doe+promo@mail.co.uk or ADMIN@EXAMPLE.COM now"}
+{"id": "phones", "why": "parentheses, dots, plain runs, leading plus", "text": "+1 (555) 123-4567 or 555.123.4567 or 5551234567 or +44 20 7946 0958"}
+{"id": "phone-line-break", "why": "separators never include a line break", "text": "12 345\n678 9012"}
+{"id": "money", "why": "symbols, codes before and after, separators, decimals", "text": "$1,000,000 USD 500 eur500 \u00a399.95 \u00a5 3000 \u20a62,500 500 usd"}
+{"id": "money-word-boundary", "why": "Python's \\b treats \u00e9 as a word character; JavaScript's does not", "text": "$500\u00e9 500usd\u00e9 500usd $7\u00e0 cad5\u00f1"}
+{"id": "money-trailing-comma", "why": "an amount ending in a comma: Python backtracks to the boundary before it", "text": "won \u00a3500, call now. $1,000, 500usd, then 20,"}
+{"id": "numbers", "why": "single digits survive; runs of two or more become __num__", "text": "account 1 has 22 items, ratio 3.5 and code a1b2 c33d"}
+{"id": "domain-like", "why": "edge punctuation stripped before the domain test", "text": "(example.com) example.com. visit.co x.y \"bank.net\" [a.bc]"}
+{"id": "long-token", "why": "maxTokenLength and character n-grams over a long run", "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa short"}
+{"id": "punctuation-marks", "why": "exclamation and question counts", "text": "!!! ??? !? Really?!"}
+{"id": "unicode-punctuation", "why": "P* categories beyond ASCII", "text": "\u00abquote\u00bb \u2014 dash\u2026 \u2018single\u2019 \u201cdouble\u201d \u00bfqu\u00e9? \u00a1s\u00ed!"}
+{"id": "currency-symbols", "why": "Sc category beyond the placeholder symbol list", "text": "\u20bf \u20a9 \u20aa \u20ab \u00a2 \u20bd 5\u20ac"}
+{"id": "superscripts", "why": "No digits are not Nd, and NFKC folds them to ASCII", "text": "x\u00b2 \u00b3 \u00b9 \u00bd \u2075\u2076"}
+{"id": "titlecase", "why": "Lt letters count as cased", "text": "\u01c5 \u01c8 \u01cb Dz"}
+{"id": "placeholder-literals", "why": "text that already looks like a placeholder", "text": "__url__ __num__ snake_case _x_"}
+{"id": "all-out-of-vocabulary", "why": "zero text features: the norm must not divide by zero", "text": "\ua66e\ua66e\ua66e \ua66e\ua66e\ua66e\ua66e \ua66e\ua66e"}
+{"id": "phishing-mixed", "why": "realistic message mixing every placeholder class", "text": "Dear Customer,\n\nYour ACCOUNT has been SUSPENDED!! Verify at https://secure-login.example.com/verify?id=88213 within 24 hours or pay \u00a349.99.\nCall +44 7911 123456 or email support@bank-help.example.\n\nThank you,\nSecurity Team"}
