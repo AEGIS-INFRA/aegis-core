@@ -5,6 +5,7 @@
   "type": "module",
   "description": "Fully client-side scam text classifier for AEGIS CORE",
   "scripts": {
+    "assets": "node web/tools/stage-assets.mjs",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",

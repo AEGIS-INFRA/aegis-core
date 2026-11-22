@@ -14,3 +14,6 @@ training/data/raw/
 # The corpus is a generated intermediate: deterministic from the pinned raw
 # archives, so rebuilding reproduces it byte for byte. Rebuild rather than commit.
 training/data/*.jsonl
+
+# Staged copy of the exported assets for the page; npm run assets rebuilds it.
+web/public/classifier/
