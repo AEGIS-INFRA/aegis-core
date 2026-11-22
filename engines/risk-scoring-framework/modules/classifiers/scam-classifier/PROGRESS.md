@@ -5,21 +5,42 @@ to read `CLAUDE.md` and this file and know exactly where the project stands.
 
 ## Current milestone
 
-**Milestone 7 — TypeScript feature parity.**
+**Milestone 8 — Offline browser inference.**
 
-A readable TypeScript feature extractor, shared fixtures, and a check that it builds
-the same vectors as Python.
+The first real end-to-end browser classifier: the Worker loads the assets, extracts
+features, runs ONNX Runtime Web, and the page shows label, probability and latencies.
 
 ## Status
 
-Ready for review. **Parity holds on all 9,259 inputs** — every corpus row and 56
-fixtures — at every stage: normText, tokens, structural values, active indices, text
-values and vector length. Text values are bit-identical; the largest structural
-difference is 1.8e-15. Four regex differences between the languages were found and
-fixed in TypeScript; Python was not changed. Milestones 5 and 6 were approved on
-2026-11-15.
+Ready for review. **The browser agrees with scikit-learn on all 2,114 inputs checked**
+— validation, test, hard negatives, fixtures, probes and edge cases — with max |Δp|
+2.70e-06, no label flips and identical test PR-AUC. **Privacy holds on a production
+build**: after startup, classifying made no request at all, and classification kept
+working with the server stopped. A parity bug from Milestone 1 was fixed on the way:
+the page trimmed text before classifying it. Milestone 7 was approved on 2026-11-22.
 
 ## Completed
+
+### Milestone 8
+
+- `web/tools/stage-assets.mjs`, `npm run assets` — copies the four exported files into
+  `web/public/classifier/` (gitignored), which Vite serves in dev and copies into
+  `dist/`. Checks all four before copying any.
+- `web/src/classifier/model.ts` — `parseManifest` (rejects any `schemaVersion` but 1
+  first, then checks every field, defaulting none), `featureSpace` (counts and
+  duplicate keys), and `probability` and `label` from contract section 10.
+- `web/src/worker/classifier.worker.ts` — fetches the manifest, then the vocabulary,
+  IDF and model; creates the session and checks `features float32 [1, N]` →
+  `logit float32 [1, 1]`; posts `ready` or `startup-error`. Classifies one request at
+  a time, returning feature, ONNX and total milliseconds. `onnxruntime-web` 1.31.1,
+  pinned, from `onnxruntime-web/wasm`, one thread, engine served from this origin.
+- `web/src/worker/protocol.ts` — `ready`, `startup-error`, `result`, `classify-error`.
+  No message carries the text.
+- `web/src/ui/main.ts`, `web/index.html` — startup state; label, probability and the
+  three latencies. Sends the raw text; trimming only decides whether it is empty.
+- `web/tools/classify.mjs` — the Worker's path under Node, files instead of fetch.
+- `training/scripts/browser_parity.py` — scikit-learn against `classify.mjs`, with
+  `parity`'s gates.
 
 ### Milestone 7
 
@@ -183,6 +204,30 @@ fixed in TypeScript; Python was not changed. Milestones 5 and 6 were approved on
 No code, no dependencies, no package configuration. Milestone 0 is documentation only.
 
 ## Acceptance checks
+
+### Milestone 8
+
+| Check | Result |
+|---|---|
+| End-to-end parity | `browser_parity` passes on 2,114 inputs: max \|Δp\| 2.70e-06, max \|Δlogit\| 2.64e-05, 0 flips, test PR-AUC 0.989194 on both sides |
+| The check can fail | scaling the logit by 1.001 in `model.ts` fails it at \|Δp\| 2.26e-04 |
+| Browser matches Python | in Chrome, production build: a suspended-account phish 0.9655 on the page and in `predict`; padded with spaces, 0.9695 in both |
+| Privacy: no request after startup | `dist/` served by a logging server: eight requests at startup (page, two scripts, four assets, WASM engine) plus the browser's favicon, none with a body; none while three texts were classified |
+| Privacy: works offline | server stopped after startup; the page still classified, 0.2773 for the parcel-fee probe |
+| No CDN | the only URL in the built Worker is a documentation link in an ORT error message |
+| Unknown schema rejected | `schemaVersion: 2` in `dist/classifier/manifest.json` stops startup: "schemaVersion 2 is not implemented; this runtime implements 1" |
+| Manifest validation | nine malformed manifests, a short vocabulary and a duplicate key each rejected with a message naming the field |
+| Nothing regressed | `npm run check` and `npm run build` clean |
+
+To repeat the privacy check by hand in DevTools:
+
+1. `npm run assets && npm run build && npm run preview`, open the page, open DevTools →
+   Network with "Preserve log" on, and reload.
+2. Wait for "Ready". Every request so far is to this origin: the page, the page
+   script, the Worker script, the four files under `/classifier/` and the `.wasm`
+   engine.
+3. Clear the log, then type and paste several messages. The log stays empty.
+4. Set throttling to "Offline" and classify again. Results still appear.
 
 ### Milestone 7
 
@@ -383,6 +428,30 @@ answerable from the file listed.
 No executable checks exist at this milestone; there is nothing to run yet.
 
 ## Decisions
+
+### Milestone 8
+
+- **Assets are staged by copying, as JSON.** `vocab.json` and `idf.json` are what
+  Milestone 7 already reads; contract section 5 allows them until Milestone 11 fixes
+  the binary formats. Staged, the four files are 682.9 KiB, over the 500 KiB budget
+  until then.
+- **`onnxruntime-web/wasm`, pinned exactly, one thread.** The WASM-only build leaves
+  out WebGPU and WebGL. Multi-threaded WASM needs cross-origin isolation, and one dot
+  product does not need threads.
+- **The engine comes from this origin, set explicitly.** It is imported with `?url` so
+  Vite emits it as a build asset, and `wasmPaths` points at it. Nothing relies on
+  ORT's own resolution, which is where a CDN fallback could come in.
+- **The manifest is fetched first.** An unimplemented `schemaVersion` stops startup
+  before the vocabulary or model is interpreted under the wrong contract.
+- **`model.ts` stays pure; the session lives in the Worker.** `classify.mjs` repeats the
+  ten lines of glue between them rather than bringing ORT into `classifier/`.
+- **`wordNgrams` must be exactly `[1, 2]`.** `wordNgrams.ts` builds those sizes and no
+  others, so a manifest asking for anything else is rejected rather than ignored.
+- **Requests queue one at a time, uncoalesced.** Correctness first; dropping stale
+  queued requests is a latency change for Milestone 10 to measure.
+- **The privacy check is a logging server and a stopped server, not Playwright.**
+  Chrome's per-tab network log does not show a Worker's fetches; a server that logs
+  every request does, without a new dependency. The DevTools steps above repeat it.
 
 ### Milestone 7
 
@@ -655,9 +724,18 @@ No executable checks exist at this milestone; there is nothing to run yet.
   moved on. Fine for establishing a baseline; not evidence about present-day scams.
 - **Corpus reproducibility depends on upstream availability.** Archives are pinned by
   SHA-256, which detects a change but cannot recover data if a host disappears.
-- **The privacy acceptance check has not been run.** Milestone 8 owns it: with a
-  production build and assets loaded, classifying text must issue no network request.
-  A dev-server check would be meaningless — Vite fetches modules on every change.
+- **Startup takes about 360–390 ms against a < 200 ms target.** Measured on the page
+  against a local production build, uncached. Not yet broken down into fetch,
+  vocabulary map, IDF and session creation; Milestones 10 and 11 measure those
+  separately.
+- **The ORT WASM engine is 14.5 MiB, 3.8 MiB gzipped.** Excluded from the asset budget
+  by definition, but it is the largest download at startup.
+- **`npm audit` reports two high-severity advisories**, in Vite 8.2.2 and
+  `source-map-js`. Both are development dependencies that predate this milestone and
+  ship nothing to the page; `npm audit fix` is a separate change.
+- **The privacy check: answered at Milestone 8.** No request after startup, and
+  classification works with the server stopped. Recorded under Milestone 8's
+  acceptance checks, with the DevTools steps to repeat it.
 - **Case conversion, token classes and placeholder regexes: answered at Milestone 7.**
   Lowercasing and `\w` agree with JavaScript on every code point both versions assign,
   and the regexes are transliterated with fixtures proving them. The four
@@ -665,8 +743,8 @@ No executable checks exist at this milestone; there is nothing to run yet.
 
 ## Metrics
 
-Quality, plus a size estimate — one of the four assets exists and latency has not been
-measured. The model carried forward is **pruned**, 20,000 text keys; it ties the tuned
+Quality, plus a size estimate and first observations of browser latency — not yet
+measured to the targets' definitions. The model carried forward is **pruned**, 20,000 text keys; it ties the tuned
 word model on quality at a fraction of the vocabulary.
 
 | Target | Goal | Best today | Status |
@@ -674,8 +752,8 @@ word model on quality at a fraction of the vocabulary.
 | Hard-negative FPR | < 3% | 59.04% (50k); 60.64% for pruned | misses; pruning does not move it |
 | Calibration ECE | < 0.05 | not measured | Milestone 9 |
 | Classifier asset size | < 500 KiB | `model.fp32.onnx` 78.4 KiB + `manifest.json` 0.3 KiB measured; ~251 KiB estimated for `vocab.bin` + `idf.f32` | Milestone 11 |
-| Warm P90 latency | < 15 ms | not measured | Milestone 10 |
-| Startup to READY | < 200 ms | not measured | Milestone 10 |
+| Warm P90 latency | < 15 ms | not measured as P90; observed 1–2 ms total for short messages after the first, which took ~20 ms | Milestone 10 |
+| Startup to READY | < 200 ms | ~360–390 ms observed, local production build, uncached | misses; Milestones 10 and 11 |
 
 Test, threshold 0.500:
 
@@ -698,18 +776,29 @@ weights, before Milestone 11 fixes those formats. FP32 total is about 330 KiB.
 
 ## Next milestone
 
-**Milestone 8 — Offline browser inference.**
+**Milestone 9 — INT8 quantization and calibration.**
 
-The first real end-to-end browser classifier: the Worker loads the assets, extracts
-features with `web/src/classifier/`, runs ONNX Runtime Web, and the page shows label,
-probability, and feature-extraction, ONNX and total latency. Correctness first, no
-latency work. Privacy acceptance: with a production build and assets loaded,
-classifying issues no network request containing user input.
+Produce `model.fp32.onnx` and `model.int8.onnx` and evaluate both. Fit temperature
+scaling against the deployed INT8 artifact and store it in `manifest.json`. Report FP32
+and INT8 metrics, INT8 ECE before and after calibration, and both sizes.
 
-Not started. Awaiting approval of Milestone 7. It adds the first browser runtime
-dependency, `onnxruntime-web`, and must reject an unknown `schemaVersion`.
+Not started. Awaiting approval of Milestone 8. It is where `predict` has to start
+reading temperature and threshold from the manifest (Known issues), and where the
+Worker's hard-coded `model.fp32.onnx` name has to follow whichever model ships.
 
 ## Session log (newest first)
+
+**2026-11-22 — Milestone 8.** Milestone 7 approved. Six commits, each pushed as it
+landed. onnxruntime-web ran under Node 22 unchanged, so the end-to-end check needed no
+second runtime. Parity held at the first run. The trim bug was found by comparing the
+page against `predict` on a padded string.
+
+To reproduce from the Milestone 7 artifacts, under a minute plus the browser check:
+
+```bash
+uv run python -m training.scripts.browser_parity   # PASS, max |dp| 2.70e-06
+npm run assets && npm run build && npm run preview # then the DevTools steps above
+```
 
 **2026-11-15 — Milestone 7.** Milestone 6 approved. Five commits, each pushed as it
 landed. A code-point sweep of both languages found the whitespace, digit, ignore-case

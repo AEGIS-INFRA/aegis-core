@@ -63,6 +63,10 @@ Full text in the roadmap, §5.
 - The `tsconfig.json` lib list. TypeScript's `DOM` and `WebWorker` libs conflict, so
   only `DOM` is enabled and the Worker declares the narrow global shape it uses.
   Adding `WebWorker` to fix a missing Worker type will break the page build instead.
+- The raw text is what gets classified. Structural features are measured on the raw
+  string, so the page and Worker must not trim or otherwise clean it first.
+- The ORT WASM engine is served from this origin through an explicit `wasmPaths`.
+  Never point it at a CDN or leave it to ORT's own resolution (D1).
 
 ## Parity requirement
 
@@ -175,6 +179,7 @@ install` here creates a local `node_modules`.
 npm install        # browser toolchain
 uv sync            # Python training environment
 
+npm run assets     # copy the exported package into web/public/classifier/; run after export
 npm run dev        # Vite dev server for the classifier page
 npm run build      # production build into dist/
 npm run preview    # serve the production build
@@ -199,9 +204,16 @@ uv run python -m training.scripts.inspect "<text>"  # the features that drove on
 uv run python -m training.scripts.export            # model.fp32.onnx, manifest.json, vocab.json, idf.json into training/artifacts/onnx/
 uv run python -m training.scripts.parity            # scikit-learn against ONNX Runtime; non-zero on drift
 uv run python -m training.scripts.feature_parity    # Python against TypeScript features, stage by stage; needs Node 22
+uv run python -m training.scripts.browser_parity    # scikit-learn against the Worker's path under Node; non-zero on drift
 
 node web/tools/features.mjs training/artifacts/onnx --text "<text>"  # the TypeScript extractor's stages for one input
+node web/tools/classify.mjs training/artifacts/onnx --text "<text>"  # the browser classifier's probability and label
 ```
+
+The page loads its assets from `web/public/classifier/`, a gitignored copy. After any
+`export`, run `npm run assets` before `dev` or `build`, or the page serves the previous
+model. Check privacy on a production build (`build` then `preview`), never the dev
+server: Vite fetches modules on every change.
 
 Two feature sets, each with its own artifact directory:
 
