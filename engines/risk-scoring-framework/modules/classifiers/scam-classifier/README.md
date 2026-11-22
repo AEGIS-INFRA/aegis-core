@@ -9,8 +9,9 @@ only static classifier assets are fetched.
 
 ## Status
 
-Milestone 1 of 13 — repository and browser skeleton. The Worker returns a placeholder
-result; there is no model yet. See `PROGRESS.md`.
+Milestone 8 of 13 — offline browser inference. The page classifies text in a Web
+Worker with ONNX Runtime Web and matches the Python model end to end. The model is
+trained on 2002-era corpora and misses most present-day phishing; see `PROGRESS.md`.
 
 ## Setup
 
@@ -28,6 +29,7 @@ uv sync         # Python training environment
 
 | Command | What it does |
 |---|---|
+| `npm run assets` | Copy the exported model package into `web/public/classifier/` for the page |
 | `npm run dev` | Vite dev server for the classifier page |
 | `npm run build` | Production build into `dist/` |
 | `npm run preview` | Serve the production build |
@@ -47,6 +49,14 @@ The raw archives and the built corpus are gitignored — run the first two comma
 after cloning. The corpus is 9,203 rows from four public research corpora: the UCI
 SMS Spam Collection, and SpamAssassin's spam, easy_ham and hard_ham. `hard_ham` is
 the dedicated hard-negative evaluation set.
+
+To run the classifier in the browser from a fresh clone, build the corpus, train the
+pruned model and export it (the full sequence is in `CLAUDE.md` under Commands), then:
+
+```bash
+npm run assets
+npm run dev
+```
 
 `uv.lock` is committed. Use `uv sync` to reproduce the exact environment; only run
 `uv lock` when deliberately changing dependencies.

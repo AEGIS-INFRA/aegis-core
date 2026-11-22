@@ -63,6 +63,10 @@ Full text in the roadmap, §5.
 - The `tsconfig.json` lib list. TypeScript's `DOM` and `WebWorker` libs conflict, so
   only `DOM` is enabled and the Worker declares the narrow global shape it uses.
   Adding `WebWorker` to fix a missing Worker type will break the page build instead.
+- The raw text is what gets classified. Structural features are measured on the raw
+  string, so the page and Worker must not trim or otherwise clean it first.
+- The ORT WASM engine is served from this origin through an explicit `wasmPaths`.
+  Never point it at a CDN or leave it to ORT's own resolution (D1).
 
 ## Parity requirement
 
@@ -74,11 +78,18 @@ Two known parity hazards, both documented in the inference contract:
 
 - **Code points, not UTF-16 units.** Character n-grams slide by code point. Naive
   `charAt`/`slice` splits astral characters and silently breaks parity.
-- **Token class definitions differ.** Python's `\w` and JavaScript's
-  `[\p{L}\p{N}_]` are close but not identical. Fixtures must cover non-Latin scripts,
-  combining marks, and emoji.
+- **Regex shorthands mean different things.** JavaScript's `\d` and `\b` are ASCII
+  only, its `\s` differs from Python's in six code points, and Python's ignore-case
+  `[a-z]` also matches `İ` and `ı`. The TypeScript modules spell out what Python means
+  instead of using the shorthand. Never "simplify" one back to `\d`, `\s`, `\b` or
+  `.trim()`.
 
-Fixtures live in `shared/fixtures/` and are run by both implementations.
+When TypeScript and Python disagree, fix TypeScript. Changing Python changes the
+feature space.
+
+Fixtures live in `shared/fixtures/parity.jsonl`: inputs only, with Python computed
+live. Run `feature_parity` after any change to feature code on either side. It runs
+the whole corpus, because the corpus has caught what the fixtures missed.
 
 ## Artifact rules
 
@@ -168,6 +179,7 @@ install` here creates a local `node_modules`.
 npm install        # browser toolchain
 uv sync            # Python training environment
 
+npm run assets     # copy the exported package into web/public/classifier/; run after export
 npm run dev        # Vite dev server for the classifier page
 npm run build      # production build into dist/
 npm run preview    # serve the production build
@@ -189,9 +201,19 @@ uv run python -m training.scripts.prune             # rank, rebuild and retrain 
 uv run python -m training.scripts.evaluate          # metrics, control, and --against another model
 uv run python -m training.scripts.predict "<text>"  # classify arguments, or stdin line by line
 uv run python -m training.scripts.inspect "<text>"  # the features that drove one prediction
-uv run python -m training.scripts.export            # model.fp32.onnx + manifest.json into training/artifacts/onnx/
+uv run python -m training.scripts.export            # model.fp32.onnx, manifest.json, vocab.json, idf.json into training/artifacts/onnx/
 uv run python -m training.scripts.parity            # scikit-learn against ONNX Runtime; non-zero on drift
+uv run python -m training.scripts.feature_parity    # Python against TypeScript features, stage by stage; needs Node 22
+uv run python -m training.scripts.browser_parity    # scikit-learn against the Worker's path under Node; non-zero on drift
+
+node web/tools/features.mjs training/artifacts/onnx --text "<text>"  # the TypeScript extractor's stages for one input
+node web/tools/classify.mjs training/artifacts/onnx --text "<text>"  # the browser classifier's probability and label
 ```
+
+The page loads its assets from `web/public/classifier/`, a gitignored copy. After any
+`export`, run `npm run assets` before `dev` or `build`, or the page serves the previous
+model. Check privacy on a production build (`build` then `preview`), never the dev
+server: Vite fetches modules on every change.
 
 Two feature sets, each with its own artifact directory:
 
