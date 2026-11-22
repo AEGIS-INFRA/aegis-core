@@ -10,9 +10,10 @@ vectorizer, probability output, ZipMap -- and D3 keeps everything before the
 logit in TypeScript. Two nodes are easier to write than to strip.
 
 Contract section 11 fixes the manifest. Every value in it is read from the
-fitted model's metadata, except the two that no milestone has measured yet:
-`temperature` and `threshold`, which Milestone 9 fits against the artifact that
-ships (D6).
+fitted model's metadata, except `temperature` and `threshold`. Export writes
+temperature 1.0; `training.scripts.calibrate` then fits it against the graph
+that ships (D6) and writes it in. The threshold stays the reporting convention
+until Milestone 12 chooses an operating point.
 """
 
 from __future__ import annotations
@@ -32,6 +33,11 @@ from training.src.model import text_vectorizer
 MODEL_FILE = "model.fp32.onnx"
 INT8_MODEL_FILE = "model.int8.onnx"
 PRECISIONS = {"fp32": MODEL_FILE, "int8": INT8_MODEL_FILE}
+
+# The precision the browser runs, and so the one calibration is fitted on (D6).
+# Milestone 9 measured INT8 against FP32: identical test PR-AUC, no test label
+# changes, two more hard-negative false positives of 249, a quarter the size.
+DEPLOYED_PRECISION = "int8"
 MANIFEST_FILE = "manifest.json"
 
 # Contract section 5 allows a readable vocabulary until Milestone 11 serializes
@@ -52,12 +58,12 @@ IR_VERSION = 8
 # the contract changes. `modelVersion` versions the weights and is pre-release
 # until Milestone 13 ships a production package.
 SCHEMA_VERSION = 1
-MODEL_VERSION = "0.6.0"
+MODEL_VERSION = "0.9.0"
 
 # Contract section 10: 1.0 reduces `sigmoid(logit / temperature)` to a plain
-# sigmoid, which is correct for an uncalibrated model. The threshold is the
-# reporting convention every milestone so far has used. Both are placeholders
-# until Milestone 9 measures them.
+# sigmoid, which is correct for an uncalibrated model; `calibrate` replaces it.
+# The threshold is the reporting convention every milestone so far has used,
+# kept until Milestone 12 chooses an operating point.
 UNCALIBRATED_TEMPERATURE = 1.0
 PLACEHOLDER_THRESHOLD = REPORTING_THRESHOLD
 
@@ -235,6 +241,22 @@ def text_features(pipeline: Pipeline) -> tuple[list[str], list[float]]:
 def _write_json(document: object, path: Path, *, indent: int) -> None:
     text = json.dumps(document, indent=indent, ensure_ascii=False) + "\n"
     path.write_text(text, encoding="utf-8", newline="")
+
+
+def update_manifest(directory: Path, **values: object) -> dict[str, object]:
+    """Replace existing manifest fields in place, keeping the contract's key order.
+
+    Refuses a key the manifest does not already have: adding a field changes the
+    manifest's shape, which is a `schemaVersion` change, not an update.
+    """
+    path = directory / MANIFEST_FILE
+    manifest = json.loads(path.read_text(encoding="utf-8"))
+    unknown = sorted(set(values) - set(manifest))
+    if unknown:
+        raise KeyError(f"{MANIFEST_FILE} has no field {', '.join(unknown)}")
+    manifest.update(values)
+    _write_json(manifest, path, indent=2)
+    return manifest
 
 
 def write_package(
