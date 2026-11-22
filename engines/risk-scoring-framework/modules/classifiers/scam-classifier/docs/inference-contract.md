@@ -329,6 +329,19 @@ probabilities.
 features [1, N] ──► MatMul(W [N, 1]) ──► Add(b [1]) ──► logit [1, 1]
 ```
 
+An INT8 model stores `W` as int8 with a single float32 scale and decodes it inside the
+graph before the same `MatMul → Add`:
+
+```
+W_quantized int8 [N, 1] ──► Cast(float32) ──► Mul(W_scale, scalar) ──► W [N, 1]
+```
+
+Only the stored weights are decoded; the input, the output and the arithmetic on the
+features are the FP32 graph's. Runtimes fold this into a float32 `W` at load, so the
+model computes exactly what its dequantized weights say. `DequantizeLinear` is not
+used: ONNX Runtime fuses it with `MatMul` into a kernel that also quantizes the
+features, and does so in some runtimes and not others.
+
 **Output**
 
 | Property | Value |

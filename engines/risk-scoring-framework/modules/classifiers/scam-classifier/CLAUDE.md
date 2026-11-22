@@ -43,6 +43,8 @@ packages.
 - **D1** Text never leaves the device. Only static assets may be fetched. Non-negotiable.
 - **D2** Python is canonical until TypeScript parity is demonstrated (M7).
 - **D3** The ONNX graph stays `MatMul → Add → logit`. Feature extraction stays in TypeScript.
+  INT8 may add `Cast → Mul` on the stored weights only — never `DequantizeLinear`,
+  which ONNX Runtime fuses into a kernel that quantizes the features too.
 - **D4** Runtime constants live in `manifest.json`, never as literals in TypeScript.
 - **D5** Feature ordering is frozen. Changing it requires a `schemaVersion` bump, and the runtime must reject unknown schema versions.
 - **D6** Calibration is fitted against the deployed artifact. If INT8 ships, fit on INT8.
@@ -201,7 +203,7 @@ uv run python -m training.scripts.prune             # rank, rebuild and retrain 
 uv run python -m training.scripts.evaluate          # metrics, control, and --against another model
 uv run python -m training.scripts.predict "<text>"  # classify arguments, or stdin line by line
 uv run python -m training.scripts.inspect "<text>"  # the features that drove one prediction
-uv run python -m training.scripts.export            # model.fp32.onnx, manifest.json, vocab.json, idf.json into training/artifacts/onnx/
+uv run python -m training.scripts.export            # model.fp32.onnx, model.int8.onnx, manifest.json, vocab.json, idf.json into training/artifacts/onnx/
 uv run python -m training.scripts.parity            # scikit-learn against ONNX Runtime; non-zero on drift
 uv run python -m training.scripts.feature_parity    # Python against TypeScript features, stage by stage; needs Node 22
 uv run python -m training.scripts.browser_parity    # scikit-learn against the Worker's path under Node; non-zero on drift

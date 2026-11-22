@@ -69,7 +69,7 @@ Worker and results come back out, with nothing else crossing.
 | Normalization, tokenization, n-grams | Python **and** TypeScript | Must be identical; Python is canonical until parity is proven (D2) |
 | Vocabulary and IDF construction | Python only | Computed once at training time, frozen into artifacts |
 | Feature pruning and retraining | Python only | Requires the full corpus |
-| Model arithmetic | ONNX graph | `MatMul → Add` and nothing else (D3) |
+| Model arithmetic | ONNX graph | `MatMul → Add` and nothing else (D3); an INT8 model adds `Cast → Mul` on the stored weights only |
 | Probability and thresholding | TypeScript | Trivial arithmetic; keeps the graph minimal |
 | Runtime constants | `manifest.json` | Never literals in source (D4) |
 
@@ -114,7 +114,7 @@ Rules that keep this from rotting:
 
 ```
 artifacts/classifier/classifier-v1/
-├── model.onnx        quantized linear model — MatMul → Add → logit
+├── model.onnx        quantized linear model — int8 weights decoded, then MatMul → Add → logit
 ├── vocab.bin         frozen ordered feature keys; position = feature index
 ├── idf.f32           raw Float32 IDF values, parallel to the vocabulary
 └── manifest.json     every runtime constant
