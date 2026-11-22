@@ -5,7 +5,7 @@
  * extraction and model execution stay off the main thread.
  */
 
-import type { ClassifyRequest, ClassifyResponse } from '../worker/protocol';
+import type { ClassifyRequest, ResultMessage, WorkerMessage } from '../worker/protocol';
 
 function requireElement<T extends Element>(selector: string): T {
   const element = document.querySelector<T>(selector);
@@ -29,7 +29,7 @@ function render(message: string): void {
   result.textContent = message;
 }
 
-function renderResult(response: ClassifyResponse): void {
+function renderResult(response: ResultMessage): void {
   render(
     [
       `label:       ${response.label}`,
@@ -39,10 +39,11 @@ function renderResult(response: ClassifyResponse): void {
   );
 }
 
-worker.addEventListener('message', (event: MessageEvent<ClassifyResponse>) => {
-  if (event.data.id === latestRequestId) {
-    renderResult(event.data);
-  }
+worker.addEventListener('message', (event: MessageEvent<WorkerMessage>) => {
+  const message = event.data;
+  if (message.type === 'startup-error') render(`Classifier failed to start: ${message.message}`);
+  if (message.type === 'classify-error' && message.id === latestRequestId) render(`Classification failed: ${message.message}`);
+  if (message.type === 'result' && message.id === latestRequestId) renderResult(message);
 });
 
 worker.addEventListener('error', (event) => {
