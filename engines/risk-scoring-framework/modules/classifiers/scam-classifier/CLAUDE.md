@@ -203,10 +203,11 @@ uv run python -m training.scripts.prune             # rank, rebuild and retrain 
 uv run python -m training.scripts.evaluate          # metrics, control, and --against another model
 uv run python -m training.scripts.predict "<text>"  # classify arguments, or stdin line by line
 uv run python -m training.scripts.inspect "<text>"  # the features that drove one prediction
-uv run python -m training.scripts.export            # model.fp32.onnx, model.int8.onnx, manifest.json, vocab.json, idf.json into training/artifacts/onnx/
-uv run python -m training.scripts.parity            # scikit-learn against ONNX Runtime; non-zero on drift
+uv run python -m training.scripts.export            # model.onnx (deployed), model.fp32.onnx, model.int8.onnx, manifest.json, vocab.json, idf.json into training/artifacts/onnx/
+uv run python -m training.scripts.calibrate         # FP32 against INT8, fit temperature on the deployed graph into manifest.json; run after export
+uv run python -m training.scripts.parity            # each graph against its own stored weights in float64; non-zero on drift
 uv run python -m training.scripts.feature_parity    # Python against TypeScript features, stage by stage; needs Node 22
-uv run python -m training.scripts.browser_parity    # scikit-learn against the Worker's path under Node; non-zero on drift
+uv run python -m training.scripts.browser_parity    # Python ORT against the Worker's path under Node, both on model.onnx; non-zero on drift
 
 node web/tools/features.mjs training/artifacts/onnx --text "<text>"  # the TypeScript extractor's stages for one input
 node web/tools/classify.mjs training/artifacts/onnx --text "<text>"  # the browser classifier's probability and label

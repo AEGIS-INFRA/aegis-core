@@ -38,6 +38,10 @@ PRECISIONS = {"fp32": MODEL_FILE, "int8": INT8_MODEL_FILE}
 # Milestone 9 measured INT8 against FP32: identical test PR-AUC, no test label
 # changes, two more hard-negative false positives of 249, a quarter the size.
 DEPLOYED_PRECISION = "int8"
+
+# Contract asset name for the graph the browser loads: a copy of the deployed
+# precision's file, so the Worker never needs to know which precision ships.
+DEPLOYED_MODEL_FILE = "model.onnx"
 MANIFEST_FILE = "manifest.json"
 
 # Contract section 5 allows a readable vocabulary until Milestone 11 serializes

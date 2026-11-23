@@ -34,7 +34,7 @@ async function load(directory) {
   const space = featureSpace(manifest, readJson(directory, 'vocab.json'), readJson(directory, 'idf.json'));
   ort.env.wasm.numThreads = 1;
   const session = await ort.InferenceSession.create(
-    new Uint8Array(fs.readFileSync(path.join(directory, 'model.fp32.onnx'))),
+    new Uint8Array(fs.readFileSync(path.join(directory, 'model.onnx'))),
   );
   return { manifest, space, session };
 }
