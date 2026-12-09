@@ -15,7 +15,7 @@
 import * as ort from 'onnxruntime-web/wasm';
 import wasmUrl from 'onnxruntime-web/ort-wasm-simd-threaded.wasm?url';
 
-import { featureVector, type FeatureSpace } from '../classifier/featureVector.ts';
+import { featureVector, type FeatureSpace, type FeatureTimings } from '../classifier/featureVector.ts';
 import { featureSpace, label, parseManifest, probability, type Manifest } from '../classifier/model.ts';
 import type { ClassifyRequest, WorkerMessage } from './protocol.ts';
 
@@ -122,7 +122,8 @@ async function classify(classifier: Classifier, request: ClassifyRequest): Promi
   const { manifest, space, session } = classifier;
   const start = performance.now();
 
-  const vector = featureVector(request.text, space);
+  const features = {} as FeatureTimings;
+  const vector = featureVector(request.text, space, features);
   const featuresDone = performance.now();
 
   const outputs = await session.run({ [INPUT_NAME]: new ort.Tensor('float32', vector, [1, manifest.features.total]) });
@@ -133,15 +134,16 @@ async function classify(classifier: Classifier, request: ClassifyRequest): Promi
     throw new Error(`model: invalid output ${output === undefined ? 'missing' : `${output.type} [${output.dims.join(', ')}]`}`);
   }
   const p = probability(Number((output.data as Float32Array)[0]), manifest.temperature);
+  const verdict = label(p, manifest.threshold);
+  const end = performance.now();
 
   return {
     type: 'result',
     id: request.id,
-    label: label(p, manifest.threshold),
+    label: verdict,
     probability: p,
-    featuresMs: featuresDone - start,
-    onnxMs: onnxDone - featuresDone,
-    totalMs: performance.now() - start,
+    stages: { ...features, onnx: onnxDone - featuresDone, calibration: end - onnxDone },
+    totalMs: end - start,
   };
 }
 

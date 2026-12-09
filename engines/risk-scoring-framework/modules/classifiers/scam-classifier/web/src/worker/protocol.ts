@@ -9,6 +9,7 @@
  * no ordering guarantee — the page uses the id to ignore stale responses.
  */
 
+import type { FeatureTimings } from '../classifier/featureVector.ts';
 import type { Label } from '../classifier/model.ts';
 
 export interface ClassifyRequest {
@@ -31,16 +32,20 @@ export interface StartupErrorMessage {
   message: string;
 }
 
+/**
+ * Milliseconds per stage of one classification (metrics.md section 6): the
+ * feature-extraction stages, then `onnx` (tensor creation and `session.run`)
+ * and `calibration` (output check, temperature and threshold).
+ */
+export type StageTimings = FeatureTimings & { onnx: number; calibration: number };
+
 export interface ResultMessage {
   type: 'result';
   id: number;
   label: Label;
   probability: number;
-  /** Normalization through the assembled Float32Array. */
-  featuresMs: number;
-  /** Tensor creation and `session.run`. */
-  onnxMs: number;
-  /** Request received to response ready, including both of the above. */
+  stages: StageTimings;
+  /** Request received to response ready, including every stage. */
   totalMs: number;
 }
 

@@ -33,14 +33,14 @@ function ms(value: number): string {
 }
 
 function renderResult(response: ResultMessage): void {
+  const stages = Object.entries(response.stages).map(([stage, value]) => `${stage.padEnd(18)}${ms(value)}`);
   render(
     [
       `label        ${response.label}`,
       `probability  ${response.probability.toFixed(4)}`,
       '',
-      `features   ${ms(response.featuresMs)}`,
-      `onnx       ${ms(response.onnxMs)}`,
-      `total      ${ms(response.totalMs)}`,
+      ...stages,
+      `${'total'.padEnd(18)}${ms(response.totalMs)}`,
     ].join('\n'),
   );
 }
