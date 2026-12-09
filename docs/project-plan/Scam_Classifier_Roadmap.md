@@ -119,6 +119,9 @@ Python is correct by definition.
 **D3 — The ONNX graph stays minimal:** `MatMul → Add → logit`. Feature extraction is
 not embedded in the graph. This keeps the model small, the runtime fast to
 initialize, and the feature pipeline debuggable in the browser.
+*Clarified at Milestone 9:* an INT8 model may decode its stored weights in the graph
+(`Cast → Mul` on the weight initializer) before the same `MatMul → Add`. Nothing in
+the graph touches the features beyond the FP32 form; see `inference-contract.md` §9.
 
 **D4 — Runtime constants live in `manifest.json`,** never in TypeScript source.
 This covers threshold, temperature, feature counts, char n-gram sizes, and

@@ -104,7 +104,7 @@ async function start(): Promise<Classifier> {
   const [keys, idf, modelBytes] = await Promise.all([
     fetchJson('vocab.json'),
     fetchJson('idf.json'),
-    fetchAsset('model.fp32.onnx').then((response) => response.arrayBuffer()),
+    fetchAsset('model.onnx').then((response) => response.arrayBuffer()),
   ]);
   const space = featureSpace(manifest, keys, idf);
 

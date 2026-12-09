@@ -1,19 +1,20 @@
-"""Check the browser classifier end to end against scikit-learn.
+"""Check the browser classifier end to end against the same graph in Python.
 
     uv run python -m training.scripts.browser_parity
 
 Runs validation, test, hard negatives, the parity fixtures, and the probes and
 edge cases from `parity` through two paths:
 
-- scikit-learn: the fitted pipeline on the raw text, float64 throughout, with
-  the manifest's temperature and threshold.
+- Python: the fitted pipeline's feature vectors, scored by ONNX Runtime with
+  the deployed `model.onnx`, then the manifest's temperature and threshold.
 - browser: `web/tools/classify.mjs` under Node, which is the Worker's path —
-  TypeScript features, onnxruntime-web, `probability` and `label` from
-  `model.ts`, reading the exported package.
+  TypeScript features, onnxruntime-web on the same `model.onnx`, `probability`
+  and `label` from `model.ts`, reading the exported package.
 
-`parity` checked the graph on Python's vectors and `feature_parity` checked
-TypeScript's vectors; this checks the two together, plus the runtime and the
-logit-to-label step the browser actually ships. Same gates as `parity`.
+Both sides run the shipped graph, so INT8 quantization is on both and cancels:
+what is left is TypeScript features, ORT Web against ORT, and the
+logit-to-label step. `parity` checks each graph against its own arithmetic and
+`calibrate` reports what quantization costs. Same gates as `parity`.
 
 Exits non-zero if the largest probability difference exceeds the tolerance, if
 any label flips, or if test PR-AUC differs at four decimal places.
@@ -28,11 +29,12 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import onnxruntime as ort
 
 from training.scripts.parity import EDGE_CASES, PROBES, PROBABILITY_TOLERANCE, PR_AUC_DECIMALS
 from training.src.dataset import HARD_NEGATIVE, TEST, VALIDATION, DatasetError, read_jsonl, validate
 from training.src.evaluate import score
-from training.src.export import MANIFEST_FILE, MODEL_FILE
+from training.src.export import DEPLOYED_MODEL_FILE, MANIFEST_FILE, onnx_logits
 from training.src.model import corpus_digest, labels_to_targets, load
 
 DEFAULT_CORPUS = Path("training/data/corpus.jsonl")
@@ -73,8 +75,8 @@ def main(argv: list[str] | None = None) -> int:
     if not args.model.exists():
         print(f"No model at {args.model}. Fit it with train --vocabulary.", file=sys.stderr)
         return 2
-    if not (args.package / MODEL_FILE).exists():
-        print(f"No {MODEL_FILE} in {args.package}. Export it with:", file=sys.stderr)
+    if not (args.package / DEPLOYED_MODEL_FILE).exists():
+        print(f"No {DEPLOYED_MODEL_FILE} in {args.package}. Export it with:", file=sys.stderr)
         print("  uv run python -m training.scripts.export", file=sys.stderr)
         return 2
 
@@ -106,7 +108,10 @@ def main(argv: list[str] | None = None) -> int:
     # One Node run for every input: startup is paid once.
     browser = _browser([text for _, texts, _ in groups for text in texts], args.package)
 
-    print(f"Browser parity - {args.model} against {NODE_TOOL} on {args.package}")
+    session = ort.InferenceSession(str(args.package / DEPLOYED_MODEL_FILE), providers=["CPUExecutionProvider"])
+    vectorize = pipeline.named_steps["features"]
+
+    print(f"Browser parity - {args.package / DEPLOYED_MODEL_FILE}, Python ORT against {NODE_TOOL}")
     print(f"temperature {temperature}, threshold {threshold}, tolerance {PROBABILITY_TOLERANCE:g}")
     print()
     header = f"{'group':<14}{'rows':>6}{'max |dlogit|':>15}{'max |dp|':>12}{'flips':>7}"
@@ -121,7 +126,7 @@ def main(argv: list[str] | None = None) -> int:
         results = browser[offset : offset + len(texts)]
         offset += len(texts)
 
-        reference_logit = pipeline.decision_function(texts)
+        reference_logit = onnx_logits(session, vectorize.transform(texts)).astype(np.float64)
         reference_p = 1.0 / (1.0 + np.exp(-reference_logit / temperature))
         browser_logit = np.array([r["logit"] for r in results], dtype=np.float64)
         browser_p = np.array([r["probability"] for r in results], dtype=np.float64)
@@ -142,10 +147,10 @@ def main(argv: list[str] | None = None) -> int:
                 score(browser_p, targets, split=name, threshold=threshold).pr_auc,
             )
 
-    sklearn_auc, browser_auc = pr_auc_pair
-    auc_matches = round(sklearn_auc, PR_AUC_DECIMALS) == round(browser_auc, PR_AUC_DECIMALS)
+    python_auc, browser_auc = pr_auc_pair
+    auc_matches = round(python_auc, PR_AUC_DECIMALS) == round(browser_auc, PR_AUC_DECIMALS)
     print()
-    print(f"Test PR-AUC   scikit-learn {sklearn_auc:.6f}   browser {browser_auc:.6f}")
+    print(f"Test PR-AUC   Python {python_auc:.6f}   browser {browser_auc:.6f}")
     print()
 
     failures = []

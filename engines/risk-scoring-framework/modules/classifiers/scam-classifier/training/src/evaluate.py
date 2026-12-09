@@ -2,7 +2,7 @@
 
 Threshold-dependent numbers are meaningless without the threshold, so every
 function here takes it explicitly and every table prints it. Nothing defaults to
-0.5 quietly: the operating threshold is chosen in Milestone 9 from the
+0.5 quietly: the operating threshold is chosen in Milestone 12 from the
 precision/recall trade-off, and until then 0.5 is a reporting convention, not a
 decision.
 """
@@ -16,7 +16,7 @@ from sklearn.metrics import average_precision_score, roc_auc_score
 
 from training.src.report import render_table
 
-# What Milestone 9 will replace with a chosen operating point.
+# What Milestone 12 will replace with a chosen operating point.
 REPORTING_THRESHOLD = 0.5
 
 

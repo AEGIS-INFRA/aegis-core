@@ -1,15 +1,18 @@
-"""Export a fitted model as `model.fp32.onnx`, `manifest.json` and its vocabulary.
+"""Export a fitted model as `model.onnx`, both precisions, `manifest.json` and its vocabulary.
 
     uv run python -m training.scripts.export
     uv run python -m training.scripts.export --model training/artifacts/pruned \
         --out training/artifacts/onnx
 
-Writes the `MatMul -> Add -> logit` graph of contract section 9 and the manifest
-of contract section 11, checks the graph is exactly that, and writes the
+Writes the `MatMul -> Add -> logit` graph of contract section 9 in both
+precisions, `model.fp32.onnx` and `model.int8.onnx`, and the deployed one again
+as `model.onnx`, which is what the browser loads. Writes the manifest of
+contract section 11, checks each graph is exactly that, and writes the
 vocabulary and IDF as readable JSON for the TypeScript extractor. Prints each
 file's size and sha256. The same model always exports to the same bytes.
 
-`training.scripts.parity` then checks the exported graph against the pipeline.
+Run `training.scripts.calibrate` next: export writes temperature 1.0 and
+calibrate fits the real one. `training.scripts.parity` checks the graphs.
 """
 
 from __future__ import annotations
@@ -20,9 +23,11 @@ import sys
 from pathlib import Path
 
 from training.src.export import (
+    DEPLOYED_MODEL_FILE,
+    DEPLOYED_PRECISION,
     IDF_FILE,
     MANIFEST_FILE,
-    MODEL_FILE,
+    PRECISIONS,
     VOCAB_FILE,
     build_graph,
     build_manifest,
@@ -60,13 +65,17 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Pipeline has {counts}, metadata records {metadata['features']}.", file=sys.stderr)
         return 1
 
-    model = build_graph(pipeline)
-    check_graph(model, counts["total"])
-    write_package(model, build_manifest(metadata), text_features(pipeline), args.out)
+    models = {}
+    for precision, name in PRECISIONS.items():
+        models[name] = build_graph(pipeline, precision)
+        check_graph(models[name], counts["total"])
+    models[DEPLOYED_MODEL_FILE] = models[PRECISIONS[DEPLOYED_PRECISION]]
+    write_package(models, build_manifest(metadata), text_features(pipeline), args.out)
 
     print(f"Exported {args.model} -> {args.out}")
     print(f"{counts['text']} text + {counts['meta']} meta = {counts['total']} features")
-    for name in (MODEL_FILE, MANIFEST_FILE, VOCAB_FILE, IDF_FILE):
+    print(f"deployed: {DEPLOYED_PRECISION}, as {DEPLOYED_MODEL_FILE}")
+    for name in (DEPLOYED_MODEL_FILE, *PRECISIONS.values(), MANIFEST_FILE, VOCAB_FILE, IDF_FILE):
         data = (args.out / name).read_bytes()
         digest = hashlib.sha256(data).hexdigest()
         print(f"  {name:<16} {len(data):>8,} bytes  {len(data) / 1024:>6.1f} KiB  {digest}")

@@ -17,7 +17,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ASSETS = ['model.fp32.onnx', 'vocab.json', 'idf.json', 'manifest.json'];
+// model.onnx is the deployed precision; export writes it beside both precisions.
+const ASSETS = ['model.onnx', 'vocab.json', 'idf.json', 'manifest.json'];
 const DESTINATION = 'web/public/classifier';
 
 const source = process.argv[2] ?? 'training/artifacts/onnx';

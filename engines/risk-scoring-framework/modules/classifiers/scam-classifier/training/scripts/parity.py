@@ -1,13 +1,16 @@
-"""Check an exported ONNX model against the scikit-learn pipeline it came from.
+"""Check the exported ONNX graphs against the arithmetic they encode.
 
     uv run python -m training.scripts.parity
     uv run python -m training.scripts.parity --model training/artifacts/pruned \
         --package training/artifacts/onnx
 
 Builds feature vectors once, in Python, for every validation, test and
-hard-negative row plus a handful of probes and edge cases. Scores them with
-scikit-learn in float64 and with ONNX Runtime in float32, and reports how far
-apart the logits, the probabilities, the labels and test PR-AUC land.
+hard-negative row plus a handful of probes and edge cases. Scores them in
+float64 with the weights each graph stores -- scikit-learn's coefficients for
+FP32, the dequantized int8 weights for INT8 -- and with ONNX Runtime in float32,
+and reports how far apart the logits, the probabilities, the labels and test
+PR-AUC land. Quantization error is not measured here: it is the INT8 model's
+intended behaviour, and `calibrate` reports what it costs.
 
 Probability and label use `temperature` and `threshold` from the package's
 manifest, as the browser will.
@@ -38,7 +41,7 @@ from training.src.dataset import (
     validate,
 )
 from training.src.evaluate import score
-from training.src.export import MANIFEST_FILE, MODEL_FILE, onnx_logits
+from training.src.export import MANIFEST_FILE, PRECISIONS, onnx_logits, quantize_weights
 from training.src.model import corpus_digest, labels_to_targets, load
 
 DEFAULT_CORPUS = Path("training/data/corpus.jsonl")
@@ -89,8 +92,9 @@ def main(argv: list[str] | None = None) -> int:
     if not args.model.exists():
         print(f"No model at {args.model}. Fit it with train --vocabulary.", file=sys.stderr)
         return 2
-    if not (args.package / MODEL_FILE).exists():
-        print(f"No {MODEL_FILE} in {args.package}. Export it with:", file=sys.stderr)
+    missing = [name for name in PRECISIONS.values() if not (args.package / name).exists()]
+    if missing:
+        print(f"Missing from {args.package}: {', '.join(missing)}. Export with:", file=sys.stderr)
         print("  uv run python -m training.scripts.export", file=sys.stderr)
         return 2
 
@@ -109,10 +113,6 @@ def main(argv: list[str] | None = None) -> int:
     manifest = json.loads((args.package / MANIFEST_FILE).read_text(encoding="utf-8"))
     temperature = manifest["temperature"]
     threshold = manifest["threshold"]
-    session = ort.InferenceSession(
-        str(args.package / MODEL_FILE), providers=["CPUExecutionProvider"]
-    )
-
     groups: list[tuple[str, list[str], list[int] | None]] = []
     for split in PARITY_SPLITS:
         split_rows = [row for row in rows if row.split == split]
@@ -122,10 +122,41 @@ def main(argv: list[str] | None = None) -> int:
 
     vectorize = pipeline.named_steps["features"]
     classifier = pipeline.named_steps["clf"]
+    quantized, scale = quantize_weights(classifier.coef_.T)
+    # The float64 arithmetic each graph encodes: same features, its own weights.
+    stored_weights = {
+        "fp32": classifier.coef_.ravel(),
+        "int8": quantized.astype(np.float64).ravel() * float(scale),
+    }
+    features = {name: vectorize.transform(texts) for name, texts, _ in groups}
 
-    print(f"Parity - {args.model} against {args.package / MODEL_FILE}")
+    print(f"Parity - {args.model} against {args.package}")
     print(f"temperature {temperature}, threshold {threshold}, tolerance {PROBABILITY_TOLERANCE:g}")
+
+    failures = []
+    for precision, file_name in PRECISIONS.items():
+        session = ort.InferenceSession(str(args.package / file_name), providers=["CPUExecutionProvider"])
+        weights = stored_weights[precision]
+        bias = float(classifier.intercept_[0])
+        print()
+        print(f"{precision}: {file_name}")
+        failures += [
+            f"{precision}: {failure}"
+            for failure in _compare(groups, features, lambda x: np.asarray(x @ weights).ravel() + bias, session, temperature, threshold)
+        ]
     print()
+
+    if failures:
+        print("FAIL")
+        for failure in failures:
+            print(f"  {failure}")
+        return 1
+    print("PASS")
+    return 0
+
+
+def _compare(groups, features, reference_logits, session, temperature, threshold) -> list[str]:
+    """Print one graph's table against its reference; return its failures."""
     header = f"{'group':<14}{'rows':>6}{'max |dlogit|':>15}{'p99 |dlogit|':>15}{'max |dp|':>12}{'flips':>7}"
     print(header)
     print("-" * len(header))
@@ -134,9 +165,8 @@ def main(argv: list[str] | None = None) -> int:
     total_flips = 0
     pr_auc_pair: tuple[float, float] | None = None
     for name, texts, targets in groups:
-        features = vectorize.transform(texts)
-        reference = classifier.decision_function(features)
-        exported = onnx_logits(session, features)
+        reference = reference_logits(features[name])
+        exported = onnx_logits(session, features[name])
 
         logit_gap = np.abs(reference - exported.astype(np.float64))
         reference_p = _sigmoid(reference, temperature)
@@ -157,27 +187,17 @@ def main(argv: list[str] | None = None) -> int:
                 score(exported_p, targets, split=name, threshold=threshold).pr_auc,
             )
 
-    sklearn_auc, onnx_auc = pr_auc_pair
-    auc_matches = round(sklearn_auc, PR_AUC_DECIMALS) == round(onnx_auc, PR_AUC_DECIMALS)
-    print()
-    print(f"Test PR-AUC   scikit-learn {sklearn_auc:.6f}   ONNX Runtime {onnx_auc:.6f}")
-    print()
+    reference_auc, onnx_auc = pr_auc_pair
+    print(f"Test PR-AUC   reference {reference_auc:.6f}   ONNX Runtime {onnx_auc:.6f}")
 
     failures = []
     if worst_probability > PROBABILITY_TOLERANCE:
         failures.append(f"max |dp| {worst_probability:.3e} exceeds {PROBABILITY_TOLERANCE:g}")
     if total_flips:
         failures.append(f"{total_flips} label(s) flipped at threshold {threshold}")
-    if not auc_matches:
+    if round(reference_auc, PR_AUC_DECIMALS) != round(onnx_auc, PR_AUC_DECIMALS):
         failures.append(f"test PR-AUC differs at {PR_AUC_DECIMALS} decimals")
-
-    if failures:
-        print("FAIL")
-        for failure in failures:
-            print(f"  {failure}")
-        return 1
-    print("PASS")
-    return 0
+    return failures
 
 
 if __name__ == "__main__":

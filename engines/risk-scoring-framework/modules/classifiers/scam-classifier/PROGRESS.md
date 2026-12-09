@@ -5,21 +5,49 @@ to read `CLAUDE.md` and this file and know exactly where the project stands.
 
 ## Current milestone
 
-**Milestone 8 — Offline browser inference.**
+**Milestone 9 — INT8 quantization and calibration.**
 
-The first real end-to-end browser classifier: the Worker loads the assets, extracts
-features, runs ONNX Runtime Web, and the page shows label, probability and latencies.
+The weights ship as INT8 and the probability is calibrated by a temperature fitted on
+the deployed graph. `model.onnx` is whichever precision ships, and every consumer loads
+that name.
 
 ## Status
 
-Ready for review. **The browser agrees with scikit-learn on all 2,114 inputs checked**
-— validation, test, hard negatives, fixtures, probes and edge cases — with max |Δp|
-2.70e-06, no label flips and identical test PR-AUC. **Privacy holds on a production
-build**: after startup, classifying made no request at all, and classification kept
-working with the server stopped. A parity bug from Milestone 1 was fixed on the way:
-the page trimmed text before classifying it. Milestone 7 was approved on 2026-11-22.
+Ready for review. **INT8 costs nothing on validation or test**: test PR-AUC is 0.9892
+for both precisions, precision, recall and FPR are identical, and no label flips. On
+hard negatives 2 of 249 flip, moving FPR from 60.64% to 61.45%. **The deployed model is
+calibrated**: temperature 1.3254 takes test ECE from 0.0134 to 0.0096 against the
+< 0.05 target. The graph is 4x smaller, 19.9 KiB against 78.4 KiB. `predict` now reads
+temperature and threshold from the manifest, closing that known issue. In headless
+Chrome on a production build the page loads `model.onnx` and agrees with the Worker's
+path under Node to four decimals.
 
 ## Completed
+
+### Milestone 9
+
+- `training/src/export.py`, `training/scripts/export.py` — `export` also writes
+  `model.int8.onnx` beside `model.fp32.onnx`, and writes the deployed precision a third
+  time as `model.onnx`. `DEPLOYED_PRECISION = "int8"` decides which. Weights are
+  symmetric int8 with one scale, max|w| / 127; the bias stays float32 and the features
+  are never quantized. `modelVersion` is 0.9.0. `check_graph` accepts exactly the FP32
+  and the `Cast → Mul` INT8 forms.
+- `training/src/calibration.py` — `expected_calibration_error` (15 equal-width bins,
+  empty bins skipped) and `fit_temperature` (bounded scalar search on log-loss through
+  `logaddexp`, refusing a result at the [0.05, 20] bounds). Both take logits and
+  targets only.
+- `training/scripts/calibrate.py` — validation, test and hard negatives through both
+  graphs in ONNX Runtime; fits T on validation logits of the deployed graph; writes it
+  into `manifest.json` through `update_manifest`, which replaces fields in place and
+  refuses new ones; writes the run record `calibration.json` beside it.
+- `training/scripts/parity.py` — checks each graph against the float64 arithmetic it
+  encodes: scikit-learn's coefficients for FP32, the dequantized weights for INT8.
+- `training/scripts/browser_parity.py` — Python ORT against the Worker's path, both on
+  `model.onnx`, so quantization cancels.
+- `training/scripts/predict.py` — temperature and threshold from the manifest.
+- The Worker, `classify.mjs` and `stage-assets.mjs` load `model.onnx`.
+- Contract section 9, the architecture table, D3 in the roadmap and `CLAUDE.md` record
+  the INT8 form and the `calibrate` command.
 
 ### Milestone 8
 
@@ -204,6 +232,26 @@ the page trimmed text before classifying it. Milestone 7 was approved on 2026-11
 No code, no dependencies, no package configuration. Milestone 0 is documentation only.
 
 ## Acceptance checks
+
+### Milestone 9
+
+| Check | Result |
+|---|---|
+| FP32 against INT8, test | PR-AUC 0.9892 / 0.9892, ROC-AUC 0.9954 / 0.9953; precision 0.9744, recall 0.9453, FPR 0.72% for both |
+| FP32 against INT8, validation | identical: PR-AUC 0.9959, precision 0.9892, recall 0.9581, FPR 0.28% |
+| Label flips at logit 0 | 0 on validation, 0 on test, 2 of 249 on hard negatives (FPR 60.64% → 61.45%) |
+| Sizes | `model.fp32.onnx` 78.4 KiB, byte-identical to Milestone 6; `model.int8.onnx` 19.9 KiB |
+| ECE, validation / test | FP32 0.0089 / 0.0137; INT8 before 0.0095 / 0.0134; INT8 after 0.0069 / 0.0096 |
+| Calibration code | a four-row hand case gives 0.2; perfectly calibrated synthetic data gives 0.0019 on 200,000 rows; logits scaled by 0.5, 1 and 2.5 fit T = 0.5009, 1.0017, 2.5043; constant logits are refused at the bound |
+| Reproducible | a second `calibrate` run fits T = 1.325384 again |
+| Graph parity | `parity` passes: FP32 max \|Δp\| 1.95e-06, INT8 max \|Δp\| 2.57e-06, test PR-AUC equal on both sides |
+| Graph parity can fail | `W_scale` scaled by 1.001 in a copy of `model.int8.onnx` fails it: max \|Δp\| 3.77e-03, one hard-negative flip |
+| End-to-end parity | `browser_parity` passes on `model.onnx`: max \|Δp\| 8.16e-07, 0 flips, test PR-AUC 0.989152 on both sides |
+| End-to-end parity can fail | the logit scaled by 1.001 in `model.ts` fails it at \|Δp\| 2.24e-04 |
+| Page loads the deployed graph | headless Chrome, production build: startup fetched `model.onnx`, not `model.fp32.onnx`; status "Model 0.9.0" |
+| Page matches the Worker's path | suspended-account probe 0.2068 on the page and in `classify.mjs`; padded with spaces, 0.2210 in both. `predict` gives 0.2031 and 0.2170: it scores with FP32 |
+| Privacy | no request while classifying, nine at startup, all to this origin |
+| Nothing regressed | typecheck, `npm run assets` and `npm run build` clean |
 
 ### Milestone 8
 
@@ -428,6 +476,33 @@ answerable from the file listed.
 No executable checks exist at this milestone; there is nothing to run yet.
 
 ## Decisions
+
+### Milestone 9
+
+- **`Cast → Mul`, not `DequantizeLinear`.** ONNX Runtime keeps `DequantizeLinear` out
+  of constant folding and, from its extended optimization level up, fuses it with the
+  MatMul into `MatMulNBits`, which quantizes the features too: 9.5e-02 max |Δlogit| in
+  Python ORT against 6.7e-06 in ORT Web, which does not fuse. The temperature would
+  have been fitted on numbers the browser never produces. `Cast → Mul` on initializers
+  folds to a float32 W in every runtime: 9.5e-06 and 1.1e-05.
+- **One scale for all weights.** Text and structural weights peak at 20.7 and 19.8, so
+  a per-block scale would buy precision for neither.
+- **INT8 ships.** It ties FP32 on validation and test at a quarter of the size; the two
+  hard-negative flips are inside a failure Milestone 12 owns either way.
+- **The temperature is fitted on the deployed graph (D6),** from raw logits, so a
+  second run reproduces it exactly. Export writes 1.0 and `calibrate` replaces it, so
+  the order is export, then calibrate.
+- **`model.onnx` is a copy of the deployed precision.** Nothing downstream knows which
+  precision ships; `DEPLOYED_PRECISION` decides.
+- **Parity measures drift, not quantization.** Each graph is compared with its own
+  float64 arithmetic; `calibrate` reports what quantization costs.
+- **`predict` still scores with the FP32 pipeline.** Its probability differs from INT8
+  by a median of 4.4e-06, p99 0.012, max 0.022 on validation, test and hard negatives.
+- **The threshold stays 0.5.** Choosing the operating point moves to Milestone 12,
+  where hard negatives decide it.
+- **The page check ran in headless Chrome over the DevTools protocol.** The extension
+  was not connected; a Node script with the built-in `WebSocket` drove the page and
+  logged every request, Worker included, with no new dependency.
 
 ### Milestone 8
 
@@ -668,10 +743,6 @@ No executable checks exist at this milestone; there is nothing to run yet.
   corpus or fixtures. Browsers ship their own versions, so the same drift will exist in
   production. The training side would have to move with them, or text could be
   restricted to a pinned version; neither is needed while the characters are this rare.
-- **`predict` does not read the manifest yet.** It still takes `--threshold` and a
-  hard-coded temperature of 1.0, although its own comment says both should come from
-  `manifest.json`. The values match today, so nothing is wrong yet; it becomes wrong
-  when Milestone 9 changes them. `parity` already reads them from the manifest.
 - **Medium is correlated with label, and length separates the classes.** 67.3% of scam
   rows are email against 37.6% of legitimate ones, and median length is 61 characters
   for SMS against 993 for email — so scam sits at p50 718 characters and legitimate at
@@ -715,17 +786,22 @@ No executable checks exist at this milestone; there is nothing to run yet.
   spam, so more than half of it trips the classifier at 0.5. This is the baseline's
   headline weakness and the number Milestones 4 and 12 have to move: structural
   features first, then a deliberate hard-negative pass. It is reported, not gated, and
-  it does not block Milestone 3.
-- **Recall is 87.1% at threshold 0.5**, so roughly one scam in eight is missed while
-  precision is 99.4%. The threshold is a reporting convention until Milestone 9 picks
-  an operating point from the precision/recall trade-off; expect recall to rise and
-  precision to fall when it does.
+  it does not block Milestone 3. **At Milestone 9** the deployed INT8 model is at
+  61.45%, and calibration does not help: mean probability on hard negatives is 0.6188
+  before the temperature and 0.6149 after. The model is confidently wrong there, not
+  miscalibrated.
+- **Recall was 87.1% at threshold 0.5** for the baseline; the deployed model is at
+  94.5% with 97.4% precision. The threshold is still a reporting convention. Milestone
+  9 left it at 0.5, and Milestone 12 picks the operating point, because hard negatives
+  should decide it.
 - **SpamAssassin mail is from 2002–2003.** Vocabulary, formatting and scam tactics have
   moved on. Fine for establishing a baseline; not evidence about present-day scams.
 - **Corpus reproducibility depends on upstream availability.** Archives are pinned by
   SHA-256, which detects a change but cannot recover data if a host disappears.
 - **Startup takes about 360–390 ms against a < 200 ms target.** Measured on the page
-  against a local production build, uncached. Not yet broken down into fetch,
+  against a local production build, uncached; 450 ms in headless Chrome at Milestone
+  9, where the graph is 58 KiB smaller, so the graph is not where the time goes. Not
+  yet broken down into fetch,
   vocabulary map, IDF and session creation; Milestones 10 and 11 measure those
   separately.
 - **The ORT WASM engine is 14.5 MiB, 3.8 MiB gzipped.** Excluded from the asset budget
@@ -744,16 +820,17 @@ No executable checks exist at this milestone; there is nothing to run yet.
 ## Metrics
 
 Quality, plus a size estimate and first observations of browser latency — not yet
-measured to the targets' definitions. The model carried forward is **pruned**, 20,000 text keys; it ties the tuned
-word model on quality at a fraction of the vocabulary.
+measured to the targets' definitions. The model carried forward is **pruned**, 20,000
+text keys; it ties the tuned word model on quality at a fraction of the vocabulary. It
+ships as **INT8**, which ties FP32 on validation and test.
 
 | Target | Goal | Best today | Status |
 |---|---|---|---|
-| Hard-negative FPR | < 3% | 59.04% (50k); 60.64% for pruned | misses; pruning does not move it |
-| Calibration ECE | < 0.05 | not measured | Milestone 9 |
-| Classifier asset size | < 500 KiB | `model.fp32.onnx` 78.4 KiB + `manifest.json` 0.3 KiB measured; ~251 KiB estimated for `vocab.bin` + `idf.f32` | Milestone 11 |
-| Warm P90 latency | < 15 ms | not measured as P90; observed 1–2 ms total for short messages after the first, which took ~20 ms | Milestone 10 |
-| Startup to READY | < 200 ms | ~360–390 ms observed, local production build, uncached | misses; Milestones 10 and 11 |
+| Hard-negative FPR | < 3% | 59.04% (50k); 60.64% for pruned FP32; 61.45% deployed INT8 | misses; Milestone 12 |
+| Calibration ECE | < 0.05 | 0.0096 test, 0.0069 validation, deployed INT8 at T = 1.3254 | **meets** |
+| Classifier asset size | < 500 KiB | `model.onnx` (INT8) 19.9 KiB + `manifest.json` 0.3 KiB measured; ~251 KiB estimated for `vocab.bin` + `idf.f32`; 624.4 KiB staged as JSON today | Milestone 11 |
+| Warm P90 latency | < 15 ms | not measured as P90; observed 1–2 ms total for short messages after the first, which took ~13–20 ms | Milestone 10 |
+| Startup to READY | < 200 ms | ~360–390 ms observed, local production build, uncached; 450 ms headless | misses; Milestones 10 and 11 |
 
 Test, threshold 0.500:
 
@@ -763,6 +840,7 @@ Test, threshold 0.500:
 | word-tuned, `C = 32` | 265,801 | **0.9881** | 0.9502 | 0.43% |
 | full, scale 0.1, `C = 64` | 793,305 | 0.9853 | 0.9403 | 0.14% |
 | pruned, 20k keys, `C = 512` | 20,016 | **0.9892** | 0.9453 | 0.72% |
+| pruned, INT8 `model.onnx` (deployed) | 20,016 | **0.9892** | 0.9453 | 0.72% |
 
 The length-only control reaches 0.4392 PR-AUC, so every model above is measuring
 something other than length. None of them catches three of four hand-written modern
@@ -772,21 +850,37 @@ Targets are recorded in `docs/metrics.md` §1 and roadmap §6. The joblib artifa
 training files and deliberately not comparable to the asset-size target, which counts
 `model.onnx + vocab.bin + idf.f32 + manifest.json`. The graph and manifest are
 measured; the ~251 KiB for vocabulary and IDF is Milestone 5's estimate less the
-weights, before Milestone 11 fixes those formats. FP32 total is about 330 KiB.
+weights, before Milestone 11 fixes those formats. FP32 total is about 330 KiB; INT8
+total is about 271 KiB.
 
 ## Next milestone
 
-**Milestone 9 — INT8 quantization and calibration.**
+**Milestone 10 — Browser performance.**
 
-Produce `model.fp32.onnx` and `model.int8.onnx` and evaluate both. Fit temperature
-scaling against the deployed INT8 artifact and store it in `manifest.json`. Report FP32
-and INT8 metrics, INT8 ECE before and after calibration, and both sizes.
+Profile first: instrument normalization, word features, char features, vocabulary
+lookup, vector preparation, TF-IDF, structural features, ONNX, calibration and total.
+Build a repeatable warm benchmark reporting P50/P90/P95/P99/mean and startup over a
+representative corpus, with hardware and browser recorded. Optimize only what the
+measurement justifies, one change at a time, with `browser_parity` passing after each.
 
-Not started. Awaiting approval of Milestone 8. It is where `predict` has to start
-reading temperature and threshold from the manifest (Known issues), and where the
-Worker's hard-coded `model.fp32.onnx` name has to follow whichever model ships.
+Not started. Awaiting approval of Milestone 9. Startup is the open gap, and the
+breakdown should say how much of it Milestone 11's binary formats will remove.
 
 ## Session log (newest first)
+
+**2026-11-23 — Milestone 9.** Four commits. The plan was `DequantizeLinear`; it was
+dropped after measuring ORT's fusion into `MatMulNBits`. Recorded on 2026-12-09, after
+re-running both parity checks, a mutation of each, and the page in headless Chrome.
+
+To reproduce from the Milestone 8 artifacts, a few minutes:
+
+```bash
+uv run python -m training.scripts.export           # model.onnx = model.int8.onnx, 19.9 KiB
+uv run python -m training.scripts.calibrate        # T = 1.325384, test ECE 0.0134 -> 0.0096
+uv run python -m training.scripts.parity           # PASS, fp32 1.95e-06, int8 2.57e-06
+uv run python -m training.scripts.browser_parity   # PASS, max |dp| 8.16e-07
+npm run assets && npm run build && npm run preview # then the DevTools steps under Milestone 8
+```
 
 **2026-11-22 — Milestone 8.** Milestone 7 approved. Six commits, each pushed as it
 landed. onnxruntime-web ran under Node 22 unchanged, so the end-to-end check needed no
