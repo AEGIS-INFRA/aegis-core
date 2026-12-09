@@ -9,9 +9,10 @@ only static classifier assets are fetched.
 
 ## Status
 
-Milestone 8 of 13 — offline browser inference. The page classifies text in a Web
-Worker with ONNX Runtime Web and matches the Python model end to end. The model is
-trained on 2002-era corpora and misses most present-day phishing; see `PROGRESS.md`.
+Milestone 9 of 13 — INT8 quantization and calibration. The page classifies text in a
+Web Worker with ONNX Runtime Web, using an INT8 model with a calibrated probability,
+and matches the Python model end to end. The model is trained on 2002-era corpora and
+misses most present-day phishing; see `PROGRESS.md`.
 
 ## Setup
 
