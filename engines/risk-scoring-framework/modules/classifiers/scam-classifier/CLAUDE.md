@@ -183,6 +183,7 @@ uv sync            # Python training environment
 
 npm run assets     # copy the exported package into web/public/classifier/; run after export
 npm run bench:corpus  # write the test and hard-negative texts to web/public/bench/ for bench.html
+npm run bench      # Chrome over dist/: cold and warm startup, then warm latency; JSON report (--out)
 npm run dev        # Vite dev server for the classifier page
 npm run build      # production build into dist/
 npm run preview    # serve the production build

@@ -7,6 +7,7 @@
   "scripts": {
     "assets": "node web/tools/stage-assets.mjs",
     "bench:corpus": "node web/tools/stage-bench.mjs",
+    "bench": "node web/tools/bench.mjs",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
