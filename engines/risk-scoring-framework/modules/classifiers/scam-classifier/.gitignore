@@ -17,3 +17,6 @@ training/data/*.jsonl
 
 # Staged copy of the exported assets for the page; npm run assets rebuilds it.
 web/public/classifier/
+
+# Benchmark corpus for bench.html; npm run bench:corpus rebuilds it.
+web/public/bench/

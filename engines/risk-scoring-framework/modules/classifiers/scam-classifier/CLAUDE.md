@@ -182,6 +182,7 @@ npm install        # browser toolchain
 uv sync            # Python training environment
 
 npm run assets     # copy the exported package into web/public/classifier/; run after export
+npm run bench:corpus  # write the test and hard-negative texts to web/public/bench/ for bench.html
 npm run dev        # Vite dev server for the classifier page
 npm run build      # production build into dist/
 npm run preview    # serve the production build
@@ -217,6 +218,11 @@ The page loads its assets from `web/public/classifier/`, a gitignored copy. Afte
 `export`, run `npm run assets` before `dev` or `build`, or the page serves the previous
 model. Check privacy on a production build (`build` then `preview`), never the dev
 server: Vite fetches modules on every change.
+
+`bench.html` is the warm latency benchmark (`?runs=3&warmup=200`), in the real Worker.
+Benchmark a production build too. The dev and preview servers send the cross-origin
+isolation headers, so `performance.now()` resolves to 5 µs rather than 100 µs; a page
+served without them reports most stages as 0.
 
 Two feature sets, each with its own artifact directory:
 
