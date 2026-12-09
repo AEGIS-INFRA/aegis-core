@@ -76,7 +76,11 @@ worker.addEventListener('message', (event: MessageEvent<WorkerMessage>) => {
     case 'ready':
       status.textContent =
         `Ready. Model ${message.modelVersion}, schema ${message.schemaVersion}, ` +
-        `${message.features.toLocaleString('en')} features, started in ${message.startupMs.toFixed(0)} ms.`;
+        `${message.features.toLocaleString('en')} features, started in ${message.startup.total.toFixed(0)} ms ` +
+        `(${Object.entries(message.startup)
+          .filter(([phase]) => phase !== 'total')
+          .map(([phase, value]) => `${phase} ${value.toFixed(0)}`)
+          .join(', ')}).`;
       textInput.disabled = false;
       textInput.focus();
       classify();

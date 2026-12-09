@@ -17,13 +17,36 @@ export interface ClassifyRequest {
   text: string;
 }
 
+/**
+ * Milliseconds per startup phase (metrics.md section 7), in order. `fetch` is
+ * the three remaining assets downloaded in parallel; `session` includes the
+ * ORT WASM engine's download and compilation, which happen inside session
+ * creation. `total` runs from the Worker's first line, so it also counts
+ * module evaluation before the first phase.
+ */
+export interface StartupTimings {
+  /** Fetch and validate `manifest.json`. */
+  manifest: number;
+  /** `vocab.json`, `idf.json` and `model.onnx`, in parallel. */
+  fetch: number;
+  /** `JSON.parse` of the vocabulary and IDF. */
+  parse: number;
+  /** Check the keys and build the vocabulary map. */
+  vocabulary: number;
+  /** Check the IDF values. */
+  idf: number;
+  /** ORT engine and model initialization, and the input/output check. */
+  session: number;
+  total: number;
+}
+
 /** Sent once, when the assets are loaded and the ONNX session is created. */
 export interface ReadyMessage {
   type: 'ready';
   schemaVersion: number;
   modelVersion: string;
   features: number;
-  startupMs: number;
+  startup: StartupTimings;
 }
 
 /** Sent once, instead of `ready`, if startup failed. The Worker stays unusable. */
