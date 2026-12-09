@@ -5,22 +5,22 @@ to read `CLAUDE.md` and this file and know exactly where the project stands.
 
 ## Current milestone
 
-**Milestone 9 — INT8 quantization and calibration.**
+**Milestone 10 — Browser performance.**
 
-The weights ship as INT8 and the probability is calibrated by a temperature fitted on
-the deployed graph. `model.onnx` is whichever precision ships, and every consumer loads
-that name.
+Profile first: every stage of a classification and every phase of startup is timed,
+and a repeatable benchmark reports them over the test and hard-negative texts in
+Chrome. Optimize only what that measurement justifies.
 
 ## Status
 
-Ready for review. **INT8 costs nothing on validation or test**: test PR-AUC is 0.9892
-for both precisions, precision, recall and FPR are identical, and no label flips. On
-hard negatives 2 of 249 flip, moving FPR from 60.64% to 61.45%. **The deployed model is
-calibrated**: temperature 1.3254 takes test ECE from 0.0134 to 0.0096 against the
-< 0.05 target. The graph is 4x smaller, 19.9 KiB against 78.4 KiB. `predict` now reads
-temperature and threshold from the manifest, closing that known issue. In headless
-Chrome on a production build the page loads `model.onnx` and agrees with the Worker's
-path under Node to four decimals.
+In progress: instrumentation, benchmark and baseline are done; optimization is not
+started. **Warm latency already meets its target**: total P90 6.0–7.1 ms against
+< 15 ms, and under the ~10 ms stretch. Vocabulary lookup (P90 2.8–3.2 ms) and character
+n-grams (1.3–1.7 ms) are the largest stages; ONNX is 0.3 ms. **Startup is the ORT
+session, not the classifier's assets**: cold P50 304–310 ms, of which session creation,
+including the 14.5 MiB WASM engine, is 281–285 ms; JSON parsing and the vocabulary map
+together take about 8 ms. Warm, once Chrome has cached the compiled engine, startup P50
+is 89–111 ms. Milestone 9 was approved on 2026-12-09.
 
 ## Completed
 
@@ -798,14 +798,21 @@ No executable checks exist at this milestone; there is nothing to run yet.
   moved on. Fine for establishing a baseline; not evidence about present-day scams.
 - **Corpus reproducibility depends on upstream availability.** Archives are pinned by
   SHA-256, which detects a change but cannot recover data if a host disappears.
-- **Startup takes about 360–390 ms against a < 200 ms target.** Measured on the page
-  against a local production build, uncached; 450 ms in headless Chrome at Milestone
-  9, where the graph is 58 KiB smaller, so the graph is not where the time goes. Not
-  yet broken down into fetch,
-  vocabulary map, IDF and session creation; Milestones 10 and 11 measure those
-  separately.
+- **Cold startup is about 305 ms against a < 200 ms target, and it is ORT's.** Broken
+  down at Milestone 10: session creation is 281–285 ms of the 304–310 ms cold P50, and
+  everything the classifier owns — manifest, fetch, JSON parse, vocabulary map, IDF
+  check — is about 22 ms together. Milestone 11's binary formats can save at most part
+  of that 22 ms; the target needs the engine itself to start faster, or to be cached.
+  Session creation covers the engine's download and compilation, which ORT does not
+  expose separately.
+- **Warm startup depends on Chrome's cache of the compiled engine.** Once it is cached
+  startup P50 is 89–111 ms. It is written only some seconds after a load — warm loads
+  straight after cold ones still took 243 ms — and how reliably it is used depends on
+  the caching headers: serving `max-age` instead of `no-cache` once gave 91 ms and a
+  median of 225 ms. How the page is hosted is part of startup; Milestone 11 should
+  measure it rather than assume it.
 - **The ORT WASM engine is 14.5 MiB, 3.8 MiB gzipped.** Excluded from the asset budget
-  by definition, but it is the largest download at startup.
+  by definition, but it is the largest download at startup and most of its time.
 - **`npm audit` reports two high-severity advisories**, in Vite 8.2.2 and
   `source-map-js`. Both are development dependencies that predate this milestone and
   ship nothing to the page; `npm audit fix` is a separate change.
@@ -819,8 +826,8 @@ No executable checks exist at this milestone; there is nothing to run yet.
 
 ## Metrics
 
-Quality, plus a size estimate and first observations of browser latency — not yet
-measured to the targets' definitions. The model carried forward is **pruned**, 20,000
+Quality, a size estimate, and browser latency and startup measured by `npm run bench`.
+The model carried forward is **pruned**, 20,000
 text keys; it ties the tuned word model on quality at a fraction of the vocabulary. It
 ships as **INT8**, which ties FP32 on validation and test.
 
@@ -829,8 +836,8 @@ ships as **INT8**, which ties FP32 on validation and test.
 | Hard-negative FPR | < 3% | 59.04% (50k); 60.64% for pruned FP32; 61.45% deployed INT8 | misses; Milestone 12 |
 | Calibration ECE | < 0.05 | 0.0096 test, 0.0069 validation, deployed INT8 at T = 1.3254 | **meets** |
 | Classifier asset size | < 500 KiB | `model.onnx` (INT8) 19.9 KiB + `manifest.json` 0.3 KiB measured; ~251 KiB estimated for `vocab.bin` + `idf.f32`; 624.4 KiB staged as JSON today | Milestone 11 |
-| Warm P90 latency | < 15 ms | not measured as P90; observed 1–2 ms total for short messages after the first, which took ~13–20 ms | Milestone 10 |
-| Startup to READY | < 200 ms | ~360–390 ms observed, local production build, uncached; 450 ms headless | misses; Milestones 10 and 11 |
+| Warm P90 latency | < 15 ms | 6.0–7.1 ms total, P99 9.1–11.2 ms; Milestone 10 baseline | **meets**, and the ~10 ms stretch |
+| Startup to READY | < 200 ms | P50 304–310 ms cold cache, 89–111 ms warm; session creation is 281–285 ms of cold | misses cold; Milestone 11 |
 
 Test, threshold 0.500:
 
@@ -853,18 +860,55 @@ measured; the ~251 KiB for vocabulary and IDF is Milestone 5's estimate less the
 weights, before Milestone 11 fixes those formats. FP32 total is about 330 KiB; INT8
 total is about 271 KiB.
 
+### Browser baseline, Milestone 10, before any optimization
+
+`npm run bench`, run twice back to back, 2026-12-09. Each range below is the two
+runs. Environment: Intel i7-11370H, 8 logical cores, 32 GiB, Windows 11 (10.0.26300),
+headless Chrome 158.0.8127.108, cross-origin isolated, timer step 5 µs. Not idle: CPU
+load read 51% just after. Corpus: the 899 test and 249 hard-negative texts, median 293
+code points, max 4,000; 200 warm-up classifications discarded, then three passes, 3,444
+samples per run.
+
+Warm latency, ms:
+
+| Stage | P50 | P90 | P95 | P99 | Mean |
+|---|---|---|---|---|---|
+| normalization | 0.03 | 0.21–0.23 | 0.26–0.34 | 0.62–0.64 | 0.08–0.09 |
+| word features | 0.01 | 0.08–0.09 | 0.11–0.12 | 0.24–0.25 | 0.03 |
+| char features | 0.11–0.13 | 1.34–1.68 | 1.71–1.86 | 2.18–2.92 | 0.41–0.49 |
+| vocabulary lookup | 0.30–0.34 | 2.83–3.24 | 3.52–3.77 | 4.47–5.10 | 0.92–1.04 |
+| TF-IDF | 0.09–0.11 | 0.62–0.74 | 0.75–0.87 | 0.93–1.32 | 0.22–0.26 |
+| structural features | 0.06–0.07 | 0.60–0.75 | 0.76–0.83 | 0.90–1.36 | 0.20–0.24 |
+| vector preparation | 0.04–0.05 | 0.07–0.09 | 0.10–0.11 | 0.17–0.20 | 0.04–0.05 |
+| ONNX | 0.18–0.21 | 0.31–0.32 | 0.34–0.38 | 0.54–0.57 | 0.21–0.23 |
+| calibration | 0.00 | 0.01 | 0.01 | 0.01 | 0.00 |
+| **total** | 0.84–0.99 | **6.04–7.13** | 7.42–8.15 | 9.13–11.20 | 2.12–2.44 |
+| round trip (page) | 1.01–1.13 | 6.30–7.37 | 7.72–8.40 | 10.03–11.77 | 2.29–2.71 |
+
+Startup to READY, ms, P50 over ten loads each:
+
+| Phase | Cold cache | Warm cache |
+|---|---|---|
+| manifest | 4.8–4.9 | 3.3–3.6 |
+| fetch | 9.0–9.7 | 5.2–6.5 |
+| parse | 1.9–2.0 | 1.9–2.0 |
+| vocabulary | 5.4–5.9 | 6.1–6.5 |
+| idf | 0.5 | 0.6 |
+| session | 280.9–284.7 | 69.2–90.1 |
+| **total** | **304.2–309.7** | **88.5–110.7** |
+
+Feature extraction is about 90% of the mean total and ONNX about 10%; vocabulary
+lookup and character n-grams alone are about 63%. The distribution is long-tailed, P50
+under 1 ms against P90 6–7 ms. The worst single samples, 17–36 ms, are rare (P99 is
+9–11 ms); whether they are garbage collection or the machine's load was not determined.
+
 ## Next milestone
 
-**Milestone 10 — Browser performance.**
+**Milestone 11 — Binary runtime assets.**
 
-Profile first: instrument normalization, word features, char features, vocabulary
-lookup, vector preparation, TF-IDF, structural features, ONNX, calibration and total.
-Build a repeatable warm benchmark reporting P50/P90/P95/P99/mean and startup over a
-representative corpus, with hardware and browser recorded. Optimize only what the
-measurement justifies, one change at a time, with `browser_parity` passing after each.
-
-Not started. Awaiting approval of Milestone 9. Startup is the open gap, and the
-breakdown should say how much of it Milestone 11's binary formats will remove.
+`model.onnx`, `vocab.bin`, `idf.f32`, `manifest.json`, with startup measured per phase.
+Not started; Milestone 10 is in progress. Milestone 10's breakdown bounds what the
+formats can save: about 22 ms of a 305 ms cold start is the classifier's own assets.
 
 ## Session log (newest first)
 
