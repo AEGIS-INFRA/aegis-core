@@ -13,8 +13,10 @@ Chrome. Optimize only what that measurement justifies.
 
 ## Status
 
-In progress: instrumentation, benchmark and baseline are done; optimization is not
-started. **Warm latency already meets its target**: total P90 6.0–7.1 ms against
+In progress: instrumentation, benchmark and baseline are done. One optimization is kept,
+slicing character n-grams between code point offsets, and one was measured and dropped;
+see Metrics. The baseline has not been re-recorded on an idle machine since, so the
+figures here are from before the optimization. **Warm latency already meets its target**: total P90 6.0–7.1 ms against
 < 15 ms, and under the ~10 ms stretch. Vocabulary lookup (P90 2.8–3.2 ms) and character
 n-grams (1.3–1.7 ms) are the largest stages; ONNX is 0.3 ms. **Startup is the ORT
 session, not the classifier's assets**: cold P50 304–310 ms, of which session creation,
@@ -477,6 +479,15 @@ No executable checks exist at this milestone; there is nothing to run yet.
 
 ## Decisions
 
+### Milestone 10
+
+- **Character n-grams are sliced between code point offsets.** Mean total latency fell
+  about 15% and P90 about 18% against the baseline, compared side by side.
+- **N-grams are still collected into arrays, then looked up.** Counting each one through
+  a visitor as it was made passed both parity checks but was no faster, and it folded
+  vocabulary lookup into the n-gram stages. Dropped. Both forms build and look up the
+  same strings; the array was not the cost.
+
 ### Milestone 9
 
 - **`Cast → Mul`, not `DequantizeLinear`.** ONNX Runtime keeps `DequantizeLinear` out
@@ -902,6 +913,24 @@ lookup and character n-grams alone are about 63%. The distribution is long-taile
 under 1 ms against P90 6–7 ms. The worst single samples, 17–36 ms, are rare (P99 is
 9–11 ms); whether they are garbage collection or the machine's load was not determined.
 
+### Character n-gram optimization, Milestone 10
+
+2026-12-31, three versions built separately and run alternately, three runs each, 3,444
+samples per run, headless Chrome on the baseline's machine. Ranges are the three runs,
+ms. **Compare the rows with each other only**: the machine was about three times slower
+than when the baseline was recorded (CPU load 68% just after; cause not found), so these
+are not figures for the latency target.
+
+| Version | Total mean | Total P90 | N-grams and lookup, mean |
+|---|---|---|---|
+| baseline, `73d67ac` | 6.77–7.03 | 19.70–20.52 | 4.40–4.56 |
+| sliced n-grams, `034724c` (kept) | 5.75–6.04 | 15.77–16.70 | 3.29–3.40 |
+| visitor, no arrays (dropped) | 5.88–6.53 | 16.45–17.29 | 3.40–3.82 |
+
+Character n-grams alone went from a mean of 1.46–1.54 to 0.28–0.29. Vocabulary lookup,
+about 2.9–3.0, is now the largest stage. On `034724c`, `feature_parity` passes on all
+9,259 inputs and `browser_parity` passes with max |Δp| 8.16e-07 and 0 flips.
+
 ## Next milestone
 
 **Milestone 11 — Binary runtime assets.**
@@ -911,6 +940,11 @@ Not started; Milestone 10 is in progress. Milestone 10's breakdown bounds what t
 formats can save: about 22 ms of a 305 ms cold start is the classifier's own assets.
 
 ## Session log (newest first)
+
+**2026-12-31 — Milestone 10, n-gram optimization.** Compared the committed slicing and an
+uncommitted visitor version against the baseline; kept the first, discarded the second.
+Left for the milestone: rerun `npm run bench` on an idle machine to record the latency
+after the optimization, then present it for approval.
 
 **2026-11-23 — Milestone 9.** Four commits. The plan was `DequantizeLinear`; it was
 dropped after measuring ORT's fusion into `MatMulNBits`. Recorded on 2026-12-09, after
