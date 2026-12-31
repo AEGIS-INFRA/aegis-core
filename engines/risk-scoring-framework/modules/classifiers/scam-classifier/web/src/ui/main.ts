@@ -33,14 +33,14 @@ function ms(value: number): string {
 }
 
 function renderResult(response: ResultMessage): void {
+  const stages = Object.entries(response.stages).map(([stage, value]) => `${stage.padEnd(18)}${ms(value)}`);
   render(
     [
       `label        ${response.label}`,
       `probability  ${response.probability.toFixed(4)}`,
       '',
-      `features   ${ms(response.featuresMs)}`,
-      `onnx       ${ms(response.onnxMs)}`,
-      `total      ${ms(response.totalMs)}`,
+      ...stages,
+      `${'total'.padEnd(18)}${ms(response.totalMs)}`,
     ].join('\n'),
   );
 }
@@ -76,7 +76,11 @@ worker.addEventListener('message', (event: MessageEvent<WorkerMessage>) => {
     case 'ready':
       status.textContent =
         `Ready. Model ${message.modelVersion}, schema ${message.schemaVersion}, ` +
-        `${message.features.toLocaleString('en')} features, started in ${message.startupMs.toFixed(0)} ms.`;
+        `${message.features.toLocaleString('en')} features, started in ${message.startup.total.toFixed(0)} ms ` +
+        `(${Object.entries(message.startup)
+          .filter(([phase]) => phase !== 'total')
+          .map(([phase, value]) => `${phase} ${value.toFixed(0)}`)
+          .join(', ')}).`;
       textInput.disabled = false;
       textInput.focus();
       classify();

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Scam Classifier — benchmark</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+      }
+      body {
+        margin: 0 auto;
+        padding: 2rem 1.5rem;
+        max-width: 56rem;
+      }
+      h1 {
+        font-size: 1.25rem;
+        margin: 0 0 1rem;
+      }
+      #output {
+        font-family: ui-monospace, monospace;
+        font-variant-numeric: tabular-nums;
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Scam Classifier — warm benchmark</h1>
+    <pre id="output" aria-live="polite"></pre>
+    <script type="module" src="/src/bench/main.ts"></script>
+  </body>
+</html>

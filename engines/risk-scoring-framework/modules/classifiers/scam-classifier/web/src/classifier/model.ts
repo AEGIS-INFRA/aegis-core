@@ -101,19 +101,33 @@ export function parseManifest(json: unknown): Manifest {
  * `idf.json`. Fails if either disagrees with `features.text` or a key repeats,
  * because the index of a key is its position and a duplicate would shift
  * every key after it.
+ *
+ * Given `timings`, records the milliseconds spent checking the keys and
+ * building the vocabulary map, and checking the IDF values.
  */
-export function featureSpace(manifest: Manifest, keys: unknown, idf: unknown): FeatureSpace {
+export function featureSpace(
+  manifest: Manifest,
+  keys: unknown,
+  idf: unknown,
+  timings?: { vocabulary: number; idf: number },
+): FeatureSpace {
   const expected = manifest.features.text;
+  const start = performance.now();
   if (!Array.isArray(keys) || keys.length !== expected || keys.some((k) => typeof k !== 'string')) {
     throw new Error(`vocab.json: expected ${expected} string keys`);
   }
-  if (!Array.isArray(idf) || idf.length !== expected || idf.some((v) => typeof v !== 'number' || !Number.isFinite(v))) {
-    throw new Error(`idf.json: expected ${expected} finite numbers`);
-  }
-
   const vocabulary = new Map<string, number>(keys.map((key: string, index) => [key, index]));
   if (vocabulary.size !== expected) {
     throw new Error(`vocab.json: ${expected - vocabulary.size} duplicate keys`);
+  }
+  const vocabularyDone = performance.now();
+
+  if (!Array.isArray(idf) || idf.length !== expected || idf.some((v) => typeof v !== 'number' || !Number.isFinite(v))) {
+    throw new Error(`idf.json: expected ${expected} finite numbers`);
+  }
+  if (timings !== undefined) {
+    timings.vocabulary = vocabularyDone - start;
+    timings.idf = performance.now() - vocabularyDone;
   }
 
   return {

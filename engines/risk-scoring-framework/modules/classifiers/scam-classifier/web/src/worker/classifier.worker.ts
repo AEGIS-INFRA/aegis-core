@@ -15,9 +15,9 @@
 import * as ort from 'onnxruntime-web/wasm';
 import wasmUrl from 'onnxruntime-web/ort-wasm-simd-threaded.wasm?url';
 
-import { featureVector, type FeatureSpace } from '../classifier/featureVector.ts';
+import { featureVector, type FeatureSpace, type FeatureTimings } from '../classifier/featureVector.ts';
 import { featureSpace, label, parseManifest, probability, type Manifest } from '../classifier/model.ts';
-import type { ClassifyRequest, WorkerMessage } from './protocol.ts';
+import type { ClassifyRequest, StartupTimings, WorkerMessage } from './protocol.ts';
 
 /**
  * The Worker global, narrowed to what this module uses. Declared locally
@@ -60,10 +60,13 @@ async function fetchAsset(name: string): Promise<Response> {
   return response;
 }
 
-async function fetchJson(name: string): Promise<unknown> {
-  const response = await fetchAsset(name);
+async function fetchText(name: string): Promise<string> {
+  return (await fetchAsset(name)).text();
+}
+
+function parseJson(name: string, text: string): unknown {
   try {
-    return await response.json();
+    return JSON.parse(text);
   } catch {
     throw new Error(`${name}: not valid JSON`);
   }
@@ -97,16 +100,35 @@ function checkSession(session: ort.InferenceSession, total: number): void {
   }
 }
 
-async function start(): Promise<Classifier> {
+/**
+ * Startup, one phase at a time so each can be timed (metrics.md section 7).
+ * `timings` is filled in as phases finish; `total` is added by the caller.
+ */
+async function start(timings: Partial<StartupTimings>): Promise<Classifier> {
+  let mark = performance.now();
+  const lap = (phase: Exclude<keyof StartupTimings, 'vocabulary' | 'idf' | 'total'>): void => {
+    const now = performance.now();
+    timings[phase] = now - mark;
+    mark = now;
+  };
+
   // The manifest first: an unimplemented schemaVersion must stop startup
   // before anything is interpreted under the wrong contract.
-  const manifest = parseManifest(await fetchJson('manifest.json'));
-  const [keys, idf, modelBytes] = await Promise.all([
-    fetchJson('vocab.json'),
-    fetchJson('idf.json'),
+  const manifest = parseManifest(parseJson('manifest.json', await fetchText('manifest.json')));
+  lap('manifest');
+  const [vocabText, idfText, modelBytes] = await Promise.all([
+    fetchText('vocab.json'),
+    fetchText('idf.json'),
     fetchAsset('model.onnx').then((response) => response.arrayBuffer()),
   ]);
-  const space = featureSpace(manifest, keys, idf);
+  lap('fetch');
+  const keys = parseJson('vocab.json', vocabText);
+  const idf = parseJson('idf.json', idfText);
+  lap('parse');
+  const spaceTimings = { vocabulary: 0, idf: 0 };
+  const space = featureSpace(manifest, keys, idf, spaceTimings);
+  Object.assign(timings, spaceTimings);
+  mark = performance.now();
 
   let session: ort.InferenceSession;
   try {
@@ -115,6 +137,7 @@ async function start(): Promise<Classifier> {
     throw new Error(`ONNX Runtime: session creation failed (${String(error)})`);
   }
   checkSession(session, manifest.features.total);
+  lap('session');
   return { manifest, space, session };
 }
 
@@ -122,7 +145,8 @@ async function classify(classifier: Classifier, request: ClassifyRequest): Promi
   const { manifest, space, session } = classifier;
   const start = performance.now();
 
-  const vector = featureVector(request.text, space);
+  const features = {} as FeatureTimings;
+  const vector = featureVector(request.text, space, features);
   const featuresDone = performance.now();
 
   const outputs = await session.run({ [INPUT_NAME]: new ort.Tensor('float32', vector, [1, manifest.features.total]) });
@@ -133,20 +157,22 @@ async function classify(classifier: Classifier, request: ClassifyRequest): Promi
     throw new Error(`model: invalid output ${output === undefined ? 'missing' : `${output.type} [${output.dims.join(', ')}]`}`);
   }
   const p = probability(Number((output.data as Float32Array)[0]), manifest.temperature);
+  const verdict = label(p, manifest.threshold);
+  const end = performance.now();
 
   return {
     type: 'result',
     id: request.id,
-    label: label(p, manifest.threshold),
+    label: verdict,
     probability: p,
-    featuresMs: featuresDone - start,
-    onnxMs: onnxDone - featuresDone,
-    totalMs: performance.now() - start,
+    stages: { ...features, onnx: onnxDone - featuresDone, calibration: end - onnxDone },
+    totalMs: end - start,
   };
 }
 
 const startedAt = performance.now();
-const ready = start();
+const startup: Partial<StartupTimings> = {};
+const ready = start(startup);
 
 ready.then(
   ({ manifest }) =>
@@ -155,7 +181,7 @@ ready.then(
       schemaVersion: manifest.schemaVersion,
       modelVersion: manifest.modelVersion,
       features: manifest.features.total,
-      startupMs: performance.now() - startedAt,
+      startup: { ...(startup as Omit<StartupTimings, 'total'>), total: performance.now() - startedAt },
     }),
   (error: unknown) => ctx.postMessage({ type: 'startup-error', message: String(error instanceof Error ? error.message : error) }),
 );
